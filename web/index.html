@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en" data-skin="gruvbox" data-mode="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Practise IELTS and keep a log of your progress across Listening, Reading, Writing, and Speaking.">
+  <meta name="theme-color" content="#1D2021">
+  <title>IELTS Logbook</title>
+  <link rel="stylesheet" href="./themes/skins.css">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&amp;family=Fraunces:opsz,wght@9..144,400..700&amp;display=swap">
+  <script src="./themes/appearance.js"></script>
+  <script src="./js/navigation.js" defer></script>
+  <script src="./js/logbook.js" defer></script>
+</head>
+<body>
+  <svg class="svg-symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="icon-practice" viewBox="0 0 24 24"><path d="M4 20l1.5-4.5 10-10L19 9l-10 10-5 1zM13.5 7.5 17 11M13 20h7"/></symbol>
+    <symbol id="icon-logbook" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5v17M12 8.5h4M12 12h4"/></symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.03 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 8.9 19.3a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.03H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.7 8.9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34 1.7 1.7 0 0 0 1.03-1.56V3a2 2 0 1 1 4 0v.09A1.7 1.7 0 0 0 15.1 4.7a1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87 1.7 1.7 0 0 0 1.56 1.03H21a2 2 0 1 1 0 4h-.09A1.7 1.7 0 0 0 19.4 15z"/></symbol>
+    <symbol id="icon-listening" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="4" y="13" width="4.5" height="6.5" rx="1.5"/><rect x="15.5" y="13" width="4.5" height="6.5" rx="1.5"/></symbol>
+    <symbol id="icon-reading" viewBox="0 0 24 24"><path d="M12 6.5C10.5 5 8.3 4.3 4 4.5v13c4.3-.2 6.5.5 8 2 1.5-1.5 3.7-2.2 8-2v-13c-4.3-.2-6.5.5-8 2zM12 6.5v13"/></symbol>
+    <symbol id="icon-speaking" viewBox="0 0 24 24"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5v.5a6.5 6.5 0 0 0 13 0v-.5M12 18.5v3M9.5 21.5h5"/></symbol>
+    <symbol id="icon-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+    <symbol id="icon-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+  </svg>
+
+  <div id="tex" aria-hidden="true"></div>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="wrap">
+    <header class="app-header">
+      <a class="mast" href="#practice" aria-label="IELTS Logbook home">
+        <span class="mark" aria-hidden="true">IL</span>
+        <span class="wordmark">IELTS LOGBOOK</span>
+      </a>
+      <nav class="navrow" aria-label="Main">
+        <a href="#practice" data-nav="practice" aria-current="page">
+          <svg class="icon" aria-hidden="true"><use href="#icon-practice"/></svg><span>Practice</span>
+        </a>
+        <a href="#logbook" data-nav="logbook">
+          <svg class="icon" aria-hidden="true"><use href="#icon-logbook"/></svg><span>Logbook</span>
+        </a>
+        <a href="#settings" data-nav="settings" aria-label="Settings">
+          <svg class="icon" aria-hidden="true"><use href="#icon-settings"/></svg><span>Settings</span>
+        </a>
+      </nav>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <noscript><p class="notice">Enable JavaScript to switch practice areas, change themes, and use the logbook.</p></noscript>
+
+      <section id="practice" class="workspace" aria-labelledby="practice-title">
+        <div class="page-heading">
+          <div>
+            <h1 id="practice-title" tabindex="-1">Practice</h1>
+            <p>Choose a skill to open its practice area.</p>
+          </div>
+        </div>
+        <ul class="skill-grid">
+          <li><a class="skill-card" href="#practice/listening" data-practice-skill="listening">
+            <span class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#icon-listening"/></svg></span>
+            <span class="skill-label"><strong>Listening</strong><span>Audio and questions</span></span>
+            <svg class="icon skill-arrow" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+          </a></li>
+          <li><a class="skill-card" href="#practice/reading" data-practice-skill="reading">
+            <span class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#icon-reading"/></svg></span>
+            <span class="skill-label"><strong>Reading</strong><span>Passages and questions</span></span>
+            <svg class="icon skill-arrow" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+          </a></li>
+          <li><a class="skill-card" href="#practice/writing" data-practice-skill="writing">
+            <span class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#icon-practice"/></svg></span>
+            <span class="skill-label"><strong>Writing</strong><span>Task 1 and Task 2</span></span>
+            <svg class="icon skill-arrow" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+          </a></li>
+          <li><a class="skill-card" href="#practice/speaking" data-practice-skill="speaking">
+            <span class="skill-icon"><svg class="icon" aria-hidden="true"><use href="#icon-speaking"/></svg></span>
+            <span class="skill-label"><strong>Speaking</strong><span>Speaking prompts</span></span>
+            <svg class="icon skill-arrow" aria-hidden="true"><use href="#icon-arrow-right"/></svg>
+          </a></li>
+        </ul>
+      </section>
+
+      <section id="practice-skill" class="workspace" aria-labelledby="skill-title" hidden>
+        <a class="back-link" href="#practice"><svg class="icon" aria-hidden="true"><use href="#icon-arrow-left"/></svg> All skills</a>
+        <div class="page-heading">
+          <h1 id="skill-title" tabindex="-1"></h1>
+        </div>
+        <div class="panel empty">
+          <h2>No practice materials yet</h2>
+          <p>Already practised this skill? Record the session in your logbook.</p>
+          <button class="btn" type="button" id="log-skill-session" data-log-entry>Log a session</button>
+        </div>
+      </section>
+
+      <section id="logbook" class="workspace" aria-labelledby="logbook-title" hidden>
+        <div class="page-heading">
+          <div>
+            <h1 id="logbook-title" tabindex="-1">Logbook</h1>
+            <p>Record what improved and what to practise next. Entries are saved in this browser.</p>
+          </div>
+          <button class="btn" type="button" data-log-entry>Log a session</button>
+        </div>
+        <div class="panel logbook-panel">
+          <div class="panel-heading">
+            <h2>Practice history</h2>
+            <p><strong id="sessions-count">0</strong> logged</p>
+          </div>
+          <div class="empty" id="entries-empty">
+            <h3>No sessions logged yet</h3>
+            <p>Your practice sessions will appear here.</p>
+          </div>
+          <ul class="entries-list" id="entries-list" aria-label="Logged sessions"></ul>
+        </div>
+      </section>
+
+      <section id="settings" class="workspace" aria-labelledby="settings-title" hidden>
+        <div class="page-heading">
+          <div>
+            <h1 id="settings-title" tabindex="-1">Settings</h1>
+            <p>Choose a colour palette and background texture.</p>
+          </div>
+        </div>
+        <section class="panel appearance" aria-labelledby="appearance-title">
+          <h2 id="appearance-title">Appearance</h2>
+          <label class="setting-row">
+            <span><strong id="system-theme-label">Follow system theme</strong><small id="system-theme-description">Switch between your preferred light and dark palettes with your device.</small></span>
+            <input class="switch" type="checkbox" id="follow-system" aria-labelledby="system-theme-label" aria-describedby="system-theme-description">
+          </label>
+          <div class="appearance-options">
+            <div class="theme-pickers">
+              <div class="theme-group">
+                <h3 class="label" id="dark-palettes">Dark</h3>
+                <div class="skins" id="theme-dark" role="group" aria-labelledby="dark-palettes"></div>
+              </div>
+              <div class="theme-group">
+                <h3 class="label" id="light-palettes">Light</h3>
+                <div class="skins" id="theme-light" role="group" aria-labelledby="light-palettes"></div>
+              </div>
+            </div>
+            <div class="texture-picker">
+              <h3 class="label" id="texture-label">Background texture</h3>
+              <div class="texes" id="texture-options" role="group" aria-labelledby="texture-label"></div>
+              <div class="texture-strength">
+                <label for="texture-strength">Texture strength</label>
+                <output id="texture-strength-value" for="texture-strength">30%</output>
+                <input type="range" id="texture-strength" min="5" max="80" value="30" disabled>
+              </div>
+            </div>
+          </div>
+          <p class="notice" role="status" id="theme-status"></p>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="entry-dialog" aria-labelledby="entry-heading">
+    <form id="entry-form">
+      <h2 id="entry-heading">Log a session</h2>
+      <div class="entry-fields">
+        <label>Date<input type="date" name="date" required></label>
+        <label>Skill<select name="skill" required>
+          <option value="listening">Listening</option>
+          <option value="reading">Reading</option>
+          <option value="writing">Writing</option>
+          <option value="speaking">Speaking</option>
+        </select></label>
+        <label>Band score <span>(optional)</span><input type="number" name="band" min="0" max="9" step="0.5" inputmode="decimal"></label>
+      </div>
+      <label>What improved? <span>(optional)</span><textarea name="reflection" rows="3" maxlength="2000"></textarea></label>
+      <label>What will you practise next? <span>(optional)</span><textarea name="nextStep" rows="3" maxlength="2000"></textarea></label>
+      <p class="notice" role="alert" id="entry-status"></p>
+      <div class="dialog-actions">
+        <button class="btn-secondary" id="entry-cancel" type="button">Cancel</button>
+        <button class="btn" type="submit">Save session</button>
+      </div>
+    </form>
+  </dialog>
+  <p class="notice logbook-status" role="status" id="logbook-status"></p>
+</body>
+</html>

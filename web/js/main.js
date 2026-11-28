@@ -1,6 +1,6 @@
 // Routing between the app's views and the full-screen exam.
 import { h, toast } from "./util.js";
-import { loadIndex, loadTest, loadSettings, migrateLegacyEntries } from "./api.js";
+import { loadIndex, loadTest, loadSettings, migrateLegacyEntries, FROM_DISK } from "./api.js";
 import { Exam } from "./exam/runner.js";
 import { SpeakingSession } from "./exam/speaking.js";
 import { renderDashboard } from "./views/dashboard.js";
@@ -114,8 +114,8 @@ async function route() {
     retry.addEventListener("click", route);
     main.replaceChildren(h("div", { class: "card" },
       h("h1", { text: "Something went wrong" }),
-      h("p", { text: error.status === 404
-        ? "The practice library is missing. Run python tools/build_library.py from the project folder, then try again."
+      h("p", { text: error.status === 404 || FROM_DISK
+        ? "The practice library is missing from data/library. Run python tools/build_library.py from the project folder, then try again."
         : "Check that IELTS Logbook is running (Start IELTS Logbook.cmd), then try again." }),
       retry));
   }

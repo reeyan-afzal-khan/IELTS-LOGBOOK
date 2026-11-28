@@ -1,6 +1,6 @@
 // Speaking practice: timed parts with recordings you can listen back to.
 import { h, icon, clock, TRACK_NAMES, toast } from "../util.js";
-import { getSettings, saveAttempt, uploadRecording } from "../api.js";
+import { getSettings, saveAttempt, saveWarning, uploadRecording } from "../api.js";
 import { pageStack } from "./pages.js";
 
 const PART_INFO = {
@@ -172,8 +172,10 @@ export class SpeakingSession {
     }, 250);
   }
 
-  partText(number) {
-    return this.data.parts.find(part => part.number === number)?.text ?? "";
+  /** The printed Speaking page. The questions are read from it: the books' text layers are OCR and too noisy to show. */
+  questionPages(title, note) {
+    return h("section", { class: "x-stage" }, h("h3", { text: title }), h("p", { class: "x-sub", text: note }),
+      pageStack(this.data.pages, { label: "Speaking" }));
   }
 
   async part(number) {
@@ -195,12 +197,12 @@ export class SpeakingSession {
       else this.part(number + 1);
     });
     this.layout(banner,
-      h("div", { class: "x-stage" }, h("h3", { text: info.title }),
-        h("div", { class: "x-intro-actions", style: { marginTop: "0" } }, countdown, recording ? h("span", { class: "x-rec", text: "Recording" }) : h("span", { text: "Not recording (no microphone)" })),
-        h("p", { class: "x-sub", text: "Suggested time. Keep going until you've answered the questions, then move on." })),
-      h("div", { class: "x-stage" }, h("h3", { text: "Questions" }), h("div", { class: "x-cue", style: { border: "0", padding: "0" }, text: this.partText(number) || "See the page below." })),
-      h("div", { class: "x-intro-actions" }, next),
-      pageStack(this.data.pages, { label: "Speaking" }));
+      h("div", { class: "x-stage x-stage-bar" },
+        h("div", {}, h("h3", { text: info.title }),
+          h("p", { class: "x-sub", text: "Suggested time. Keep going until you've answered the questions, then move on." })),
+        h("div", { class: "x-stage-clock" }, countdown, recording ? h("span", { class: "x-rec", text: "Recording" }) : h("span", { class: "x-sub", text: "Not recording (no microphone)" })),
+        next),
+      this.questionPages(`Part ${number} questions`, `Part ${number} is on the page below, as printed in the book.`));
     this.tick(() => {
       const left = info.minutes * 60 - (this.elapsed - partStart);
       countdown.textContent = left >= 0 ? clock(left) : `+${clock(-left)}`;
@@ -209,7 +211,6 @@ export class SpeakingSession {
 
   async partTwo(banner) {
     const info = PART_INFO[2];
-    const card = this.partText(2);
     const notes = h("textarea", { class: "x-notes", placeholder: "Make notes here during your minute of preparation.", "aria-label": "Notes" });
     notes.addEventListener("input", () => { this.notes = notes.value; });
     const countdown = h("div", { class: "x-countdown", text: "1:00" });
@@ -235,11 +236,13 @@ export class SpeakingSession {
       }
     });
     this.layout(banner,
-      h("div", { class: "x-stage" }, h("h3", { text: info.title }), h("div", { class: "x-intro-actions", style: { marginTop: "0" } }, countdown, phase)),
-      h("div", { class: "x-cue", text: card || "See the cue card on the page below." }),
-      notes,
-      h("div", { class: "x-intro-actions" }, action),
-      pageStack(this.data.pages, { label: "Speaking" }));
+      h("div", { class: "x-stage x-stage-bar" },
+        h("div", {}, h("h3", { text: info.title }), phase),
+        h("div", { class: "x-stage-clock" }, countdown),
+        action),
+      h("div", { class: "x-cue-layout" },
+        this.questionPages("Cue card", "The Part 2 card is on the page, as printed in the book."),
+        h("div", { class: "x-cue-side" }, h("h3", { text: "Your notes" }), notes)));
     this.tick(async () => {
       const limit = stage === "prepare" ? 60 : 120;
       const left = limit - (this.elapsed - stageStart);
@@ -263,10 +266,11 @@ export class SpeakingSession {
       reflection: "", nextStep: "",
     };
     if (this.mock) attempt.mock = { id: this.mock.id, step: this.mock.step };
-    const { attempt: saved, offline } = await saveAttempt(attempt);
-    if (offline) toast("The server is unavailable, so this attempt is kept in the browser until it can be saved.", "bad", 7000);
+    const result = await saveAttempt(attempt);
+    const warning = saveWarning(result);
+    if (warning) toast(warning, "bad", 7000);
     else toast("Speaking practice saved. Listen back and mark yourself.", "good");
     this.destroy();
-    this.onSubmitted?.(saved);
+    this.onSubmitted?.(result.attempt);
   }
 }

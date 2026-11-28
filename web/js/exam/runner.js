@@ -1,6 +1,6 @@
 // The exam runner: a full-screen test in the style of computer-delivered IELTS.
 import { h, icon, clock, words, SKILL_NAMES, TRACK_NAMES, readJson, writeJson, toast } from "../util.js";
-import { getSettings, saveSettings, saveAttempt } from "../api.js";
+import { getSettings, saveSettings, saveAttempt, saveWarning } from "../api.js";
 import { questionsOf, markAnswers, bandFor, isKeyed } from "../marking.js";
 import { groupControls, answered } from "./controls.js";
 import { pageStack, paper } from "./pages.js";
@@ -416,18 +416,40 @@ export class Exam {
     return container;
   }
 
+  // The question paper and the answer boxes side by side, so you never scroll between them while
+  // the recording plays. In practice mode the player stays above both.
   renderListening(section) {
-    const scroll = h("div", { class: "x-scroll" });
-    if (this.state.mode === "practice" && this.audio?.available) scroll.append(this.player());
+    const notices = [];
     if (!this.audio?.available) {
-      scroll.append(h("div", { class: "x-audio-note" }, icon("alert"),
+      notices.push(h("div", { class: "x-audio-note" }, icon("alert"),
         h("span", { text: "No recording for this test yet, so this is a reading-only practice. Add the audio and run tools/organize_audio.py to sit it properly." })));
     } else if (!section.audio) {
-      scroll.append(h("div", { class: "x-audio-note" }, icon("alert"), h("span", { text: `Part ${section.number} has no recording in your library.` })));
+      notices.push(h("div", { class: "x-audio-note" }, icon("alert"), h("span", { text: `Part ${section.number} has no recording in your library.` })));
     }
-    scroll.append(this.pagesWithGroups(section.pages, section.groups));
-    this.body.replaceChildren(scroll);
+    const paper = h("div", { class: "x-scroll", tabindex: "0", "aria-label": "Question paper" },
+      h("div", { class: "x-pane-tools" }, h("p", { class: "x-pane-title", text: `Questions ${section.first}–${section.last}` })),
+      ...notices,
+      pageStack(section.pages, { highlights: this.state.highlights, isHighlighting: () => this.highlighting, onChange: () => this.saveSoon(), label: "Question page" }));
+    const answers = h("div", { class: "x-scroll", "aria-label": "Answers" },
+      h("div", { class: "x-pane-tools" }, h("p", { class: "x-pane-title", text: "Your answers" })),
+      h("div", { class: "x-groups" }, section.groups.map(group => groupControls(group, this.state, this.hooks()))));
+    const split = h("div", { class: "x-split" });
+    split.style.setProperty("--left", `${this.state.splitAt ?? 58}%`);
+    const divider = h("div", { class: "x-divider", role: "separator", tabindex: "0", "aria-label": "Resize the question paper and answers", "aria-orientation": "vertical" });
+    this.makeResizable(divider, split);
+    split.append(paper, divider, answers);
+    const player = this.state.mode === "practice" && this.audio?.available ? this.player() : null;
+    this.body.replaceChildren(h("div", { class: "x-listening" }, player, split));
+    this.paperPane = paper;
+    this.questionPane = answers;
     this.scrollToCurrent(false);
+  }
+
+  /** Bring the question page that holds question n into view in the Listening paper pane. */
+  showPaperFor(n) {
+    const group = this.sections[this.state.section]?.groups?.find(item => n >= item.first && n <= item.last);
+    const page = group?.page && this.paperPane?.querySelector(`#page-${group.page}`);
+    if (page) scrollWithin(this.paperPane, page);
   }
 
   renderReading(section) {
@@ -610,7 +632,14 @@ export class Exam {
     const row = this.root.querySelector(`#q-${CSS.escape(String(n))}`);
     const holder = row?.classList.contains("x-q") ? row : row?.closest(".x-q");
     holder?.classList.add("is-current");
-    if (scroll) holder?.scrollIntoView({ block: "center", behavior: "smooth" });
+    if (scroll && this.skill === "listening" && holder) {
+      // Both panes move together, so each is scrolled directly: a smooth scrollIntoView is
+      // cancelled as soon as another scroll starts.
+      this.showPaperFor(n);
+      scrollWithin(this.questionPane, holder, { centre: true });
+    } else if (scroll) {
+      holder?.scrollIntoView({ block: "center", behavior: "smooth" });
+    }
     if (focus) holder?.querySelector("input, select")?.focus({ preventScroll: true });
     this.saveSoon();
   }
@@ -769,12 +798,13 @@ export class Exam {
     this.audio?.pause();
     this.state.phase = "done";
     const attempt = this.buildAttempt(timeUp);
-    const { attempt: saved, offline } = await saveAttempt(attempt);
+    const result = await saveAttempt(attempt);
     clearExamState(this.test.book, this.test.id, this.skill);
-    if (offline) toast("The server is unavailable, so this attempt is kept in the browser until it can be saved.", "bad", 7000);
+    const warning = saveWarning(result);
+    if (warning) toast(warning, "bad", 7000);
     else toast(timeUp ? "Time is up. Your answers have been submitted." : "Test submitted and saved to your logbook.", "good");
     this.destroy();
-    this.onSubmitted?.(saved);
+    this.onSubmitted?.(result.attempt);
   }
 
   buildAttempt(timeUp) {
@@ -823,4 +853,13 @@ function debounce(fn, wait) {
     clearTimeout(timer);
     timer = setTimeout(fn, wait);
   };
+}
+
+/** Smoothly scroll `pane` so `element` sits at its top (or centre), without moving anything else. */
+function scrollWithin(pane, element, { centre = false } = {}) {
+  if (!pane || !element) return;
+  const box = element.getBoundingClientRect();
+  const view = pane.getBoundingClientRect();
+  const offset = centre ? (view.height - box.height) / 2 : 12;
+  pane.scrollTo({ top: pane.scrollTop + box.top - view.top - offset, behavior: "smooth" });
 }

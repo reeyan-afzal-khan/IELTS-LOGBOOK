@@ -9,7 +9,6 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2323085a'/%3E%3Cpath d='M9 8h4v16H9zM15 20h8v4h-8z' fill='%23fff'/%3E%3Crect x='19' y='8' width='4' height='4' fill='%23e4002b'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./css/app.css">
   <link rel="stylesheet" href="./css/exam.css">
-  <script type="module" src="./js/main.js"></script>
 </head>
 <body>
   <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -72,11 +71,36 @@
       <p class="loading">Loading…</p>
     </main>
     <footer class="sitefoot">
-      <p>Practice material: Cambridge IELTS 1–21 from your own copies. Progress is saved on this computer in <code>data/progress</code>.</p>
+      <p>Practice material: Cambridge IELTS 1–21 from your own copies. Your progress stays on this computer.</p>
     </footer>
   </div>
 
   <div id="exam" class="exam" hidden></div>
-  <noscript><p class="noscript">IELTS Logbook needs JavaScript. Start it with <b>Start IELTS Logbook.cmd</b>.</p></noscript>
+  <noscript><p class="noscript">IELTS Logbook needs JavaScript to run.</p></noscript>
+  <script>
+    // Served by tools/serve.mjs, the app runs as ES modules. Opened straight from disk (file://),
+    // browsers refuse ES modules, so the same code runs from js/app.bundle.js (tools/bundle_web.py).
+    (function () {
+      if (!/^(file|https?):$/.test(location.protocol)) {
+        // A static snapshot, such as an editor's HTML preview: a copy of this page without its
+        // files, so nothing can load. Say how to open it instead of showing "Loading" forever.
+        document.body.innerHTML =
+          '<div style="font:16px/1.55 Arial,sans-serif;color:#1d1b26;max-width:640px;margin:48px auto;padding:24px 28px;border:1px solid #e2e1e8;border-radius:10px">' +
+          '<h1 style="margin:0 0 8px;font-size:24px;color:#23085a">Open IELTS Logbook in a browser</h1>' +
+          '<p>This preview shows a copy of the page without the files it needs, so the app can\'t run here.</p>' +
+          '<p><b>Double-click <code>web/index.html</code></b> in File Explorer to open it in Chrome or Edge. Your progress is then kept in that browser.</p>' +
+          '<p>Or run <b>Start IELTS Logbook.cmd</b> to keep your progress as files in <code>data/progress</code>.</p></div>';
+        return;
+      }
+      var script = document.createElement("script");
+      if (location.protocol === "file:") {
+        script.src = "./js/app.bundle.js";
+      } else {
+        script.type = "module";
+        script.src = "./js/main.js";
+      }
+      document.body.appendChild(script);
+    })();
+  </script>
 </body>
 </html>

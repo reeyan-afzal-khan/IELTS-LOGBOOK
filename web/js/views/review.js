@@ -1,6 +1,6 @@
 // Reviewing a finished attempt: marks, mistakes, reflections and self-assessment.
 import { h, icon, bandText, minutes, clock, formatDate, formatTime, percent, words, debounce, toast, confirmDialog, SKILL_NAMES, TRACK_NAMES } from "../util.js";
-import { listAttempts, getAttempt, saveAttempt, deleteAttempt, loadTest, loadIndex, libraryUrl } from "../api.js";
+import { listAttempts, getAttempt, saveAttempt, deleteAttempt, loadTest, loadIndex, libraryUrl, recordingSource, saveWarning, TRASH_NOTE } from "../api.js";
 import { ERROR_TAGS, WRITING_CRITERIA, SPEAKING_CRITERIA, BAND_GUIDE, criteriaBand, writingBand, attemptBand, overallBand } from "../marking.js";
 import { accuracyBars } from "../charts.js";
 import { pageStack } from "../exam/pages.js";
@@ -67,7 +67,7 @@ function actions(attempt) {
   const test = h("a", { class: "btn btn-secondary", href: `#/test/${attempt.book}/${attempt.test}` }, "Test page");
   const remove = h("button", { class: "btn btn-quiet", type: "button" }, icon("trash"), "Delete");
   remove.addEventListener("click", async () => {
-    const ok = await confirmDialog({ title: "Delete this attempt?", body: "It moves to data/progress/trash, so you can restore it by moving the file back.", confirm: "Delete", danger: true });
+    const ok = await confirmDialog({ title: "Delete this attempt?", body: TRASH_NOTE, confirm: "Delete", danger: true });
     if (!ok) return;
     await deleteAttempt(attempt.id);
     toast("Attempt deleted.");
@@ -82,7 +82,8 @@ function persistFor(attempt) {
     pending = pending.then(async () => {
       const result = await saveAttempt(attempt);
       Object.assign(attempt, result.attempt);
-      if (message) toast(result.offline ? "Saved in this browser (server unavailable)." : message, result.offline ? "bad" : "good", 1800);
+      const warning = saveWarning(result);
+      if (message || warning) toast(warning ?? message, warning ? "bad" : "good", warning ? 5000 : 1800);
     });
     return pending;
   };
@@ -280,6 +281,17 @@ async function writingReview(attempt) {
 
 // --- Speaking -----------------------------------------------------------------------------------------
 
+/** A player for one saved recording; its address comes from the server or this browser's storage. */
+function recordingPlayer(item) {
+  const player = h("audio", { controls: true, preload: "none", style: { width: "100%" } });
+  const note = h("p", { class: "tile-note" });
+  recordingSource(item).then(source => {
+    if (source) player.src = source;
+    else note.textContent = "This recording isn't saved in this browser.";
+  });
+  return h("div", {}, player, note);
+}
+
 async function speakingReview(attempt) {
   const test = await loadTest(attempt.book, attempt.test);
   const persist = persistFor(attempt);
@@ -299,7 +311,7 @@ async function speakingReview(attempt) {
       h("section", { class: "card" }, h("div", { class: "card-head" }, h("h2", { text: "Your recordings" })),
         speaking.recordings.length ? speaking.recordings.map(item => h("div", { style: { marginBottom: "12px" } },
           h("b", { text: `Part ${item.part}` }), h("span", { class: "tile-note", text: ` · ${clock(item.seconds)}` }),
-          h("audio", { controls: true, preload: "none", src: item.url, style: { width: "100%" } })))
+          recordingPlayer(item)))
           : h("p", { class: "empty-note", text: "No recordings were saved for this attempt." }),
         speaking.notes ? h("div", {}, h("h3", { text: "Your Part 2 notes" }), h("div", { class: "essay", text: speaking.notes })) : null),
       h("section", { class: "card" }, h("div", { class: "card-head" }, h("h2", { text: "Mark yourself" })),

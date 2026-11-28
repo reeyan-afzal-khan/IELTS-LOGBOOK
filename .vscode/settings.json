@@ -1,0 +1,13 @@
+{
+  "tinymist.rootPath": "${workspaceFolder}",
+  "tinymist.systemFonts": true,
+  "tinymist.fontPaths": [],
+  "tinymist.exportPdf": "never",
+  "tinymist.preview.refresh": "onSave",
+  "tinymist.preview.invertColors": "never",
+  "tinymist.formatterMode": "typstyle",
+  "[typst]": {
+    "editor.wordWrap": "on",
+    "editor.defaultFormatter": "myriad-dreamin.tinymist"
+  }
+}

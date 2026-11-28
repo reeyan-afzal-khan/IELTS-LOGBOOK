@@ -9,7 +9,8 @@ repairs phase-inverted stereo, normalises loudness, and writes mono Opus at
     data/library/audio/<book>/<test>/part-<n>.webm
     data/library/audio/manifest.json
 
-The raw files in Cambridge IELTS/Audio/ are only read, never changed.
+The raw files in Cambridge IELTS/Audio/ are only read, never changed. Once a book is organised its
+raw folder can go: books without one keep their parts in the library and manifest as they are.
 
 Usage: python tools/organize_audio.py [--workers 8] [--force] [--dry-run]
 """
@@ -259,10 +260,11 @@ def main():
             raise SystemExit(f"{program} is required. Install FFmpeg and add it to PATH.")
 
     tests_by_book = catalog_tests()
-    previous = {}
+    previous, previous_books = {}, {}
     if MANIFEST.is_file():
-        previous = {(part["book"], part["test"], part["part"]): part
-                    for part in json.loads(MANIFEST.read_text(encoding="utf-8")).get("parts", [])}
+        last = json.loads(MANIFEST.read_text(encoding="utf-8"))
+        previous = {(part["book"], part["test"], part["part"]): part for part in last.get("parts", [])}
+        previous_books = last.get("books", {})
 
     correlations = {}
 
@@ -272,7 +274,8 @@ def main():
         return correlations[path]
 
     parts, jobs, books = [], [], {}
-    for folder in sorted(path for path in RAW.iterdir() if path.is_dir()):
+    folders = sorted(path for path in RAW.iterdir() if path.is_dir()) if RAW.is_dir() else []
+    for folder in folders:
         book_id = book_id_for(folder)
         if not book_id:
             print(f"Skipping {folder.name}: folder name should look like 'IELTS 07'.")
@@ -335,6 +338,17 @@ def main():
                              "tags": tags, "entry": entry})
                 parts.append(entry)
         print(f"Book {book_id}: {layout}, {len(numbers)} tests")
+
+    # A book with no raw folder keeps the parts already in the library: raw recordings can be
+    # removed once organised, and adding one book's recordings must not drop every other book.
+    kept = {}
+    for old in previous.values():
+        if old["book"] not in books and (OUTPUT / old["file"]).is_file():
+            parts.append(old)
+            kept[old["book"]] = kept.get(old["book"], 0) + 1
+    for book_id, count in sorted(kept.items()):
+        books[book_id] = {**previous_books.get(book_id, {}), "kept": True}
+        print(f"Book {book_id}: no raw recordings, so its {count} organised parts are kept as they are")
 
     if args.dry_run:
         for job in jobs:

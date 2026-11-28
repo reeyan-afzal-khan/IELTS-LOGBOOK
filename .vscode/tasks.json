@@ -1,0 +1,24 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Catalogue: refresh data and build PDF",
+      "type": "process",
+      "command": "python",
+      "args": ["tools/library_status.py", "--pdf"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "Catalogue: watch and rebuild PDF",
+      "type": "process",
+      "command": "${workspaceFolder}/.typst-setup/bin/typst",
+      "windows": { "command": "${workspaceFolder}/.typst-setup/bin/typst.exe" },
+      "args": ["watch", "--root", ".", "docs/catalogue/catalogue.typ", "docs/catalogue/catalogue.pdf"],
+      "options": { "cwd": "${workspaceFolder}" },
+      "isBackground": true,
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,4352 @@
+{
+ "generated": "2026-11-28T12:37:23+00:00",
+ "library": "2026-11-28T10:54:35+00:00",
+ "summary": {
+  "books": 20,
+  "tests": 95,
+  "academic": 80,
+  "general": 15,
+  "modules": 350,
+  "ready": 302,
+  "listeningHours": 29.0,
+  "recordedTests": 64,
+  "listeningTests": 80,
+  "pages": 2905,
+  "missingFiles": 0,
+  "bookPdfs": 0,
+  "audioMasters": 0
+ },
+ "books": [
+  {
+   "id": "01",
+   "number": 1,
+   "title": "Cambridge IELTS 1",
+   "note": "This early edition has variable question counts and uses role-play cue cards for Speaking.",
+   "tests": [
+    {
+     "id": "test-1",
+     "title": "Test 1",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "note",
+       "issues": [
+        "41 questions, as printed in this edition"
+       ],
+       "note": "",
+       "questions": 41,
+       "keyed": 41,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 26.2,
+       "transcript": true
+      },
+      "reading": {
+       "state": "gaps",
+       "issues": [
+        "27 of 40 answers keyed"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 27,
+       "passages": 3
+      },
+      "writing": {
+       "state": "gaps",
+       "issues": [
+        "no model answers"
+       ],
+       "note": "",
+       "tasks": 2,
+       "models": 0
+      },
+      "speaking": {
+       "state": "note",
+       "issues": [
+        "role-play cue cards, as printed in this edition"
+       ],
+       "note": "",
+       "parts": 0
+      }
+     }
+    },
+    {
+     "id": "test-2",
+     "title": "Test 2",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "note",
+       "issues": [
+        "41 questions, as printed in this edition"
+       ],
+       "note": "",
+       "questions": 41,
+       "keyed": 41,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 24.9,
+       "transcript": true
+      },
+      "reading": {
+       "state": "gaps",
+       "issues": [
+        "41 questions, as printed in this edition",
+        "30 of 41 answers keyed"
+       ],
+       "note": "",
+       "questions": 41,
+       "keyed": 30,
+       "passages": 3
+      },
+      "writing": {
+       "state": "gaps",
+       "issues": [
+        "no model answers"
+       ],
+       "note": "",
+       "tasks": 2,
+       "models": 0
+      },
+      "speaking": {
+       "state": "note",
+       "issues": [
+        "role-play cue cards, as printed in this edition"
+       ],
+       "note": "",
+       "parts": 0
+      }
+     }
+    },
+    {
+     "id": "test-3",
+     "title": "Test 3",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "note",
+       "issues": [
+        "42 questions, as printed in this edition"
+       ],
+       "note": "",
+       "questions": 42,
+       "keyed": 42,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 27.3,
+       "transcript": true
+      },
+      "reading": {
+       "state": "gaps",
+       "issues": [
+        "38 questions, as printed in this edition",
+        "19 of 38 answers keyed"
+       ],
+       "note": "",
+       "questions": 38,
+       "keyed": 19,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "note",
+       "issues": [
+        "role-play cue cards, as printed in this edition"
+       ],
+       "note": "",
+       "parts": 0
+      }
+     }
+    },
+    {
+     "id": "test-4",
+     "title": "Test 4",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "note",
+       "issues": [
+        "42 questions, as printed in this edition"
+       ],
+       "note": "",
+       "questions": 42,
+       "keyed": 42,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 28.1,
+       "transcript": true
+      },
+      "reading": {
+       "state": "gaps",
+       "issues": [
+        "39 questions, as printed in this edition",
+        "15 of 39 answers keyed"
+       ],
+       "note": "",
+       "questions": 39,
+       "keyed": 15,
+       "passages": 3
+      },
+      "writing": {
+       "state": "gaps",
+       "issues": [
+        "no model answers"
+       ],
+       "note": "",
+       "tasks": 2,
+       "models": 0
+      },
+      "speaking": {
+       "state": "note",
+       "issues": [
+        "role-play cue cards, as printed in this edition"
+       ],
+       "note": "",
+       "parts": 0
+      }
+     }
+    },
+    {
+     "id": "general",
+     "title": "General Training module",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "gaps",
+       "issues": [
+        "41 questions, as printed in this edition",
+        "22 of 41 answers keyed"
+       ],
+       "note": "",
+       "questions": 41,
+       "keyed": 22,
+       "passages": 2
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      }
+     }
+    }
+   ],
+   "tracks": [
+    "academic",
+    "general"
+   ]
+  },
+  {
+   "id": "02",
+   "number": 2,
+   "title": "Cambridge IELTS 2",
+   "note": "This copy starts on the last introduction page. Some PDF spreads contain two skills or answer keys together. Speaking uses the book’s original role-play prompts.",
+   "tests": [
+    {
+     "id": "test-1",
+     "title": "Test 1",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 24.3,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 1
+      },
+      "speaking": {
+       "state": "note",
+       "issues": [
+        "role-play cue cards, as printed in this edition"
+       ],
+       "note": "",
+       "parts": 0
+      }
+     }
+    },
+    {
+     "id": "test-2",
+     "title": "Test 2",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "Part 4 missing from the question paper"
+       ],
+       "note": "The source skips Listening questions 31–40. The transcript and answer key still include that section.",
+       "questions": 30,
+       "keyed": 30,
+       "parts": 3,
+       "recorded": 3,
+       "minutes": 18.7,
+       "transcript": true
+      },
+      "reading": {
+       "state": "gaps",
+       "issues": [
+        "39 of 40 answers keyed"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 39,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 1
+      },
+      "speaking": {
+       "state": "note",
+       "issues": [
+        "role-play cue cards, as printed in this edition"
+       ],
+       "note": "",
+       "parts": 0
+      }
+     }
+    },
+    {
+     "id": "test-3",
+     "title": "Test 3",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 24.1,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 1
+      },
+      "speaking": {
+       "state": "note",
+       "issues": [
+        "role-play cue cards, as printed in this edition"
+       ],
+       "note": "",
+       "parts": 0
+      }
+     }
+    },
+    {
+     "id": "test-4",
+     "title": "Test 4",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 24.4,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 1
+      },
+      "speaking": {
+       "state": "note",
+       "issues": [
+        "role-play cue cards, as printed in this edition"
+       ],
+       "note": "",
+       "parts": 0
+      }
+     }
+    },
+    {
+     "id": "general-a",
+     "title": "Test A",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 1
+      }
+     }
+    },
+    {
+     "id": "general-b",
+     "title": "Test B",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 1
+      }
+     }
+    }
+   ],
+   "tracks": [
+    "academic",
+    "general"
+   ]
+  },
+  {
+   "id": "03",
+   "number": 3,
+   "title": "Cambridge IELTS 3",
+   "note": "",
+   "tests": [
+    {
+     "id": "test-1",
+     "title": "Test 1",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 22.7,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-2",
+     "title": "Test 2",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 22.1,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-3",
+     "title": "Test 3",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 22.1,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-4",
+     "title": "Test 4",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 21.6,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "general-a",
+     "title": "Test A",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      }
+     }
+    },
+    {
+     "id": "general-b",
+     "title": "Test B",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      }
+     }
+    }
+   ],
+   "tracks": [
+    "academic",
+    "general"
+   ]
+  },
+  {
+   "id": "04",
+   "number": 4,
+   "title": "Cambridge IELTS 4",
+   "note": "This copy has the four Academic tests and Listening answer keys. The General Training tests, transcripts, Reading answers, and Writing examples listed in the contents are missing.",
+   "tests": [
+    {
+     "id": "test-1",
+     "title": "Test 1",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no transcript"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 26.2,
+       "transcript": false
+      },
+      "reading": {
+       "state": "gaps",
+       "issues": [
+        "no answer key in this copy"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 0,
+       "passages": 3
+      },
+      "writing": {
+       "state": "gaps",
+       "issues": [
+        "no model answers"
+       ],
+       "note": "",
+       "tasks": 2,
+       "models": 0
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-2",
+     "title": "Test 2",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no transcript"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 26.3,
+       "transcript": false
+      },
+      "reading": {
+       "state": "gaps",
+       "issues": [
+        "no answer key in this copy"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 0,
+       "passages": 3
+      },
+      "writing": {
+       "state": "gaps",
+       "issues": [
+        "no model answers"
+       ],
+       "note": "",
+       "tasks": 2,
+       "models": 0
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-3",
+     "title": "Test 3",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no transcript"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 26.0,
+       "transcript": false
+      },
+      "reading": {
+       "state": "gaps",
+       "issues": [
+        "no answer key in this copy"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 0,
+       "passages": 3
+      },
+      "writing": {
+       "state": "gaps",
+       "issues": [
+        "no model answers"
+       ],
+       "note": "",
+       "tasks": 2,
+       "models": 0
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-4",
+     "title": "Test 4",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no transcript"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 27.6,
+       "transcript": false
+      },
+      "reading": {
+       "state": "gaps",
+       "issues": [
+        "no answer key in this copy"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 0,
+       "passages": 3
+      },
+      "writing": {
+       "state": "gaps",
+       "issues": [
+        "no model answers"
+       ],
+       "note": "",
+       "tasks": 2,
+       "models": 0
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    }
+   ],
+   "tracks": [
+    "academic"
+   ]
+  },
+  {
+   "id": "05",
+   "number": 5,
+   "title": "Cambridge IELTS 5",
+   "note": "",
+   "tests": [
+    {
+     "id": "test-1",
+     "title": "Test 1",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 26.1,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-2",
+     "title": "Test 2",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 28.9,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-3",
+     "title": "Test 3",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 29.8,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-4",
+     "title": "Test 4",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 25.6,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "general-a",
+     "title": "Test A",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      }
+     }
+    },
+    {
+     "id": "general-b",
+     "title": "Test B",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      }
+     }
+    }
+   ],
+   "tracks": [
+    "academic",
+    "general"
+   ]
+  },
+  {
+   "id": "07",
+   "number": 7,
+   "title": "Cambridge IELTS 7",
+   "note": "",
+   "tests": [
+    {
+     "id": "test-1",
+     "title": "Test 1",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 30.4,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-2",
+     "title": "Test 2",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 26.8,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-3",
+     "title": "Test 3",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 27.1,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-4",
+     "title": "Test 4",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 24.5,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "general-a",
+     "title": "Test A",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      }
+     }
+    },
+    {
+     "id": "general-b",
+     "title": "Test B",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      }
+     }
+    }
+   ],
+   "tracks": [
+    "academic",
+    "general"
+   ]
+  },
+  {
+   "id": "08",
+   "number": 8,
+   "title": "Cambridge IELTS 8",
+   "note": "",
+   "tests": [
+    {
+     "id": "test-1",
+     "title": "Test 1",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 28.8,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-2",
+     "title": "Test 2",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 28.2,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-3",
+     "title": "Test 3",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 27.7,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-4",
+     "title": "Test 4",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 25.6,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "general-a",
+     "title": "Test A",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      }
+     }
+    },
+    {
+     "id": "general-b",
+     "title": "Test B",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      }
+     }
+    }
+   ],
+   "tracks": [
+    "academic",
+    "general"
+   ]
+  },
+  {
+   "id": "09",
+   "number": 9,
+   "title": "Cambridge IELTS 9",
+   "note": "This copy starts with Test 1 and ends with the Writing examples.",
+   "tests": [
+    {
+     "id": "test-1",
+     "title": "Test 1",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 27.7,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-2",
+     "title": "Test 2",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 27.0,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-3",
+     "title": "Test 3",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 29.2,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-4",
+     "title": "Test 4",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 26.3,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "general-a",
+     "title": "Test A",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      }
+     }
+    },
+    {
+     "id": "general-b",
+     "title": "Test B",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      }
+     }
+    }
+   ],
+   "tracks": [
+    "academic",
+    "general"
+   ]
+  },
+  {
+   "id": "10",
+   "number": 10,
+   "title": "Cambridge IELTS 10",
+   "note": "The Listening and Reading answer keys each combine multiple tests on one page. This copy has no transcripts or Writing examples.",
+   "tests": [
+    {
+     "id": "test-1",
+     "title": "Test 1",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no transcript"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 19.1,
+       "transcript": false
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "gaps",
+       "issues": [
+        "no model answers"
+       ],
+       "note": "",
+       "tasks": 2,
+       "models": 0
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-2",
+     "title": "Test 2",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no transcript"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 20.2,
+       "transcript": false
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "gaps",
+       "issues": [
+        "no model answers"
+       ],
+       "note": "",
+       "tasks": 2,
+       "models": 0
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-3",
+     "title": "Test 3",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no transcript"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 17.3,
+       "transcript": false
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "gaps",
+       "issues": [
+        "no model answers"
+       ],
+       "note": "",
+       "tasks": 2,
+       "models": 0
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-4",
+     "title": "Test 4",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no transcript"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 18.3,
+       "transcript": false
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "gaps",
+       "issues": [
+        "no model answers"
+       ],
+       "note": "",
+       "tasks": 2,
+       "models": 0
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "general-a",
+     "title": "Test A",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "gaps",
+       "issues": [
+        "no model answers"
+       ],
+       "note": "",
+       "tasks": 2,
+       "models": 0
+      }
+     }
+    },
+    {
+     "id": "general-b",
+     "title": "Test B",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "gaps",
+       "issues": [
+        "no model answers"
+       ],
+       "note": "",
+       "tasks": 2,
+       "models": 0
+      }
+     }
+    }
+   ],
+   "tracks": [
+    "academic",
+    "general"
+   ]
+  },
+  {
+   "id": "11",
+   "number": 11,
+   "title": "Cambridge IELTS 11",
+   "note": "The source copy repeats two Reading pages. The practice view uses the clearer copies.",
+   "tests": [
+    {
+     "id": "test-1",
+     "title": "Test 1",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 33.0,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-2",
+     "title": "Test 2",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 30.7,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-3",
+     "title": "Test 3",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 30.3,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-4",
+     "title": "Test 4",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 29.9,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    }
+   ],
+   "tracks": [
+    "academic"
+   ]
+  },
+  {
+   "id": "12",
+   "number": 12,
+   "title": "Cambridge IELTS 12",
+   "note": "",
+   "tests": [
+    {
+     "id": "test-5",
+     "title": "Test 5",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 29.4,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-6",
+     "title": "Test 6",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 31.8,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-7",
+     "title": "Test 7",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 31.9,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-8",
+     "title": "Test 8",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 29.0,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    }
+   ],
+   "tracks": [
+    "academic"
+   ]
+  },
+  {
+   "id": "13",
+   "number": 13,
+   "title": "Cambridge IELTS 13",
+   "note": "",
+   "tests": [
+    {
+     "id": "test-1",
+     "title": "Test 1",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 28.4,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-2",
+     "title": "Test 2",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 32.3,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-3",
+     "title": "Test 3",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 28.8,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 3
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-4",
+     "title": "Test 4",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 30.2,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 3
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    }
+   ],
+   "tracks": [
+    "academic"
+   ]
+  },
+  {
+   "id": "14",
+   "number": 14,
+   "title": "Cambridge IELTS 14",
+   "note": "This copy starts with Test 1 and ends with the final Writing sample.",
+   "tests": [
+    {
+     "id": "test-1",
+     "title": "Test 1",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no recording"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 0,
+       "minutes": 0.0,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 3
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-2",
+     "title": "Test 2",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no recording"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 0,
+       "minutes": 0.0,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-3",
+     "title": "Test 3",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no recording"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 0,
+       "minutes": 0.0,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-4",
+     "title": "Test 4",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no recording"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 0,
+       "minutes": 0.0,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 3
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    }
+   ],
+   "tracks": [
+    "academic"
+   ]
+  },
+  {
+   "id": "15",
+   "number": 15,
+   "title": "Cambridge IELTS 15",
+   "note": "",
+   "tests": [
+    {
+     "id": "test-1",
+     "title": "Test 1",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no recording"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 0,
+       "minutes": 0.0,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-2",
+     "title": "Test 2",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no recording"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 0,
+       "minutes": 0.0,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 4
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-3",
+     "title": "Test 3",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no recording"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 0,
+       "minutes": 0.0,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 3
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-4",
+     "title": "Test 4",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no recording"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 0,
+       "minutes": 0.0,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    }
+   ],
+   "tracks": [
+    "academic"
+   ]
+  },
+  {
+   "id": "16",
+   "number": 16,
+   "title": "Cambridge IELTS 16",
+   "note": "",
+   "tests": [
+    {
+     "id": "test-1",
+     "title": "Test 1",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 29.1,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 4
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-2",
+     "title": "Test 2",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 30.1,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-3",
+     "title": "Test 3",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 30.5,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-4",
+     "title": "Test 4",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 29.6,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    }
+   ],
+   "tracks": [
+    "academic"
+   ]
+  },
+  {
+   "id": "17",
+   "number": 17,
+   "title": "Cambridge IELTS 17",
+   "note": "",
+   "tests": [
+    {
+     "id": "test-1",
+     "title": "Test 1",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 28.8,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 3
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-2",
+     "title": "Test 2",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 29.3,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 3
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-3",
+     "title": "Test 3",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 30.1,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 4
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-4",
+     "title": "Test 4",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 29.7,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    }
+   ],
+   "tracks": [
+    "academic"
+   ]
+  },
+  {
+   "id": "18",
+   "number": 18,
+   "title": "Cambridge IELTS 18",
+   "note": "",
+   "tests": [
+    {
+     "id": "test-1",
+     "title": "Test 1",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 29.3,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 3
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-2",
+     "title": "Test 2",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 29.3,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-3",
+     "title": "Test 3",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 29.2,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 3
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-4",
+     "title": "Test 4",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 29.9,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 3
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    }
+   ],
+   "tracks": [
+    "academic"
+   ]
+  },
+  {
+   "id": "19",
+   "number": 19,
+   "title": "Cambridge IELTS 19",
+   "note": "The sample answer sheets listed in the contents are missing from this copy.",
+   "tests": [
+    {
+     "id": "test-1",
+     "title": "Test 1",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 29.1,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 2
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-2",
+     "title": "Test 2",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 28.4,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 3
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-3",
+     "title": "Test 3",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 26.7,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 3
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-4",
+     "title": "Test 4",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 29.0,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 3
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    }
+   ],
+   "tracks": [
+    "academic"
+   ]
+  },
+  {
+   "id": "20",
+   "number": 20,
+   "title": "Cambridge IELTS 20",
+   "note": "This re-typeset copy contains occasional numbering and formatting errors. The Writing prompt viewer hides model answers that share the same page.",
+   "tests": [
+    {
+     "id": "test-1",
+     "title": "Test 1",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no recording"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 0,
+       "minutes": 0.0,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 4
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-2",
+     "title": "Test 2",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no recording"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 0,
+       "minutes": 0.0,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 5
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-3",
+     "title": "Test 3",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no recording"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 0,
+       "minutes": 0.0,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 4
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-4",
+     "title": "Test 4",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no recording"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 0,
+       "minutes": 0.0,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 4
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    }
+   ],
+   "tracks": [
+    "academic"
+   ]
+  },
+  {
+   "id": "21",
+   "number": 21,
+   "title": "Cambridge IELTS 21",
+   "note": "",
+   "tests": [
+    {
+     "id": "test-1",
+     "title": "Test 1",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no recording"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 0,
+       "minutes": 0.0,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 4
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-2",
+     "title": "Test 2",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no recording"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 0,
+       "minutes": 0.0,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 3
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-3",
+     "title": "Test 3",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no recording"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 0,
+       "minutes": 0.0,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 4
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    },
+    {
+     "id": "test-4",
+     "title": "Test 4",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no recording"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 0,
+       "minutes": 0.0,
+       "transcript": true
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      },
+      "writing": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "tasks": 2,
+       "models": 4
+      },
+      "speaking": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "parts": 3
+      }
+     }
+    }
+   ],
+   "tracks": [
+    "academic"
+   ]
+  }
+ ],
+ "gather": [
+  {
+   "kind": "book",
+   "label": "Book PDF",
+   "book": "06",
+   "detail": "Not in the library. Needs the book PDF with its official answer key; the recordings are already organised.",
+   "optional": false,
+   "tests": [],
+   "lines": []
+  },
+  {
+   "kind": "audio",
+   "label": "Listening recordings",
+   "book": "14",
+   "detail": "",
+   "optional": false,
+   "tests": [
+    {
+     "test": "Test 1",
+     "module": "listening",
+     "detail": "no recording"
+    },
+    {
+     "test": "Test 2",
+     "module": "listening",
+     "detail": "no recording"
+    },
+    {
+     "test": "Test 3",
+     "module": "listening",
+     "detail": "no recording"
+    },
+    {
+     "test": "Test 4",
+     "module": "listening",
+     "detail": "no recording"
+    }
+   ],
+   "lines": [
+    "Tests 1–4 · Listening: no recording"
+   ]
+  },
+  {
+   "kind": "audio",
+   "label": "Listening recordings",
+   "book": "15",
+   "detail": "",
+   "optional": false,
+   "tests": [
+    {
+     "test": "Test 1",
+     "module": "listening",
+     "detail": "no recording"
+    },
+    {
+     "test": "Test 2",
+     "module": "listening",
+     "detail": "no recording"
+    },
+    {
+     "test": "Test 3",
+     "module": "listening",
+     "detail": "no recording"
+    },
+    {
+     "test": "Test 4",
+     "module": "listening",
+     "detail": "no recording"
+    }
+   ],
+   "lines": [
+    "Tests 1–4 · Listening: no recording"
+   ]
+  },
+  {
+   "kind": "audio",
+   "label": "Listening recordings",
+   "book": "20",
+   "detail": "",
+   "optional": false,
+   "tests": [
+    {
+     "test": "Test 1",
+     "module": "listening",
+     "detail": "no recording"
+    },
+    {
+     "test": "Test 2",
+     "module": "listening",
+     "detail": "no recording"
+    },
+    {
+     "test": "Test 3",
+     "module": "listening",
+     "detail": "no recording"
+    },
+    {
+     "test": "Test 4",
+     "module": "listening",
+     "detail": "no recording"
+    }
+   ],
+   "lines": [
+    "Tests 1–4 · Listening: no recording"
+   ]
+  },
+  {
+   "kind": "audio",
+   "label": "Listening recordings",
+   "book": "21",
+   "detail": "",
+   "optional": false,
+   "tests": [
+    {
+     "test": "Test 1",
+     "module": "listening",
+     "detail": "no recording"
+    },
+    {
+     "test": "Test 2",
+     "module": "listening",
+     "detail": "no recording"
+    },
+    {
+     "test": "Test 3",
+     "module": "listening",
+     "detail": "no recording"
+    },
+    {
+     "test": "Test 4",
+     "module": "listening",
+     "detail": "no recording"
+    }
+   ],
+   "lines": [
+    "Tests 1–4 · Listening: no recording"
+   ]
+  },
+  {
+   "kind": "key",
+   "label": "Answer key pages",
+   "book": "01",
+   "detail": "",
+   "optional": false,
+   "tests": [
+    {
+     "test": "Test 1",
+     "module": "reading",
+     "detail": "27 of 40 answers keyed"
+    },
+    {
+     "test": "Test 2",
+     "module": "reading",
+     "detail": "30 of 41 answers keyed"
+    },
+    {
+     "test": "Test 3",
+     "module": "reading",
+     "detail": "19 of 38 answers keyed"
+    },
+    {
+     "test": "Test 4",
+     "module": "reading",
+     "detail": "15 of 39 answers keyed"
+    },
+    {
+     "test": "General Training module",
+     "module": "reading",
+     "detail": "22 of 41 answers keyed"
+    }
+   ],
+   "lines": [
+    "Test 1 · Reading: 27 of 40 answers keyed",
+    "Test 2 · Reading: 30 of 41 answers keyed",
+    "Test 3 · Reading: 19 of 38 answers keyed",
+    "Test 4 · Reading: 15 of 39 answers keyed",
+    "General Training module · Reading: 22 of 41 answers keyed"
+   ]
+  },
+  {
+   "kind": "key",
+   "label": "Answer key pages",
+   "book": "02",
+   "detail": "",
+   "optional": false,
+   "tests": [
+    {
+     "test": "Test 2",
+     "module": "reading",
+     "detail": "39 of 40 answers keyed"
+    }
+   ],
+   "lines": [
+    "Test 2 · Reading: 39 of 40 answers keyed"
+   ]
+  },
+  {
+   "kind": "key",
+   "label": "Answer key pages",
+   "book": "04",
+   "detail": "",
+   "optional": false,
+   "tests": [
+    {
+     "test": "Test 1",
+     "module": "reading",
+     "detail": "no answer key in this copy"
+    },
+    {
+     "test": "Test 2",
+     "module": "reading",
+     "detail": "no answer key in this copy"
+    },
+    {
+     "test": "Test 3",
+     "module": "reading",
+     "detail": "no answer key in this copy"
+    },
+    {
+     "test": "Test 4",
+     "module": "reading",
+     "detail": "no answer key in this copy"
+    }
+   ],
+   "lines": [
+    "Tests 1–4 · Reading: no answer key in this copy"
+   ]
+  },
+  {
+   "kind": "paper",
+   "label": "Question paper pages",
+   "book": "02",
+   "detail": "",
+   "optional": false,
+   "tests": [
+    {
+     "test": "Test 2",
+     "module": "listening",
+     "detail": "Part 4 missing from the question paper"
+    }
+   ],
+   "lines": [
+    "Test 2 · Listening: Part 4 missing from the question paper"
+   ]
+  },
+  {
+   "kind": "paper",
+   "label": "Question paper pages",
+   "book": "04",
+   "detail": "The General Training Reading and Writing tests are missing from this copy.",
+   "optional": false,
+   "tests": [],
+   "lines": []
+  },
+  {
+   "kind": "transcript",
+   "label": "Listening transcripts",
+   "book": "04",
+   "detail": "",
+   "optional": false,
+   "tests": [
+    {
+     "test": "Test 1",
+     "module": "listening",
+     "detail": "no transcript"
+    },
+    {
+     "test": "Test 2",
+     "module": "listening",
+     "detail": "no transcript"
+    },
+    {
+     "test": "Test 3",
+     "module": "listening",
+     "detail": "no transcript"
+    },
+    {
+     "test": "Test 4",
+     "module": "listening",
+     "detail": "no transcript"
+    }
+   ],
+   "lines": [
+    "Tests 1–4 · Listening: no transcript"
+   ]
+  },
+  {
+   "kind": "transcript",
+   "label": "Listening transcripts",
+   "book": "10",
+   "detail": "",
+   "optional": false,
+   "tests": [
+    {
+     "test": "Test 1",
+     "module": "listening",
+     "detail": "no transcript"
+    },
+    {
+     "test": "Test 2",
+     "module": "listening",
+     "detail": "no transcript"
+    },
+    {
+     "test": "Test 3",
+     "module": "listening",
+     "detail": "no transcript"
+    },
+    {
+     "test": "Test 4",
+     "module": "listening",
+     "detail": "no transcript"
+    }
+   ],
+   "lines": [
+    "Tests 1–4 · Listening: no transcript"
+   ]
+  },
+  {
+   "kind": "model",
+   "label": "Writing model answers",
+   "book": "01",
+   "detail": "",
+   "optional": false,
+   "tests": [
+    {
+     "test": "Test 1",
+     "module": "writing",
+     "detail": "no model answers"
+    },
+    {
+     "test": "Test 2",
+     "module": "writing",
+     "detail": "no model answers"
+    },
+    {
+     "test": "Test 4",
+     "module": "writing",
+     "detail": "no model answers"
+    }
+   ],
+   "lines": [
+    "Tests 1–2, 4 · Writing: no model answers"
+   ]
+  },
+  {
+   "kind": "model",
+   "label": "Writing model answers",
+   "book": "04",
+   "detail": "",
+   "optional": false,
+   "tests": [
+    {
+     "test": "Test 1",
+     "module": "writing",
+     "detail": "no model answers"
+    },
+    {
+     "test": "Test 2",
+     "module": "writing",
+     "detail": "no model answers"
+    },
+    {
+     "test": "Test 3",
+     "module": "writing",
+     "detail": "no model answers"
+    },
+    {
+     "test": "Test 4",
+     "module": "writing",
+     "detail": "no model answers"
+    }
+   ],
+   "lines": [
+    "Tests 1–4 · Writing: no model answers"
+   ]
+  },
+  {
+   "kind": "model",
+   "label": "Writing model answers",
+   "book": "10",
+   "detail": "",
+   "optional": false,
+   "tests": [
+    {
+     "test": "Test 1",
+     "module": "writing",
+     "detail": "no model answers"
+    },
+    {
+     "test": "Test 2",
+     "module": "writing",
+     "detail": "no model answers"
+    },
+    {
+     "test": "Test 3",
+     "module": "writing",
+     "detail": "no model answers"
+    },
+    {
+     "test": "Test 4",
+     "module": "writing",
+     "detail": "no model answers"
+    },
+    {
+     "test": "Test A",
+     "module": "writing",
+     "detail": "no model answers"
+    },
+    {
+     "test": "Test B",
+     "module": "writing",
+     "detail": "no model answers"
+    }
+   ],
+   "lines": [
+    "Tests 1–4, Test A and Test B · Writing: no model answers"
+   ]
+  },
+  {
+   "kind": "book",
+   "label": "Book PDF",
+   "book": "all",
+   "detail": "No book PDFs on this computer. The library already has every catalogued page; the PDFs are only needed to re-import a book or fix its page ranges.",
+   "optional": true,
+   "tests": [],
+   "lines": []
+  },
+  {
+   "kind": "edition",
+   "label": "General Training edition",
+   "book": "11",
+   "detail": "Your copy is the Academic edition.",
+   "optional": true,
+   "tests": [],
+   "lines": []
+  },
+  {
+   "kind": "edition",
+   "label": "General Training edition",
+   "book": "12",
+   "detail": "Your copy is the Academic edition.",
+   "optional": true,
+   "tests": [],
+   "lines": []
+  },
+  {
+   "kind": "edition",
+   "label": "General Training edition",
+   "book": "13",
+   "detail": "Your copy is the Academic edition.",
+   "optional": true,
+   "tests": [],
+   "lines": []
+  },
+  {
+   "kind": "edition",
+   "label": "General Training edition",
+   "book": "14",
+   "detail": "Your copy is the Academic edition.",
+   "optional": true,
+   "tests": [],
+   "lines": []
+  },
+  {
+   "kind": "edition",
+   "label": "General Training edition",
+   "book": "15",
+   "detail": "Your copy is the Academic edition.",
+   "optional": true,
+   "tests": [],
+   "lines": []
+  },
+  {
+   "kind": "edition",
+   "label": "General Training edition",
+   "book": "16",
+   "detail": "Your copy is the Academic edition.",
+   "optional": true,
+   "tests": [],
+   "lines": []
+  },
+  {
+   "kind": "edition",
+   "label": "General Training edition",
+   "book": "17",
+   "detail": "Your copy is the Academic edition.",
+   "optional": true,
+   "tests": [],
+   "lines": []
+  },
+  {
+   "kind": "edition",
+   "label": "General Training edition",
+   "book": "18",
+   "detail": "Your copy is the Academic edition.",
+   "optional": true,
+   "tests": [],
+   "lines": []
+  },
+  {
+   "kind": "edition",
+   "label": "General Training edition",
+   "book": "19",
+   "detail": "Your copy is the Academic edition.",
+   "optional": true,
+   "tests": [],
+   "lines": []
+  },
+  {
+   "kind": "edition",
+   "label": "General Training edition",
+   "book": "20",
+   "detail": "Your copy is the Academic edition.",
+   "optional": true,
+   "tests": [],
+   "lines": []
+  },
+  {
+   "kind": "edition",
+   "label": "General Training edition",
+   "book": "21",
+   "detail": "Your copy is the Academic edition.",
+   "optional": true,
+   "tests": [],
+   "lines": []
+  }
+ ],
+ "missingFiles": []
+}

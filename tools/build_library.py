@@ -12,6 +12,10 @@ Outputs (plain files, safe to read and edit by hand; rebuilt on every run)
   data/library/pages/<book>/<page>.webp      page images; crop boxes are stored in the test files
   data/library/report.txt                    gaps and checks worth reviewing
 
+Each JSON file also gets a .js twin holding the same data as a script, which the app reads when
+web/index.html is opened straight from disk (browsers refuse fetch() for local files). The run
+ends by refreshing the app bundle for that case (tools/bundle_web.py).
+
 Usage: python tools/build_library.py [--skip-images]
 """
 
@@ -23,6 +27,7 @@ import itertools
 import json
 from pathlib import Path
 import re
+from runpy import run_path
 import sqlite3
 import sys
 
@@ -254,8 +259,38 @@ def word_limit(instructions):
 
 # --- Pages and images -------------------------------------------------------------------------------
 
+def ink_blocks(inked, merge):
+    """Runs of inked rows, joining gaps shorter than `merge` rows (lines of one paragraph): [(start, end)]."""
+    import numpy as np
+    blocks = []
+    for row in np.flatnonzero(inked):
+        if blocks and row - blocks[-1][1] <= merge:
+            blocks[-1][1] = row + 1
+        else:
+            blocks.append([row, row + 1])
+    return blocks
+
+
+def is_footer(ink, block, above):
+    """A page number, "→ p. 121" cross-reference or scan watermark at the foot of the page.
+
+    Calibrated on every page of the library: such blocks sit in the bottom 14% of the page, are
+    short and narrow, and stand further from the content above than any line spacing (2% or
+    more), so the last line of a question list or answer key is never taken for one.
+    """
+    import numpy as np
+    h, w = ink.shape
+    start, end = block
+    if start / h <= 0.86 or (end - start) / h >= 0.035:
+        return False
+    cols = np.flatnonzero(ink[start:end].sum(axis=0) > 0)
+    span = (cols[-1] - cols[0] + 1) / w if cols.size else 0
+    gap = (start - above[1]) / h
+    return (span < 0.06 and gap >= 0.02) or (span < 0.40 and gap >= 0.025 and start / h > 0.88)
+
+
 def content_box(blob):
-    """Fractional crop box around the ink on a page, with a small margin."""
+    """Fractional crop box around the ink on a page, without its printed footer, with a small margin."""
     import numpy as np
     from PIL import Image
     image = Image.open(io.BytesIO(blob)).convert("L")
@@ -263,16 +298,42 @@ def content_box(blob):
     small = np.asarray(image.resize((max(1, width // 4), max(1, height // 4))))
     h, w = small.shape
     ink = small < 175
-    rows = np.flatnonzero(ink.sum(axis=1) > 2)
-    cols = np.flatnonzero(ink.sum(axis=0) > 2)
-    if not rows.size or not cols.size:
+    blocks = ink_blocks(ink.sum(axis=1) > 2, merge=max(1, round(h * 0.008)))
+    while len(blocks) > 1 and is_footer(ink, blocks[-1], blocks[-2]):
+        blocks.pop()
+    if not blocks:
+        return width, height, [0, 0, 1, 1]
+    top, bottom = blocks[0][0], blocks[-1][1]
+    cols = np.flatnonzero(ink[top:bottom].sum(axis=0) > 2)
+    if not cols.size:
         return width, height, [0, 0, 1, 1]
     pad = 0.025
     x0 = max(0.0, cols[0] / w - pad)
     x1 = min(1.0, (cols[-1] + 1) / w + pad)
-    y0 = max(0.0, rows[0] / h - pad)
-    y1 = min(1.0, (rows[-1] + 1) / h + pad)
+    y0 = max(0.0, top / h - pad)
+    y1 = min(1.0, bottom / h + pad)
     return width, height, [round(x0, 4), round(y0, 4), round(x1, 4), round(y1, 4)]
+
+
+def standardise_widths(pages_meta):
+    """Give the pages of a book one crop width, so its text shows at the same size on every page.
+
+    Each crop keeps its own centre and is widened to the book's typical (median) text width;
+    pages with wider content keep their own width.
+    """
+    widths = {}
+    for (book, _, variant), meta in pages_meta.items():
+        if variant == "full":
+            widths.setdefault(book, []).append(meta["crop"][2] - meta["crop"][0])
+    typical = {book: sorted(values)[len(values) // 2] for book, values in widths.items()}
+    for (book, _, _), meta in pages_meta.items():
+        x0, y0, x1, y1 = meta["crop"]
+        target = typical.get(book, 0)
+        if x1 - x0 < target:
+            centre = (x0 + x1) / 2
+            x0 = min(max(0.0, centre - target / 2), 1.0 - target)
+            meta["crop"] = [round(x0, 4), y0, round(x0 + target, 4), y1]
+    return pages_meta
 
 
 def export_page(job):
@@ -768,20 +829,48 @@ def cue_card(text):
     return "\n".join(kept)
 
 
+# OCR reads "PART 1" as "PART i", "Parti" or "PART l", so accept those for the digit 1.
+SPEAKING_PART = re.compile(r"(?m)^\s*(?i:PART)\s*([1-3Iil])(?![A-Za-z0-9])[^\n]*$")
+CUE_START = re.compile(r"(?m)^\s*Describe\b")
+DISCUSSION_START = re.compile(r"(?mi)^[^\n]*\btopics\s*:|^\s*Discussion\b|^\s*Example questions")
+RUNNING_HEAD = re.compile(r"(?mi)^\s*speaking\s*$")
+
+
+def speaking_sections(text):
+    """Split the Speaking pages into {part number: text}, by the PART headings or, failing that, by layout."""
+    pieces = SPEAKING_PART.split(text)
+    sections = {}
+    for index in range(1, len(pieces) - 1, 2):
+        sections.setdefault(int(digits(pieces[index])), pieces[index + 1])
+    if sections:
+        return sections
+    # Some text layers lose the headings. Part 2 is the cue card ("Describe ..."), and
+    # Part 3 starts at the discussion topics after it.
+    cue = CUE_START.search(text)
+    if not cue:
+        return {}
+    discussion = DISCUSSION_START.search(text, cue.end())
+    end = discussion.start() if discussion else len(text)
+    sections = {1: RUNNING_HEAD.sub("", text[:cue.start()]), 2: text[cue.start():end]}
+    if discussion:
+        sections[3] = text[discussion.start():]
+    return sections
+
+
 def speaking(source, book, test, pages_meta):
     row, pages = source.section(book, test["id"], "speaking", "pages")
     if not row:
         return None
     text = "\n".join(norm(p["body"] or "") for p in pages)
     parts = []
-    pieces = re.split(r"(?m)^\s*PART\s*([1-3Il])\b[^\n]*$", text)
-    for index in range(1, len(pieces) - 1, 2):
-        number = int(digits(pieces[index]))
-        body = pieces[index + 1]
+    for number, body in sorted(speaking_sections(text).items()):
+        if number not in (1, 2, 3):
+            continue
         if number == 2:
             body = cue_card(body)
-        body = "\n".join(line.rstrip() for line in body.strip().splitlines())
-        parts.append({"number": number, "text": re.sub(r"\n{3,}", "\n\n", body)[:2500]})
+        # Drop the printed page numbers ("23", "-28-") that end up after the last part.
+        lines = [line.rstrip() for line in body.strip().splitlines() if not re.fullmatch(r"\W*\d{1,3}\W*", line)]
+        parts.append({"number": number, "text": re.sub(r"\n{3,}", "\n\n", "\n".join(lines).strip())[:2500]})
     timings = {1: {"speak": 5 * 60}, 2: {"prepare": 60, "speak": 2 * 60}, 3: {"speak": 5 * 60}}
     for part in parts:
         part.update(timings.get(part["number"], {}))
@@ -919,6 +1008,7 @@ def main():
         with ProcessPoolExecutor(max_workers=args.workers) as pool:
             for key, value in pool.map(export_page, jobs, chunksize=16):
                 pages_meta[key] = value
+        pages_meta = standardise_widths(pages_meta)
         meta_file.parent.mkdir(parents=True, exist_ok=True)
         meta_file.write_text(json.dumps({f"{b}|{p}|{v}": m for (b, p, v), m in pages_meta.items()}), encoding="utf-8")
 
@@ -950,7 +1040,7 @@ def main():
             data = {k: v for k, v in data.items() if v is not None}
             target = LIBRARY / "tests" / book_id / f"{test['id']}.json"
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+            write_data(target, data, f'.tests["{book_id}/{test["id"]}"]')
             summary = {"id": test["id"], "title": test["title"], "track": test["track"],
                        "file": f"tests/{book_id}/{test['id']}.json"}
             for skill in ("listening", "reading", "writing", "speaking"):
@@ -960,7 +1050,7 @@ def main():
             entry["tests"].append(summary)
         index["books"].append(entry)
 
-    (LIBRARY / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    write_data(LIBRARY / "index.json", index, ".index")
     keyed = [(b["id"], t["id"], s, t[s]) for b in index["books"] for t in b["tests"] for s in ("listening", "reading") if s in t]
     complete = sum(1 for *_, s in keyed if s["keyed"] >= s["questions"])
     lines = [f"Library built {index['generated']}",
@@ -971,6 +1061,20 @@ def main():
     (LIBRARY / "report.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines[:4]))
     print(f"Report: {(LIBRARY / 'report.txt').relative_to(ROOT)} ({len(issues)} notes)")
+    bundled = run_path(str(ROOT / "tools" / "bundle_web.py"), run_name="bundle_web")["build"]()
+    print("App bundle for opening web/index.html from disk: " + ("rebuilt" if bundled else "up to date"))
+
+
+def write_data(target, data, slot):
+    """Write data as JSON, and as a script that stores it in window.IELTS_LIBRARY<slot>.
+
+    The script copy is what the app reads when it is opened straight from disk.
+    """
+    target.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    # U+2028 and U+2029 are valid in JSON but end a line in older JavaScript engines.
+    compact = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+    script = f"(window.IELTS_LIBRARY = window.IELTS_LIBRARY || {{ tests: {{}} }}){slot} = {compact};\n"
+    target.with_suffix(".js").write_text(script, encoding="utf-8")
 
 
 if __name__ == "__main__":

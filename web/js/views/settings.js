@@ -1,6 +1,6 @@
 // Settings: candidate details, targets and exam display.
 import { h, icon, toast } from "../util.js";
-import { getSettings, saveSettings, loadIndex } from "../api.js";
+import { getSettings, saveSettings, loadIndex, FROM_DISK } from "../api.js";
 
 function radioGroup(name, options, current, onChange) {
   return h("div", { class: "chips", role: "radiogroup", "aria-label": name }, options.map(([value, label]) => {
@@ -39,7 +39,7 @@ export async function renderSettings() {
 
   return h("div", {},
     h("div", { class: "page-head" }, h("div", {}, h("p", { class: "eyebrow", text: "Settings" }), h("h1", { text: "Settings" }),
-      h("p", { text: "Saved on this computer in data/progress/settings.json." }))),
+      h("p", { text: FROM_DISK ? "Saved in this browser." : "Saved on this computer in data/progress/settings.json." }))),
     h("div", { class: "grid grid-2" },
       h("section", { class: "card" },
         h("h2", { text: "Candidate details" }),
@@ -63,7 +63,9 @@ export async function renderSettings() {
           h("div", { class: "tile" }, h("span", { class: "tile-label" }, icon("listening"), "Listening audio"), h("span", { class: "tile-value", text: `${audio}/${tests.filter(test => test.listening).length}` }), h("span", { class: "tile-note", text: "Tests with every part recorded" })),
           h("div", { class: "tile" }, h("span", { class: "tile-label" }, icon("check"), "Complete answer keys"), h("span", { class: "tile-value", text: `${complete}/${keyed.length}` }), h("span", { class: "tile-note", text: "Listening and Reading sections" }))),
         h("ul", { style: { marginTop: "16px", color: "var(--ink-2)" } },
-          h("li", {}, h("b", { text: "Progress: " }), h("code", { text: "data/progress/attempts/*.json" }), " (one file per attempt), recordings in ", h("code", { text: "data/progress/recordings" }), ", deleted entries in ", h("code", { text: "data/progress/trash" }), "."),
+          FROM_DISK
+            ? h("li", {}, h("b", { text: "Progress: " }), "kept in this browser, because the app is open straight from disk. Export it from the Logbook to back it up. Run ", h("code", { text: "Start IELTS Logbook.cmd" }), " instead to keep it as files in ", h("code", { text: "data/progress" }), ".")
+            : h("li", {}, h("b", { text: "Progress: " }), h("code", { text: "data/progress/attempts/*.json" }), " (one file per attempt), recordings in ", h("code", { text: "data/progress/recordings" }), ", deleted entries in ", h("code", { text: "data/progress/trash" }), "."),
           h("li", {}, h("b", { text: "Library: " }), h("code", { text: "data/library/index.json" }), " and one JSON file per test in ", h("code", { text: "data/library/tests" }), ". Rebuild with ", h("code", { text: "python tools/build_library.py" }), "."),
           h("li", {}, h("b", { text: "Answer key fixes: " }), "edit ", h("code", { text: "data/cambridge/answer-keys/corrections.json" }), ", then rebuild the library."),
           h("li", {}, h("b", { text: "New audio: " }), "drop a book's recordings into ", h("code", { text: "Cambridge IELTS/Audio/IELTS NN/" }), ", then run ", h("code", { text: "python tools/organize_audio.py" }), " and ", h("code", { text: "python tools/build_library.py --skip-images" }), ".")))));

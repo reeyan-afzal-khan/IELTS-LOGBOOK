@@ -3,9 +3,10 @@
 Raw recordings arrive with inconsistent names and shapes: one file per part,
 CD track numbers, or one long take per test. This tool maps every recording to
 a book, test and part, splits one-take recordings at the section changes,
-repairs phase-inverted stereo, normalises loudness, and writes
+repairs phase-inverted stereo, normalises loudness, and writes mono Opus at
+32 kbps, which keeps speech clear at about 40% of the size of an 80 kbps MP3:
 
-    data/library/audio/<book>/<test>/part-<n>.mp3
+    data/library/audio/<book>/<test>/part-<n>.webm
     data/library/audio/manifest.json
 
 The raw files in Cambridge IELTS/Audio/ are only read, never changed.
@@ -29,7 +30,7 @@ RAW = ROOT / "Cambridge IELTS" / "Audio"
 CATALOG = ROOT / "data" / "cambridge" / "catalog"
 OUTPUT = ROOT / "data" / "library" / "audio"
 MANIFEST = OUTPUT / "manifest.json"
-ENCODING = {"codec": "libmp3lame", "bitrate": "80k", "rate": 44100, "loudness": -16, "version": 2}
+ENCODING = {"codec": "libopus", "bitrate": "32k", "rate": 48000, "loudness": -16, "container": "webm", "version": 3}
 ANALYSIS_RATE = 8000
 FRAME = 0.1
 
@@ -228,7 +229,7 @@ def section_changes(quiet, duration, sections=4):
 def encode(job):
     source, target, start, end, pan, tags = (job[key] for key in ("source", "target", "start", "end", "pan", "tags"))
     target.parent.mkdir(parents=True, exist_ok=True)
-    temporary = target.with_name(target.stem + ".partial.mp3")
+    temporary = target.with_name(target.stem + ".partial" + target.suffix)
     command = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
     if start is not None:
         command += ["-ss", f"{start:.3f}"]
@@ -236,7 +237,9 @@ def encode(job):
         command += ["-to", f"{end:.3f}"]
     command += ["-i", str(source), "-map_metadata", "-1", "-map", "0:a:0",
                 "-af", f"{pan},loudnorm=I={ENCODING['loudness']}:TP=-1.5:LRA=11,aresample={ENCODING['rate']}",
-                "-ac", "1", "-c:a", ENCODING["codec"], "-b:a", ENCODING["bitrate"], "-id3v2_version", "3"]
+                "-ac", "1", "-c:a", ENCODING["codec"], "-b:a", ENCODING["bitrate"],
+                # Seek index at the start of the file, so the player can jump around without reading it all.
+                "-cues_to_front", "1"]
     for key, value in tags.items():
         command += ["-metadata", f"{key}={value}"]
     command.append(str(temporary))
@@ -308,7 +311,7 @@ def main():
                         raise ValueError(f"Book {book_id} test {test_number} has no recording for part {part}.")
                     pieces.append((part, paths[0], None, None))
             for part, source, start, end in pieces:
-                target = OUTPUT / book_id / test_id / f"part-{part}.mp3"
+                target = OUTPUT / book_id / test_id / f"part-{part}.{ENCODING['container']}"
                 info = source.stat()
                 signature = {"size": info.st_size, "modified": info.st_mtime_ns, "start": start, "end": end, **ENCODING}
                 entry = {

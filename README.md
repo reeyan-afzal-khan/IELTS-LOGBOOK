@@ -30,10 +30,9 @@ Bands for Listening and Reading use the raw-score tables published with the Camb
 ## Folders
 
 ```text
-Cambridge IELTS/    your copies of the books and recordings (not in Git)
+Cambridge IELTS/    your copies of the books and recordings
   Books/            one PDF per book, read by the import
   Audio/            Listening recordings, one folder per book
-  Extras/           other material the app doesn't read
 data/
   cambridge/        catalog, answer keys and import caches
   library/          the practice library the app reads (generated)
@@ -43,6 +42,10 @@ web/                the app
 ```
 
 Everything you supply goes in `Cambridge IELTS/`, and the tools build `data/library/` from it. [Cambridge IELTS/README.md](Cambridge%20IELTS/README.md) lists what's in each folder.
+
+### What's in Git
+
+Git holds the app, the tools, the catalog of page ranges and the documentation. Your copies of the books, the answer keys and the generated library are Cambridge's copyrighted content (page scans, passage text, transcripts, answers and recordings), so `.gitignore` keeps them on your computer, along with your progress. Back up `Cambridge IELTS/` and `data/` privately, for example to a cloud drive.
 
 ## Your data
 
@@ -64,7 +67,7 @@ The app reads plain files in `data/library/`, generated from your PDFs and recor
 | `index.json` | Every book and test, with question counts, how many questions are keyed, and whether audio is complete. |
 | `tests/<book>/<test>.json` | One test: Listening parts and Reading passages (pages, question groups, type, answer control, options, accepted answers), Writing tasks and Speaking prompts, transcripts and model-answer pages. |
 | `pages/<book>/<page>.webp` | Page images; each test file records a crop box for every page it uses. |
-| `audio/<book>/<test>/part-<n>.mp3` | One recording per part, mono, loudness-normalised to −16 LUFS and tagged. `audio/manifest.json` lists each part's source file, cut points and duration. |
+| `audio/<book>/<test>/part-<n>.webm` | One recording per part: mono Opus at 32 kbps, loudness-normalised to −16 LUFS and tagged. `audio/manifest.json` lists each part's source file, cut points and duration. |
 | `report.txt` | Gaps worth knowing about, such as sections without a full answer key. |
 
 ### Rebuilding it
@@ -73,7 +76,7 @@ Each step only redoes what changed.
 
 1. **Import the books**: `python tools/import-cambridge.py` renders and reads the PDFs in `Cambridge IELTS/Books/` into `data/cambridge/library.sqlite`, using `data/cambridge/catalog/*.json` for page ranges. It needs Pillow, pypdf, Poppler's `pdftoppm` and `pdfinfo`, and Windows OCR for scans.
 2. **Extract the answer keys**: `python tools/answer_keys.py` reads text-based keys with pdfplumber. Scanned keys are rendered at 300 DPI and read row by row with Windows OCR, and unread single letters are matched by shape. Output goes to `data/cambridge/answer-keys/<book>.json`.
-3. **Organise the audio**: `python tools/organize_audio.py` recognises the naming schemes in `Cambridge IELTS/Audio/IELTS NN/` (Test 1 Part 2, Test1-s2, CD tracks, 1.2, test folders…), splits one-take recordings at the section changes, fixes phase-inverted stereo, normalises loudness and writes `data/library/audio/`. It needs FFmpeg and numpy.
+3. **Organise the audio**: `python tools/organize_audio.py` recognises the naming schemes in `Cambridge IELTS/Audio/IELTS NN/` (Test 1 Part 2, Test1-s2, CD tracks, 1.2, test folders…), splits one-take recordings at the section changes, fixes phase-inverted stereo, normalises loudness and writes Opus files to `data/library/audio/`. It needs FFmpeg (with libopus) and numpy.
 4. **Build the library**: `python tools/build_library.py` (add `--skip-images` when only keys changed).
 
 ### Fixing an answer key
@@ -94,4 +97,4 @@ Drop a book's MP3s into `Cambridge IELTS/Audio/IELTS <number>/` in any of the us
 - Cambridge IELTS 4 has no Reading answer key, so those four Reading tests aren't marked.
 - Cambridge IELTS 1 prints its Reading answers inside explanations, and some couldn't be recovered. Those questions show "No key" and the band is scaled from the rest.
 - Cambridge IELTS 2 Test 2 Listening stops after Section 3 (30 questions).
-- Cambridge IELTS 6 isn't in the library yet. Its recordings are organised and `Cambridge IELTS/Books/IELTS 06.pdf` is in place, but the book has no catalog entry and only an unofficial answer sheet. Until it's catalogued, `tools/import-cambridge.py` stops with "PDFs missing from the catalog"; the other steps still work.
+- Cambridge IELTS 6 isn't in the library yet. Its recordings are organised, but the book has no catalog entry and only an unofficial answer sheet. `tools/import-cambridge.py` stops with "PDFs missing from the catalog" if `IELTS 06.pdf` is in `Cambridge IELTS/Books/` before it's catalogued.

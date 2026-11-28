@@ -1,0 +1,1187 @@
+[
+  {
+    "id": "01",
+    "title": "Cambridge IELTS 1",
+    "file": "IELTS 01.pdf",
+    "pageCount": 162,
+    "tests": [
+      {
+        "id": "test-1",
+        "title": "Test 1",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[18,25]],
+            "answers": [[136,136]],
+            "transcript": [[113,118]],
+            "questionCount": 41
+          },
+          "reading": {
+            "pages": [[26,36]],
+            "answers": [[137,139]]
+          },
+          "writing": {
+            "pages": [[37,38]]
+          },
+          "speaking": {
+            "pages": [[39,39]]
+          }
+        }
+      },
+      {
+        "id": "test-2",
+        "title": "Test 2",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[40,45]],
+            "answers": [[140,140]],
+            "transcript": [[118,123]],
+            "questionCount": 41
+          },
+          "reading": {
+            "pages": [[46,56]],
+            "answers": [[141,143]],
+            "questionCount": 41
+          },
+          "writing": {
+            "pages": [[57,58]]
+          },
+          "speaking": {
+            "pages": [[59,59]]
+          }
+        }
+      },
+      {
+        "id": "test-3",
+        "title": "Test 3",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[60,65]],
+            "answers": [[144,144]],
+            "transcript": [[123,129]],
+            "questionCount": 42
+          },
+          "reading": {
+            "pages": [[66,77]],
+            "answers": [[145,147]],
+            "questionCount": 38
+          },
+          "writing": {
+            "pages": [[78,79]],
+            "examples": [[155,156]]
+          },
+          "speaking": {
+            "pages": [[80,80]]
+          }
+        }
+      },
+      {
+        "id": "test-4",
+        "title": "Test 4",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[81,85]],
+            "answers": [[148,148]],
+            "transcript": [[129,135]],
+            "questionCount": 42
+          },
+          "reading": {
+            "pages": [[86,96]],
+            "answers": [[149,151]],
+            "questionCount": 39
+          },
+          "writing": {
+            "pages": [[97,98]]
+          },
+          "speaking": {
+            "pages": [[99,99]]
+          }
+        }
+      },
+      {
+        "id": "general",
+        "title": "General Training module",
+        "track": "general",
+        "skills": {
+          "reading": {
+            "pages": [[100,110]],
+            "answers": [[152,154]],
+            "questionCount": 41
+          },
+          "writing": {
+            "pages": [[111,112]],
+            "examples": [[157,158]]
+          }
+        }
+      }
+    ],
+    "resources": [
+      {
+        "title": "Introduction and test guidance",
+        "pages": [[7,16]],
+        "kind": "reference"
+      },
+      {
+        "title": "Sample answer sheets",
+        "pages": [[159,160]],
+        "kind": "reference"
+      }
+    ],
+    "note": "This early edition has variable question counts and uses role-play cue cards for Speaking."
+  },
+  {
+    "id": "02",
+    "title": "Cambridge IELTS 2",
+    "file": "IELTS 02.pdf",
+    "pageCount": 80,
+    "tests": [
+      {
+        "id": "test-1",
+        "title": "Test 1",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[1,4]],
+            "answers": [[70,70]],
+            "transcript": [[60,62]]
+          },
+          "reading": {
+            "pages": [[5,11]],
+            "answers": [[70,70]]
+          },
+          "writing": {
+            "pages": [[11,12]],
+            "examples": [[75,75]]
+          },
+          "speaking": {
+            "pages": [[12,12]]
+          }
+        }
+      },
+      {
+        "id": "test-2",
+        "title": "Test 2",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[13,15]],
+            "answers": [[71,71]],
+            "transcript": [[62,64]],
+            "questionCount": 30,
+            "note": "The source skips Listening questions 31–40. The transcript and answer key still include that section."
+          },
+          "reading": {
+            "pages": [[16,22]],
+            "answers": [[71,71]]
+          },
+          "writing": {
+            "pages": [[22,23]],
+            "examples": [[76,76]]
+          },
+          "speaking": {
+            "pages": [[23,23]]
+          }
+        }
+      },
+      {
+        "id": "test-3",
+        "title": "Test 3",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[24,27]],
+            "answers": [[72,72]],
+            "transcript": [[65,67]]
+          },
+          "reading": {
+            "pages": [[28,33]],
+            "answers": [[72,72]]
+          },
+          "writing": {
+            "pages": [[33,34]],
+            "examples": [[77,77]]
+          },
+          "speaking": {
+            "pages": [[34,34]]
+          }
+        }
+      },
+      {
+        "id": "test-4",
+        "title": "Test 4",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[35,38]],
+            "answers": [[73,73]],
+            "transcript": [[67,69]]
+          },
+          "reading": {
+            "pages": [[38,44]],
+            "answers": [[73,73]]
+          },
+          "writing": {
+            "pages": [[44,45]],
+            "examples": [[78,78]]
+          },
+          "speaking": {
+            "pages": [[45,45]]
+          }
+        }
+      },
+      {
+        "id": "general-a",
+        "title": "Test A",
+        "track": "general",
+        "skills": {
+          "reading": {
+            "pages": [[46,51]],
+            "answers": [[74,74]]
+          },
+          "writing": {
+            "pages": [[52,52]],
+            "examples": [[79,79]]
+          }
+        }
+      },
+      {
+        "id": "general-b",
+        "title": "Test B",
+        "track": "general",
+        "skills": {
+          "reading": {
+            "pages": [[53,58]],
+            "answers": [[74,74]]
+          },
+          "writing": {
+            "pages": [[59,59]],
+            "examples": [[80,80]]
+          }
+        }
+      }
+    ],
+    "resources": [],
+    "note": "This copy starts on the last introduction page. Some PDF spreads contain two skills or answer keys together. Speaking uses the book’s original role-play prompts."
+  },
+  {
+    "id": "03",
+    "title": "Cambridge IELTS 3",
+    "file": "IELTS 03.pdf",
+    "pageCount": 179,
+    "tests": [
+      {
+        "id": "test-1",
+        "title": "Test 1",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[13,18]],
+            "answers": [[154,154]],
+            "transcript": [[132,137]]
+          },
+          "reading": {
+            "pages": [[19,31]],
+            "answers": [[155,155]]
+          },
+          "writing": {
+            "pages": [[32,33]],
+            "examples": [[164,165]]
+          },
+          "speaking": {
+            "pages": [[34,34]]
+          }
+        }
+      },
+      {
+        "id": "test-2",
+        "title": "Test 2",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[35,42]],
+            "answers": [[156,156]],
+            "transcript": [[138,142]]
+          },
+          "reading": {
+            "pages": [[43,55]],
+            "answers": [[157,157]]
+          },
+          "writing": {
+            "pages": [[56,57]],
+            "examples": [[166,167]]
+          },
+          "speaking": {
+            "pages": [[58,58]]
+          }
+        }
+      },
+      {
+        "id": "test-3",
+        "title": "Test 3",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[59,64]],
+            "answers": [[158,158]],
+            "transcript": [[143,148]]
+          },
+          "reading": {
+            "pages": [[65,77]],
+            "answers": [[159,159]]
+          },
+          "writing": {
+            "pages": [[78,79]],
+            "examples": [[168,169]]
+          },
+          "speaking": {
+            "pages": [[80,80]]
+          }
+        }
+      },
+      {
+        "id": "test-4",
+        "title": "Test 4",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[81,88]],
+            "answers": [[160,160]],
+            "transcript": [[149,153]]
+          },
+          "reading": {
+            "pages": [[89,101]],
+            "answers": [[161,161]]
+          },
+          "writing": {
+            "pages": [[102,103]],
+            "examples": [[170,171]]
+          },
+          "speaking": {
+            "pages": [[104,104]]
+          }
+        }
+      },
+      {
+        "id": "general-a",
+        "title": "Test A",
+        "track": "general",
+        "skills": {
+          "reading": {
+            "pages": [[105,116]],
+            "answers": [[162,162]]
+          },
+          "writing": {
+            "pages": [[117,118]],
+            "examples": [[172,173]]
+          }
+        }
+      },
+      {
+        "id": "general-b",
+        "title": "Test B",
+        "track": "general",
+        "skills": {
+          "reading": {
+            "pages": [[119,129]],
+            "answers": [[163,163]]
+          },
+          "writing": {
+            "pages": [[130,131]],
+            "examples": [[174,175]]
+          }
+        }
+      }
+    ],
+    "resources": [
+      {
+        "title": "Introduction and test guidance",
+        "pages": [[6,12]],
+        "kind": "reference"
+      },
+      {
+        "title": "Sample answer sheets",
+        "pages": [[176,177]],
+        "kind": "reference"
+      }
+    ]
+  },
+  {
+    "id": "04",
+    "title": "Cambridge IELTS 4",
+    "file": "IELTS 04.pdf",
+    "pageCount": 101,
+    "tests": [
+      {
+        "id": "test-1",
+        "title": "Test 1",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[5,12]],
+            "answers": [[100,100]]
+          },
+          "reading": {
+            "pages": [[13,25]]
+          },
+          "writing": {
+            "pages": [[26,27]]
+          },
+          "speaking": {
+            "pages": [[28,28]]
+          }
+        }
+      },
+      {
+        "id": "test-2",
+        "title": "Test 2",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[29,30],[33,38]],
+            "answers": [[100,100]]
+          },
+          "reading": {
+            "pages": [[39,50]]
+          },
+          "writing": {
+            "pages": [[51,52]]
+          },
+          "speaking": {
+            "pages": [[53,53]]
+          }
+        }
+      },
+      {
+        "id": "test-3",
+        "title": "Test 3",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[54,61]],
+            "answers": [[101,101]]
+          },
+          "reading": {
+            "pages": [[62,74]]
+          },
+          "writing": {
+            "pages": [[75,76]]
+          },
+          "speaking": {
+            "pages": [[77,77]]
+          }
+        }
+      },
+      {
+        "id": "test-4",
+        "title": "Test 4",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[78,84]],
+            "answers": [[101,101]]
+          },
+          "reading": {
+            "pages": [[85,96]]
+          },
+          "writing": {
+            "pages": [[97,98]]
+          },
+          "speaking": {
+            "pages": [[99,99]]
+          }
+        }
+      }
+    ],
+    "resources": [],
+    "note": "This copy has the four Academic tests and Listening answer keys. The General Training tests, transcripts, Reading answers, and Writing examples listed in the contents are missing."
+  },
+  {
+    "id": "05",
+    "title": "Cambridge IELTS 5",
+    "file": "IELTS 05.pdf",
+    "pageCount": 178,
+    "tests": [
+      {
+        "id": "test-1",
+        "title": "Test 1",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[11,16]],
+            "answers": [[153,153]],
+            "transcript": [[129,134]]
+          },
+          "reading": {
+            "pages": [[17,29]],
+            "answers": [[154,154]]
+          },
+          "writing": {
+            "pages": [[30,31]],
+            "examples": [[163,164]]
+          },
+          "speaking": {
+            "pages": [[32,32]]
+          }
+        }
+      },
+      {
+        "id": "test-2",
+        "title": "Test 2",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[33,38]],
+            "answers": [[155,155]],
+            "transcript": [[134,140]]
+          },
+          "reading": {
+            "pages": [[39,52]],
+            "answers": [[156,156]]
+          },
+          "writing": {
+            "pages": [[53,54]],
+            "examples": [[165,166]]
+          },
+          "speaking": {
+            "pages": [[55,55]]
+          }
+        }
+      },
+      {
+        "id": "test-3",
+        "title": "Test 3",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[56,62]],
+            "answers": [[157,157]],
+            "transcript": [[140,146]]
+          },
+          "reading": {
+            "pages": [[63,75]],
+            "answers": [[158,158]]
+          },
+          "writing": {
+            "pages": [[76,77]],
+            "examples": [[167,168]]
+          },
+          "speaking": {
+            "pages": [[78,78]]
+          }
+        }
+      },
+      {
+        "id": "test-4",
+        "title": "Test 4",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[79,85]],
+            "answers": [[159,159]],
+            "transcript": [[147,152]]
+          },
+          "reading": {
+            "pages": [[86,98]],
+            "answers": [[160,160]]
+          },
+          "writing": {
+            "pages": [[99,100]],
+            "examples": [[169,170]]
+          },
+          "speaking": {
+            "pages": [[101,101]]
+          }
+        }
+      },
+      {
+        "id": "general-a",
+        "title": "Test A",
+        "track": "general",
+        "skills": {
+          "reading": {
+            "pages": [[102,113]],
+            "answers": [[161,161]]
+          },
+          "writing": {
+            "pages": [[114,114]],
+            "examples": [[171,172]]
+          }
+        }
+      },
+      {
+        "id": "general-b",
+        "title": "Test B",
+        "track": "general",
+        "skills": {
+          "reading": {
+            "pages": [[115,127]],
+            "answers": [[162,162]]
+          },
+          "writing": {
+            "pages": [[128,128]],
+            "examples": [[173,174]]
+          }
+        }
+      }
+    ],
+    "resources": [
+      {
+        "title": "Introduction and test guidance",
+        "pages": [[5,10]],
+        "kind": "reference"
+      },
+      {
+        "title": "Sample answer sheets",
+        "pages": [[175,176]],
+        "kind": "reference"
+      }
+    ]
+  },
+  {
+    "id": "07",
+    "title": "Cambridge IELTS 7",
+    "file": "IELTS 07.pdf",
+    "pageCount": 177,
+    "tests": [
+      {
+        "id": "test-1",
+        "title": "Test 1",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[11,18]],
+            "answers": [[153,153]],
+            "transcript": [[130,136]]
+          },
+          "reading": {
+            "pages": [[19,30]],
+            "answers": [[154,154]]
+          },
+          "writing": {
+            "pages": [[31,32]],
+            "examples": [[163,164]]
+          },
+          "speaking": {
+            "pages": [[33,33]]
+          }
+        }
+      },
+      {
+        "id": "test-2",
+        "title": "Test 2",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[34,40]],
+            "answers": [[155,155]],
+            "transcript": [[136,141]]
+          },
+          "reading": {
+            "pages": [[41,53]],
+            "answers": [[156,156]]
+          },
+          "writing": {
+            "pages": [[54,55]],
+            "examples": [[165,166]]
+          },
+          "speaking": {
+            "pages": [[56,56]]
+          }
+        }
+      },
+      {
+        "id": "test-3",
+        "title": "Test 3",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[57,65]],
+            "answers": [[157,157]],
+            "transcript": [[142,147]]
+          },
+          "reading": {
+            "pages": [[66,78]],
+            "answers": [[158,158]]
+          },
+          "writing": {
+            "pages": [[79,80]],
+            "examples": [[167,168]]
+          },
+          "speaking": {
+            "pages": [[81,81]]
+          }
+        }
+      },
+      {
+        "id": "test-4",
+        "title": "Test 4",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[82,89]],
+            "answers": [[159,159]],
+            "transcript": [[147,152]]
+          },
+          "reading": {
+            "pages": [[90,101]],
+            "answers": [[160,160]]
+          },
+          "writing": {
+            "pages": [[102,103]],
+            "examples": [[169,170]]
+          },
+          "speaking": {
+            "pages": [[104,104]]
+          }
+        }
+      },
+      {
+        "id": "general-a",
+        "title": "Test A",
+        "track": "general",
+        "skills": {
+          "reading": {
+            "pages": [[105,116]],
+            "answers": [[161,161]]
+          },
+          "writing": {
+            "pages": [[117,117]],
+            "examples": [[171,172]]
+          }
+        }
+      },
+      {
+        "id": "general-b",
+        "title": "Test B",
+        "track": "general",
+        "skills": {
+          "reading": {
+            "pages": [[118,128]],
+            "answers": [[162,162]]
+          },
+          "writing": {
+            "pages": [[129,129]],
+            "examples": [[173,174]]
+          }
+        }
+      }
+    ],
+    "resources": [
+      {
+        "title": "Introduction and test guidance",
+        "pages": [[5,10]],
+        "kind": "reference"
+      },
+      {
+        "title": "Sample answer sheets",
+        "pages": [[175,176]],
+        "kind": "reference"
+      }
+    ]
+  },
+  {
+    "id": "08",
+    "title": "Cambridge IELTS 8",
+    "file": "IELTS 08.pdf",
+    "pageCount": 173,
+    "tests": [
+      {
+        "id": "test-1",
+        "title": "Test 1",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[9,16]],
+            "answers": [[151,151]],
+            "transcript": [[129,134]]
+          },
+          "reading": {
+            "pages": [[17,28]],
+            "answers": [[152,152]]
+          },
+          "writing": {
+            "pages": [[29,30]],
+            "examples": [[161,162]]
+          },
+          "speaking": {
+            "pages": [[31,31]]
+          }
+        }
+      },
+      {
+        "id": "test-2",
+        "title": "Test 2",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[32,39]],
+            "answers": [[153,153]],
+            "transcript": [[134,139]]
+          },
+          "reading": {
+            "pages": [[40,51]],
+            "answers": [[154,154]]
+          },
+          "writing": {
+            "pages": [[52,53]],
+            "examples": [[163,164]]
+          },
+          "speaking": {
+            "pages": [[54,54]]
+          }
+        }
+      },
+      {
+        "id": "test-3",
+        "title": "Test 3",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[55,63]],
+            "answers": [[155,155]],
+            "transcript": [[139,145]]
+          },
+          "reading": {
+            "pages": [[64,76]],
+            "answers": [[156,156]]
+          },
+          "writing": {
+            "pages": [[77,78]],
+            "examples": [[165,166]]
+          },
+          "speaking": {
+            "pages": [[79,79]]
+          }
+        }
+      },
+      {
+        "id": "test-4",
+        "title": "Test 4",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[80,86]],
+            "answers": [[157,157]],
+            "transcript": [[145,150]]
+          },
+          "reading": {
+            "pages": [[87,99]],
+            "answers": [[158,158]]
+          },
+          "writing": {
+            "pages": [[100,101]],
+            "examples": [[167,168]]
+          },
+          "speaking": {
+            "pages": [[102,102]]
+          }
+        }
+      },
+      {
+        "id": "general-a",
+        "title": "Test A",
+        "track": "general",
+        "skills": {
+          "reading": {
+            "pages": [[103,114]],
+            "answers": [[159,159]]
+          },
+          "writing": {
+            "pages": [[115,115]],
+            "examples": [[169,170]]
+          }
+        }
+      },
+      {
+        "id": "general-b",
+        "title": "Test B",
+        "track": "general",
+        "skills": {
+          "reading": {
+            "pages": [[116,127]],
+            "answers": [[160,160]]
+          },
+          "writing": {
+            "pages": [[128,128]],
+            "examples": [[171,172]]
+          }
+        }
+      }
+    ],
+    "resources": [
+      {
+        "title": "Introduction and test guidance",
+        "pages": [[3,8]],
+        "kind": "reference"
+      }
+    ]
+  },
+  {
+    "id": "09",
+    "title": "Cambridge IELTS 9",
+    "file": "IELTS 09.pdf",
+    "pageCount": 164,
+    "tests": [
+      {
+        "id": "test-1",
+        "title": "Test 1",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[1,7]],
+            "answers": [[143,143]],
+            "transcript": [[122,127]]
+          },
+          "reading": {
+            "pages": [[8,20]],
+            "answers": [[144,144]]
+          },
+          "writing": {
+            "pages": [[21,22]],
+            "examples": [[153,154]]
+          },
+          "speaking": {
+            "pages": [[23,23]]
+          }
+        }
+      },
+      {
+        "id": "test-2",
+        "title": "Test 2",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[24,31]],
+            "answers": [[145,145]],
+            "transcript": [[127,131]]
+          },
+          "reading": {
+            "pages": [[32,43]],
+            "answers": [[146,146]]
+          },
+          "writing": {
+            "pages": [[44,45]],
+            "examples": [[155,156]]
+          },
+          "speaking": {
+            "pages": [[46,46]]
+          }
+        }
+      },
+      {
+        "id": "test-3",
+        "title": "Test 3",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[47,53]],
+            "answers": [[147,147]],
+            "transcript": [[132,137]]
+          },
+          "reading": {
+            "pages": [[54,66]],
+            "answers": [[148,148]]
+          },
+          "writing": {
+            "pages": [[67,68]],
+            "examples": [[157,158]]
+          },
+          "speaking": {
+            "pages": [[69,69]]
+          }
+        }
+      },
+      {
+        "id": "test-4",
+        "title": "Test 4",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[70,77]],
+            "answers": [[149,149]],
+            "transcript": [[137,142]]
+          },
+          "reading": {
+            "pages": [[78,91]],
+            "answers": [[150,150]]
+          },
+          "writing": {
+            "pages": [[92,93]],
+            "examples": [[159,160]]
+          },
+          "speaking": {
+            "pages": [[94,94]]
+          }
+        }
+      },
+      {
+        "id": "general-a",
+        "title": "Test A",
+        "track": "general",
+        "skills": {
+          "reading": {
+            "pages": [[95,107]],
+            "answers": [[151,151]]
+          },
+          "writing": {
+            "pages": [[108,108]],
+            "examples": [[161,162]]
+          }
+        }
+      },
+      {
+        "id": "general-b",
+        "title": "Test B",
+        "track": "general",
+        "skills": {
+          "reading": {
+            "pages": [[109,120]],
+            "answers": [[152,152]]
+          },
+          "writing": {
+            "pages": [[121,121]],
+            "examples": [[163,164]]
+          }
+        }
+      }
+    ],
+    "resources": [],
+    "note": "This copy starts with Test 1 and ends with the Writing examples."
+  },
+  {
+    "id": "10",
+    "title": "Cambridge IELTS 10",
+    "file": "IELTS 10.pdf",
+    "pageCount": 96,
+    "tests": [
+      {
+        "id": "test-1",
+        "title": "Test 1",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[13,16]],
+            "answers": [[96,96]]
+          },
+          "reading": {
+            "pages": [[17,24]],
+            "answers": [[95,95]]
+          },
+          "writing": {
+            "pages": [[25,26]]
+          },
+          "speaking": {
+            "pages": [[27,27]]
+          }
+        }
+      },
+      {
+        "id": "test-2",
+        "title": "Test 2",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[29,32]],
+            "answers": [[96,96]]
+          },
+          "reading": {
+            "pages": [[33,39]],
+            "answers": [[95,95]]
+          },
+          "writing": {
+            "pages": [[40,40]]
+          },
+          "speaking": {
+            "pages": [[41,41]]
+          }
+        }
+      },
+      {
+        "id": "test-3",
+        "title": "Test 3",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[43,45]],
+            "answers": [[96,96]]
+          },
+          "reading": {
+            "pages": [[46,53]],
+            "answers": [[95,95]]
+          },
+          "writing": {
+            "pages": [[54,54]]
+          },
+          "speaking": {
+            "pages": [[55,55]]
+          }
+        }
+      },
+      {
+        "id": "test-4",
+        "title": "Test 4",
+        "track": "academic",
+        "skills": {
+          "listening": {
+            "pages": [[57,60]],
+            "answers": [[96,96]]
+          },
+          "reading": {
+            "pages": [[61,68]],
+            "answers": [[95,95]]
+          },
+          "writing": {
+            "pages": [[69,69]]
+          },
+          "speaking": {
+            "pages": [[70,70]]
+          }
+        }
+      },
+      {
+        "id": "general-a",
+        "title": "Test A",
+        "track": "general",
+        "skills": {
+          "reading": {
+            "pages": [[72,78]],
+            "answers": [[95,95]]
+          },
+          "writing": {
+            "pages": [[79,79]]
+          }
+        }
+      },
+      {
+        "id": "general-b",
+        "title": "Test B",
+        "track": "general",
+        "skills": {
+          "reading": {
+            "pages": [[81,87]],
+            "answers": [[95,95]]
+          },
+          "writing": {
+            "pages": [[88,88]]
+          }
+        }
+      }
+    ],
+    "resources": [
+      {
+        "title": "Introduction and test guidance",
+        "pages": [[3,11]],
+        "kind": "reference"
+      },
+      {
+        "title": "Sample answer sheets",
+        "pages": [[89,94]],
+        "kind": "reference"
+      }
+    ],
+    "note": "The Listening and Reading answer keys each combine multiple tests on one page. This copy has no transcripts or Writing examples."
+  }
+]

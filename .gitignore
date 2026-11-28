@@ -1,5 +1,21 @@
 /.claude/
 /HANZAI-ORIGINS/
+/tmp/
 node_modules/
 .DS_Store
 ._*
+/tools/.local-node-path
+
+# Source books and raw recordings (your own copies); only the folder guide is tracked
+/Cambridge IELTS/*
+!/Cambridge IELTS/README.md
+
+# Intermediate import files (rebuild with the tools in tools/)
+/data/cambridge/.build/
+/data/cambridge/library.sqlite*
+
+# Generated practice library: rebuild with python tools/build_library.py
+/data/library/
+
+# Your practice history, recordings and settings (personal; back them up separately)
+/data/progress/

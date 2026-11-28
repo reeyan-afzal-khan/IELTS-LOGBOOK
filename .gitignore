@@ -2,19 +2,24 @@
 /HANZAI-ORIGINS/
 /tmp/
 node_modules/
+__pycache__/
 .DS_Store
 ._*
 /tools/.local-node-path
 
-# Source books and raw recordings (your own copies); only the folder guide is tracked
+# Typst toolchain: the compiler and its Conda environment are installed per machine (.typst-setup/README.md)
+/.typst-setup/bin/
+/.typst-setup/.venv-typst/
+
+# Your copies of the Cambridge books and recordings; only the folder guide is tracked
 /Cambridge IELTS/*
 !/Cambridge IELTS/README.md
 
-# Intermediate import files (rebuild with the tools in tools/)
+# Built from those copies, so it is Cambridge's content: page images, passage text, transcripts,
+# answers and recordings. It stays on your computer (back it up privately).
+/data/cambridge/answer-keys/
 /data/cambridge/.build/
 /data/cambridge/library.sqlite*
-
-# Generated practice library: rebuild with python tools/build_library.py
 /data/library/
 
 # Your practice history, recordings and settings (personal; back them up separately)

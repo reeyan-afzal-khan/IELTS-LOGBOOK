@@ -1,15 +1,33 @@
 // Loading the practice library and saving progress.
 //
-// Served by tools/serve.mjs, the app reads data/library over HTTP and saves progress as files in
-// data/progress. Opened straight from disk (web/index.html at a file:// address) there is no
-// server, and browsers refuse fetch() for local files. The library is then read through <script>
-// tags from the .js copies tools/build_library.py writes next to each JSON file, and progress stays
-// in this browser: attempts and settings in localStorage, Speaking recordings in IndexedDB.
+// The app runs in one of three modes:
+//   server  Served by tools/serve.mjs, which marks the page with a Server-Timing entry. The library
+//           comes over HTTP (/library) and progress is saved as files in data/progress (/api).
+//   disk    web/index.html opened straight from disk (file://). Browsers refuse fetch() for local
+//           files, so the library is read through <script> tags from the .js copies
+//           tools/build_library.py writes next to each JSON file.
+//   folder  A static copy of web/, such as the GitHub Pages site, which holds no library. You pick
+//           your library folder (data/library) once; the browser reads it from your computer and
+//           nothing is uploaded.
+// Away from the server, progress stays in this browser: attempts and settings in localStorage,
+// Speaking recordings and the chosen library folder in IndexedDB.
 import { readJson, writeJson } from "./util.js";
 
-export const FROM_DISK = location.protocol === "file:";
+function servedByLogbook() {
+  try {
+    return performance.getEntriesByType("navigation")[0]?.serverTiming?.some(entry => entry.name === "ielts-logbook") ?? false;
+  } catch {
+    return false;
+  }
+}
 
-const LIBRARY = FROM_DISK ? "../data/library/" : "/library/";
+export const MODE = location.protocol === "file:" ? "disk" : servedByLogbook() ? "server" : "folder";
+/** Progress is kept in this browser rather than as files in data/progress. */
+export const BROWSER_PROGRESS = MODE !== "server";
+
+const LIBRARY = MODE === "disk" ? "../data/library/" : "/library/";
+const LIBRARY_FILES = /\.(js|json|webp|webm|mp3|ogg|m4a)$/i;
+const NOT_A_LIBRARY = "That folder doesn't hold an IELTS Logbook library. Choose data/library, or the IELTS-LOGBOOK folder that contains it.";
 const OFFLINE_KEY = "ielts.offline-attempts.v1";
 const LOCAL_ATTEMPTS = "ielts.attempts.v1";
 const LOCAL_TRASH = "ielts.trash.v1";
@@ -20,18 +38,18 @@ const LEGACY_DONE = "ielts-logbook.entries.migrated";
 let indexPromise;
 const tests = new Map();
 let attemptsPromise;
-
-export const libraryUrl = path => `${LIBRARY}${path}`;
+/** The library folder picked in folder mode: { name, files: Map<path, File>, urls: Map<path, object URL> }. */
+let folder = null;
 
 /** What a delete does, for the confirmation dialogs. */
-export const TRASH_NOTE = FROM_DISK
+export const TRASH_NOTE = BROWSER_PROGRESS
   ? "It leaves your logbook; a copy is kept in this browser's trash."
   : "It moves to data/progress/trash, so you can restore it by moving the file back.";
 
 /** What to tell the user when a save didn't reach its usual place, or null when it did. */
 export function saveWarning(result) {
   if (!result.offline) return null;
-  return FROM_DISK
+  return BROWSER_PROGRESS
     ? result.error?.message ?? "This couldn't be saved in this browser."
     : "The server is unavailable, so this is kept in the browser until it can be saved.";
 }
@@ -45,42 +63,85 @@ async function getJson(url, options) {
   return response.json();
 }
 
-/** Run one of the library's .js data files and pick its value from window.IELTS_LIBRARY (opened from disk). */
+const missingFile = path => Object.assign(new Error(`The library file ${path} is missing.`), { status: 404 });
+
+// --- The library ----------------------------------------------------------------------------
+
+/** The address of a library file (a page image or recording) to put in src. */
+export function libraryUrl(path) {
+  if (MODE !== "folder") return `${LIBRARY}${path}`;
+  const file = folder?.files.get(path);
+  if (!file) return "";
+  let url = folder.urls.get(path);
+  if (!url) {
+    url = URL.createObjectURL(file);
+    folder.urls.set(path, url);
+  }
+  return url;
+}
+
+/** Run one of the library's .js data files and pick its value from window.IELTS_LIBRARY (disk mode). */
 function libraryScript(path, pick) {
   return new Promise((resolve, reject) => {
-    const missing = () => Object.assign(new Error(`The library file ${path} is missing.`), { status: 404 });
     const script = document.createElement("script");
     script.src = libraryUrl(path);
     script.addEventListener("load", () => {
       script.remove();
       const value = pick(window.IELTS_LIBRARY ?? {});
       if (value) resolve(value);
-      else reject(missing());
+      else reject(missingFile(path));
     });
     script.addEventListener("error", () => {
       script.remove();
-      reject(missing());
+      reject(missingFile(path));
     });
     document.head.append(script);
   });
 }
 
+/**
+ * The JSON inside a library data file: "(window.IELTS_LIBRARY = ...)<slot> = {...};".
+ * Opened from disk the app runs these files as scripts; everywhere else it reads the JSON.
+ */
+function libraryScriptData(text, path) {
+  const start = text.indexOf(" = ", text.indexOf("})"));
+  const end = text.lastIndexOf(";");
+  if (start < 0 || end <= start) throw missingFile(path);
+  return JSON.parse(text.slice(start + 3, end));
+}
+
+/** Read a library data file from the picked library folder (folder mode). */
+async function folderData(path) {
+  if (!folder) throw Object.assign(new Error("Choose your library folder first."), { status: "no-library" });
+  const file = folder.files.get(path);
+  if (!file) throw missingFile(path);
+  return libraryScriptData(await file.text(), path);
+}
+
+async function served(path) {
+  const response = await fetch(libraryUrl(path));
+  if (!response.ok) throw missingFile(path);
+  return libraryScriptData(await response.text(), path);
+}
+
+function libraryData(path, key) {
+  if (MODE === "disk") return libraryScript(`${path}.js`, data => (key ? data.tests?.[key] : data.index));
+  if (MODE === "folder") return folderData(`${path}.js`);
+  return served(`${path}.js`);
+}
+
 export function loadIndex() {
-  indexPromise ??= (FROM_DISK ? libraryScript("index.js", data => data.index) : getJson(libraryUrl("index.json")))
-    .catch(error => {
-      indexPromise = undefined;
-      throw error;
-    });
+  indexPromise ??= libraryData("index").catch(error => {
+    indexPromise = undefined;
+    throw error;
+  });
   return indexPromise;
 }
 
 export async function loadTest(book, test) {
   const key = `${book}/${test}`;
   if (!tests.has(key)) {
-    const loading = FROM_DISK
-      ? libraryScript(`tests/${book}/${test}.js`, data => data.tests?.[key])
-      : getJson(libraryUrl(`tests/${book}/${test}.json`));
-    tests.set(key, loading.catch(error => {
+    tests.set(key, libraryData(`tests/${book}/${test}`, key).catch(error => {
       tests.delete(key);
       throw error;
     }));
@@ -93,6 +154,98 @@ export async function findTest(book, test) {
   const bookEntry = index.books.find(item => item.id === book);
   const summary = bookEntry?.tests.find(item => item.id === test);
   return { index, book: bookEntry, summary };
+}
+
+// --- The library folder (folder mode) ----------------------------------------------------------
+
+/** The browser can open a folder and remember it (the File System Access API, in Edge and Chrome). */
+export const canPickFolder = () => typeof window.showDirectoryPicker === "function";
+
+/** The name of the library folder in use, or null before one is chosen. */
+export const libraryFolder = () => folder?.name ?? null;
+
+/** The folder itself, or its data/library or library subfolder, whichever holds index.js. */
+async function libraryRoot(handle) {
+  for (const route of [[], ["library"], ["data", "library"]]) {
+    try {
+      let directory = handle;
+      for (const name of route) directory = await directory.getDirectoryHandle(name);
+      await directory.getFileHandle("index.js");
+      return directory;
+    } catch {
+      // Not here; try the next place.
+    }
+  }
+  throw new Error(NOT_A_LIBRARY);
+}
+
+async function filesFromHandle(handle, onProgress) {
+  const root = await libraryRoot(handle);
+  const found = [];
+  const walk = async (directory, prefix) => {
+    for await (const [name, child] of directory.entries()) {
+      if (child.kind === "directory") await walk(child, `${prefix}${name}/`);
+      else if (LIBRARY_FILES.test(name)) found.push([`${prefix}${name}`, child]);
+    }
+  };
+  await walk(root, "");
+  const files = new Map();
+  for (let start = 0; start < found.length; start += 200) {
+    const batch = found.slice(start, start + 200);
+    const read = await Promise.all(batch.map(([, fileHandle]) => fileHandle.getFile()));
+    batch.forEach(([path], index) => files.set(path, read[index]));
+    onProgress?.(files.size, found.length);
+  }
+  return { name: root.name, files };
+}
+
+/** The files of an <input webkitdirectory>, which carry their path inside the chosen folder. */
+function filesFromInput(list) {
+  const all = [...list].map(file => [file.webkitRelativePath || file.name, file]);
+  const index = all.map(([path]) => path)
+    .filter(path => /(^|\/)index\.js$/.test(path))
+    .sort((a, b) => a.length - b.length)
+    .find(path => all.some(([other]) => other.startsWith(`${path.slice(0, -"index.js".length)}tests/`)));
+  if (!index) throw new Error(NOT_A_LIBRARY);
+  const base = index.slice(0, -"index.js".length);
+  const files = new Map(all.filter(([path]) => path.startsWith(base) && LIBRARY_FILES.test(path))
+    .map(([path, file]) => [path.slice(base.length), file]));
+  return { name: base.split("/").filter(Boolean).pop() ?? "library", files };
+}
+
+/**
+ * Use a library folder: a directory handle from the folder picker, or the files of a folder input.
+ * Every file is looked up once, so pages and recordings can be shown straight away afterwards.
+ */
+export async function connectFolder({ handle, files: list }, onProgress) {
+  const found = handle ? await filesFromHandle(handle, onProgress) : filesFromInput(list);
+  if (!found.files.has("index.js")) throw new Error(NOT_A_LIBRARY);
+  folder?.urls.forEach(url => URL.revokeObjectURL(url));
+  folder = { ...found, urls: new Map() };
+  indexPromise = undefined;
+  tests.clear();
+  // Remember the folder, so next time it opens with one click (or none, if the browser allows).
+  if (handle) await database("handles", "readwrite", store => store.put(handle, "library")).catch(() => {});
+  return folder.name;
+}
+
+/** The folder chosen last time, if this browser can reopen it. */
+export async function rememberedFolder() {
+  if (MODE !== "folder" || !canPickFolder()) return null;
+  return (await database("handles", "readonly", store => store.get("library")).catch(() => null)) ?? null;
+}
+
+/** Reopen the remembered folder without asking, when the browser still allows reading it. */
+export async function reconnectFolder() {
+  const handle = await rememberedFolder();
+  if (!handle) return false;
+  try {
+    if (await handle.queryPermission({ mode: "read" }) !== "granted") return false;
+    await connectFolder({ handle });
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 // --- Attempts -------------------------------------------------------------------------------
@@ -113,7 +266,7 @@ function offline() {
 export function listAttempts({ refresh = false } = {}) {
   if (refresh) attemptsPromise = undefined;
   attemptsPromise ??= (async () => {
-    if (FROM_DISK) return [...readJson(LOCAL_ATTEMPTS, [])].sort(byDate);
+    if (BROWSER_PROGRESS) return [...readJson(LOCAL_ATTEMPTS, [])].sort(byDate);
     await flushOffline();
     let saved = [];
     try {
@@ -129,7 +282,7 @@ export function listAttempts({ refresh = false } = {}) {
 
 export async function saveAttempt(attempt) {
   attemptsPromise = undefined;
-  if (FROM_DISK) {
+  if (BROWSER_PROGRESS) {
     attempt.id ||= newId(attempt);
     attempt.savedAt = new Date().toISOString();
     const others = readJson(LOCAL_ATTEMPTS, []).filter(item => item.id !== attempt.id);
@@ -180,7 +333,7 @@ export async function getAttempt(id) {
 
 export async function deleteAttempt(id) {
   attemptsPromise = undefined;
-  if (FROM_DISK) {
+  if (BROWSER_PROGRESS) {
     // Like the server's trash folder: the entry is set aside, not destroyed.
     const all = readJson(LOCAL_ATTEMPTS, []);
     const gone = all.find(item => item.id === id);
@@ -196,33 +349,44 @@ export async function deleteAttempt(id) {
   await getJson(`/api/attempts/${encodeURIComponent(id)}`, { method: "DELETE" });
 }
 
-// --- Speaking recordings ---------------------------------------------------------------------
+// --- This browser's database: Speaking recordings and the library folder -----------------------
 
-/** The browser's own database for recordings when the app is opened from disk. */
-function recordingStore(mode, work) {
+function database(storeName, mode, work) {
   return new Promise((resolve, reject) => {
-    const open = indexedDB.open("ielts-logbook", 1);
-    open.addEventListener("upgradeneeded", () => open.result.createObjectStore("recordings"));
+    const open = indexedDB.open("ielts-logbook", 2);
+    open.addEventListener("upgradeneeded", () => {
+      for (const name of ["recordings", "handles"]) {
+        if (!open.result.objectStoreNames.contains(name)) open.result.createObjectStore(name);
+      }
+    });
     open.addEventListener("error", () => reject(open.error));
     open.addEventListener("success", () => {
       const db = open.result;
-      const transaction = db.transaction("recordings", mode);
-      const request = work(transaction.objectStore("recordings"));
-      transaction.addEventListener("complete", () => {
+      try {
+        const transaction = db.transaction(storeName, mode);
+        const request = work(transaction.objectStore(storeName));
+        transaction.addEventListener("complete", () => {
+          db.close();
+          resolve(request.result);
+        });
+        const fail = () => {
+          db.close();
+          reject(transaction.error);
+        };
+        transaction.addEventListener("error", fail);
+        transaction.addEventListener("abort", fail);
+      } catch (error) {
+        // For example a value the browser can't store: fail the promise rather than leave it hanging.
         db.close();
-        resolve(request.result);
-      });
-      transaction.addEventListener("error", () => {
-        db.close();
-        reject(transaction.error);
-      });
+        reject(error);
+      }
     });
   });
 }
 
 export async function uploadRecording(name, blob) {
-  if (FROM_DISK) {
-    await recordingStore("readwrite", store => store.put(blob, name));
+  if (BROWSER_PROGRESS) {
+    await database("recordings", "readwrite", store => store.put(blob, name));
     return { saved: name };
   }
   const response = await fetch(`/api/recordings/${encodeURIComponent(name)}`, {
@@ -236,8 +400,8 @@ export async function uploadRecording(name, blob) {
 
 /** A playable address for a saved Speaking recording, or null if this browser doesn't have it. */
 export async function recordingSource(recording) {
-  if (!FROM_DISK) return recording.url;
-  const blob = await recordingStore("readonly", store => store.get(recording.file)).catch(() => null);
+  if (!BROWSER_PROGRESS) return recording.url;
+  const blob = await database("recordings", "readonly", store => store.get(recording.file)).catch(() => null);
   return blob ? URL.createObjectURL(blob) : null;
 }
 
@@ -256,7 +420,7 @@ export const DEFAULT_SETTINGS = {
 let settings = { ...DEFAULT_SETTINGS, ...readJson(SETTINGS_KEY, {}) };
 
 export async function loadSettings() {
-  if (FROM_DISK) return settings;
+  if (BROWSER_PROGRESS) return settings;
   try {
     const saved = await getJson("/api/settings");
     settings = { ...DEFAULT_SETTINGS, ...readJson(SETTINGS_KEY, {}), ...saved };
@@ -274,7 +438,7 @@ export function getSettings() {
 export async function saveSettings(changes) {
   settings = { ...settings, ...changes };
   writeJson(SETTINGS_KEY, settings);
-  if (FROM_DISK) return settings;
+  if (BROWSER_PROGRESS) return settings;
   try {
     await getJson("/api/settings", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(settings) });
   } catch {

@@ -1,6 +1,6 @@
 """Check the practice library for missing pages and content, and list what to gather.
 
-Reads the library the app uses (data/library: index.json, tests/, pages/, audio/) and the
+Reads the library the app uses (data/library: index.js, tests/, pages/, audio/) and the
 import catalog, then writes docs/catalogue/library-status.json: every book, test and
 module with its counts and status, and a list of material to gather. The file holds
 metadata only (titles, counts, statuses and our own notes), never text from the books,
@@ -22,9 +22,9 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 LIBRARY = ROOT / "data" / "library"
-CATALOG = ROOT / "data" / "cambridge" / "catalog"
-AUDIO_MASTERS = ROOT / "Cambridge IELTS" / "Audio"
-BOOK_PDFS = ROOT / "Cambridge IELTS" / "Books"
+CATALOG = ROOT / "data" / "catalog.json"
+AUDIO_MASTERS = ROOT / "data" / "sources" / "audio"
+BOOK_PDFS = ROOT / "data" / "sources" / "books"
 OUTPUT = ROOT / "docs" / "catalogue"
 SERIES = range(1, 22)  # Cambridge IELTS 1-21
 
@@ -47,6 +47,13 @@ GATHER = {
 }
 
 
+def read_data(path):
+    """The JSON inside a library data file, "(window.IELTS_LIBRARY = ...)<slot> = {...};"."""
+    text = path.read_text(encoding="utf-8")
+    start = text.index(" = ", text.index("})")) + 3
+    return json.loads(text[start:text.rindex(";")])
+
+
 def read_json(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
@@ -67,14 +74,13 @@ def page_refs(value):
 def catalog_notes():
     """{(book, test, skill): note} and {book: note} from the import catalog."""
     module_notes, book_notes = {}, {}
-    for piece in sorted(CATALOG.glob("*.json")):
-        for book in read_json(piece):
-            if book.get("note"):
-                book_notes[book["id"]] = book["note"]
-            for test in book.get("tests", []):
-                for skill, material in test.get("skills", {}).items():
-                    if material.get("note"):
-                        module_notes[book["id"], test["id"], skill] = material["note"]
+    for book in read_json(CATALOG)["books"] if CATALOG.is_file() else []:
+        if book.get("note"):
+            book_notes[book["id"]] = book["note"]
+        for test in book.get("tests", []):
+            for skill, material in test.get("skills", {}).items():
+                if material.get("note"):
+                    module_notes[book["id"], test["id"], skill] = material["note"]
     return module_notes, book_notes
 
 
@@ -181,7 +187,7 @@ def checklist_lines(tests):
 
 
 def audit():
-    index = read_json(LIBRARY / "index.json")
+    index = read_data(LIBRARY / "index.js")
     module_notes, book_notes = catalog_notes()
     manifest_path = LIBRARY / "audio" / "manifest.json"
     manifest = read_json(manifest_path) if manifest_path.is_file() else {"parts": []}
@@ -198,10 +204,10 @@ def audit():
             item["detail"] = detail
 
     for book in index["books"]:
-        entry = {"id": book["id"], "number": int(book["id"]), "title": book["title"],
+        entry = {"id": book["id"], "number": int(re.match(r"\d+", book["id"])[0]), "title": book["title"],
                  "note": book_notes.get(book["id"], ""), "tests": []}
         for summary in book["tests"]:
-            test = read_json(LIBRARY / summary["file"])
+            test = read_data(LIBRARY / summary["file"])
             for source in page_refs(test):
                 if not (LIBRARY / source).is_file():
                     missing_files.append(source)
@@ -239,7 +245,7 @@ def audit():
     for book in books:
         # Books 1-10 print General Training Reading and Writing tests alongside the Academic ones;
         # from Book 11 on, General Training is a separate edition.
-        if "general" not in book["tracks"]:
+        if "general" not in book["tracks"] and book["id"].isdigit():
             if book["number"] <= 10:
                 need("paper", book["id"], "The General Training Reading and Writing tests are missing from this copy.")
             else:
@@ -294,8 +300,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--pdf", action="store_true", help="Also compile docs/catalogue/catalogue.pdf with Typst.")
     args = parser.parse_args()
-    if not (LIBRARY / "index.json").is_file():
-        raise SystemExit("Missing data/library/index.json. Build the library first with tools/build_library.py.")
+    if not (LIBRARY / "index.js").is_file():
+        raise SystemExit("Missing data/library/index.js. Build the library first with tools/build_library.py.")
     status = audit()
     OUTPUT.mkdir(parents=True, exist_ok=True)
     target = OUTPUT / "library-status.json"

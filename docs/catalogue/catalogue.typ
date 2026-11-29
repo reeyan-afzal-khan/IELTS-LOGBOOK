@@ -135,7 +135,7 @@
 #v(10pt)
 
 #grid(columns: (1fr,) * 3, gutter: 8pt,
-  tile("Books", str(summary.books), "Cambridge IELTS 1–21, except 6"),
+  tile("Books", str(summary.books), "Cambridge IELTS 1–21 and one practice set"),
   tile("Tests", str(summary.tests), str(summary.academic) + " Academic · " + str(summary.general) + " General Training"),
   tile("Modules without gaps", str(summary.ready) + "/" + str(summary.modules), "Listening, Reading, Writing, Speaking"),
   tile("Listening audio", str(summary.recordedTests) + "/" + str(summary.listeningTests),
@@ -168,7 +168,7 @@ Find these in a better copy of each book and add them as described in *Adding ma
   table.header(head[What to find], head[Book], head[Where it's missing]),
   ..items.map(item => (
     text(weight: "bold", item.label),
-    if item.book == "all" { [All] } else { [Book #str(int(item.book))] },
+    if item.book == "all" { [All] } else if item.book.match(regex("^\d+$")) != none { [Book #str(int(item.book))] } else { [Practice set #item.book] },
     {
       if item.detail != "" { small(item.detail) }
       if item.lines.len() > 0 {
@@ -240,13 +240,15 @@ These names and places keep every book, test and recording findable by the tools
 == Folders
 
 ```text
-Cambridge IELTS/                your copies (not in Git)
-  Books/IELTS NN.pdf            one PDF per book, NN = 01 … 21
-  Books/Writing samples/        the two Writing sample collections
-  Audio/IELTS NN/               Listening recordings for book NN
 data/
-  cambridge/catalog/            page ranges for every test (in Git)
-  cambridge/answer-keys/        extracted and hand-checked keys (private)
+  catalog.json                  every book and test, its page ranges and website pages (in Git)
+  sources/                      what the library is built from (private)
+    audio/IELTS NN/             new recordings for book NN, as Test N/Part N.mp3 (empty once organised)
+    website/NN/                 test pages saved from the website (questions and keys)
+    book-pages/NN/              page renders of the books, with their text in NN.text.json
+    answer-keys/NN.json         keys typed from the key pages, for tests the website lacks
+    answer-corrections.json     your fixes to any answer key
+    books/IELTS NN.pdf          book PDFs, only to import a book again (optional)
   library/                      what the app reads (generated, private)
   progress/                     your attempts and recordings (private)
 docs/catalogue/                 this catalogue and its data (in Git)
@@ -260,21 +262,22 @@ docs/catalogue/                 this catalogue and its data (in Git)
   table.header(head[Thing], head[Name], head[Example]),
   [Book], [Two-digit number], [`03`, `16`],
   [Academic test], [`test-N`, as numbered in the book], [`test-1` … `test-4`; Book 12 uses `test-5` … `test-8`],
-  [General Training test], [`general-a`, `general-b`], [Books 2–10; Book 1 has one, `general`],
-  [Book PDF], [`IELTS NN.pdf`], [`Cambridge IELTS/Books/IELTS 06.pdf`],
-  [Recording, one file per part], [`Test N/Part N.mp3`], [`Cambridge IELTS/Audio/IELTS 14/Test 2/Part 3.mp3`],
-  [Recording, other layouts], [CD tracks, `Test1-s2`, `1.2`, one take per test], [read as they come by `tools/organize_audio.py`],
+  [General Training test], [`general-a`, `general-b`; `general-1` … `general-4`], [Books 2–10; Book 1 has one, `general`; Books 11–21 from the website],
+  [Website page], [`<skill>-N.html`], [`data/sources/website/14/academic-reading-2.html`],
+  [Book PDF], [`IELTS NN.pdf`], [`data/sources/books/IELTS 06.pdf`],
+  [Recording, one file per part], [`Test N/Part N.mp3`], [`data/sources/audio/IELTS 14/Test 2/Part 3.mp3`],
+  [Recording, other layouts], [CD tracks, `Test1-s2`, `1.2`, one take per test], [cut into `Test N/Part N.mp3` by `tools/organize_audio.py`],
   [Library audio], [mono Opus, 32 kbps, WebM], [`data/library/audio/14/test-2/part-3.webm`],
   [Page images], [WebP, 1800 px tall, cropped to the content], [`data/library/pages/14/52.webp`],
 )
 
 == Adding material
 
-+ *A recording.* Put the files in `Cambridge IELTS/Audio/IELTS NN/` (preferably as `Test N/Part N.mp3`), then run `python tools/organize_audio.py` and `python tools/build_library.py --skip-images`.
-+ *A missing key or a correction.* Type it into `data/cambridge/answer-keys/transcribed.txt` under a `== <book> <test> <skill>` heading, or add a fix to `corrections.json`, then run `python tools/build_library.py --skip-images`.
-+ *A new book or a better copy.* Put the PDF in `Cambridge IELTS/Books/` as `IELTS NN.pdf`, add or update its entry in `data/cambridge/catalog/` (page ranges and page count), then run `python tools/import-cambridge.py`, `python tools/answer_keys.py NN` and `python tools/build_library.py`.
++ *A recording.* Put the files in `data/sources/audio/IELTS NN/` in any layout, then run `python tools/organize_audio.py` and `python tools/build_library.py --skip-images`. One-take recordings are cut into parts at the section changes.
++ *A missing key or a correction.* Add it to `data/sources/answer-corrections.json` under its book, test and skill, then run `python tools/build_library.py --skip-images`.
++ *A new book or a better copy.* Put the PDF in `data/sources/books/` as `IELTS NN.pdf`, add or update its entry in `data/catalog.json` (page ranges and page count), then run `python tools/import-cambridge.py`, `python tools/answer_keys.py NN` and `python tools/build_library.py`.
 + *Check the result.* Run `python tools/library_status.py --pdf` to refresh this catalogue.
 
 == What goes in Git
 
-The repository holds the app, the tools, the catalog of page ranges and this catalogue: metadata and code only. The books, recordings, answer keys and the generated library are Cambridge's copyrighted content and stay on your computer, so the public repository and any GitHub Pages site never contain them. Keep a private backup of `Cambridge IELTS/` and `data/`.
+The repository holds the app, the tools, the catalog of page ranges and this catalogue: metadata and code only. The books, recordings, answer keys and the generated library are Cambridge's copyrighted content and stay on your computer, so the public repository and any GitHub Pages site never contain them. Keep a private backup of `data/sources/`, `data/library/audio/` (the only copy of the recordings) and `data/progress/`.

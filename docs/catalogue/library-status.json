@@ -1,17 +1,17 @@
 {
- "generated": "2026-11-28T12:37:23+00:00",
- "library": "2026-11-28T10:54:35+00:00",
+ "generated": "2026-11-29T09:53:53+00:00",
+ "library": "2026-11-29T09:53:46+00:00",
  "summary": {
-  "books": 20,
-  "tests": 95,
-  "academic": 80,
-  "general": 15,
-  "modules": 350,
-  "ready": 302,
-  "listeningHours": 29.0,
-  "recordedTests": 64,
-  "listeningTests": 80,
-  "pages": 2905,
+  "books": 22,
+  "tests": 149,
+  "academic": 88,
+  "general": 61,
+  "modules": 412,
+  "ready": 383,
+  "listeningHours": 40.2,
+  "recordedTests": 88,
+  "listeningTests": 88,
+  "pages": 1300,
   "missingFiles": 0,
   "bookPdfs": 0,
   "audioMasters": 0
@@ -21,7 +21,7 @@
    "id": "01",
    "number": 1,
    "title": "Cambridge IELTS 1",
-   "note": "This early edition has variable question counts and uses role-play cue cards for Speaking.",
+   "note": "An early edition: some Listening tests have 39 to 42 questions (bands are scaled to 40), and Speaking uses role-play cue cards.",
    "tests": [
     {
      "id": "test-1",
@@ -29,26 +29,22 @@
      "track": "academic",
      "modules": {
       "listening": {
-       "state": "note",
-       "issues": [
-        "41 questions, as printed in this edition"
-       ],
+       "state": "ready",
+       "issues": [],
        "note": "",
-       "questions": 41,
-       "keyed": 41,
+       "questions": 40,
+       "keyed": 40,
        "parts": 4,
        "recorded": 4,
        "minutes": 26.2,
        "transcript": true
       },
       "reading": {
-       "state": "gaps",
-       "issues": [
-        "27 of 40 answers keyed"
-       ],
+       "state": "ready",
+       "issues": [],
        "note": "",
        "questions": 40,
-       "keyed": 27,
+       "keyed": 40,
        "passages": 3
       },
       "writing": {
@@ -78,25 +74,22 @@
       "listening": {
        "state": "note",
        "issues": [
-        "41 questions, as printed in this edition"
+        "39 questions, as printed in this edition"
        ],
        "note": "",
-       "questions": 41,
-       "keyed": 41,
+       "questions": 39,
+       "keyed": 39,
        "parts": 4,
        "recorded": 4,
        "minutes": 24.9,
        "transcript": true
       },
       "reading": {
-       "state": "gaps",
-       "issues": [
-        "41 questions, as printed in this edition",
-        "30 of 41 answers keyed"
-       ],
+       "state": "ready",
+       "issues": [],
        "note": "",
-       "questions": 41,
-       "keyed": 30,
+       "questions": 40,
+       "keyed": 40,
        "passages": 3
       },
       "writing": {
@@ -137,14 +130,11 @@
        "transcript": true
       },
       "reading": {
-       "state": "gaps",
-       "issues": [
-        "38 questions, as printed in this edition",
-        "19 of 38 answers keyed"
-       ],
+       "state": "ready",
+       "issues": [],
        "note": "",
-       "questions": 38,
-       "keyed": 19,
+       "questions": 40,
+       "keyed": 40,
        "passages": 3
       },
       "writing": {
@@ -170,27 +160,22 @@
      "track": "academic",
      "modules": {
       "listening": {
-       "state": "note",
-       "issues": [
-        "42 questions, as printed in this edition"
-       ],
+       "state": "ready",
+       "issues": [],
        "note": "",
-       "questions": 42,
-       "keyed": 42,
+       "questions": 40,
+       "keyed": 40,
        "parts": 4,
        "recorded": 4,
        "minutes": 28.1,
        "transcript": true
       },
       "reading": {
-       "state": "gaps",
-       "issues": [
-        "39 questions, as printed in this edition",
-        "15 of 39 answers keyed"
-       ],
+       "state": "ready",
+       "issues": [],
        "note": "",
-       "questions": 39,
-       "keyed": 15,
+       "questions": 40,
+       "keyed": 40,
        "passages": 3
       },
       "writing": {
@@ -218,15 +203,14 @@
      "track": "general",
      "modules": {
       "reading": {
-       "state": "gaps",
+       "state": "note",
        "issues": [
-        "41 questions, as printed in this edition",
-        "22 of 41 answers keyed"
+        "41 questions, as printed in this edition"
        ],
        "note": "",
        "questions": 41,
-       "keyed": 22,
-       "passages": 2
+       "keyed": 41,
+       "passages": 3
       },
       "writing": {
        "state": "ready",
@@ -247,7 +231,7 @@
    "id": "02",
    "number": 2,
    "title": "Cambridge IELTS 2",
-   "note": "This copy starts on the last introduction page. Some PDF spreads contain two skills or answer keys together. Speaking uses the book’s original role-play prompts.",
+   "note": "Speaking uses the book's original role-play prompts.",
    "tests": [
     {
      "id": "test-1",
@@ -296,26 +280,22 @@
      "track": "academic",
      "modules": {
       "listening": {
-       "state": "gaps",
-       "issues": [
-        "Part 4 missing from the question paper"
-       ],
-       "note": "The source skips Listening questions 31–40. The transcript and answer key still include that section.",
-       "questions": 30,
-       "keyed": 30,
-       "parts": 3,
-       "recorded": 3,
-       "minutes": 18.7,
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 24.3,
        "transcript": true
       },
       "reading": {
-       "state": "gaps",
-       "issues": [
-        "39 of 40 answers keyed"
-       ],
+       "state": "ready",
+       "issues": [],
        "note": "",
        "questions": 40,
-       "keyed": 39,
+       "keyed": 40,
        "passages": 3
       },
       "writing": {
@@ -683,7 +663,7 @@
    "id": "04",
    "number": 4,
    "title": "Cambridge IELTS 4",
-   "note": "This copy has the four Academic tests and Listening answer keys. The General Training tests, transcripts, Reading answers, and Writing examples listed in the contents are missing.",
+   "note": "This copy has no General Training tests, Listening transcripts or Writing model answers.",
    "tests": [
     {
      "id": "test-1",
@@ -704,13 +684,11 @@
        "transcript": false
       },
       "reading": {
-       "state": "gaps",
-       "issues": [
-        "no answer key in this copy"
-       ],
+       "state": "ready",
+       "issues": [],
        "note": "",
        "questions": 40,
-       "keyed": 0,
+       "keyed": 40,
        "passages": 3
       },
       "writing": {
@@ -749,13 +727,11 @@
        "transcript": false
       },
       "reading": {
-       "state": "gaps",
-       "issues": [
-        "no answer key in this copy"
-       ],
+       "state": "ready",
+       "issues": [],
        "note": "",
        "questions": 40,
-       "keyed": 0,
+       "keyed": 40,
        "passages": 3
       },
       "writing": {
@@ -794,13 +770,11 @@
        "transcript": false
       },
       "reading": {
-       "state": "gaps",
-       "issues": [
-        "no answer key in this copy"
-       ],
+       "state": "ready",
+       "issues": [],
        "note": "",
        "questions": 40,
-       "keyed": 0,
+       "keyed": 40,
        "passages": 3
       },
       "writing": {
@@ -839,13 +813,11 @@
        "transcript": false
       },
       "reading": {
-       "state": "gaps",
-       "issues": [
-        "no answer key in this copy"
-       ],
+       "state": "ready",
+       "issues": [],
        "note": "",
        "questions": 40,
-       "keyed": 0,
+       "keyed": 40,
        "passages": 3
       },
       "writing": {
@@ -1080,6 +1052,129 @@
    "tracks": [
     "academic",
     "general"
+   ]
+  },
+  {
+   "id": "06",
+   "number": 6,
+   "title": "Cambridge IELTS 6",
+   "note": "Listening and Reading only, from the website: there are no Writing or Speaking tasks, transcripts or model answers for this book.",
+   "tests": [
+    {
+     "id": "test-1",
+     "title": "Test 1",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no transcript"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 23.6,
+       "transcript": false
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "test-2",
+     "title": "Test 2",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no transcript"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 25.3,
+       "transcript": false
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "test-3",
+     "title": "Test 3",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no transcript"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 26.8,
+       "transcript": false
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "test-4",
+     "title": "Test 4",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no transcript"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 24.4,
+       "transcript": false
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    }
+   ],
+   "tracks": [
+    "academic"
    ]
   },
   {
@@ -1510,7 +1605,7 @@
    "id": "09",
    "number": 9,
    "title": "Cambridge IELTS 9",
-   "note": "This copy starts with Test 1 and ends with the Writing examples.",
+   "note": "",
    "tests": [
     {
      "id": "test-1",
@@ -1722,7 +1817,161 @@
    "id": "10",
    "number": 10,
    "title": "Cambridge IELTS 10",
-   "note": "The Listening and Reading answer keys each combine multiple tests on one page. This copy has no transcripts or Writing examples.",
+   "note": "Listening and Reading from the website, which has no Writing or Speaking for this book. The PDF and recordings you had as Book 10 are a different set of tests: see Unofficial practice set.",
+   "tests": [
+    {
+     "id": "test-1",
+     "title": "Test 1",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no transcript"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 26.1,
+       "transcript": false
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "test-2",
+     "title": "Test 2",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no transcript"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 24.1,
+       "transcript": false
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "test-3",
+     "title": "Test 3",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no transcript"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 27.7,
+       "transcript": false
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "test-4",
+     "title": "Test 4",
+     "track": "academic",
+     "modules": {
+      "listening": {
+       "state": "gaps",
+       "issues": [
+        "no transcript"
+       ],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "parts": 4,
+       "recorded": 4,
+       "minutes": 26.5,
+       "transcript": false
+      },
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-a",
+     "title": "Test A",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-b",
+     "title": "Test B",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    }
+   ],
+   "tracks": [
+    "academic",
+    "general"
+   ]
+  },
+  {
+   "id": "10u",
+   "number": 10,
+   "title": "Unofficial practice set",
+   "note": "Not a Cambridge book: the PDF and recordings you had as 'Cambridge IELTS 10' are an unofficial set of practice tests, kept here for extra practice with their own recordings.",
    "tests": [
     {
      "id": "test-1",
@@ -1954,7 +2203,7 @@
    "id": "11",
    "number": 11,
    "title": "Cambridge IELTS 11",
-   "note": "The source copy repeats two Reading pages. The practice view uses the clearer copies.",
+   "note": "",
    "tests": [
     {
      "id": "test-1",
@@ -2111,10 +2360,71 @@
        "parts": 3
       }
      }
+    },
+    {
+     "id": "general-1",
+     "title": "General Training Test 1",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-2",
+     "title": "General Training Test 2",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-3",
+     "title": "General Training Test 3",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-4",
+     "title": "General Training Test 4",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
     }
    ],
    "tracks": [
-    "academic"
+    "academic",
+    "general"
    ]
   },
   {
@@ -2278,10 +2588,71 @@
        "parts": 3
       }
      }
+    },
+    {
+     "id": "general-1",
+     "title": "General Training Test 1",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-2",
+     "title": "General Training Test 2",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-3",
+     "title": "General Training Test 3",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-4",
+     "title": "General Training Test 4",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
     }
    ],
    "tracks": [
-    "academic"
+    "academic",
+    "general"
    ]
   },
   {
@@ -2445,17 +2816,78 @@
        "parts": 3
       }
      }
+    },
+    {
+     "id": "general-1",
+     "title": "General Training Test 1",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-2",
+     "title": "General Training Test 2",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-3",
+     "title": "General Training Test 3",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-4",
+     "title": "General Training Test 4",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
     }
    ],
    "tracks": [
-    "academic"
+    "academic",
+    "general"
    ]
   },
   {
    "id": "14",
    "number": 14,
    "title": "Cambridge IELTS 14",
-   "note": "This copy starts with Test 1 and ends with the final Writing sample.",
+   "note": "",
    "tests": [
     {
      "id": "test-1",
@@ -2463,16 +2895,14 @@
      "track": "academic",
      "modules": {
       "listening": {
-       "state": "gaps",
-       "issues": [
-        "no recording"
-       ],
+       "state": "ready",
+       "issues": [],
        "note": "",
        "questions": 40,
        "keyed": 40,
        "parts": 4,
-       "recorded": 0,
-       "minutes": 0.0,
+       "recorded": 4,
+       "minutes": 28.5,
        "transcript": true
       },
       "reading": {
@@ -2504,16 +2934,14 @@
      "track": "academic",
      "modules": {
       "listening": {
-       "state": "gaps",
-       "issues": [
-        "no recording"
-       ],
+       "state": "ready",
+       "issues": [],
        "note": "",
        "questions": 40,
        "keyed": 40,
        "parts": 4,
-       "recorded": 0,
-       "minutes": 0.0,
+       "recorded": 4,
+       "minutes": 29.4,
        "transcript": true
       },
       "reading": {
@@ -2545,16 +2973,14 @@
      "track": "academic",
      "modules": {
       "listening": {
-       "state": "gaps",
-       "issues": [
-        "no recording"
-       ],
+       "state": "ready",
+       "issues": [],
        "note": "",
        "questions": 40,
        "keyed": 40,
        "parts": 4,
-       "recorded": 0,
-       "minutes": 0.0,
+       "recorded": 4,
+       "minutes": 27.7,
        "transcript": true
       },
       "reading": {
@@ -2586,16 +3012,14 @@
      "track": "academic",
      "modules": {
       "listening": {
-       "state": "gaps",
-       "issues": [
-        "no recording"
-       ],
+       "state": "ready",
+       "issues": [],
        "note": "",
        "questions": 40,
        "keyed": 40,
        "parts": 4,
-       "recorded": 0,
-       "minutes": 0.0,
+       "recorded": 4,
+       "minutes": 30.7,
        "transcript": true
       },
       "reading": {
@@ -2620,10 +3044,71 @@
        "parts": 3
       }
      }
+    },
+    {
+     "id": "general-1",
+     "title": "General Training Test 1",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-2",
+     "title": "General Training Test 2",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-3",
+     "title": "General Training Test 3",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-4",
+     "title": "General Training Test 4",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
     }
    ],
    "tracks": [
-    "academic"
+    "academic",
+    "general"
    ]
   },
   {
@@ -2638,16 +3123,14 @@
      "track": "academic",
      "modules": {
       "listening": {
-       "state": "gaps",
-       "issues": [
-        "no recording"
-       ],
+       "state": "ready",
+       "issues": [],
        "note": "",
        "questions": 40,
        "keyed": 40,
        "parts": 4,
-       "recorded": 0,
-       "minutes": 0.0,
+       "recorded": 4,
+       "minutes": 28.5,
        "transcript": true
       },
       "reading": {
@@ -2679,16 +3162,14 @@
      "track": "academic",
      "modules": {
       "listening": {
-       "state": "gaps",
-       "issues": [
-        "no recording"
-       ],
+       "state": "ready",
+       "issues": [],
        "note": "",
        "questions": 40,
        "keyed": 40,
        "parts": 4,
-       "recorded": 0,
-       "minutes": 0.0,
+       "recorded": 4,
+       "minutes": 29.6,
        "transcript": true
       },
       "reading": {
@@ -2720,16 +3201,14 @@
      "track": "academic",
      "modules": {
       "listening": {
-       "state": "gaps",
-       "issues": [
-        "no recording"
-       ],
+       "state": "ready",
+       "issues": [],
        "note": "",
        "questions": 40,
        "keyed": 40,
        "parts": 4,
-       "recorded": 0,
-       "minutes": 0.0,
+       "recorded": 4,
+       "minutes": 27.7,
        "transcript": true
       },
       "reading": {
@@ -2761,16 +3240,14 @@
      "track": "academic",
      "modules": {
       "listening": {
-       "state": "gaps",
-       "issues": [
-        "no recording"
-       ],
+       "state": "ready",
+       "issues": [],
        "note": "",
        "questions": 40,
        "keyed": 40,
        "parts": 4,
-       "recorded": 0,
-       "minutes": 0.0,
+       "recorded": 4,
+       "minutes": 27.8,
        "transcript": true
       },
       "reading": {
@@ -2795,10 +3272,71 @@
        "parts": 3
       }
      }
+    },
+    {
+     "id": "general-1",
+     "title": "General Training Test 1",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-2",
+     "title": "General Training Test 2",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-3",
+     "title": "General Training Test 3",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-4",
+     "title": "General Training Test 4",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
     }
    ],
    "tracks": [
-    "academic"
+    "academic",
+    "general"
    ]
   },
   {
@@ -2962,10 +3500,71 @@
        "parts": 3
       }
      }
+    },
+    {
+     "id": "general-1",
+     "title": "General Training Test 1",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-2",
+     "title": "General Training Test 2",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-3",
+     "title": "General Training Test 3",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-4",
+     "title": "General Training Test 4",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
     }
    ],
    "tracks": [
-    "academic"
+    "academic",
+    "general"
    ]
   },
   {
@@ -3129,10 +3728,71 @@
        "parts": 3
       }
      }
+    },
+    {
+     "id": "general-1",
+     "title": "General Training Test 1",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-2",
+     "title": "General Training Test 2",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-3",
+     "title": "General Training Test 3",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-4",
+     "title": "General Training Test 4",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
     }
    ],
    "tracks": [
-    "academic"
+    "academic",
+    "general"
    ]
   },
   {
@@ -3296,17 +3956,78 @@
        "parts": 3
       }
      }
+    },
+    {
+     "id": "general-1",
+     "title": "General Training Test 1",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-2",
+     "title": "General Training Test 2",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-3",
+     "title": "General Training Test 3",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-4",
+     "title": "General Training Test 4",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
     }
    ],
    "tracks": [
-    "academic"
+    "academic",
+    "general"
    ]
   },
   {
    "id": "19",
    "number": 19,
    "title": "Cambridge IELTS 19",
-   "note": "The sample answer sheets listed in the contents are missing from this copy.",
+   "note": "",
    "tests": [
     {
      "id": "test-1",
@@ -3463,17 +4184,78 @@
        "parts": 3
       }
      }
+    },
+    {
+     "id": "general-1",
+     "title": "General Training Test 1",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-2",
+     "title": "General Training Test 2",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-3",
+     "title": "General Training Test 3",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-4",
+     "title": "General Training Test 4",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
     }
    ],
    "tracks": [
-    "academic"
+    "academic",
+    "general"
    ]
   },
   {
    "id": "20",
    "number": 20,
    "title": "Cambridge IELTS 20",
-   "note": "This re-typeset copy contains occasional numbering and formatting errors. The Writing prompt viewer hides model answers that share the same page.",
+   "note": "",
    "tests": [
     {
      "id": "test-1",
@@ -3481,16 +4263,14 @@
      "track": "academic",
      "modules": {
       "listening": {
-       "state": "gaps",
-       "issues": [
-        "no recording"
-       ],
+       "state": "ready",
+       "issues": [],
        "note": "",
        "questions": 40,
        "keyed": 40,
        "parts": 4,
-       "recorded": 0,
-       "minutes": 0.0,
+       "recorded": 4,
+       "minutes": 30.7,
        "transcript": true
       },
       "reading": {
@@ -3522,16 +4302,14 @@
      "track": "academic",
      "modules": {
       "listening": {
-       "state": "gaps",
-       "issues": [
-        "no recording"
-       ],
+       "state": "ready",
+       "issues": [],
        "note": "",
        "questions": 40,
        "keyed": 40,
        "parts": 4,
-       "recorded": 0,
-       "minutes": 0.0,
+       "recorded": 4,
+       "minutes": 27.6,
        "transcript": true
       },
       "reading": {
@@ -3563,16 +4341,14 @@
      "track": "academic",
      "modules": {
       "listening": {
-       "state": "gaps",
-       "issues": [
-        "no recording"
-       ],
+       "state": "ready",
+       "issues": [],
        "note": "",
        "questions": 40,
        "keyed": 40,
        "parts": 4,
-       "recorded": 0,
-       "minutes": 0.0,
+       "recorded": 4,
+       "minutes": 29.8,
        "transcript": true
       },
       "reading": {
@@ -3604,16 +4380,14 @@
      "track": "academic",
      "modules": {
       "listening": {
-       "state": "gaps",
-       "issues": [
-        "no recording"
-       ],
+       "state": "ready",
+       "issues": [],
        "note": "",
        "questions": 40,
        "keyed": 40,
        "parts": 4,
-       "recorded": 0,
-       "minutes": 0.0,
+       "recorded": 4,
+       "minutes": 29.4,
        "transcript": true
       },
       "reading": {
@@ -3638,10 +4412,71 @@
        "parts": 3
       }
      }
+    },
+    {
+     "id": "general-1",
+     "title": "General Training Test 1",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-2",
+     "title": "General Training Test 2",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-3",
+     "title": "General Training Test 3",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-4",
+     "title": "General Training Test 4",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
     }
    ],
    "tracks": [
-    "academic"
+    "academic",
+    "general"
    ]
   },
   {
@@ -3656,16 +4491,14 @@
      "track": "academic",
      "modules": {
       "listening": {
-       "state": "gaps",
-       "issues": [
-        "no recording"
-       ],
+       "state": "ready",
+       "issues": [],
        "note": "",
        "questions": 40,
        "keyed": 40,
        "parts": 4,
-       "recorded": 0,
-       "minutes": 0.0,
+       "recorded": 4,
+       "minutes": 28.9,
        "transcript": true
       },
       "reading": {
@@ -3697,16 +4530,14 @@
      "track": "academic",
      "modules": {
       "listening": {
-       "state": "gaps",
-       "issues": [
-        "no recording"
-       ],
+       "state": "ready",
+       "issues": [],
        "note": "",
        "questions": 40,
        "keyed": 40,
        "parts": 4,
-       "recorded": 0,
-       "minutes": 0.0,
+       "recorded": 4,
+       "minutes": 28.0,
        "transcript": true
       },
       "reading": {
@@ -3738,16 +4569,14 @@
      "track": "academic",
      "modules": {
       "listening": {
-       "state": "gaps",
-       "issues": [
-        "no recording"
-       ],
+       "state": "ready",
+       "issues": [],
        "note": "",
        "questions": 40,
        "keyed": 40,
        "parts": 4,
-       "recorded": 0,
-       "minutes": 0.0,
+       "recorded": 4,
+       "minutes": 28.6,
        "transcript": true
       },
       "reading": {
@@ -3779,16 +4608,14 @@
      "track": "academic",
      "modules": {
       "listening": {
-       "state": "gaps",
-       "issues": [
-        "no recording"
-       ],
+       "state": "ready",
+       "issues": [],
        "note": "",
        "questions": 40,
        "keyed": 40,
        "parts": 4,
-       "recorded": 0,
-       "minutes": 0.0,
+       "recorded": 4,
+       "minutes": 26.3,
        "transcript": true
       },
       "reading": {
@@ -3813,262 +4640,88 @@
        "parts": 3
       }
      }
+    },
+    {
+     "id": "general-1",
+     "title": "General Training Test 1",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-2",
+     "title": "General Training Test 2",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-3",
+     "title": "General Training Test 3",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
+    },
+    {
+     "id": "general-4",
+     "title": "General Training Test 4",
+     "track": "general",
+     "modules": {
+      "reading": {
+       "state": "ready",
+       "issues": [],
+       "note": "",
+       "questions": 40,
+       "keyed": 40,
+       "passages": 3
+      }
+     }
     }
    ],
    "tracks": [
-    "academic"
+    "academic",
+    "general"
    ]
   }
  ],
  "gather": [
   {
-   "kind": "book",
-   "label": "Book PDF",
-   "book": "06",
-   "detail": "Not in the library. Needs the book PDF with its official answer key; the recordings are already organised.",
+   "kind": "paper",
+   "label": "Question paper pages",
+   "book": "04",
+   "detail": "The General Training Reading and Writing tests are missing from this copy.",
    "optional": false,
    "tests": [],
    "lines": []
   },
   {
-   "kind": "audio",
-   "label": "Listening recordings",
-   "book": "14",
-   "detail": "",
-   "optional": false,
-   "tests": [
-    {
-     "test": "Test 1",
-     "module": "listening",
-     "detail": "no recording"
-    },
-    {
-     "test": "Test 2",
-     "module": "listening",
-     "detail": "no recording"
-    },
-    {
-     "test": "Test 3",
-     "module": "listening",
-     "detail": "no recording"
-    },
-    {
-     "test": "Test 4",
-     "module": "listening",
-     "detail": "no recording"
-    }
-   ],
-   "lines": [
-    "Tests 1–4 · Listening: no recording"
-   ]
-  },
-  {
-   "kind": "audio",
-   "label": "Listening recordings",
-   "book": "15",
-   "detail": "",
-   "optional": false,
-   "tests": [
-    {
-     "test": "Test 1",
-     "module": "listening",
-     "detail": "no recording"
-    },
-    {
-     "test": "Test 2",
-     "module": "listening",
-     "detail": "no recording"
-    },
-    {
-     "test": "Test 3",
-     "module": "listening",
-     "detail": "no recording"
-    },
-    {
-     "test": "Test 4",
-     "module": "listening",
-     "detail": "no recording"
-    }
-   ],
-   "lines": [
-    "Tests 1–4 · Listening: no recording"
-   ]
-  },
-  {
-   "kind": "audio",
-   "label": "Listening recordings",
-   "book": "20",
-   "detail": "",
-   "optional": false,
-   "tests": [
-    {
-     "test": "Test 1",
-     "module": "listening",
-     "detail": "no recording"
-    },
-    {
-     "test": "Test 2",
-     "module": "listening",
-     "detail": "no recording"
-    },
-    {
-     "test": "Test 3",
-     "module": "listening",
-     "detail": "no recording"
-    },
-    {
-     "test": "Test 4",
-     "module": "listening",
-     "detail": "no recording"
-    }
-   ],
-   "lines": [
-    "Tests 1–4 · Listening: no recording"
-   ]
-  },
-  {
-   "kind": "audio",
-   "label": "Listening recordings",
-   "book": "21",
-   "detail": "",
-   "optional": false,
-   "tests": [
-    {
-     "test": "Test 1",
-     "module": "listening",
-     "detail": "no recording"
-    },
-    {
-     "test": "Test 2",
-     "module": "listening",
-     "detail": "no recording"
-    },
-    {
-     "test": "Test 3",
-     "module": "listening",
-     "detail": "no recording"
-    },
-    {
-     "test": "Test 4",
-     "module": "listening",
-     "detail": "no recording"
-    }
-   ],
-   "lines": [
-    "Tests 1–4 · Listening: no recording"
-   ]
-  },
-  {
-   "kind": "key",
-   "label": "Answer key pages",
-   "book": "01",
-   "detail": "",
-   "optional": false,
-   "tests": [
-    {
-     "test": "Test 1",
-     "module": "reading",
-     "detail": "27 of 40 answers keyed"
-    },
-    {
-     "test": "Test 2",
-     "module": "reading",
-     "detail": "30 of 41 answers keyed"
-    },
-    {
-     "test": "Test 3",
-     "module": "reading",
-     "detail": "19 of 38 answers keyed"
-    },
-    {
-     "test": "Test 4",
-     "module": "reading",
-     "detail": "15 of 39 answers keyed"
-    },
-    {
-     "test": "General Training module",
-     "module": "reading",
-     "detail": "22 of 41 answers keyed"
-    }
-   ],
-   "lines": [
-    "Test 1 · Reading: 27 of 40 answers keyed",
-    "Test 2 · Reading: 30 of 41 answers keyed",
-    "Test 3 · Reading: 19 of 38 answers keyed",
-    "Test 4 · Reading: 15 of 39 answers keyed",
-    "General Training module · Reading: 22 of 41 answers keyed"
-   ]
-  },
-  {
-   "kind": "key",
-   "label": "Answer key pages",
-   "book": "02",
-   "detail": "",
-   "optional": false,
-   "tests": [
-    {
-     "test": "Test 2",
-     "module": "reading",
-     "detail": "39 of 40 answers keyed"
-    }
-   ],
-   "lines": [
-    "Test 2 · Reading: 39 of 40 answers keyed"
-   ]
-  },
-  {
-   "kind": "key",
-   "label": "Answer key pages",
-   "book": "04",
-   "detail": "",
-   "optional": false,
-   "tests": [
-    {
-     "test": "Test 1",
-     "module": "reading",
-     "detail": "no answer key in this copy"
-    },
-    {
-     "test": "Test 2",
-     "module": "reading",
-     "detail": "no answer key in this copy"
-    },
-    {
-     "test": "Test 3",
-     "module": "reading",
-     "detail": "no answer key in this copy"
-    },
-    {
-     "test": "Test 4",
-     "module": "reading",
-     "detail": "no answer key in this copy"
-    }
-   ],
-   "lines": [
-    "Tests 1–4 · Reading: no answer key in this copy"
-   ]
-  },
-  {
    "kind": "paper",
    "label": "Question paper pages",
-   "book": "02",
-   "detail": "",
-   "optional": false,
-   "tests": [
-    {
-     "test": "Test 2",
-     "module": "listening",
-     "detail": "Part 4 missing from the question paper"
-    }
-   ],
-   "lines": [
-    "Test 2 · Listening: Part 4 missing from the question paper"
-   ]
-  },
-  {
-   "kind": "paper",
-   "label": "Question paper pages",
-   "book": "04",
+   "book": "06",
    "detail": "The General Training Reading and Writing tests are missing from this copy.",
    "optional": false,
    "tests": [],
@@ -4109,7 +4762,71 @@
   {
    "kind": "transcript",
    "label": "Listening transcripts",
+   "book": "06",
+   "detail": "",
+   "optional": false,
+   "tests": [
+    {
+     "test": "Test 1",
+     "module": "listening",
+     "detail": "no transcript"
+    },
+    {
+     "test": "Test 2",
+     "module": "listening",
+     "detail": "no transcript"
+    },
+    {
+     "test": "Test 3",
+     "module": "listening",
+     "detail": "no transcript"
+    },
+    {
+     "test": "Test 4",
+     "module": "listening",
+     "detail": "no transcript"
+    }
+   ],
+   "lines": [
+    "Tests 1–4 · Listening: no transcript"
+   ]
+  },
+  {
+   "kind": "transcript",
+   "label": "Listening transcripts",
    "book": "10",
+   "detail": "",
+   "optional": false,
+   "tests": [
+    {
+     "test": "Test 1",
+     "module": "listening",
+     "detail": "no transcript"
+    },
+    {
+     "test": "Test 2",
+     "module": "listening",
+     "detail": "no transcript"
+    },
+    {
+     "test": "Test 3",
+     "module": "listening",
+     "detail": "no transcript"
+    },
+    {
+     "test": "Test 4",
+     "module": "listening",
+     "detail": "no transcript"
+    }
+   ],
+   "lines": [
+    "Tests 1–4 · Listening: no transcript"
+   ]
+  },
+  {
+   "kind": "transcript",
+   "label": "Listening transcripts",
+   "book": "10u",
    "detail": "",
    "optional": false,
    "tests": [
@@ -4200,7 +4917,7 @@
   {
    "kind": "model",
    "label": "Writing model answers",
-   "book": "10",
+   "book": "10u",
    "detail": "",
    "optional": false,
    "tests": [
@@ -4244,105 +4961,6 @@
    "label": "Book PDF",
    "book": "all",
    "detail": "No book PDFs on this computer. The library already has every catalogued page; the PDFs are only needed to re-import a book or fix its page ranges.",
-   "optional": true,
-   "tests": [],
-   "lines": []
-  },
-  {
-   "kind": "edition",
-   "label": "General Training edition",
-   "book": "11",
-   "detail": "Your copy is the Academic edition.",
-   "optional": true,
-   "tests": [],
-   "lines": []
-  },
-  {
-   "kind": "edition",
-   "label": "General Training edition",
-   "book": "12",
-   "detail": "Your copy is the Academic edition.",
-   "optional": true,
-   "tests": [],
-   "lines": []
-  },
-  {
-   "kind": "edition",
-   "label": "General Training edition",
-   "book": "13",
-   "detail": "Your copy is the Academic edition.",
-   "optional": true,
-   "tests": [],
-   "lines": []
-  },
-  {
-   "kind": "edition",
-   "label": "General Training edition",
-   "book": "14",
-   "detail": "Your copy is the Academic edition.",
-   "optional": true,
-   "tests": [],
-   "lines": []
-  },
-  {
-   "kind": "edition",
-   "label": "General Training edition",
-   "book": "15",
-   "detail": "Your copy is the Academic edition.",
-   "optional": true,
-   "tests": [],
-   "lines": []
-  },
-  {
-   "kind": "edition",
-   "label": "General Training edition",
-   "book": "16",
-   "detail": "Your copy is the Academic edition.",
-   "optional": true,
-   "tests": [],
-   "lines": []
-  },
-  {
-   "kind": "edition",
-   "label": "General Training edition",
-   "book": "17",
-   "detail": "Your copy is the Academic edition.",
-   "optional": true,
-   "tests": [],
-   "lines": []
-  },
-  {
-   "kind": "edition",
-   "label": "General Training edition",
-   "book": "18",
-   "detail": "Your copy is the Academic edition.",
-   "optional": true,
-   "tests": [],
-   "lines": []
-  },
-  {
-   "kind": "edition",
-   "label": "General Training edition",
-   "book": "19",
-   "detail": "Your copy is the Academic edition.",
-   "optional": true,
-   "tests": [],
-   "lines": []
-  },
-  {
-   "kind": "edition",
-   "label": "General Training edition",
-   "book": "20",
-   "detail": "Your copy is the Academic edition.",
-   "optional": true,
-   "tests": [],
-   "lines": []
-  },
-  {
-   "kind": "edition",
-   "label": "General Training edition",
-   "book": "21",
-   "detail": "Your copy is the Academic edition.",
    "optional": true,
    "tests": [],
    "lines": []

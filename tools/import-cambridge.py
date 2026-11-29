@@ -1,4 +1,11 @@
-"""Import Cambridge practice text, section mappings and visual references into SQLite."""
+"""Render the book PDFs in data/sources/books and read their text, for tools/build_library.py.
+
+Writes data/sources/book-pages/<book>/<page>.webp (page renders) and <book>.text.json (each page's
+text: the PDF's own text layer, or Windows OCR for scans), as laid out in data/catalog.json. Only the
+PDFs you have are imported; pages already rendered and read are reused.
+
+Usage: python tools/import-cambridge.py [--workers 4]
+"""
 
 import argparse
 from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor, as_completed
@@ -8,7 +15,6 @@ from pathlib import Path
 import re
 from runpy import run_path
 import shutil
-import sqlite3
 import subprocess
 import sys
 import tempfile
@@ -23,11 +29,7 @@ except ImportError as error:
 
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
-DATA = ROOT / "data" / "cambridge"
-WORK = DATA / ".build"
-LIBRARY = DATA / "library.sqlite"
-SCHEMA = DATA / "schema.sql"
-LEGACY_IMAGES = ROOT / "web" / "materials"
+WORK = ROOT / "data" / "sources" / "book-pages"
 RENDERER = run_path(str(TOOLS / "build-materials.py"))
 SECTION_NAMES = {"pages": "Test pages", "answers": "Answer key", "transcript": "Transcript", "examples": "Sample responses"}
 HEX_GLYPHS = re.compile(r"(?:/G[0-9a-fA-F]{2}){2,}")
@@ -156,75 +158,6 @@ def extract_book(book_id, source, pages, crops, image_root):
     return book_id, rows
 
 
-def insert_section(connection, *, book, kind, title, ordinal, ranges, pages, test=None, skill=None, material=None, resource=None):
-    material = material or {}
-    practice = kind == "pages"
-    section_id = connection.execute(
-        """INSERT INTO sections (book_id, test_id, skill, kind, title, resource_kind, ordinal, question_count, note)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-        (book, test, skill, kind, title, resource, ordinal,
-         material.get("questionCount") if practice else None, material.get("note") if practice else None),
-    ).lastrowid
-    crops = material.get("promptCrop", {}) if practice else {}
-    ordered = [page for start, end in ranges for page in range(start, end + 1)]
-    connection.executemany("INSERT INTO section_pages VALUES (?, ?, ?)", (
-        (section_id, index, pages[page, "prompt" if str(page) in crops else "full"])
-        for index, page in enumerate(ordered)
-    ))
-
-
-def store_book(connection, book, ordinal, texts, images):
-    book_id = book["id"]
-    connection.execute("INSERT INTO books VALUES (?, ?, ?, ?, ?, ?)",
-                       (book_id, book["title"], book["file"], book["pageCount"], book.get("note"), ordinal))
-    page_ids = {}
-    for page, variant, body, method in texts:
-        image = image_for(images, page, variant).read_bytes()
-        if not (image[:4] == b"RIFF" and image[8:12] == b"WEBP"):
-            raise ValueError(f"Invalid visual reference for {book_id}, page {page} ({variant}).")
-        page_ids[page, variant] = connection.execute(
-            "INSERT INTO pages (book_id, page_number, variant, body, text_source, image) VALUES (?, ?, ?, ?, ?, ?)",
-            (book_id, page, variant, clean_body(book_id, body, method), method, image),
-        ).lastrowid
-
-    for index, test in enumerate(book["tests"]):
-        test_id = test["id"]
-        connection.execute("INSERT INTO tests VALUES (?, ?, ?, ?, ?)",
-                           (book_id, test_id, test["title"], test["track"], index))
-        for skill, material in test["skills"].items():
-            for order, (kind, title) in enumerate(SECTION_NAMES.items()):
-                if kind in material:
-                    insert_section(connection, book=book_id, test=test_id, skill=skill, kind=kind, title=title,
-                                   ordinal=order, ranges=material[kind], pages=page_ids, material=material)
-
-    for index, resource in enumerate(book["resources"]):
-        insert_section(connection, book=book_id, kind="resource", title=resource["title"], ordinal=index,
-                       resource=resource["kind"], ranges=resource["pages"], pages=page_ids)
-
-
-def library_database(books, texts, image_root):
-    with tempfile.NamedTemporaryFile(prefix="library-", suffix=".sqlite", dir=WORK, delete=False) as file:
-        staging = Path(file.name)
-    try:
-        connection = sqlite3.connect(staging)
-        try:
-            connection.executescript(SCHEMA.read_text(encoding="utf-8"))
-            with connection:
-                for ordinal, book in enumerate(books):
-                    store_book(connection, book, ordinal, texts[book["id"]], image_root / book["id"])
-                if connection.execute("PRAGMA foreign_key_check").fetchone():
-                    raise ValueError("The imported library has broken relationships.")
-            if connection.execute("PRAGMA quick_check").fetchone() != ("ok",):
-                raise ValueError("The imported library failed its SQLite integrity check.")
-            counts = dict(connection.execute("SELECT text_source, COUNT(*) FROM pages GROUP BY text_source"))
-        finally:
-            connection.close()
-        staging.replace(LIBRARY)
-        return counts
-    finally:
-        staging.unlink(missing_ok=True)
-
-
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--workers", type=int, default=4, help="Number of books to prepare in parallel.")
@@ -238,7 +171,7 @@ def main():
 
     WORK.mkdir(parents=True, exist_ok=True)
     books, jobs = RENDERER["catalog_jobs"](RENDERER["source_files"]())
-    image_root = LEGACY_IMAGES if LEGACY_IMAGES.is_dir() else RENDERER["OUTPUT"]
+    image_root = RENDERER["OUTPUT"]
     # Rendering uses native processes. Keep the existing page cache for this import when available.
     with ThreadPoolExecutor(max_workers=args.workers) as pool:
         list(pool.map(lambda job: RENDERER["render_book"](*job, image_root), jobs))
@@ -251,14 +184,18 @@ def main():
             texts[book_id] = rows
             print(f"{book_id}: {len(rows)} pages copied", flush=True)
 
-    counts = library_database(books, texts, image_root)
+    counts = {}
+    for rows in texts.values():
+        for *_, method in rows:
+            counts[method] = counts.get(method, 0) + 1
     summary = ", ".join(f"{count} {method}" for method, count in counts.items())
-    print(f"SQLite library ready: {len(books)} sources, {sum(counts.values())} pages ({summary}).")
+    print(f"Book pages ready in {WORK.relative_to(ROOT)}: {len(books)} books, {sum(counts.values())} pages ({summary}).")
+    print("Next: python tools/build_library.py")
 
 
 if __name__ == "__main__":
     try:
         main()
-    except (OSError, ValueError, sqlite3.Error, subprocess.CalledProcessError) as error:
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
         print(f"Cambridge import failed: {error}", file=sys.stderr)
         raise SystemExit(1)

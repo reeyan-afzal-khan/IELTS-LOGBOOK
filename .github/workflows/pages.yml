@@ -1,0 +1,45 @@
+# Publishes the app (web/) to GitHub Pages. Only web/ is uploaded: the practice library stays on
+# your computer, and the site asks you to choose that folder when it opens.
+#
+# One-time setup on GitHub: Settings > Pages > Build and deployment > Source: GitHub Actions.
+name: GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Check that no library content is published
+        run: |
+          found=$(find web -type f \( -iname '*.webp' -o -iname '*.webm' -o -iname '*.mp3' -o -iname '*.pdf' -o -iname '*.sqlite' \) | head -n 5)
+          if [ -n "$found" ]; then
+            echo "::error::web/ contains library files, which must never be published:"
+            echo "$found"
+            exit 1
+          fi
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: web
+
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -4,6 +4,7 @@ import { getSettings, saveSettings, saveAttempt, saveWarning } from "../api.js";
 import { questionsOf, markAnswers, bandFor, isKeyed } from "../marking.js";
 import { groupControls, answered } from "./controls.js";
 import { pageStack, paper } from "./pages.js";
+import { renderPaper, textHighlighter } from "./paper.js";
 import { ListeningAudio, soundCheck } from "./audio.js";
 
 const STATE_PREFIX = "ielts.exam.v2";
@@ -210,7 +211,7 @@ export class Exam {
             h("ul", {}, facts.map(fact => h("li", { text: fact }))),
             data.note ? h("div", { class: "x-audio-note" }, icon("info"), h("span", { text: data.note })) : null,
             this.skill === "listening" && !this.audio?.available ? h("div", { class: "x-audio-note" }, icon("alert"),
-              h("span", { text: "No recording yet. Add the audio files to Cambridge IELTS/Audio/IELTS NN, then run tools/organize_audio.py and tools/build_library.py. You can still practise with a 30-minute timer." })) : null,
+              h("span", { text: "No recording yet. Add the audio files to data/sources/audio/IELTS NN, then run tools/organize_audio.py and tools/build_library.py. You can still practise with a 30-minute timer." })) : null,
             resume ? h("p", { class: "x-sub", text: "Your answers from last time are saved. Resume to carry on where you stopped." }) : null,
             modeChoice ? h("h2", { text: "Mode" }) : null,
             modeChoice,
@@ -328,7 +329,7 @@ export class Exam {
       tools.append(h("label", { class: "x-volume" }, icon("volume"), volume));
     }
     if (this.skill !== "writing") {
-      const highlight = h("button", { class: "x-tool", type: "button", "aria-pressed": String(this.highlighting), title: "Drag over the page to highlight (H)" }, icon("highlight"), h("span", { text: "Highlight" }));
+      const highlight = h("button", { class: "x-tool x-highlight-tool", type: "button", "aria-pressed": String(this.highlighting), title: "Select text (or drag over a page) to highlight it (H)" }, icon("highlight"), h("span", { text: "Highlight" }));
       highlight.addEventListener("click", () => this.toggleHighlight(highlight));
       tools.append(highlight);
     }
@@ -416,8 +417,17 @@ export class Exam {
     return container;
   }
 
+  /** A question paper or passage as text, with its answer places live and text highlighting. */
+  textPaper(html, section, key) {
+    const node = renderPaper(html, section, this.state, this.hooks());
+    this.state.highlights[key] ??= [];
+    textHighlighter(node, this.state.highlights[key], { isActive: () => this.highlighting, onChange: () => this.saveSoon() });
+    return node;
+  }
+
   // The question paper and the answer boxes side by side, so you never scroll between them while
-  // the recording plays. In practice mode the player stays above both.
+  // the recording plays. In practice mode the player stays above both. A paper from the website is
+  // text with the answer boxes in it, as in the computer-delivered test.
   renderListening(section) {
     const notices = [];
     if (!this.audio?.available) {
@@ -425,6 +435,18 @@ export class Exam {
         h("span", { text: "No recording for this test yet, so this is a reading-only practice. Add the audio and run tools/organize_audio.py to sit it properly." })));
     } else if (!section.audio) {
       notices.push(h("div", { class: "x-audio-note" }, icon("alert"), h("span", { text: `Part ${section.number} has no recording in your library.` })));
+    }
+    if (section.html) {
+      const sheet = h("div", { class: "x-scroll x-sheet", tabindex: "0", "aria-label": "Question paper" },
+        h("div", { class: "x-pane-tools" }, h("p", { class: "x-pane-title", text: `Questions ${section.first}–${section.last}` })),
+        ...notices,
+        this.textPaper(section.html, section, `listening-${section.number}`));
+      const player = this.state.mode === "practice" && this.audio?.available ? this.player() : null;
+      this.body.replaceChildren(h("div", { class: "x-listening x-listening-text" }, player, sheet));
+      this.paperPane = sheet;
+      this.questionPane = sheet;
+      this.scrollToCurrent(false);
+      return;
     }
     const paper = h("div", { class: "x-scroll", tabindex: "0", "aria-label": "Question paper" },
       h("div", { class: "x-pane-tools" }, h("p", { class: "x-pane-title", text: `Questions ${section.first}–${section.last}` })),
@@ -455,12 +477,15 @@ export class Exam {
   renderReading(section) {
     const split = h("div", { class: "x-split" });
     split.style.setProperty("--left", `${this.state.splitAt ?? 50}%`);
+    const asText = typeof section.textHtml === "string";
     const left = h("div", { class: "x-scroll", tabindex: "0", "aria-label": "Reading passage" },
       h("div", { class: "x-pane-tools" }, h("p", { class: "x-pane-title", text: `Reading Passage ${section.number}${section.title && !/^Reading Passage/i.test(section.title) ? `: ${section.title}` : ""}` })),
-      pageStack(section.textPages, { highlights: this.state.highlights, isHighlighting: () => this.highlighting, onChange: () => this.saveSoon(), label: "Passage" }));
+      asText ? this.textPaper(section.textHtml, section, `reading-${section.number}-text`)
+        : pageStack(section.textPages, { highlights: this.state.highlights, isHighlighting: () => this.highlighting, onChange: () => this.saveSoon(), label: "Passage" }));
     const right = h("div", { class: "x-scroll", "aria-label": "Questions" },
       h("div", { class: "x-pane-tools" }, h("p", { class: "x-pane-title", text: `Questions ${section.first}–${section.last}` })),
-      this.pagesWithGroups(section.questionPages, section.groups));
+      asText ? this.textPaper(section.questionsHtml, section, `reading-${section.number}-questions`)
+        : this.pagesWithGroups(section.questionPages, section.groups));
     const divider = h("div", { class: "x-divider", role: "separator", tabindex: "0", "aria-label": "Resize the passage and questions", "aria-orientation": "vertical" });
     this.makeResizable(divider, split);
     split.append(left, divider, right);
@@ -500,7 +525,10 @@ export class Exam {
     const split = h("div", { class: "x-split" });
     split.style.setProperty("--left", `${this.state.splitAt ?? 50}%`);
     const prompt = h("details", { class: "x-prompt-text" }, h("summary", { text: "Show the task as text" }), h("div", { text: section.prompt ?? "" }));
-    const left = h("div", { class: "x-scroll" }, pageStack(section.pages, { label: `Writing Task ${section.number}` }), section.prompt ? prompt : null);
+    // A task from the website is text with its chart; one from the book is its page.
+    const left = section.html
+      ? h("div", { class: "x-scroll" }, renderPaper(section.html, { groups: [] }, this.state, this.hooks()))
+      : h("div", { class: "x-scroll" }, pageStack(section.pages, { label: `Writing Task ${section.number}` }), section.prompt ? prompt : null);
     const textarea = h("textarea", { spellcheck: "false", autocorrect: "off", autocapitalize: "sentences", "aria-label": `Your answer to Writing Task ${section.number}` });
     textarea.value = this.state.essays[section.number] ?? "";
     const count = h("span");
@@ -676,7 +704,7 @@ export class Exam {
   toggleHighlight(button) {
     this.highlighting = !this.highlighting;
     this.root.classList.toggle("x-highlighting", this.highlighting);
-    (button ?? this.root.querySelector(".x-tool[title^='Drag']"))?.setAttribute("aria-pressed", String(this.highlighting));
+    (button ?? this.root.querySelector(".x-highlight-tool"))?.setAttribute("aria-pressed", String(this.highlighting));
   }
 
   onKey(event) {
@@ -700,8 +728,8 @@ export class Exam {
 
   showHelp() {
     const tips = {
-      listening: ["The recording plays once in exam mode and moves to the next part by itself.", "Type answers into the boxes or choose a letter as you listen."],
-      reading: ["Drag the divider between the passage and the questions to change their widths.", "Highlight: switch it on, then drag over the page. Click a highlight to remove it."],
+      listening: ["The recording plays once in exam mode and moves to the next part by itself.", "Type answers into the boxes in the question paper, or click a letter, as you listen."],
+      reading: ["Drag the divider between the passage and the questions to change their widths.", "Highlight: switch it on, then select words in the passage. Click a highlight to remove it."],
       writing: ["Switch tasks with Part 1 and Part 2 at the bottom of the screen.", "Copy, cut and paste work in the answer box. Spelling is not checked, as in the real test."],
     }[this.skill];
     this.dialog("Help",

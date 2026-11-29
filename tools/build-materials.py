@@ -13,9 +13,9 @@ import tempfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "Cambridge IELTS" / "Books"
-CATALOG = ROOT / "data" / "cambridge" / "catalog"
-OUTPUT = ROOT / "data" / "cambridge" / ".build" / "pages"
+SOURCE = ROOT / "data" / "sources" / "books"
+CATALOG = ROOT / "data" / "catalog.json"
+OUTPUT = ROOT / "data" / "sources" / "book-pages"
 PAGE_SIZE = 1800
 QUALITY = 85
 BATCH_SIZE = 12
@@ -142,10 +142,12 @@ def book_pages(book, limit):
 
 
 def catalog_jobs(files):
-    pieces = sorted(CATALOG.glob("*.json"))
-    if not pieces:
-        raise ValueError(f"No catalog files found in {CATALOG}.")
-    books = [book for piece in pieces for book in validate_records(read_json(piece), piece.name)]
+    if not CATALOG.is_file():
+        raise ValueError(f"Missing {CATALOG}.")
+    # Books with no PDF of their own (website-only books, or pages filed under another book) are skipped,
+    # and so are books whose PDF isn't in data/sources/books: only the PDFs you have are imported.
+    books = [book for book in validate_records(read_json(CATALOG)["books"], CATALOG.name)
+             if book.get("file") and not book.get("pageSource") and book["file"] in files]
     seen_files = set()
     seen_ids = set()
     jobs = []

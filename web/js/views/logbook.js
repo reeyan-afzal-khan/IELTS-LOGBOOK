@@ -1,6 +1,6 @@
 // The logbook: every attempt and logged session, plus a notebook of mistakes.
 import { h, icon, bandText, minutes, formatDate, formatTime, localDay, download, toast, confirmDialog, SKILLS, SKILL_NAMES } from "../util.js";
-import { listAttempts, saveAttempt, deleteAttempt, loadIndex, saveWarning, TRASH_NOTE, FROM_DISK } from "../api.js";
+import { listAttempts, saveAttempt, deleteAttempt, loadIndex, saveWarning, TRASH_NOTE, BROWSER_PROGRESS } from "../api.js";
 import { attemptBand, ERROR_TAGS } from "../marking.js";
 
 function csvCell(value) {
@@ -216,7 +216,7 @@ export async function renderLogbook() {
   container.append(
     h("div", { class: "page-head" },
       h("div", {}, h("p", { class: "eyebrow", text: "Logbook" }), h("h1", { text: "Practice history" }),
-        h("p", { text: FROM_DISK
+        h("p", { text: BROWSER_PROGRESS
           ? "Every submitted test is logged automatically with your answers, in this browser. Export them as JSON to back them up or analyse them elsewhere."
           : "Every submitted test is logged automatically with your answers. Each one is a JSON file in data/progress/attempts, easy to back up or analyse elsewhere." })),
       h("div", { class: "btn-row" }, log, csv, json)),

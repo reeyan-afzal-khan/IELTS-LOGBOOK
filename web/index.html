@@ -7,6 +7,15 @@
   <meta name="theme-color" content="#23085a">
   <title>IELTS Logbook</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2323085a'/%3E%3Cpath d='M9 8h4v16H9zM15 20h8v4h-8z' fill='%23fff'/%3E%3Crect x='19' y='8' width='4' height='4' fill='%23e4002b'/%3E%3C/svg%3E">
+  <script>
+    // The colour theme before the page draws, so it never flashes: Auto follows the system.
+    (function () {
+      try {
+        var theme = localStorage.getItem("ielts.theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch (error) { /* storage blocked: Auto */ }
+    })();
+  </script>
   <link rel="stylesheet" href="./css/app.css">
   <link rel="stylesheet" href="./css/exam.css">
 </head>
@@ -53,26 +62,34 @@
   <a class="skip-link" href="#main">Skip to content</a>
 
   <div id="app" class="app">
-    <header class="topbar">
-      <div class="topbar-inner">
-        <a class="brand" href="#/" aria-label="IELTS Logbook dashboard">
-          <span class="brand-mark" aria-hidden="true"><span></span></span>
-          <span class="brand-name">IELTS <b>Logbook</b></span>
-        </a>
-        <nav class="mainnav" aria-label="Main">
-          <a href="#/" data-nav="dashboard"><svg class="icon" aria-hidden="true"><use href="#i-dashboard"/></svg><span>Dashboard</span></a>
-          <a href="#/practice" data-nav="practice"><svg class="icon" aria-hidden="true"><use href="#i-practice"/></svg><span>Practice tests</span></a>
-          <a href="#/logbook" data-nav="logbook"><svg class="icon" aria-hidden="true"><use href="#i-logbook"/></svg><span>Logbook</span></a>
-          <a href="#/settings" data-nav="settings"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span></a>
-        </nav>
+    <aside class="sidebar" aria-label="IELTS Logbook">
+      <a class="brand" href="#/" aria-label="IELTS Logbook dashboard">
+        <span class="brand-mark" aria-hidden="true"><span></span></span>
+        <span class="brand-text"><span class="brand-name">IELTS <b>Logbook</b></span><span class="brand-sub">Cambridge 1–21 practice</span></span>
+      </a>
+      <nav class="mainnav" aria-label="Main">
+        <a href="#/" data-nav="dashboard"><svg class="icon" aria-hidden="true"><use href="#i-dashboard"/></svg><span>Dashboard</span></a>
+        <a href="#/practice" data-nav="practice"><svg class="icon" aria-hidden="true"><use href="#i-practice"/></svg><span>Practice tests</span></a>
+        <a href="#/logbook" data-nav="logbook"><svg class="icon" aria-hidden="true"><use href="#i-logbook"/></svg><span>Logbook</span></a>
+        <a href="#/settings" data-nav="settings"><svg class="icon" aria-hidden="true"><use href="#i-settings"/></svg><span>Settings</span></a>
+      </nav>
+      <div class="sidebar-foot">
+        <div class="theme-switch" role="radiogroup" aria-label="Colour theme">
+          <button type="button" data-theme-choice="auto" aria-pressed="true">Auto</button>
+          <button type="button" data-theme-choice="light" aria-pressed="false">Light</button>
+          <button type="button" data-theme-choice="dark" aria-pressed="false">Dark</button>
+        </div>
+        <p class="sidebar-note">Your progress stays on this computer.</p>
       </div>
-    </header>
-    <main id="main" class="page" tabindex="-1">
-      <p class="loading">Loading…</p>
-    </main>
-    <footer class="sitefoot">
-      <p>Practice material: Cambridge IELTS 1–21 from your own copies. Your progress stays on this computer.</p>
-    </footer>
+    </aside>
+    <div class="content">
+      <main id="main" class="page" tabindex="-1">
+        <p class="loading">Loading…</p>
+      </main>
+      <footer class="sitefoot">
+        <p>Practice material: Cambridge IELTS 1–21, from your own copies and saved pages. Nothing is uploaded.</p>
+      </footer>
+    </div>
   </div>
 
   <div id="exam" class="exam" hidden></div>
@@ -89,7 +106,7 @@
           '<h1 style="margin:0 0 8px;font-size:24px;color:#23085a">Open IELTS Logbook in a browser</h1>' +
           '<p>This preview shows a copy of the page without the files it needs, so the app can\'t run here.</p>' +
           '<p><b>Double-click <code>web/index.html</code></b> in File Explorer to open it in Chrome or Edge. Your progress is then kept in that browser.</p>' +
-          '<p>Or run <b>Start IELTS Logbook.cmd</b> to keep your progress as files in <code>data/progress</code>.</p></div>';
+          '<p>Or run <b>node tools/serve.mjs</b> to keep your progress as files in <code>data/progress</code>.</p></div>';
         return;
       }
       var script = document.createElement("script");

@@ -75,7 +75,9 @@ export async function renderLibrary(params) {
     const skills = state.skill === "all" ? SKILLS : [state.skill];
     const rows = [];
     let count = 0;
-    const books = [...index.books].sort((a, b) => Number(b.id) - Number(a.id));
+    // Newest book first; the unofficial practice set (not a Cambridge book) last.
+    const order = book => (/^\d+$/.test(book.id) ? Number(book.id) : -1);
+    const books = [...index.books].sort((a, b) => order(b) - order(a));
     books.forEach((book, position) => {
       const tests = book.tests.filter(test => {
         if (state.track !== "all" && test.track !== state.track && test.track !== "shared") return false;
@@ -100,13 +102,16 @@ export async function renderLibrary(params) {
       const audio = tests.filter(test => test.listening?.audio).length;
       const details = h("details", { class: "book", open: position < 3 || state.skill !== "all" || state.status !== "all" ? true : undefined },
         h("summary", {},
-          h("span", { class: "book-cover", "aria-hidden": "true" }, h("span", {}, book.id.replace(/^0/, ""), h("small", { text: "IELTS" }))),
+          /^\d+$/.test(book.id)
+            ? h("span", { class: "book-cover", "aria-hidden": "true" }, h("span", {}, book.id.replace(/^0/, ""), h("small", { text: "IELTS" })))
+            : h("span", { class: "book-cover extra", "aria-hidden": "true" }, h("span", {}, "+", h("small", { text: "EXTRA" }))),
           h("span", {}, h("span", { class: "book-title", text: book.title }),
             h("span", { class: "book-meta" },
               h("span", { text: `${tests.length} test${tests.length === 1 ? "" : "s"}` }),
               tests.some(test => test.listening) ? h("span", { text: audio ? `Audio for ${audio} of ${tests.filter(test => test.listening).length}` : "No audio yet" }) : null,
               h("span", { text: [...new Set(tests.map(test => TRACK_NAMES[test.track]))].join(" · ") }))),
-          h("span", { class: "book-progress" }, h("b", { text: `${attempted}/${tests.length}` }), "attempted")),
+          h("span", { class: "book-progress" }, h("span", {}, h("b", { text: `${attempted}/${tests.length}` }), " attempted"),
+            h("span", { class: "meter", "aria-hidden": "true" }, h("i", { style: { width: `${tests.length ? (attempted / tests.length) * 100 : 0}%` } })))),
         h("div", { class: "table-wrap" }, h("table", { class: "test-table" },
           h("thead", {}, h("tr", {}, h("th", { text: "Test" }), skills.map(skill => h("th", { text: SKILL_NAMES[skill] })))),
           h("tbody", {}, tests.map(test => h("tr", {},
@@ -154,7 +159,7 @@ function moduleCard(book, test, data, skill, history) {
     facts.push("Recorded so you can listen back and mark yourself");
   }
   const bands = attempts.map(attemptBand).filter(Number.isFinite);
-  return h("section", { class: "module-card" },
+  return h("section", { class: "module-card", style: { "--skill": `var(--series-${skill})` } },
     h("header", {}, icon(skill), h("h2", { text: SKILL_NAMES[skill] })),
     h("ul", {}, facts.map(fact => h("li", { text: fact }))),
     attempts.length ? h("p", { class: "tile-note", style: { margin: 0 } }, `${attempts.length} attempt${attempts.length === 1 ? "" : "s"}`, bands.length ? ` · best band ${bandText(Math.max(...bands))}` : "") : null,

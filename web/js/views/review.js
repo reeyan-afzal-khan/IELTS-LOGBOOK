@@ -4,6 +4,7 @@ import { listAttempts, getAttempt, saveAttempt, deleteAttempt, loadTest, loadInd
 import { ERROR_TAGS, WRITING_CRITERIA, SPEAKING_CRITERIA, BAND_GUIDE, criteriaBand, writingBand, attemptBand, overallBand } from "../marking.js";
 import { accuracyBars } from "../charts.js";
 import { pageStack } from "../exam/pages.js";
+import { renderPaper } from "../exam/paper.js";
 
 function scoreTile(label, value, note) {
   return h("div", { class: "tile" }, h("span", { class: "tile-label", text: label }), h("span", { class: "tile-value", text: value }), note ? h("span", { class: "tile-note", text: note }) : null);
@@ -168,6 +169,7 @@ function listenAgain(test, attempt) {
         part.audio ? h("span", { class: "badge", text: clock(part.audio.duration ?? 0) }) : h("span", { class: "badge badge-warn", text: "No audio" })));
     const inner = h("div", { style: { padding: "0 18px 18px" } });
     if (part.audio) inner.append(h("audio", { controls: true, preload: "none", src: libraryUrl(part.audio.src), style: { width: "100%", margin: "6px 0 12px" } }));
+    if (part.html) inner.append(h("p", { class: "paper-label", text: "Your answers on the question paper" }), markedPaper(part.html, part, attempt));
     const transcriptPages = data.transcript?.pages ?? [];
     if (transcriptPages.length) {
       inner.append(h("p", { class: "paper-label", text: "Transcript (all parts; scroll to this part)" }));
@@ -177,6 +179,13 @@ function listenAgain(test, attempt) {
     container.append(details);
   }
   return container;
+}
+
+/** A question paper with this attempt's answers in place, marked right or wrong. */
+function markedPaper(html, section, attempt) {
+  const review = {};
+  for (const q of attempt.questions ?? []) review[q.n] = { value: q.value, correct: q.correct, keyed: q.keyed, key: q.key };
+  return h("div", { class: "review-paper" }, renderPaper(html, section, { answers: {} }, { onAnswer() {}, onFocus() {} }, { review }));
 }
 
 async function objectiveReview(attempt) {
@@ -217,7 +226,9 @@ async function objectiveReview(attempt) {
       h("div", { class: "card-head" }, h("h2", { text: "Passages" }), h("p", { text: "Find where each answer came from" })),
       test.reading.passages.map(passage => h("details", { class: "book", style: { marginBottom: "10px" } },
         h("summary", { style: { gridTemplateColumns: "1fr" } }, h("b", { text: `Passage ${passage.number}: ${passage.title}` })),
-        h("div", { style: { padding: "0 18px 18px" } }, pageStack([...passage.textPages, ...passage.questionPages.filter(page => !passage.textPages.some(other => other.n === page.n))], { label: "Reading" }))))) : null);
+        h("div", { style: { padding: "0 18px 18px" } }, typeof passage.textHtml === "string"
+          ? h("div", { class: "review-split" }, markedPaper(passage.textHtml, passage, attempt), markedPaper(passage.questionsHtml, passage, attempt))
+          : pageStack([...(passage.textPages ?? []), ...(passage.questionPages ?? []).filter(page => !(passage.textPages ?? []).some(other => other.n === page.n))], { label: "Reading" }))))) : null);
   return view;
 }
 
@@ -263,7 +274,9 @@ async function writingReview(attempt) {
             taskBand.textContent = bandText(task.band);
             saveMarks();
           }),
-          prompt ? h("details", { class: "table-toggle" }, h("summary", { text: "Show the task" }), pageStack(prompt.pages, { label: "Writing task" })) : null)));
+          prompt ? h("details", { class: "table-toggle" }, h("summary", { text: "Show the task" }),
+            prompt.html ? h("div", { class: "review-paper" }, renderPaper(prompt.html, { groups: [] }, { answers: {} }, { onAnswer() {}, onFocus() {} }))
+              : pageStack(prompt.pages, { label: "Writing task" })) : null)));
   });
   const samples = test.writing?.samplePages ?? [];
   return h("div", {}, ...header(attempt, actions(attempt)),

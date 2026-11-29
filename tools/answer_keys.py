@@ -5,9 +5,10 @@ read with Windows OCR one answer row at a time: each row is cropped, its whitesp
 closed up and a filler word appended, so single-letter answers that a whole-page OCR
 pass skips are kept.
 
-Writes data/cambridge/answer-keys/<book>.json with the raw answer text for every
-question, grouped by test and skill, and a list of problems to review. Hand fixes live
-in data/cambridge/answer-keys/corrections.json and are applied by build_library.py.
+Writes data/sources/answer-keys/<book>.json with the raw answer text for every question,
+grouped by test and skill, and a list of problems to review. tools/build_library.py uses these
+for tests that aren't in the saved website pages; data/sources/answer-corrections.json fixes
+any key, whatever its source.
 
 Usage: python tools/answer_keys.py [book ...] [--refresh-ocr]
 Requires: pdfplumber, Pillow, numpy, Poppler or Xpdf pdftoppm, Windows OCR.
@@ -26,10 +27,10 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / "tools"
-SOURCE = ROOT / "Cambridge IELTS" / "Books"
-CATALOG = ROOT / "data" / "cambridge" / "catalog"
-OUTPUT = ROOT / "data" / "cambridge" / "answer-keys"
-CACHE = ROOT / "data" / "cambridge" / ".build" / "answer-keys"
+SOURCE = ROOT / "data" / "sources" / "books"
+CATALOG = ROOT / "data" / "catalog.json"
+OUTPUT = ROOT / "data" / "sources" / "answer-keys"
+CACHE = ROOT / "data" / "sources" / "answer-key-scans"
 DPI = 300
 INK = 150
 FILLER = "zebra"
@@ -46,10 +47,9 @@ BOTH = re.compile(r"\bboth\s+(?:answers\s+)?required\b.*$", re.IGNORECASE)
 
 
 def catalog():
-    books = []
-    for piece in sorted(CATALOG.glob("*.json")):
-        books.extend(json.loads(piece.read_text(encoding="utf-8-sig")))
-    return {book["id"]: book for book in books}
+    books = json.loads(CATALOG.read_text(encoding="utf-8"))["books"]
+    # Only books with a PDF of their own.
+    return {book["id"]: book for book in books if book.get("file") and not book.get("pageSource")}
 
 
 def answer_targets(book):
@@ -694,6 +694,9 @@ def main():
     for book_id in wanted:
         book = books[book_id]
         source = SOURCE / book["file"]
+        if not source.is_file():
+            print(f"{book_id}: {book['file']} isn't in {SOURCE.relative_to(ROOT)}, skipped")
+            continue
         targets = answer_targets(book)
         pages = sorted({p for _, _, ps, _ in targets for p in ps})
         if not pages:

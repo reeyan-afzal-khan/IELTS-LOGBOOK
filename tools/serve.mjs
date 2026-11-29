@@ -10,31 +10,33 @@
 //   PUT    /api/recordings/<name>   save a Speaking recording (audio/webm or audio/ogg)
 //   GET    /api/settings, PUT /api/settings
 //
-// Usage: node tools/serve.mjs [port] [--open]
+// Usage: node tools/serve.mjs [port] [--open] [--progress <folder>]
+//   --progress keeps progress in another folder, e.g. to try the app with sample data.
 
 import { createServer } from "node:http";
 import { createReadStream } from "node:fs";
 import { mkdir, readdir, readFile, rename, stat, writeFile } from "node:fs/promises";
 import { execFile } from "node:child_process";
-import { extname, join } from "node:path";
+import { extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const fromTools = relative => fileURLToPath(new URL(relative, import.meta.url));
 const webRoot = fromTools("../web/");
 const libraryRoot = fromTools("../data/library/");
-const progressRoot = fromTools("../data/progress/");
+const args = process.argv.slice(2);
+const progressFlag = args.indexOf("--progress");
+const progressRoot = progressFlag >= 0 && args[progressFlag + 1] ? resolve(args[progressFlag + 1]) : fromTools("../data/progress/");
 const attemptsDir = join(progressRoot, "attempts");
 const trashDir = join(progressRoot, "trash");
 const recordingsDir = join(progressRoot, "recordings");
 const settingsFile = join(progressRoot, "settings.json");
 
 const host = "127.0.0.1";
-const args = process.argv.slice(2);
 const open = args.includes("--open");
-const positionals = args.filter(arg => arg !== "--open");
+const positionals = args.filter((arg, index) => arg !== "--open" && arg !== "--progress" && !(progressFlag >= 0 && index === progressFlag + 1));
 const port = Number(positionals[0] ?? 5178);
 if (positionals.length > 1 || !Number.isInteger(port) || port < 0 || port > 65535) {
-  console.error("Usage: node tools/serve.mjs [port] [--open]");
+  console.error("Usage: node tools/serve.mjs [port] [--open] [--progress <folder>]");
   process.exit(1);
 }
 
@@ -249,7 +251,11 @@ async function serveFile(request, response, root, relative) {
     // Library files change only when rebuilt; let the browser revalidate quickly.
     "Cache-Control": root === libraryRoot && extension !== ".json" ? "max-age=3600" : "no-cache",
   };
-  if (relative === "index.html") headers["X-IELTS-Logbook"] = "2";
+  if (relative === "index.html") {
+    headers["X-IELTS-Logbook"] = "2";
+    // The page reads this through the Navigation Timing API to know it can use /library and /api.
+    headers["Server-Timing"] = "ielts-logbook";
+  }
   let range;
   if (ranged.has(extension)) {
     headers["Accept-Ranges"] = "bytes";

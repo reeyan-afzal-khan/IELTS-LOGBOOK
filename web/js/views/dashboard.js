@@ -1,8 +1,9 @@
-// Dashboard: where you stand, how you're trending, and what to practise next.
-import { h, icon, bandText, minutes, formatDate, percent, SKILLS, SKILL_NAMES } from "../util.js";
+// Dashboard: where you stand, how you're trending, where marks slip and what to practise next.
+// One range filter above everything scopes every figure on the page.
+import { h, icon, bandText, minutes, formatDate, percent, localDay, SKILLS, SKILL_NAMES } from "../util.js";
 import { listAttempts, loadIndex, getSettings } from "../api.js";
 import { analyse, attemptBand, ERROR_TAGS, WRITING_CRITERIA, SPEAKING_CRITERIA } from "../marking.js";
-import { bandTrend, sparkline, accuracyBars, activityHeatmap } from "../charts.js";
+import { bandTrend, sparkline, accuracyBars, countBars, divergingBars, columns, stackedColumns, activityHeatmap, tableView } from "../charts.js";
 
 export const TYPE_TIPS = {
   "form-completion": "Before the audio starts, read each line of the form and predict the kind of answer: a name, a number, a date or a noun.",
@@ -25,28 +26,71 @@ export const TYPE_TIPS = {
   "yes-no-not-given": "Focus on the writer's opinion, not facts. NO means the writer disagrees with the statement.",
 };
 
-function tile(label, value, note, iconName) {
-  return h("div", { class: "tile" },
-    h("span", { class: "tile-label" }, iconName ? icon(iconName) : null, label),
-    h("span", { class: "tile-value", text: value }),
-    note ? h("span", { class: "tile-note", text: note }) : null);
+const RANGES = [["all", "All time"], ["90", "Last 90 days"], ["30", "Last 30 days"]];
+const RANGE_KEY = "ielts.dashboard.range";
+const DAY = 86_400_000;
+const when = attempt => new Date(attempt.finishedAt ?? attempt.date).getTime();
+
+function inRange(attempts, range) {
+  if (range === "all") return attempts;
+  const since = Date.now() - Number(range) * DAY;
+  return attempts.filter(attempt => when(attempt) >= since);
 }
 
-function skillCard(skill, stats) {
+function weekStart(value) {
+  const date = new Date(value);
+  date.setHours(0, 0, 0, 0);
+  date.setDate(date.getDate() - ((date.getDay() + 6) % 7));
+  return date;
+}
+
+/** Consecutive weeks from the first attempt in range to this week (at most the last 16). */
+function weeks(attempts) {
+  if (!attempts.length) return [];
+  const first = weekStart(Math.min(...attempts.map(when)));
+  const last = weekStart(Date.now());
+  const list = [];
+  for (let cursor = new Date(first); cursor <= last; cursor.setDate(cursor.getDate() + 7)) list.push(new Date(cursor));
+  return list.slice(-16).map(start => ({ start, key: localDay(start), label: formatDate(start, true) }));
+}
+
+function card(title, subtitle, ...body) {
+  return h("section", { class: "card" }, h("div", { class: "card-head" }, h("div", {}, h("h2", { text: title }), subtitle ? h("p", { text: subtitle }) : null)), ...body);
+}
+
+function cardWithControl(title, subtitle, control, ...body) {
+  return h("section", { class: "card" }, h("div", { class: "card-head" }, h("div", {}, h("h2", { text: title }), subtitle ? h("p", { text: subtitle }) : null), control), ...body);
+}
+
+function chips(options, current, onPick, label) {
+  const group = h("div", { class: "chips", role: "group", "aria-label": label });
+  for (const [value, text] of options) {
+    const button = h("button", { type: "button", text, "aria-pressed": String(value === current) });
+    button.addEventListener("click", () => {
+      group.querySelectorAll("button").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+      onPick(value);
+    });
+    group.append(button);
+  }
+  return group;
+}
+
+function skillTile(skill, stats) {
   const list = stats.series[skill];
   const current = stats.current[skill];
   const best = list.length ? Math.max(...list.map(point => point.band)) : null;
-  const previous = list.length > 1 ? list.at(-2).band : null;
-  const last = list.at(-1)?.band ?? null;
-  const delta = previous !== null && last !== null ? last - previous : null;
-  return h("a", { class: "skill-card", href: `#/practice?skill=${skill}`, style: { textDecoration: "none", color: "inherit" } },
+  const delta = list.length > 1 ? list.at(-1).band - list.at(-2).band : null;
+  return h("a", { class: "skill-tile", href: `#/practice?skill=${skill}`, style: { "--skill": `var(--series-${skill})` } },
     h("header", {}, h("span", { class: `skill-dot ${skill}` }), SKILL_NAMES[skill]),
-    h("div", { style: { display: "flex", alignItems: "end", justifyContent: "space-between", gap: "8px" } },
-      h("span", { class: "value", text: bandText(current) }),
-      sparkline(list.slice(-12).map(point => point.band), skill)),
+    h("span", { class: "value", text: bandText(current) }),
+    sparkline(list.slice(-12).map(point => point.band), skill),
     h("div", { class: "meta" },
       h("span", { text: list.length ? `${list.length} scored · best ${bandText(best)}` : "Not attempted yet" }),
-      delta !== null && delta !== 0 ? h("span", { class: delta > 0 ? "delta-up" : "delta-down", text: `${delta > 0 ? "+" : ""}${delta.toFixed(1)} last` }) : null));
+      delta ? h("span", { class: delta > 0 ? "delta-up" : "delta-down", text: `${delta > 0 ? "▲ +" : "▼ "}${delta.toFixed(1)}` }) : null));
+}
+
+function kpi(iconName, value, label) {
+  return h("div", { class: "kpi" }, h("span", { class: "kpi-icon" }, icon(iconName)), h("span", { class: "kpi-value", text: value }), h("span", { class: "kpi-label", text: label }));
 }
 
 function recommendations(stats, index, settings) {
@@ -73,14 +117,8 @@ function recommendations(stats, index, settings) {
     }
   }
   weakTypes.sort((a, b) => a.share - b.share);
-  for (const item of weakTypes.slice(0, 3)) {
-    const label = index.questionTypes[item.type] ?? item.type;
-    items.push(["alert", `${SKILL_NAMES[item.skill]}: ${label}`, `${percent(item.share)} correct (${item.correct}/${item.total}). ${TYPE_TIPS[item.type] ?? ""}`]);
-  }
-  const topTag = Object.entries(stats.tags).sort((a, b) => b[1] - a[1])[0];
-  if (topTag && topTag[1] >= 3) {
-    const name = ERROR_TAGS.find(([id]) => id === topTag[0])?.[1] ?? topTag[0];
-    items.push(["info", `Most common cause: ${name.toLowerCase()}`, `You tagged ${topTag[1]} wrong answers this way. Review them in the logbook before your next test.`]);
+  for (const item of weakTypes.slice(0, 2)) {
+    items.push(["alert", `${SKILL_NAMES[item.skill]}: ${index.questionTypes[item.type] ?? item.type}`, `${percent(item.share)} correct (${item.correct}/${item.total}). ${TYPE_TIPS[item.type] ?? ""}`]);
   }
   if (stats.unansweredRate !== null && stats.unansweredRate > 0.04) {
     items.push(["hourglass", "Never leave a blank", `${percent(stats.unansweredRate)} of questions were left empty. There's no penalty for a wrong answer, so always make a guess.`]);
@@ -89,19 +127,17 @@ function recommendations(stats, index, settings) {
   if (shortEssays.length) {
     items.push(["writing", "Write to the word count", `${shortEssays.length} writing ${shortEssays.length === 1 ? "task was" : "tasks were"} under the minimum length. Short answers lose marks for task achievement.`]);
   }
-  return items.slice(0, 5);
+  return items.slice(0, 4);
 }
 
-function nextTest(stats, index) {
-  const done = new Set(stats.tests.map(attempt => `${attempt.book}/${attempt.test}/${attempt.skill}`));
-  const order = SKILLS.filter(skill => skill === "listening" || skill === "reading")
-    .sort((a, b) => (stats.current[a] ?? 0) - (stats.current[b] ?? 0));
+function nextTest(stats, all, index) {
+  const done = new Set(all.filter(item => item.kind === "test").map(attempt => `${attempt.book}/${attempt.test}/${attempt.skill}`));
+  const order = ["listening", "reading"].sort((a, b) => (stats.current[a] ?? 0) - (stats.current[b] ?? 0));
   for (const skill of order) {
-    for (const book of [...index.books].reverse()) {
+    for (const book of [...index.books].filter(item => /^\d+$/.test(item.id)).reverse()) {
       for (const test of book.tests) {
         const info = test[skill];
-        if (!info || done.has(`${book.id}/${test.id}/${skill}`)) continue;
-        if (info.keyed < info.questions) continue;
+        if (!info || done.has(`${book.id}/${test.id}/${skill}`) || info.keyed < info.questions) continue;
         if (skill === "listening" && !info.audio) continue;
         return { book, test, skill };
       }
@@ -110,125 +146,263 @@ function nextTest(stats, index) {
   return null;
 }
 
-function criteriaCard(title, criteria, values) {
-  const rows = criteria.map(criterion => ({ label: `${criterion.short} · ${criterion.name}`, value: values[criterion.id] }));
-  const anyValue = rows.some(row => row.value !== null && row.value !== undefined);
-  return h("section", { class: "card" },
-    h("div", { class: "card-head" }, h("h2", { text: title }), h("p", { text: "Average of your self-assessed bands" })),
-    anyValue
-      ? h("div", { class: "bars" }, rows.map(row => h("div", { class: "bar-row" },
-        h("span", { class: "name", text: row.label }),
-        h("span", { class: "track" }, h("span", { class: "fill", style: { width: `${((row.value ?? 0) / 9) * 100}%` } })),
-        h("span", { class: "value", text: row.value === null || row.value === undefined ? "–" : `Band ${row.value.toFixed(1)}` }))))
-      : h("p", { class: "chart-empty", text: "Mark a practice attempt against the four criteria to see your profile." }));
+/** Accuracy per question type in the earlier and the recent half of the range. */
+function risingFalling(tests, index) {
+  const scored = tests.filter(test => test.questions && (test.skill === "listening" || test.skill === "reading")).sort((a, b) => when(a) - when(b));
+  if (scored.length < 4) return [];
+  const half = Math.floor(scored.length / 2);
+  const tally = list => {
+    const out = {};
+    for (const test of list) {
+      for (const question of test.questions) {
+        if (!question.keyed) continue;
+        const key = `${test.skill}|${question.type}`;
+        const item = (out[key] ??= { correct: 0, total: 0 });
+        item.total += 1;
+        if (question.correct) item.correct += 1;
+      }
+    }
+    return out;
+  };
+  const before = tally(scored.slice(0, half));
+  const after = tally(scored.slice(half));
+  const rows = [];
+  for (const [key, recent] of Object.entries(after)) {
+    const earlier = before[key];
+    if (!earlier || earlier.total < 6 || recent.total < 6) continue;
+    const [skill, type] = key.split("|");
+    const a = Math.round((earlier.correct / earlier.total) * 100);
+    const b = Math.round((recent.correct / recent.total) * 100);
+    rows.push({ label: `${index.questionTypes[type] ?? type} (${SKILL_NAMES[skill]})`, before: a, after: b, delta: b - a, total: earlier.total + recent.total });
+  }
+  return rows.sort((x, y) => Math.abs(y.delta) - Math.abs(x.delta)).slice(0, 8).sort((x, y) => y.delta - x.delta);
 }
 
-export async function renderDashboard() {
-  const [attempts, index] = await Promise.all([listAttempts(), loadIndex()]);
-  const settings = getSettings();
+function findings(stats, rising, index, range) {
+  const lines = [];
+  const bold = text => h("b", { text });
+  const changes = SKILLS.map(skill => {
+    const list = stats.series[skill];
+    if (list.length < 4) return null;
+    const avg = items => Math.round((items.reduce((sum, item) => sum + item.band, 0) / items.length) * 2) / 2;
+    return { skill, from: avg(list.slice(0, 3)), to: avg(list.slice(-3)) };
+  }).filter(Boolean).sort((a, b) => (b.to - b.from) - (a.to - a.from));
+  if (changes.length && changes[0].to !== changes[0].from) {
+    const c = changes[0];
+    lines.push([bold(SKILL_NAMES[c.skill]), ` ${c.to > c.from ? "rose" : "fell"} from band `, bold(bandText(c.from)), " to ", bold(bandText(c.to)), " (your first three scores against your last three)."]);
+  }
+  const types = [];
+  for (const skill of ["listening", "reading"]) {
+    for (const [type, value] of Object.entries(stats.types[skill])) if (value.total >= 8) types.push({ skill, type, ...value, share: value.correct / value.total });
+  }
+  types.sort((a, b) => a.share - b.share);
+  if (types.length >= 2) {
+    const weak = types[0];
+    const strong = types.at(-1);
+    lines.push([bold(index.questionTypes[weak.type] ?? weak.type), ` (${SKILL_NAMES[weak.skill]}) is your weakest question type at `, bold(percent(weak.share)),
+      " correct; ", bold(index.questionTypes[strong.type] ?? strong.type), ` (${SKILL_NAMES[strong.skill]}) is your strongest at `, bold(percent(strong.share)), "."]);
+  }
+  const best = rising.find(row => row.delta > 0);
+  if (best) lines.push(["Most improved: ", bold(best.label), ", up ", bold(`${best.delta} points`), ` (${best.before}% → ${best.after}%).`]);
+  const parts = stats.sections.listening;
+  if (parts[1]?.total >= 10 && parts[4]?.total >= 10) {
+    const first = parts[1].correct / parts[1].total;
+    const last = parts[4].correct / parts[4].total;
+    if (first - last > 0.05) lines.push(["Listening accuracy drops from ", bold(percent(first)), " in Part 1 to ", bold(percent(last)), " in Part 4: practise the lecture-style final part."]);
+  }
+  const tagged = Object.entries(stats.tags).sort((a, b) => b[1] - a[1]);
+  const tagTotal = tagged.reduce((sum, [, count]) => sum + count, 0);
+  if (tagged.length && tagTotal >= 5) {
+    const name = ERROR_TAGS.find(([id]) => id === tagged[0][0])?.[1] ?? tagged[0][0];
+    lines.push([bold(name), " is the cause you tag most, ", bold(percent(tagged[0][1] / tagTotal)), " of the mistakes you tagged."]);
+  }
+  if (stats.unansweredRate !== null && stats.unansweredRate >= 0.02) {
+    lines.push([bold(percent(stats.unansweredRate)), " of questions were left blank. A guess can only gain marks."]);
+  }
+  const span = range === "all" ? 30 : Math.min(30, Number(range));
+  const recentDays = Object.keys(stats.days).filter(day => Date.now() - new Date(day).getTime() <= span * DAY).length;
+  if (stats.attempts.length) lines.push(["You practised on ", bold(String(recentDays)), ` of the last ${span} days; your current streak is `, bold(`${stats.streak} day${stats.streak === 1 ? "" : "s"}`), "."]);
+  const reading = stats.tests.filter(test => test.skill === "reading" && test.mode === "exam" && test.timeLimitSec && test.durationSec);
+  if (reading.length >= 2) {
+    const spare = reading.reduce((sum, test) => sum + (test.timeLimitSec - test.durationSec), 0) / reading.length;
+    lines.push(["In Reading under exam conditions you finish with ", bold(minutes(Math.max(0, spare))), " to spare on average."]);
+  }
+  return lines.slice(0, 6);
+}
+
+function criteriaMeters(criteria, values, emptyText) {
+  const rows = criteria.map(criterion => ({ label: `${criterion.short} · ${criterion.name}`, value: values[criterion.id] }));
+  if (!rows.some(row => Number.isFinite(row.value))) return h("p", { class: "chart-empty", text: emptyText });
+  return h("div", {},
+    h("div", { class: "bars" }, rows.map(row => h("div", { class: "bar-row", title: `${row.label}: band ${Number.isFinite(row.value) ? row.value.toFixed(1) : "–"}` },
+      h("span", { class: "name", text: row.label }),
+      h("span", { class: "track" }, h("span", { class: "fill", style: { width: `${((row.value ?? 0) / 9) * 100}%` } })),
+      h("span", { class: "value", text: Number.isFinite(row.value) ? `Band ${row.value.toFixed(1)}` : "–" })))),
+    tableView(["Criterion", "Average band"], rows.map(row => [row.label, Number.isFinite(row.value) ? row.value.toFixed(1) : "–"])));
+}
+
+function coverage(all, index) {
+  const done = new Set(all.filter(item => item.kind === "test").map(attempt => `${attempt.book}/${attempt.test}/${attempt.skill}`));
+  const order = book => (/^\d+$/.test(book.id) ? Number(book.id) : 999); // the unofficial set last
+  const books = [...index.books].sort((a, b) => order(a) - order(b));
+  const rows = books.map(book => {
+    let available = 0;
+    let attempted = 0;
+    for (const test of book.tests) {
+      for (const skill of SKILLS) {
+        if (!test[skill]) continue;
+        available += 1;
+        if (done.has(`${book.id}/${test.id}/${skill}`)) attempted += 1;
+      }
+    }
+    return { book, available, attempted };
+  });
+  return h("div", {},
+    h("div", { class: "coverage" }, rows.map(({ book, available, attempted }) => h("a", { href: "#/practice", title: `${book.title}: ${attempted} of ${available} modules attempted` },
+      h("span", { class: "title" }, /^\d+$/.test(book.id) ? `Book ${Number(book.id)}` : "Unofficial set", h("span", { text: `${attempted}/${available}` })),
+      h("span", { class: "meter" }, h("i", { style: { width: `${available ? (attempted / available) * 100 : 0}%` } }))))),
+    tableView(["Book", "Modules attempted", "Modules available"], rows.map(row => [row.book.title, row.attempted, row.available])));
+}
+
+function recentTable(stats) {
+  const recent = stats.attempts.slice(0, 6);
+  if (!recent.length) return h("p", { class: "chart-empty", text: "Nothing yet. Your attempts appear here as soon as you submit a test." });
+  return h("div", { class: "table-wrap" }, h("table", { class: "data" },
+    h("thead", {}, h("tr", {}, ["Date", "Skill", "Test", "Score", "Band"].map(text => h("th", { text })))),
+    h("tbody", {}, recent.map(attempt => {
+      const row = h("tr", { class: "clickable", tabindex: "0" },
+        h("td", { text: formatDate(attempt.finishedAt ?? attempt.date) }),
+        h("td", {}, h("span", { class: `skill-dot ${attempt.skill}` }), " ", SKILL_NAMES[attempt.skill] ?? "Journal"),
+        h("td", { text: attempt.kind === "journal" ? (attempt.title || "Logged session") : `${attempt.bookTitle?.replace("Cambridge IELTS", "Cambridge")} ${attempt.testTitle}` }),
+        h("td", { class: "num", text: attempt.score?.raw !== undefined && attempt.score?.raw !== null ? `${attempt.score.raw}/${attempt.score.max}` : "–" }),
+        h("td", { class: "num", text: bandText(attemptBand(attempt)) }));
+      const open = () => { location.hash = attempt.kind === "journal" ? "#/logbook" : `#/review/${encodeURIComponent(attempt.id)}`; };
+      row.addEventListener("click", open);
+      row.addEventListener("keydown", event => { if (event.key === "Enter") open(); });
+      return row;
+    }))));
+}
+
+function build(all, index, settings, range, setRange) {
+  const attempts = inRange(all, range);
   const stats = analyse(attempts);
   const target = Number(settings.targetBand) || 7;
   const scored = SKILLS.filter(skill => stats.current[skill] !== null);
   const estimate = stats.overall ?? (scored.length ? Math.round((scored.reduce((sum, skill) => sum + stats.current[skill], 0) / scored.length) * 2) / 2 : null);
   const name = settings.candidateName ? `, ${settings.candidateName.split(" ")[0]}` : "";
+  const journal = attempts.length - stats.tests.length;
+  const rangeName = RANGES.find(([value]) => value === range)?.[1].toLowerCase() ?? "";
 
-  const hero = h("section", { class: "hero" },
+  const head = h("div", { class: "page-head" },
+    h("div", {}, h("p", { class: "eyebrow", text: "Dashboard" }), h("h1", { text: `Your IELTS progress${name}` }),
+      h("p", { text: attempts.length
+        ? `${stats.tests.length} test${stats.tests.length === 1 ? "" : "s"}${journal ? ` and ${journal} logged session${journal === 1 ? "" : "s"}` : ""}, ${minutes(stats.seconds)} of practice (${rangeName}). Writing and Speaking use your own marks against the official criteria.`
+        : "Every test you submit is marked, logged and analysed here." })),
+    h("div", { class: "btn-row" }, h("a", { class: "btn btn-accent", href: "#/practice" }, icon("practice"), "Practice tests"), h("a", { class: "btn btn-secondary", href: "#/logbook", text: "Logbook" })));
+
+  const filters = h("div", { class: "dash-filters" }, chips(RANGES, range, setRange, "Time range"),
+    h("p", { class: "tile-note", text: range === "all" ? "Everything you've done" : `Attempts since ${formatDate(Date.now() - Number(range) * DAY)}` }));
+
+  const meterWidth = estimate === null ? 0 : (estimate / 9) * 100;
+  const hero = h("section", { class: "dash-hero" },
     h("div", { class: "hero-band" },
-      h("div", {}, h("div", { class: "label", text: stats.overall !== null ? "Estimated overall band" : scored.length ? `Average of ${scored.length} skill${scored.length === 1 ? "" : "s"} so far` : "Estimated overall band" }),
-        h("div", { class: "figure" }, bandText(estimate), h("small", { text: `target ${bandText(target)}` }))),
-      h("div", {}, h("div", { class: "goal-meter", role: "meter", "aria-valuemin": "0", "aria-valuemax": "9", "aria-valuenow": String(estimate ?? 0), "aria-label": "Progress towards target band" },
-        h("span", { style: { width: `${Math.min(100, ((estimate ?? 0) / target) * 100)}%` } })),
-        h("p", { class: "sub", text: estimate === null ? "Finish a test to get your first estimate." : estimate >= target ? "You're at or above your target. Keep it steady under exam conditions." : `${(target - estimate).toFixed(1)} bands to go. Based on your last three scores in each skill.` }))),
-    h("div", { class: "tiles" },
-      tile("Tests completed", String(stats.tests.length), `${attempts.length - stats.tests.length} logbook entries`, "check"),
-      tile("Practice time", minutes(stats.seconds), "Across all attempts", "clock"),
-      tile("Day streak", String(stats.streak), stats.streak ? "Keep it going today" : "Practise today to start one", "fire"),
-      tile("Questions marked", String(Object.values(stats.types).flatMap(Object.values).reduce((sum, item) => sum + item.total, 0)),
-        stats.unansweredRate !== null ? `${percent(stats.unansweredRate)} left blank` : "Listening and Reading", "target")));
+      h("div", { class: "label", text: stats.overall !== null ? "Estimated overall band" : scored.length ? `Average of ${scored.length} skill${scored.length === 1 ? "" : "s"} so far` : "Estimated overall band" }),
+      h("div", { class: "figure" }, bandText(estimate), h("small", { text: `target ${bandText(target)}` })),
+      h("div", { class: "goal-meter", role: "meter", "aria-valuemin": "0", "aria-valuemax": "9", "aria-valuenow": String(estimate ?? 0), "aria-label": `Band ${bandText(estimate)} on the 0 to 9 scale; target ${bandText(target)}` },
+        h("span", { style: { width: `${meterWidth}%` } }), h("i", { style: { left: `calc(${(target / 9) * 100}% - 1px)` }, title: `Target ${bandText(target)}` })),
+      h("p", { class: "sub", text: estimate === null ? "Finish a test to get your first estimate." : estimate >= target ? "At or above your target. Keep it steady under exam conditions." : `${(target - estimate).toFixed(1)} bands to go, from your last three scores in each skill.` })),
+    h("div", { class: "skill-tiles" }, SKILLS.map(skill => skillTile(skill, stats))));
 
-  const suggestion = nextTest(stats, index);
-  const recos = recommendations(stats, index, settings);
-  const recoCard = h("section", { class: "card" },
-    h("div", { class: "card-head" }, h("h2", { text: "What to practise next" })),
-    h("ul", { class: "reco-list" }, recos.map(([iconName, title, text]) => h("li", {}, icon(iconName), h("div", {}, h("b", { text: title }), h("p", { text }))))),
+  const questionCount = Object.values(stats.types).flatMap(Object.values).reduce((sum, item) => sum + item.total, 0);
+  const kpis = h("div", { class: "kpis" },
+    kpi("check", String(stats.tests.length), "Tests completed"),
+    kpi("clock", minutes(stats.seconds), "Practice time"),
+    kpi("fire", `${stats.streak} day${stats.streak === 1 ? "" : "s"}`, "Current streak"),
+    kpi("target", questionCount.toLocaleString("en-GB"), stats.unansweredRate !== null ? `Questions marked · ${percent(stats.unansweredRate)} blank` : "Questions marked"));
+
+  const suggestion = nextTest(stats, all, index);
+  const reco = card("What to practise next", "From your weakest areas",
+    h("ul", { class: "reco-list" }, recommendations(stats, index, settings).map(([iconName, title, text]) => h("li", {}, icon(iconName), h("div", {}, h("b", { text: title }), h("p", { text }))))),
     suggestion ? h("div", { class: "btn-row", style: { marginTop: "14px" } },
-      h("a", { class: "btn btn-accent btn-wrap", href: `#/exam/${suggestion.book.id}/${suggestion.test.id}/${suggestion.skill}` }, icon(suggestion.skill), `${SKILL_NAMES[suggestion.skill]}: ${suggestion.book.title}, ${suggestion.test.title}`),
-      h("a", { class: "btn btn-secondary", href: "#/practice", text: "Choose another test" })) : null);
+      h("a", { class: "btn btn-primary btn-wrap", href: `#/exam/${suggestion.book.id}/${suggestion.test.id}/${suggestion.skill}` }, icon(suggestion.skill), `${SKILL_NAMES[suggestion.skill]}: ${suggestion.book.title}, ${suggestion.test.title}`)) : null);
 
-  const typeRows = skill => Object.entries(stats.types[skill])
-    .map(([type, value]) => ({ label: index.questionTypes[type] ?? type, ...value }))
+  // Where marks slip: question types, weakest first, for one skill at a time.
+  const typeRows = skill => Object.entries(stats.types[skill]).map(([type, value]) => ({ label: index.questionTypes[type] ?? type, ...value }))
     .sort((a, b) => a.correct / a.total - b.correct / b.total);
-  const typeSwitch = h("div", { class: "chips", role: "group", "aria-label": "Skill" });
   const typeBody = h("div");
-  const showTypes = skill => {
-    typeSwitch.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.skill === skill)));
-    typeBody.replaceChildren(accuracyBars(typeRows(skill), { emptyText: `No ${SKILL_NAMES[skill]} questions marked yet.` }));
-  };
-  for (const skill of ["listening", "reading"]) {
-    const button = h("button", { type: "button", text: SKILL_NAMES[skill], dataset: { skill } });
-    button.addEventListener("click", () => showTypes(skill));
-    typeSwitch.append(button);
-  }
-  showTypes(stats.types.reading && Object.keys(stats.types.reading).length > Object.keys(stats.types.listening).length ? "reading" : "listening");
+  const firstSkill = Object.keys(stats.types.reading).length > Object.keys(stats.types.listening).length ? "reading" : "listening";
+  const showTypes = skill => typeBody.replaceChildren(accuracyBars(typeRows(skill), { emptyText: `No ${SKILL_NAMES[skill]} questions marked yet.` }));
+  showTypes(firstSkill);
+  const typesCard = cardWithControl("Where marks slip", "Accuracy by question type, weakest first. The line marks 60%.",
+    chips([["listening", "Listening"], ["reading", "Reading"]], firstSkill, showTypes, "Skill"), typeBody);
+
+  const rising = risingFalling(stats.tests, index);
+  const risingCard = card("Rising and falling", "Change in accuracy, earlier half of your tests against the recent half", divergingBars(rising));
 
   const sectionRows = [
     ...Object.entries(stats.sections.listening).map(([part, value]) => ({ label: `Listening Part ${part}`, ...value })),
     ...Object.entries(stats.sections.reading).map(([part, value]) => ({ label: `Reading Passage ${part}`, ...value })),
   ];
-  const tagRows = ERROR_TAGS.map(([id, label]) => ({ label, count: stats.tags[id] ?? 0 })).filter(row => row.count);
-  const tagTotal = tagRows.reduce((sum, row) => sum + row.count, 0);
+  const partsCard = card("Accuracy by part", "Later parts are usually harder", accuracyBars(sectionRows, { emptyText: "No Listening or Reading tests in this range." }));
+  const tagRows = ERROR_TAGS.map(([id, label]) => ({ label, count: stats.tags[id] ?? 0 })).filter(row => row.count).sort((a, b) => b.count - a.count);
+  const tagsCard = card("Why answers go wrong", "The causes you tagged on review screens",
+    tagRows.length ? countBars(tagRows, { unit: "mistakes" }) : h("p", { class: "chart-empty", text: "Tag your wrong answers on the review screen to see patterns here." }));
 
-  const recent = stats.attempts.slice(0, 6);
-  const recentCard = h("section", { class: "card" },
-    h("div", { class: "card-head" }, h("h2", { text: "Recent activity" }), h("a", { href: "#/logbook", text: "Open the logbook" })),
-    recent.length ? h("div", { class: "table-wrap" }, h("table", { class: "data" },
-      h("thead", {}, h("tr", {}, ["Date", "Skill", "Test", "Score", "Band"].map(text => h("th", { text })))),
-      h("tbody", {}, recent.map(attempt => {
-        const row = h("tr", { class: "clickable", tabindex: "0" },
-          h("td", { text: formatDate(attempt.finishedAt ?? attempt.date) }),
-          h("td", {}, h("span", { class: `skill-dot ${attempt.skill}` }), " ", SKILL_NAMES[attempt.skill] ?? "Journal"),
-          h("td", { text: attempt.kind === "journal" ? (attempt.title || "Logged session") : `${attempt.bookTitle?.replace("Cambridge IELTS", "Cambridge")} ${attempt.testTitle}` }),
-          h("td", { class: "num", text: attempt.score?.raw !== undefined && attempt.score?.raw !== null ? `${attempt.score.raw}/${attempt.score.max}` : "–" }),
-          h("td", { class: "num", text: bandText(attemptBand(attempt)) }));
-        const open = () => { location.hash = attempt.kind === "journal" ? "#/logbook" : `#/review/${encodeURIComponent(attempt.id)}`; };
-        row.addEventListener("click", open);
-        row.addEventListener("keydown", event => { if (event.key === "Enter") open(); });
-        return row;
-      })))) : h("p", { class: "chart-empty", text: "Nothing yet. Your attempts appear here as soon as you submit a test." }));
+  // Practice mix and time per week.
+  const weekList = weeks(attempts);
+  const mixBuckets = weekList.map(week => ({ label: week.label, values: {} }));
+  const minuteBuckets = weekList.map(week => ({ label: week.label, value: 0 }));
+  for (const attempt of attempts) {
+    const key = localDay(weekStart(when(attempt)));
+    const position = weekList.findIndex(week => week.key === key);
+    if (position < 0) continue;
+    if (attempt.skill) mixBuckets[position].values[attempt.skill] = (mixBuckets[position].values[attempt.skill] ?? 0) + 1;
+    minuteBuckets[position].value += Math.round((attempt.durationSec ?? (attempt.minutes ? attempt.minutes * 60 : 0)) / 60);
+  }
+  minuteBuckets.forEach((bucket, position) => {
+    const window = minuteBuckets.slice(Math.max(0, position - 3), position + 1);
+    bucket.line = window.reduce((sum, item) => sum + item.value, 0) / window.length;
+  });
+  const mixBody = h("div");
+  const showMix = mode => mixBody.replaceChildren(stackedColumns(mixBuckets, SKILLS, { mode, unit: "attempts", width: 440 }));
+  showMix("count");
+  const mixCard = cardWithControl("Practice mix", "Attempts per week by skill", chips([["count", "Count"], ["share", "Share"]], "count", showMix, "Show as"), mixBody);
+  const timeCard = card("Practice time", "Minutes per week, with the four-week average",
+    columns(minuteBuckets, { format: value => `${Math.round(value)}`, valueLabel: "Minutes", lineLabel: "4-week average", ariaLabel: "Practice minutes per week", width: 440 }));
 
-  return h("div", {},
-    h("div", { class: "page-head" },
-      h("div", {}, h("p", { class: "eyebrow", text: "Dashboard" }), h("h1", { text: `Your IELTS progress${name}` }),
-        h("p", { text: "Every test you submit is marked, logged and analysed here. Writing and Speaking use your own marks against the official criteria." })),
-      h("div", { class: "btn-row" }, h("a", { class: "btn btn-primary", href: "#/practice" }, icon("practice"), "Practice tests"))),
-    hero,
-    h("div", { class: "skill-cards" }, SKILLS.map(skill => skillCard(skill, stats))),
-    h("div", { class: "grid grid-3", style: { alignItems: "start" } },
-      h("section", { class: "card span-2" },
-        h("div", { class: "card-head" }, h("h2", { text: "Band score trend" }), h("p", { text: "Each point is one scored attempt" })),
-        bandTrend(stats.series, { target })),
-      recoCard),
-    h("div", { class: "grid grid-2", style: { marginTop: "18px" } },
-      h("section", { class: "card" },
-        h("div", { class: "card-head" }, h("h2", { text: "Accuracy by question type" }), typeSwitch),
-        h("p", { class: "tile-note", style: { margin: "-6px 0 12px" }, text: "Weakest first. Types below 60% (with at least three questions) are shaded darker." }),
-        typeBody),
-      h("section", { class: "card" },
-        h("div", { class: "card-head" }, h("h2", { text: "Accuracy by part" }), h("p", { text: "Later parts are usually harder" })),
-        accuracyBars(sectionRows.sort((a, b) => a.label.localeCompare(b.label, undefined, { numeric: true })), { weakBelow: 0.6 }),
-        h("h3", { style: { marginTop: "20px" }, text: "Why answers went wrong" }),
-        tagRows.length
-          ? h("div", { class: "bars" }, tagRows.sort((a, b) => b.count - a.count).map(row => h("div", { class: "bar-row" },
-            h("span", { class: "name", text: row.label }),
-            h("span", { class: "track" }, h("span", { class: "fill", style: { width: `${(row.count / tagTotal) * 100}%` } })),
-            h("span", { class: "value", text: `${row.count} · ${percent(row.count / tagTotal)}` }))))
-          : h("p", { class: "tile-note", text: "Tag your wrong answers on the review screen to see patterns here." }))),
-    h("div", { class: "grid grid-2", style: { marginTop: "18px" } },
-      criteriaCard("Writing criteria", WRITING_CRITERIA, stats.writing),
-      criteriaCard("Speaking criteria", SPEAKING_CRITERIA, stats.speaking)),
-    h("div", { class: "grid grid-2", style: { marginTop: "18px" } },
-      h("section", { class: "card" },
-        h("div", { class: "card-head" }, h("h2", { text: "Practice activity" }), h("p", { text: "Minutes per day, last 18 weeks" })),
-        activityHeatmap(stats.days)),
-      recentCard));
+  const insight = findings(stats, rising, index, range);
+  const findingsCard = card("Key findings", rangeName ? `From your attempts, ${rangeName}` : "",
+    insight.length ? h("ul", { class: "findings" }, insight.map(parts => h("li", {}, h("span", {}, ...parts)))) : h("p", { class: "chart-empty", text: "Findings appear after a few tests." }));
+
+  return [
+    head, filters, hero, kpis,
+    h("div", { class: "grid grid-3", style: { alignItems: "start", marginBottom: "18px" } },
+      h("div", { class: "span-2 stack" }, card("Band over time", "Each point is one scored attempt", bandTrend(stats.series, { target, width: 640 })), typesCard),
+      h("div", { class: "stack" }, reco, findingsCard)),
+    h("div", { class: "grid grid-2", style: { alignItems: "start", marginBottom: "18px" } }, risingCard, partsCard),
+    h("div", { class: "grid grid-2", style: { alignItems: "start", marginBottom: "18px" } }, mixCard, timeCard),
+    h("div", { class: "grid grid-2", style: { alignItems: "start", marginBottom: "18px" } },
+      card("Practice activity", "Minutes per day, last 18 weeks", activityHeatmap(stats.days)), tagsCard),
+    h("div", { class: "grid grid-2", style: { alignItems: "start", marginBottom: "18px" } },
+      card("Writing criteria", "Average of your self-assessed bands", criteriaMeters(WRITING_CRITERIA, stats.writing, "Mark a Writing attempt against the four criteria to see your profile.")),
+      card("Speaking criteria", "Average of your self-assessed bands", criteriaMeters(SPEAKING_CRITERIA, stats.speaking, "Mark a Speaking attempt against the four criteria to see your profile."))),
+    h("div", { class: "grid", style: { marginBottom: "18px" } }, card("Library coverage", "Modules you've attempted in each book (all time)", coverage(all, index))),
+    card("Recent activity", "", recentTable(stats)),
+  ];
+}
+
+export async function renderDashboard() {
+  const [all, index] = await Promise.all([listAttempts(), loadIndex()]);
+  const settings = getSettings();
+  let range = "all";
+  try { range = sessionStorage.getItem(RANGE_KEY) || "all"; } catch { /* storage blocked */ }
+  if (!RANGES.some(([value]) => value === range)) range = "all";
+  const root = h("div", { class: "dashboard" });
+  const draw = () => root.replaceChildren(...build(all, index, settings, range, value => {
+    range = value;
+    try { sessionStorage.setItem(RANGE_KEY, value); } catch { /* storage blocked */ }
+    draw();
+  }));
+  draw();
+  return root;
 }

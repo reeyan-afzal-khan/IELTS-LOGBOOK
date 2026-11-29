@@ -1,6 +1,6 @@
 // Routing between the app's views and the full-screen exam.
 import { h, toast } from "./util.js";
-import { loadIndex, loadTest, loadSettings, migrateLegacyEntries, FROM_DISK } from "./api.js";
+import { loadIndex, loadTest, loadSettings, migrateLegacyEntries, MODE, libraryFolder, reconnectFolder } from "./api.js";
 import { Exam } from "./exam/runner.js";
 import { SpeakingSession } from "./exam/speaking.js";
 import { renderDashboard } from "./views/dashboard.js";
@@ -9,6 +9,7 @@ import { renderLogbook } from "./views/logbook.js";
 import { renderReview, renderMockSummary } from "./views/review.js";
 import { renderSettings } from "./views/settings.js";
 import { renderPages } from "./views/pages.js";
+import { renderConnect } from "./views/connect.js";
 
 const main = document.querySelector("#main");
 const examRoot = document.querySelector("#exam");
@@ -71,6 +72,17 @@ async function route() {
   const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
   const [area = "", ...rest] = parts;
 
+  // On a static copy of the app (GitHub Pages) everything needs the library folder first.
+  // #/connect opens the same screen to switch folders.
+  if (MODE === "folder" && (!libraryFolder() || area === "connect")) {
+    active?.destroy?.();
+    active = null;
+    setNav(area === "connect" ? "settings" : "");
+    const view = await renderConnect(() => (area === "connect" ? go("#/") : route()));
+    if (token === renderToken) main.replaceChildren(view);
+    return;
+  }
+
   if (area === "exam" || area === "mock") {
     const [book, testId, skill, mockId] = rest;
     if (active && active.test?.book === book && active.test?.id === testId && (active.skill ?? "speaking") === skill) return;
@@ -114,17 +126,46 @@ async function route() {
     retry.addEventListener("click", route);
     main.replaceChildren(h("div", { class: "card" },
       h("h1", { text: "Something went wrong" }),
-      h("p", { text: error.status === 404 || FROM_DISK
-        ? "The practice library is missing from data/library. Run python tools/build_library.py from the project folder, then try again."
-        : "Check that IELTS Logbook is running (Start IELTS Logbook.cmd), then try again." }),
+      h("p", { text: MODE === "folder"
+        ? "Part of your library folder couldn't be read. Choose the data/library folder again in Settings, then try again."
+        : error.status === 404 || MODE === "disk"
+          ? "The practice library is missing from data/library. Run python tools/build_library.py from the project folder, then try again."
+          : "Check that IELTS Logbook is running (node tools/serve.mjs), then try again." }),
       retry));
   }
 }
 
+// The colour theme switch in the sidebar: Auto follows the system; Light and Dark stick.
+function setupThemeSwitch() {
+  const buttons = [...document.querySelectorAll("[data-theme-choice]")];
+  const apply = choice => {
+    if (choice === "auto") delete document.documentElement.dataset.theme;
+    else document.documentElement.dataset.theme = choice;
+    buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.themeChoice === choice)));
+  };
+  let saved = "auto";
+  try { saved = localStorage.getItem("ielts.theme") || "auto"; } catch { /* storage blocked */ }
+  apply(saved);
+  for (const button of buttons) {
+    button.addEventListener("click", () => {
+      const choice = button.dataset.themeChoice;
+      try {
+        if (choice === "auto") localStorage.removeItem("ielts.theme");
+        else localStorage.setItem("ielts.theme", choice);
+      } catch { /* storage blocked */ }
+      apply(choice);
+      window.dispatchEvent(new CustomEvent("themechange"));
+    });
+  }
+}
+
+setupThemeSwitch();
 window.addEventListener("hashchange", route);
 (async () => {
   await loadSettings();
-  loadIndex().catch(() => {});
+  // Reopen last visit's library folder straight away when the browser still allows it.
+  if (MODE === "folder") await reconnectFolder();
+  if (MODE !== "folder" || libraryFolder()) loadIndex().catch(() => {});
   migrateLegacyEntries().then(moved => {
     if (moved) toast(`Moved ${moved} earlier logbook ${moved === 1 ? "entry" : "entries"} into your progress files.`, "good");
   }).catch(() => {});

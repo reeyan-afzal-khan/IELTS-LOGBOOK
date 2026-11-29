@@ -1,22 +1,27 @@
-"""Organise raw Cambridge IELTS Listening recordings into one clean file per part.
+"""Organise the Cambridge IELTS Listening recordings into one clean file per part.
 
-Raw recordings arrive with inconsistent names and shapes: one file per part,
-CD track numbers, or one long take per test. This tool maps every recording to
-a book, test and part, splits one-take recordings at the section changes,
-repairs phase-inverted stereo, normalises loudness, and writes mono Opus at
-32 kbps, which keeps speech clear at about 40% of the size of an 80 kbps MP3:
+Recordings arrive with inconsistent names and shapes: one file per part, CD track
+numbers, or one long take per test. This tool maps every recording to a book, test and
+part, and writes mono Opus at 32 kbps (speech stays clear at about 40% of the size of an
+80 kbps MP3), with phase-inverted stereo repaired and loudness normalised:
 
     data/library/audio/<book>/<test>/part-<n>.webm
     data/library/audio/manifest.json
 
-The raw files in Cambridge IELTS/Audio/ are only read, never changed. Once a book is organised its
-raw folder can go: books without one keep their parts in the library and manifest as they are.
+Your recordings live in data/sources/audio/IELTS NN/. Before encoding, each book folder is
+tidied to the same layout as the rest, Test N/Part N.mp3: one-take recordings are cut at
+the section changes (a lossless copy, no re-encoding) and the long file is removed once
+its four parts check out. Pass --keep-takes to keep the long files as well.
 
-Usage: python tools/organize_audio.py [--workers 8] [--force] [--dry-run]
+Once a book is organised its folder can go: books without one keep their parts in the
+library and manifest as they are.
+
+Usage: python tools/organize_audio.py [--workers 8] [--force] [--dry-run] [--keep-takes]
 """
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed
+import itertools
 import json
 from pathlib import Path
 import re
@@ -27,8 +32,8 @@ import sys
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-RAW = ROOT / "Cambridge IELTS" / "Audio"
-CATALOG = ROOT / "data" / "cambridge" / "catalog"
+RAW = ROOT / "data" / "sources" / "audio"
+CATALOG = ROOT / "data" / "catalog.json"
 OUTPUT = ROOT / "data" / "library" / "audio"
 MANIFEST = OUTPUT / "manifest.json"
 ENCODING = {"codec": "libopus", "bitrate": "32k", "rate": 48000, "loudness": -16, "container": "webm", "version": 3}
@@ -55,15 +60,31 @@ def natural_key(text):
 def catalog_tests():
     """Return {book_id: [test ids with listening, in book order]} from the import catalog."""
     books = {}
-    for piece in sorted(CATALOG.glob("*.json")):
-        for book in json.loads(piece.read_text(encoding="utf-8-sig")):
-            books[book["id"]] = [test["id"] for test in book["tests"] if "listening" in test["skills"]]
+    for book in json.loads(CATALOG.read_text(encoding="utf-8"))["books"]:
+        books[book["id"]] = [test["id"] for test in book["tests"] if "listening" in test.get("skills", {})
+                             or "listening" in test.get("website", {})]
     return books
 
 
-def book_id_for(folder):
+def audio_folders():
+    """({folder name: book id}, {books whose folder is set}) from each book's 'audioFolder' in the catalog."""
+    mapping, explicit = {}, set()
+    for book in json.loads(CATALOG.read_text(encoding="utf-8"))["books"]:
+        if "audioFolder" in book:
+            explicit.add(book["id"])
+            if book["audioFolder"]:
+                mapping[book["audioFolder"].lower()] = book["id"]
+    return mapping, explicit
+
+
+def book_id_for(folder, folders=({}, set())):
+    """The book a recordings folder belongs to: its catalog 'audioFolder', else 'IELTS 07' -> book 07."""
+    mapping, explicit = folders
+    if folder.name.lower() in mapping:
+        return mapping[folder.name.lower()]
     match = re.fullmatch(r"IELTS\s*0*(\d+)", folder.name, re.IGNORECASE)
-    return f"{int(match[1]):02d}" if match else None
+    book = f"{int(match[1]):02d}" if match else None
+    return None if book in explicit else book
 
 
 def recordings(folder):
@@ -82,6 +103,8 @@ TEST_FOLDER = re.compile(r"^(?:audio\s*)?test\s*(\d+)(?:\.mp3)?$", re.IGNORECASE
 DOTTED = re.compile(r"^(\d)\.(\d)$")
 CD_FOLDER = re.compile(r"^cd\s*(\d+)$", re.IGNORECASE)
 TRACK = re.compile(r"track\s*[_ ]?(\d+)", re.IGNORECASE)
+# One recording holding a whole test: "Part 1-4", "Sections 1-4", "Full test".
+TAKE_NAME = re.compile(r"(?:parts?|sections?)\s*1\s*[-\u2013]\s*4$|full\s*test", re.IGNORECASE)
 
 
 def classify(book_id, files, durations):
@@ -100,6 +123,8 @@ def classify(book_id, files, durations):
     named = {}
     for path in usable:
         stem = path.stem.strip()
+        if TAKE_NAME.search(stem):
+            continue
         dotted = DOTTED.match(stem)
         test_match = TEST_IN_NAME.search(stem)
         part_match = PART_IN_NAME.search(stem)
@@ -204,25 +229,88 @@ def silences(path, pan):
 def section_changes(quiet, duration, sections=4):
     """Find where one section ends and the next begins in a one-take recording.
 
-    Each section change follows the same rhythm: about 30 seconds to check answers,
-    a short "Now turn to Section N", then a pause of about five seconds.
+    Every section ends with about 30 seconds to check answers. Then comes "Now turn to
+    Section N" and either a short pause (older books) or straight away the next section's
+    introduction and its preview pause (newer recordings). The cut goes just before the
+    announcement. Of the candidate cuts, the set giving the most even sections wins.
     """
-    candidates = []
-    for (long_start, long_end), (next_start, next_end) in zip(quiet, quiet[1:]):
-        gap = next_start - long_end
-        if long_end - long_start >= 15 and 0.4 <= gap <= 3.4 and 3.0 <= next_end - next_start <= 9.5:
-            score = abs(gap - 1.6) + 0.3 * abs((next_end - next_start) - 5.5) + 0.05 * abs((long_end - long_start) - 29)
-            candidates.append((score, round(long_end - 0.8, 2)))
-    chosen = []
-    for score, cut in sorted(candidates):
-        if len(chosen) == sections - 1:
-            break
-        if all(abs(cut - other) > 150 for other in chosen) and 150 < cut < duration - 150:
-            chosen.append(cut)
-    chosen.sort()
-    if len(chosen) != sections - 1:
-        raise ValueError(f"found {len(chosen)} section changes instead of {sections - 1}")
-    return chosen
+    candidates = {}
+
+    def add(score, cut):
+        if 150 < cut < duration - 150:
+            candidates[cut] = min(score, candidates.get(cut, 99))
+
+    for index, (start, end) in enumerate(quiet):
+        if end - start < 15:
+            continue
+        following = quiet[index + 1] if index + 1 < len(quiet) else None
+        if following and 0.4 <= following[0] - end <= 3.4 and 3.0 <= following[1] - following[0] <= 9.5:
+            add(abs(following[0] - end - 1.6) + 0.3 * abs((following[1] - following[0]) - 5.5)
+                + 0.05 * abs((end - start) - 29), round(end - 0.8, 2))
+        preview = next(((a, b) for a, b in quiet[index + 1:] if b - a >= 15), None)
+        if preview and 6 <= preview[0] - end <= 32 and end - start >= 18:
+            add(1.0 + 0.08 * abs(preview[0] - end - 17) + 0.04 * abs((end - start) - 30), round(end - 0.8, 2))
+
+    best = None
+    for combo in itertools.combinations(sorted(candidates), sections - 1):
+        bounds = [0.0, *combo, duration]
+        lengths = [b - a for a, b in zip(bounds, bounds[1:])]
+        if min(lengths) < 240:
+            continue
+        mean = duration / sections
+        cost = sum(candidates[cut] for cut in combo) + sum(abs(length - mean) for length in lengths) / mean
+        if best is None or cost < best[0]:
+            best = (cost, list(combo))
+    if best is None:
+        raise ValueError(f"found {len(candidates)} possible section changes, none giving {sections} sections")
+    return best[1]
+
+
+def tidy_book(folder, keep_takes=False):
+    """Give a book folder the usual layout, Test N/Part N.mp3. Returns a list of what changed."""
+    changes = []
+    for path in sorted(folder.iterdir()):
+        match = TEST_FOLDER.match(path.name)
+        if path.is_dir() and match and path.name != f"Test {int(match[1])}":
+            target = folder / f"Test {int(match[1])}"
+            if target.exists() and target.name.lower() != path.name.lower():
+                continue
+            # Windows ignores case, so rename through a temporary name.
+            temporary = folder / f".rename-{path.name}"
+            path.rename(temporary)
+            temporary.rename(target)
+            changes.append(f"{path.name}/ -> {target.name}/")
+    for path in recordings(folder):
+        match = TEST_FOLDER.match(path.parent.name)
+        if not (match and TAKE_NAME.search(path.stem)):
+            continue
+        if any((path.parent / f"Part {part}.mp3").exists() for part in range(1, 5)):
+            continue  # already cut (kept with --keep-takes)
+        duration = probe_duration(path)
+        pan = mono_filter(channel_correlation(path), channel_count(path))
+        try:
+            cuts = section_changes(silences(path, pan), duration)
+        except ValueError as error:
+            raise ValueError(f"{path.relative_to(ROOT)}: {error}") from error
+        bounds = [0.0, *cuts, duration]
+        pieces = []
+        for part in range(1, 5):
+            target = path.parent / f"Part {part}.mp3"
+            command = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{bounds[part - 1]:.3f}"]
+            if part < 4:
+                command += ["-to", f"{bounds[part]:.3f}"]
+            run(command + ["-i", str(path), "-map", "0:a:0", "-c", "copy", str(target)])
+            pieces.append(target)
+        total = sum(probe_duration(piece) for piece in pieces)
+        if abs(total - duration) > 2:
+            for piece in pieces:
+                piece.unlink()
+            raise ValueError(f"{path.relative_to(ROOT)}: the parts last {total:.1f}s, the recording {duration:.1f}s")
+        cut_list = ", ".join(f"{cut:.1f}" for cut in cuts)
+        if not keep_takes:
+            path.unlink()
+        changes.append(f"{path.relative_to(folder).as_posix()} -> Part 1-4.mp3 (cut at {cut_list} s)")
+    return changes
 
 
 # --- Encoding ------------------------------------------------------------------------------
@@ -253,7 +341,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--workers", type=int, default=8)
     parser.add_argument("--force", action="store_true", help="Re-encode parts that are already up to date.")
-    parser.add_argument("--dry-run", action="store_true", help="Show the mapping without encoding.")
+    parser.add_argument("--dry-run", action="store_true", help="Show the mapping without tidying or encoding.")
+    parser.add_argument("--keep-takes", action="store_true", help="Keep one-take recordings after cutting them into parts.")
     args = parser.parse_args()
     for program in ("ffmpeg", "ffprobe"):
         if not shutil.which(program):
@@ -275,12 +364,17 @@ def main():
 
     parts, jobs, books = [], [], {}
     folders = sorted(path for path in RAW.iterdir() if path.is_dir()) if RAW.is_dir() else []
+    folder_books = audio_folders()
     for folder in folders:
-        book_id = book_id_for(folder)
+        book_id = book_id_for(folder, folder_books)
         if not book_id:
             print(f"Skipping {folder.name}: folder name should look like 'IELTS 07'.")
             continue
-        files = recordings(folder)
+        if not args.dry_run:
+            for change in tidy_book(folder, args.keep_takes):
+                print(f"Book {book_id}: {change}")
+        files = [path for path in recordings(folder)
+                 if not (TAKE_NAME.search(path.stem) and any(path.parent.glob("Part [1-4].mp3")))]
         durations = {path: probe_duration(path) for path in files}
         mapping, layout = classify(book_id, files, durations)
         test_ids = tests_by_book.get(book_id)
@@ -296,7 +390,7 @@ def main():
                 test_id = test_ids[test_number - 1]
             else:
                 test_id = f"test-{test_number}"
-            title = f"Cambridge IELTS {int(book_id)}"
+            title = f"Cambridge IELTS {int(book_id)}" if book_id.isdigit() else f"IELTS practice set {book_id}"
             if (test_number, 0) in mapping:
                 source = mapping[test_number, 0][0]
                 pan = mono_filter(correlation_for(source), channel_count(source))

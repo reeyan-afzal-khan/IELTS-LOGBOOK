@@ -1,5 +1,4 @@
 /.claude/
-/HANZAI-ORIGINS/
 /tmp/
 node_modules/
 __pycache__/
@@ -11,15 +10,14 @@ __pycache__/
 /.typst-setup/bin/
 /.typst-setup/.venv-typst/
 
-# Your copies of the Cambridge books and recordings; only the folder guide is tracked
-/Cambridge IELTS/*
-!/Cambridge IELTS/README.md
+# What the library is built from: your recordings, the saved website pages, the books' page renders
+# and answer keys. It is Cambridge's copyrighted content, so it stays on your computer. The website
+# downloader stays with it.
+/data/sources/
+/tools/fetch_site.py
 
-# Built from those copies, so it is Cambridge's content: page images, passage text, transcripts,
-# answers and recordings. It stays on your computer (back it up privately).
-/data/cambridge/answer-keys/
-/data/cambridge/.build/
-/data/cambridge/library.sqlite*
+# Built from data/sources (passages, questions, answers, page images and recordings), so it stays on
+# your computer too; the GitHub Pages site reads it from a folder you pick, without uploading it.
 /data/library/
 
 # Your practice history, recordings and settings (personal; back them up separately)

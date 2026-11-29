@@ -1,20 +1,31 @@
-"""Build the practice library the app reads (data/library) from the Cambridge sources.
+"""Build the practice library the app reads (data/library).
 
-Inputs
-  data/cambridge/library.sqlite              page text and page images (tools/import-cambridge.py)
-  data/cambridge/answer-keys/<book>.json     extracted answer keys (tools/answer_keys.py)
-  data/cambridge/answer-keys/corrections.json  hand fixes, applied last
-  data/library/audio/manifest.json           organised recordings (tools/organize_audio.py)
+Inputs (all on this computer, none of it in Git)
+  data/catalog.json                         every book and test, its page ranges and website pages
+  data/sources/website/<book>/*.html        test pages saved by tools/fetch_site.py: the Listening and
+                                            Reading questions as text, with their answer keys
+  data/sources/book-pages/<book>/<n>.webp   page renders of the books, with their text in <book>.text.json:
+                                            Writing and Speaking tasks, transcripts, model answers, and the
+                                            Listening and Reading tests the website doesn't have
+  data/sources/answer-keys/<book>.json      answer keys typed from the books' key pages, for the tests
+                                            the website lacks (OCR'd rows in answer-key-scans/ are a
+                                            fallback, if that folder exists)
+  data/sources/answer-corrections.json      your fixes to any answer key: {"17": {"test-1":
+                                            {"reading": {"5": "newspapers"}}}}; applied last
+  data/library/audio/manifest.json          organised recordings (tools/organize_audio.py)
 
-Outputs (plain files, safe to read and edit by hand; rebuilt on every run)
-  data/library/index.json                    every book and test, with what is available
-  data/library/tests/<book>/<test>.json      one file per test: parts, passages, questions, answers
-  data/library/pages/<book>/<page>.webp      page images; crop boxes are stored in the test files
-  data/library/report.txt                    gaps and checks worth reviewing
+Outputs (plain files, rebuilt on every run)
+  data/library/index.js                     every book and test, with what is available
+  data/library/tests/<book>/<test>.js       one file per test: parts, passages, questions, answers
+  data/library/images/<book>/<name>.webp    pictures from the website pages (maps, diagrams, charts)
+  data/library/pages/<book>/<page>.webp     the book pages a test shows; hard links to the page
+                                            renders, so they take no extra space
+  data/library/report.txt                   gaps and checks worth reviewing
 
-Each JSON file also gets a .js twin holding the same data as a script, which the app reads when
-web/index.html is opened straight from disk (browsers refuse fetch() for local files). The run
-ends by refreshing the app bundle for that case (tools/bundle_web.py).
+Each data file is a small script holding JSON, `(window.IELTS_LIBRARY ...)<slot> = {...};`: opened
+from disk the app runs it (browsers refuse fetch() for local files), and served or read from a
+picked folder it parses the JSON after ' = '. One file per record, so nothing is stored twice.
+The run ends by refreshing the app bundle for opening web/index.html from disk (tools/bundle_web.py).
 
 Usage: python tools/build_library.py [--skip-images]
 """
@@ -25,20 +36,24 @@ from datetime import datetime, timezone
 import io
 import itertools
 import json
+import os
 from pathlib import Path
 import re
 from runpy import run_path
-import sqlite3
+import shutil
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-CAMBRIDGE = ROOT / "data" / "cambridge"
-SQLITE = CAMBRIDGE / "library.sqlite"
-KEYS = CAMBRIDGE / "answer-keys"
-CORRECTIONS = KEYS / "corrections.json"
+CATALOG = ROOT / "data" / "catalog.json"
+SOURCES = ROOT / "data" / "sources"
+BOOK_PAGES = SOURCES / "book-pages"
+WEBSITE = SOURCES / "website"
+KEY_SCANS = SOURCES / "answer-key-scans"
+EXTRACTED_KEYS = SOURCES / "answer-keys"
+CORRECTIONS = SOURCES / "answer-corrections.json"
 LIBRARY = ROOT / "data" / "library"
 AUDIO_MANIFEST = LIBRARY / "audio" / "manifest.json"
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 
 TYPE_LABELS = {
     "form-completion": "Form completion",
@@ -336,54 +351,116 @@ def standardise_widths(pages_meta):
     return pages_meta
 
 
-def export_page(job):
-    book, page, variant, blob, target = job
+def measure_page(job):
+    key, path = job
+    width, height, crop = content_box(path.read_bytes())
+    return key, {"w": width, "h": height, "crop": crop, "size": path.stat().st_size}
+
+
+def link_page(source, target):
+    """Put a page render in the library without a second copy: a hard link where the disk allows it."""
     target.parent.mkdir(parents=True, exist_ok=True)
-    if not target.is_file() or target.stat().st_size != len(blob):
-        target.write_bytes(blob)
-    width, height, crop = content_box(blob)
-    return (book, page, variant), {"w": width, "h": height, "crop": crop}
+    if target.is_file() and target.stat().st_size == source.stat().st_size:
+        return
+    target.unlink(missing_ok=True)
+    try:
+        os.link(source, target)
+    except OSError:
+        shutil.copyfile(source, target)
 
 
-class Source:
-    """Read access to the imported Cambridge material."""
+HEX_GLYPHS = re.compile(r"(?:/G[0-9a-fA-F]{2}){2,}")
 
-    def __init__(self, path):
-        self.db = sqlite3.connect(f"file:{path}?mode=ro", uri=True)
-        self.db.row_factory = sqlite3.Row
 
-    def books(self):
-        return self.db.execute("SELECT * FROM books ORDER BY ordinal").fetchall()
+def clean_body(book_id, body, method):
+    """Repairs the PDF import made to two books' text layers (from tools/import-cambridge.py)."""
+    if body is None or method != "embedded":
+        return body
+    if book_id == "01":
+        return HEX_GLYPHS.sub(lambda match: bytes.fromhex(match[0].replace("/G", "")).decode("cp1252", errors="replace"), body)
+    if book_id == "02":
+        lines = body.splitlines()
+        width = max(map(len, lines), default=0)
+        if width < 100:
+            return body
+        start, end = round(width * .42), round(width * .66)
 
-    def tests(self, book):
-        return self.db.execute("SELECT * FROM tests WHERE book_id = ? ORDER BY ordinal", (book,)).fetchall()
+        def ink(column):
+            return sum(len(line[column - 2:column + 3].strip()) for line in lines)
 
-    def section(self, book, test, skill, kind):
-        row = self.db.execute("SELECT * FROM sections WHERE book_id = ? AND test_id = ? AND skill = ? AND kind = ?",
-                              (book, test, skill, kind)).fetchone()
-        if not row:
-            return None, []
-        pages = self.db.execute("""
-            SELECT p.page_number, p.variant, p.body, p.text_source FROM section_pages sp
-            JOIN pages p ON p.id = sp.page_id WHERE sp.section_id = ? ORDER BY sp.position""", (row["id"],)).fetchall()
-        return row, [dict(page) for page in pages]
+        gutter = min(range(start, end), key=lambda column: (ink(column), abs(column - width * .52)))
+        if ink(gutter) == 0:
+            leaves = ["\n".join(leaf).strip() for leaf in ([line[:gutter] for line in lines], [line[gutter:] for line in lines])]
+            return "\n\n".join(leaf for leaf in leaves if leaf)
+    return body
 
-    def resources(self, book):
+
+class BookPages:
+    """The books' page renders and page text (data/sources/book-pages), laid out by data/catalog.json."""
+
+    def __init__(self, catalog):
+        self.catalog = catalog
+        self.texts = {}
+        self.used = set()
+        # A book's pages can be filed under another book's folder ('pageSource' in the catalog).
+        BookPages.folders = {b["id"]: b.get("pageSource") or b["id"] for b in catalog["books"]}
+
+    def text(self, book_id):
+        if book_id not in self.texts:
+            path = BOOK_PAGES / f"{self.folders.get(book_id, book_id)}.text.json"
+            rows = json.loads(path.read_text(encoding="utf-8"))["pages"] if path.is_file() else []
+            self.texts[book_id] = {(page, variant): (clean_body(book_id, body, method), method)
+                                   for page, variant, body, method in rows}
+        return self.texts[book_id]
+
+    folders = {}
+
+    @classmethod
+    def file(cls, book_id, page, variant):
+        return BOOK_PAGES / cls.folders.get(book_id, book_id) / f"{page}{'-prompt' if variant == 'prompt' else ''}.webp"
+
+    def pages(self, book_id, ranges, crops=None, shown=True):
+        texts = self.text(book_id)
         result = []
-        for row in self.db.execute("SELECT * FROM sections WHERE book_id = ? AND kind = 'resource' ORDER BY ordinal", (book,)):
-            pages = self.db.execute("""
-                SELECT p.page_number, p.variant FROM section_pages sp JOIN pages p ON p.id = sp.page_id
-                WHERE sp.section_id = ? ORDER BY sp.position""", (row["id"],)).fetchall()
-            result.append((row, [dict(page) for page in pages]))
+        for start, end in ranges:
+            for page in range(start, end + 1):
+                variant = "prompt" if str(page) in (crops or {}) else "full"
+                if not self.file(book_id, page, variant).is_file():
+                    continue
+                body, method = texts.get((page, variant), (None, "visual"))
+                result.append({"page_number": page, "variant": variant, "body": body, "text_source": method})
+                if shown:
+                    self.used.add((book_id, page, variant))
         return result
 
-    def image_jobs(self):
-        for row in self.db.execute("""
-            SELECT DISTINCT p.book_id, p.page_number, p.variant, p.image FROM pages p
-            JOIN section_pages sp ON sp.page_id = p.id"""):
-            suffix = "-prompt" if row["variant"] == "prompt" else ""
-            yield (row["book_id"], row["page_number"], row["variant"], row["image"],
-                   LIBRARY / "pages" / row["book_id"] / f"{row['page_number']}{suffix}.webp")
+    def section(self, book, test, skill, kind, shown=True):
+        material = test.get("skills", {}).get(skill)
+        if not material or kind not in material:
+            return None, []
+        crops = material.get("promptCrop", {}) if kind == "pages" else {}
+        row = {"question_count": material.get("questionCount") if kind == "pages" else None,
+               "note": material.get("note") if kind == "pages" else None}
+        return row, self.pages(book, material[kind], crops, shown)
+
+    def resources(self, book):
+        return [({"title": r["title"], "resource_kind": r["kind"], "ordinal": i}, self.pages(book["id"], r["pages"]))
+                for i, r in enumerate(book.get("resources", []))]
+
+    def every_page(self):
+        """All page renders the catalog mentions: (book, page, variant) -> file."""
+        found = {}
+        for book in self.catalog["books"]:
+            ranges = [r for test in book["tests"] for material in test.get("skills", {}).values()
+                      for kind, value in material.items() if kind in ("pages", "answers", "transcript", "examples") for r in value]
+            ranges += [r for resource in book.get("resources", []) for r in resource["pages"]]
+            crops = {page for test in book["tests"] for material in test.get("skills", {}).values() for page in material.get("promptCrop", {})}
+            for start, end in ranges:
+                for page in range(start, end + 1):
+                    for variant in ("full", "prompt") if str(page) in crops else ("full",):
+                        path = self.file(book["id"], page, variant)
+                        if path.is_file():
+                            found[book["id"], page, variant] = path
+        return found
 
 
 # --- Building one test ---------------------------------------------------------------------------------
@@ -579,66 +656,85 @@ def build_questions(skill, book, test_id, key, sections, pages, pages_meta, issu
         section_headers = [h for h in headers if h[0] in page_indexes or not page_indexes]
         groups = []
         for a, b, page_index, offset, rubric in split_by_answer_kind(resolve_groups(section_headers, first, last), pages, answers):
-            group_answers = [primary(answers.get(str(n), "")) for n in range(a, b + 1) if " + " not in answers.get(str(n), "")]
-            kind, control, options = classify(skill, rubric, group_answers)
-            if any(n in sets for n in range(a, b + 1)) and control == "choice" and kind != "matching-headings":
-                kind, control = "multiple-choice-multi", "multi"
-                if not rubric and len(options) < 5:
-                    options = list("ABCDE")  # "Choose TWO letters, A-E" is by far the usual form
-            questions = []
-            for n in range(a, b + 1):
-                raw = answers.get(str(n), "")
-                question = {"n": n, "key": raw}
-                if n in sets:
-                    question["set"] = sets[n]
-                if n in all_required and " + " in raw:
-                    question["all"] = [accept_variants(piece) for piece in raw.split(" + ")]
-                    question["accept"] = []
-                elif control in ("choice", "multi"):
-                    value = primary(raw)
-                    if not value:
-                        question["accept"] = []
-                    elif kind == "matching-headings":
-                        lead = re.match(r"^([ivx]{1,5})\b", value.lower())
-                        question["accept"] = [lead[1]] if lead and lead[1] in ROMAN else [value.lower()]
-                    elif kind in ("true-false-not-given", "yes-no-not-given"):
-                        question["accept"] = [value.upper()]
-                    else:
-                        question["accept"] = re.findall(r"\b[A-Z]\b", value.upper())[:1]
-                    question["key"] = value if len(value) < len(raw) else raw
-                    offered = {str(option).lower() for option in options or []}
-                    answer = question["accept"][0] if question["accept"] else ""
-                    if answer and offered and answer.lower() not in offered:
-                        # The key outranks an option range guessed from a misread rubric: widen the range.
-                        if re.fullmatch(r"[A-Z]", answer) and all(re.fullmatch(r"[A-Z]", str(o)) for o in options):
-                            options = [chr(c) for c in range(ord("A"), ord(max(answer, max(options))) + 1)]
-                            offered = {o.lower() for o in options}
-                        elif kind == "matching-headings" and answer in ROMAN:
-                            options = ROMAN[:max(ROMAN.index(answer) + 1, len(options))]
-                            offered = set(options)
-                    if question["accept"] and offered and question["accept"][0].lower() not in offered:
-                        # Debris from an explanation page, not an answer: leave the question unmarked.
-                        issues.append(f"{book} {test_id} {skill} Q{n}: key '{raw[:40]}' is not one of the options")
-                        question["accept"], question["key"] = [], ""
-                elif raw and ("(cid:" in raw or len(raw) > 90 or re.search(r"location of answer|paragraph headings|skills tested", raw, re.IGNORECASE)):
-                    issues.append(f"{book} {test_id} {skill} Q{n}: key looks like page debris, left unmarked")
-                    question["accept"], question["key"] = [], ""
-                else:
-                    question["accept"] = accept_variants(raw) if raw else []
-                if not raw:
-                    issues.append(f"{book} {test_id} {skill} Q{n}: no answer key")
-                questions.append(question)
-            groups.append({"first": a, "last": b, "page": pages[page_index]["page_number"] if pages else None,
-                           "type": kind, "input": control, "options": options,
-                           "limit": word_limit(rubric) if control == "text" else None,
-                           "rubric": rubric[:400], "questions": questions})
+            group = build_group(skill, book, test_id, a, b, rubric, answers, sets, all_required, issues)
+            group["page"] = pages[page_index]["page_number"] if pages else None
+            groups.append(group)
         page_list = [page_ref(book, pages[i], pages_meta) for i in page_indexes] if page_indexes else []
         built.append({"number": number, "first": first, "last": last, "pages": page_list, "groups": groups})
     return built
 
 
+def letters_only(value):
+    """'A or D', 'A, E', 'B/C' -> 'A': the first letter stands for the group's kind of answer."""
+    if re.fullmatch(r"[A-Z](?:\s*(?:,|/|&|\bor\b|\band\b)\s*[A-Z])+", value.strip(), re.IGNORECASE) and len(value.strip()) < 20:
+        return value.strip()[0].upper()
+    return value
+
+
+def build_group(skill, book, test_id, a, b, rubric, answers, sets, all_required, issues):
+    """One question group: its type, answer control, options and questions with accepted answers."""
+    # A blank or stray answer ("." on the website) says nothing about the group's kind of answer.
+    group_answers = [letters_only(primary(answers.get(str(n), ""))) for n in range(a, b + 1)
+                     if " + " not in answers.get(str(n), "") and re.search(r"[A-Za-z0-9]", answers.get(str(n), ""))]
+    kind, control, options = classify(skill, rubric, group_answers)
+    if any(n in sets for n in range(a, b + 1)) and control == "choice" and kind != "matching-headings":
+        kind, control = "multiple-choice-multi", "multi"
+        if not rubric and len(options) < 5:
+            options = list("ABCDE")  # "Choose TWO letters, A-E" is by far the usual form
+    questions = []
+    for n in range(a, b + 1):
+        raw = answers.get(str(n), "")
+        question = {"n": n, "key": raw}
+        if n in sets:
+            question["set"] = sets[n]
+        if n in all_required and " + " in raw:
+            question["all"] = [accept_variants(piece) for piece in raw.split(" + ")]
+            question["accept"] = []
+        elif control in ("choice", "multi"):
+            value = primary(raw)
+            if not value:
+                question["accept"] = []
+            elif kind == "matching-headings":
+                lead = re.match(r"^([ivx]{1,5})\b", value.lower())
+                question["accept"] = [lead[1]] if lead and lead[1] in ROMAN else [value.lower()]
+            elif kind in ("true-false-not-given", "yes-no-not-given"):
+                question["accept"] = [value.upper()]
+            elif n in sets:
+                question["accept"] = re.findall(r"\b[A-Z]\b", value.upper())
+            else:
+                letters = re.findall(r"\b[A-Z]\b", value.upper())
+                # "B or C" on its own: either letter scores.
+                question["accept"] = letters if re.search(r"\bor\b|/", value, re.IGNORECASE) else letters[:1]
+            question["key"] = value if len(value) < len(raw) else raw
+            offered = {str(option).lower() for option in options or []}
+            answer = question["accept"][0] if question["accept"] else ""
+            if answer and offered and answer.lower() not in offered:
+                # The key outranks an option range guessed from a misread rubric: widen the range.
+                if re.fullmatch(r"[A-Z]", answer) and all(re.fullmatch(r"[A-Z]", str(o)) for o in options):
+                    options = [chr(c) for c in range(ord("A"), ord(max(answer, max(options))) + 1)]
+                    offered = {o.lower() for o in options}
+                elif kind == "matching-headings" and answer in ROMAN:
+                    options = ROMAN[:max(ROMAN.index(answer) + 1, len(options))]
+                    offered = set(options)
+            if question["accept"] and offered and question["accept"][0].lower() not in offered:
+                # Debris from an explanation page, not an answer: leave the question unmarked.
+                issues.append(f"{book} {test_id} {skill} Q{n}: key '{raw[:40]}' is not one of the options")
+                question["accept"], question["key"] = [], ""
+        elif raw and ("(cid:" in raw or len(raw) > 90 or re.search(r"location of answer|paragraph headings|skills tested", raw, re.IGNORECASE)):
+            issues.append(f"{book} {test_id} {skill} Q{n}: key looks like page debris, left unmarked")
+            question["accept"], question["key"] = [], ""
+        else:
+            question["accept"] = accept_variants(raw) if raw else []
+        if not raw:
+            issues.append(f"{book} {test_id} {skill} Q{n}: no answer key")
+        questions.append(question)
+    return {"first": a, "last": b, "type": kind, "input": control, "options": options,
+            "limit": word_limit(rubric) if control == "text" else None,
+            "rubric": rubric[:400], "questions": questions}
+
+
 def listening(source, book, test, key, audio, pages_meta, issues):
-    row, pages = source.section(book, test["id"], "listening", "pages")
+    row, pages = source.section(book, test, "listening", "pages")
     if not row:
         return None
     count = row["question_count"] or 40
@@ -709,8 +805,8 @@ def listening_result(source, book, test, row, built, audio, pages_meta):
         recording = audio.get(part["number"])
         if recording:
             part["audio"] = recording
-    _, transcript_pages = source.section(book, test["id"], "listening", "transcript")
-    _, answer_pages = source.section(book, test["id"], "listening", "answers")
+    _, transcript_pages = source.section(book, test, "listening", "transcript")
+    _, answer_pages = source.section(book, test, "listening", "answers")
     transcript = "\n".join((p["body"] or "").strip() for p in transcript_pages)
     return {
         "timeLimit": TIME_LIMITS["listening"],
@@ -734,7 +830,7 @@ def split_transcript(text):
 
 
 def reading(source, book, test, key, pages_meta, issues):
-    row, pages = source.section(book, test["id"], "reading", "pages")
+    row, pages = source.section(book, test, "reading", "pages")
     if not row:
         return None
     count = row["question_count"] or 40
@@ -762,7 +858,7 @@ def reading(source, book, test, key, pages_meta, issues):
         passage["title"] = passage_title(pages[indexes[0]]["body"] or "", passage["number"])
         passage["text"] = "\n".join((pages[i]["body"] or "").strip() for i in text_pages)
         del passage["pages"]
-    _, answer_pages = source.section(book, test["id"], "reading", "answers")
+    _, answer_pages = source.section(book, test, "reading", "answers")
     return {"timeLimit": TIME_LIMITS["reading"], "questionCount": count, "note": row["note"],
             "passages": built, "answerPages": [page_ref(book, p, pages_meta) for p in answer_pages]}
 
@@ -780,10 +876,10 @@ def passage_title(text, number):
 
 
 def writing(source, book, test, pages_meta):
-    row, pages = source.section(book, test["id"], "writing", "pages")
+    row, pages = source.section(book, test, "writing", "pages")
     if not row:
         return None
-    _, examples = source.section(book, test["id"], "writing", "examples")
+    _, examples = source.section(book, test, "writing", "examples")
     tasks = {}
     for index, page in enumerate(pages):
         body = norm(page["body"] or "")
@@ -858,7 +954,7 @@ def speaking_sections(text):
 
 
 def speaking(source, book, test, pages_meta):
-    row, pages = source.section(book, test["id"], "speaking", "pages")
+    row, pages = source.section(book, test, "speaking", "pages")
     if not row:
         return None
     text = "\n".join(norm(p["body"] or "") for p in pages)
@@ -878,81 +974,183 @@ def speaking(source, book, test, pages_meta):
             "pages": [page_ref(book, p, pages_meta) for p in pages], "parts": parts}
 
 
+# --- Tests from the saved website pages ------------------------------------------------------------
+
+def site_images(book, html, issues):
+    """Point the page's pictures at their WebP copies in the library (made on first use)."""
+    def replace(match):
+        name = match[1]
+        source = WEBSITE / book / "images" / name
+        target = LIBRARY / "images" / book / (Path(name).stem + ".webp")
+        if not source.is_file():
+            issues.append(f"{book}: picture {name} is missing from the saved pages")
+            return match[0]
+        if not target.is_file() or target.stat().st_mtime < source.stat().st_mtime:
+            from PIL import Image
+            target.parent.mkdir(parents=True, exist_ok=True)
+            with Image.open(source) as image:
+                image = image.convert("RGBA") if image.mode in ("P", "LA", "RGBA") else image.convert("RGB")
+                image.save(target, "WEBP", quality=82, method=6)
+        return f'src="images/{book}/{target.name}"'
+    return re.sub(r'src="images/([^"]+)"', replace, html)
+
+
+def numbers_in(text):
+    """'23-25, 41' -> [23, 24, 25, 41]."""
+    numbers = []
+    for low, high in re.findall(r"(\d+)(?:-(\d+))?", text):
+        numbers.extend(range(int(low), int(high or low) + 1))
+    return numbers
+
+
+def website_skill(book, test, skill, page, audio, issues, fixes=None):
+    """A test's Listening or Reading from its saved website page."""
+    parsed = WEBSITE_READER["parse_page"](WEBSITE / page["file"], page["skill"])
+    where = f"{book['id']} {test['id']} {skill}"
+    issues.extend(f"{where} (website): {issue}" for issue in parsed["issues"])
+    answers = corrected({str(n): text for n, text in parsed["answers"].items()}, fixes)
+    # A correction may have filled a question the page had no answer for.
+    issues[:] = [issue for issue in issues if not (issue.startswith(f"{where} (website): questions") and "have no answer" in issue
+                 and all(str(n) in answers for n in numbers_in(issue.split("questions", 1)[1])))]
+    sets = {n: members for members in parsed["sets"] for n in members}
+    sections = []
+    for section in parsed["sections"]:
+        groups = []
+        for group in section["groups"]:
+            built = build_group(skill, book["id"], test["id"], group["first"], group["last"], group["rubric"],
+                                answers, sets, set(), issues)
+            groups.append(built)
+        entry = {"number": section["number"], "first": section["first"], "last": section["last"], "groups": groups}
+        if skill == "listening":
+            entry["html"] = site_images(book["id"], section["html"], issues)
+            recording = audio.get(section["number"])
+            if recording:
+                entry["audio"] = recording
+        else:
+            entry["textHtml"] = site_images(book["id"], section["textHtml"], issues)
+            entry["questionsHtml"] = site_images(book["id"], section["questionsHtml"], issues)
+            entry["title"] = section.get("title") or f"Reading Passage {section['number']}"
+        sections.append(entry)
+    count = max([g["last"] for s in sections for g in s["groups"]] + [0])
+    data = {"timeLimit": TIME_LIMITS[skill], "questionCount": count, "note": None, "source": "website"}
+    if skill == "listening":
+        data["parts"] = sections
+        data["audioComplete"] = bool(audio) and all(s.get("audio") for s in sections)
+    else:
+        data["passages"] = sections
+    return data
+
+
+def website_writing(source, book, test, page, pages_meta, issues):
+    """Writing Task 1 and 2 from the saved website page: the task as text, with its chart; the
+    book's model answers, where there are any, as pages."""
+    tasks = []
+    for task in WEBSITE_READER["parse_writing"](WEBSITE / page["file"]):
+        number = task["number"]
+        words = re.search(r"at least (\d+) words", task["prompt"], re.IGNORECASE)
+        tasks.append({"number": number, "html": site_images(book["id"], task["html"], issues), "pages": [],
+                      "minutes": 20 if number == 1 else 40,
+                      "minWords": int(words[1]) if words else (150 if number == 1 else 250),
+                      "prompt": task["prompt"][:2500]})
+    if [t["number"] for t in tasks] != [1, 2]:
+        issues.append(f"{book['id']} {test['id']} writing (website): found tasks {[t['number'] for t in tasks]}")
+    _, examples = source.section(book["id"], test, "writing", "examples")
+    return {"timeLimit": TIME_LIMITS["writing"], "note": None, "source": "website", "tasks": tasks,
+            "samplePages": [page_ref(book["id"], p, pages_meta) for p in examples]}
+
+
+def add_book_material(source, book, test, skill, data, pages_meta):
+    """Transcript and answer-key pages from the book, next to the website's questions."""
+    if skill == "listening":
+        _, transcript_pages = source.section(book["id"], test, "listening", "transcript")
+        data["transcript"] = {"pages": [page_ref(book["id"], p, pages_meta) for p in transcript_pages],
+                              "parts": split_transcript("\n".join((p["body"] or "").strip() for p in transcript_pages))} if transcript_pages else None
+    _, answer_pages = source.section(book["id"], test, skill, "answers")
+    data["answerPages"] = [page_ref(book["id"], p, pages_meta) for p in answer_pages]
+    return data
+
+
+def words_of(text):
+    return set(re.findall(r"[a-z]{5,}", (text or "").lower()))
+
+
+def check_match(source, book, test, skill, data, issues):
+    """Warn when a website page doesn't look like the book test it is filed under."""
+    _, pages = source.section(book["id"], test, skill, "pages", shown=False)
+    if not pages:
+        return
+    book_words = words_of(" ".join(p["body"] or "" for p in pages))
+    html = " ".join(s.get("html", "") + s.get("textHtml", "") + s.get("questionsHtml", "")
+                    for s in data.get("parts", data.get("passages", [])))
+    site_words = words_of(re.sub(r"<[^>]+>", " ", html))
+    if len(book_words) > 150 and site_words:
+        overlap = len(book_words & site_words) / len(site_words)
+        if overlap < 0.35:
+            issues.append(f"{book['id']} {test['id']} {skill}: the website page shares only {overlap:.0%} of its words "
+                          "with the book's pages; check it is filed under the right test")
+
+
 # --- Keys, corrections and audio -----------------------------------------------------------------
 
-TRANSCRIBED = KEYS / "transcribed.txt"
+def page_keys(catalog, wanted):
+    """Answer keys for the tests read from book pages, from the OCR'd key rows.
 
-
-def load_transcribed(path):
-    """Hand-checked keys: '== <book> <test> <skill>' then '<n> answer', '<a>-<b> either X Y', '<n> all a + b'."""
-    result, current = {}, None
-    for number, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-        line = raw.strip()
-        if not line or line.startswith("#"):
-            continue
-        header = re.match(r"^==\s*(\S+)\s+(\S+)\s+(listening|reading)\s*$", line)
-        if header:
-            current = {"answers": {}, "groups": [], "replace": True, "checked": True}
-            result.setdefault(header[1], {}).setdefault(header[2], {})[header[3]] = current
-            continue
-        if current is None:
-            raise ValueError(f"{path.name} line {number}: answer before any '==' heading")
-        either = re.match(r"^(\d+)-(\d+)\s+either\s+(.+)$", line)
-        if either:
-            numbers = list(range(int(either[1]), int(either[2]) + 1))
-            items = [item.strip() for item in either[3].split(";")] if ";" in either[3] else either[3].split()
-            if len(items) != len(numbers):
-                raise ValueError(f"{path.name} line {number}: {len(items)} answers for {len(numbers)} questions")
-            for n, item in zip(numbers, items):
-                current["answers"][str(n)] = item
-            current["groups"].append({"numbers": numbers, "mode": "either"})
-            continue
-        together = re.match(r"^(\d+)\s+all\s+(.+)$", line)
-        if together:
-            current["answers"][together[1]] = " + ".join(part.strip() for part in together[2].split("+"))
-            current["groups"].append({"numbers": [int(together[1])], "mode": "all"})
-            continue
-        single = re.match(r"^(\d+)\s+(.+)$", line)
-        if not single:
-            raise ValueError(f"{path.name} line {number}: can't read '{raw}'")
-        current["answers"][single[1]] = single[2].strip()
-    return result
-
-
-def apply_fixes(keys, fixes):
-    for book, tests in fixes.items():
-        if book.startswith("_"):
-            continue
-        for test_id, skills in tests.items():
-            if test_id.startswith("_"):
-                continue
-            for skill, fix in skills.items():
-                if skill.startswith("_"):
-                    continue
-                entry = keys.setdefault(book, {}).setdefault(test_id, {}).setdefault(skill, {"answers": {}, "groups": []})
-                if fix.get("replace"):
-                    entry["answers"] = {}
-                    entry["groups"] = []
-                entry["answers"].update({str(n): text for n, text in fix.get("answers", {}).items()})
-                if "groups" in fix:
-                    entry["groups"] = fix["groups"]
-                entry["corrected"] = True
-                if fix.get("checked"):
-                    entry["checked"] = True
-
-
-def load_keys():
+    wanted: {(book, test id, skill)}. Uses tools/answer_keys.py to read the rows.
+    """
+    if not wanted:
+        return {}
+    reader = run_path(str(ROOT / "tools" / "answer_keys.py"))
+    books = {b["id"]: b for b in catalog["books"]}
     keys = {}
-    for path in sorted(KEYS.glob("*.json")):
-        if path.name == "corrections.json":
+    for book_id in sorted({b for b, _, _ in wanted}):
+        folder = books[book_id].get("pageSource") or book_id
+        extracted = EXTRACTED_KEYS / f"{folder}.json"
+        if extracted.is_file():
+            tests = json.loads(extracted.read_text(encoding="utf-8"))["tests"]
+            for test_id, skills in tests.items():
+                for skill, key in skills.items():
+                    if (book_id, test_id, skill) in wanted:
+                        keys.setdefault(book_id, {}).setdefault(test_id, {})[skill] = key
             continue
-        data = json.loads(path.read_text(encoding="utf-8"))
-        keys[data["book"]] = data["tests"]
-    if TRANSCRIBED.is_file():
-        apply_fixes(keys, load_transcribed(TRANSCRIBED))
-    if CORRECTIONS.is_file():
-        apply_fixes(keys, json.loads(CORRECTIONS.read_text(encoding="utf-8")))
+        rows_file = KEY_SCANS / folder / "rows.json"
+        if not rows_file.is_file():
+            continue
+        rows_by_page = {int(page): rows for page, rows in json.loads(rows_file.read_text(encoding="utf-8")).items()}
+        for test in books[book_id]["tests"]:
+            for skill in ("listening", "reading"):
+                material = test.get("skills", {}).get(skill)
+                if (book_id, test["id"], skill) not in wanted or not material or "answers" not in material:
+                    continue
+                answer_pages = [p for a, b in material["answers"] for p in range(a, b + 1)]
+                if not all(p in rows_by_page for p in answer_pages):
+                    continue
+                rows = [row for p in answer_pages for row in rows_by_page[p]]
+                expected = material.get("questionCount") or 40
+                key, _ = reader["assemble"](reader["parse"](rows), test["id"], skill, expected)
+                key["method"] = "ocr"
+                keys.setdefault(book_id, {}).setdefault(test["id"], {})[skill] = key
     return keys
+
+
+def load_corrections():
+    """{book: {test: {skill: {number: answer}}}} from data/sources/answer-corrections.json."""
+    if not CORRECTIONS.is_file():
+        return {}
+    data = json.loads(CORRECTIONS.read_text(encoding="utf-8"))
+    return {book: tests for book, tests in data.items() if not book.startswith("_")}
+
+
+def corrected(answers, fixes):
+    """Answers with the hand fixes applied ({"5": "newspapers"}; an empty string removes a key)."""
+    result = dict(answers)
+    for number, text in (fixes or {}).items():
+        if number.startswith("_"):
+            continue
+        if text:
+            result[str(number)] = text
+        else:
+            result.pop(str(number), None)
+    return result
 
 
 def load_audio():
@@ -987,62 +1185,101 @@ def summarise(skill_data, skill):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--skip-images", action="store_true", help="Reuse crop boxes from the last build.")
+    parser.add_argument("--skip-images", action="store_true", help="Reuse the page crop boxes from the last build.")
     parser.add_argument("--workers", type=int, default=8)
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
-    if not SQLITE.is_file():
-        raise SystemExit("Missing data/cambridge/library.sqlite. Run tools/import-cambridge.py first.")
-    source = Source(SQLITE)
+    if not CATALOG.is_file():
+        raise SystemExit("Missing data/catalog.json.")
+    catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+    source = BookPages(catalog)
+    site_index = json.loads((WEBSITE / "index.json").read_text(encoding="utf-8")) if (WEBSITE / "index.json").is_file() else {"pages": []}
+    site_pages = {(p["book"], Path(p["file"]).stem): p for p in site_index["pages"]}
     LIBRARY.mkdir(parents=True, exist_ok=True)
 
+    # Crop boxes for every page render, measured once and kept while the file is unchanged.
     meta_file = LIBRARY / "pages" / "pages.json"
-    pages_meta = {}
-    if args.skip_images and meta_file.is_file():
+    known = {}
+    if meta_file.is_file():
         for key, value in json.loads(meta_file.read_text(encoding="utf-8")).items():
             book, page, variant = key.split("|")
-            pages_meta[(book, int(page), variant)] = value
-    else:
-        jobs = list(source.image_jobs())
-        print(f"Exporting {len(jobs)} page images...", flush=True)
+            known[(book, int(page), variant)] = value
+    every = source.every_page()
+    todo = [] if args.skip_images else [(key, path) for key, path in every.items()
+                                         if known.get(key, {}).get("size") != path.stat().st_size]
+    if todo:
+        print(f"Measuring {len(todo)} page renders...", flush=True)
         with ProcessPoolExecutor(max_workers=args.workers) as pool:
-            for key, value in pool.map(export_page, jobs, chunksize=16):
-                pages_meta[key] = value
-        pages_meta = standardise_widths(pages_meta)
-        meta_file.parent.mkdir(parents=True, exist_ok=True)
-        meta_file.write_text(json.dumps({f"{b}|{p}|{v}": m for (b, p, v), m in pages_meta.items()}), encoding="utf-8")
+            for key, value in pool.map(measure_page, todo, chunksize=16):
+                known[key] = value
+    pages_meta = standardise_widths({key: dict(value) for key, value in known.items() if key in every})
 
-    keys = load_keys()
     audio = load_audio()
     issues = []
+    tests_plan = []
+    page_based = set()
+    for book in catalog["books"]:
+        for test in book["tests"]:
+            for skill in ("listening", "reading"):
+                name = test.get("website", {}).get(skill)
+                if not (name and (book["id"], name) in site_pages) and skill in test.get("skills", {}):
+                    page_based.add((book["id"], test["id"], skill))
+    keys = page_keys(catalog, page_based)
+    corrections = load_corrections()
+    for book_id, tests in corrections.items():
+        for test_id, skills in tests.items():
+            for skill, fixes in skills.items():
+                key = keys.get(book_id, {}).get(test_id, {}).get(skill)
+                if key:
+                    key["answers"] = corrected(key.get("answers", {}), fixes)
+
     index = {"schema": SCHEMA_VERSION, "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
              "questionTypes": TYPE_LABELS, "timeLimits": TIME_LIMITS, "books": [], "resources": []}
-    for book in source.books():
+    written = set()
+    for book in catalog["books"]:
         book_id = book["id"]
-        tests = source.tests(book_id)
-        resources = []
-        for row, pages in source.resources(book_id):
-            resources.append({"id": f"{book_id}-resource-{row['ordinal'] + 1}", "title": row["title"], "kind": row["resource_kind"],
-                              "pages": [page_ref(book_id, p, pages_meta) for p in pages]})
-        if not tests:
+        resources = [{"id": f"{book_id}-resource-{row['ordinal'] + 1}", "title": row["title"], "kind": row["resource_kind"],
+                      "pages": [page_ref(book_id, p, pages_meta) for p in pages]} for row, pages in source.resources(book)]
+        if not book["tests"]:
             index["resources"].append({"book": book_id, "title": book["title"], "items": resources})
             continue
-        entry = {"id": book_id, "title": book["title"], "note": book["note"], "tests": [], "resources": resources}
-        for test in tests:
-            test_keys = keys.get(book_id, {}).get(test["id"], {})
+        entry = {"id": book_id, "title": book["title"], "note": book.get("note"), "tests": [], "resources": resources}
+        for test in book["tests"]:
             data = {"schema": SCHEMA_VERSION, "book": book_id, "bookTitle": book["title"], "id": test["id"],
                     "title": test["title"], "track": test["track"]}
-            data["listening"] = listening(source, book_id, test, test_keys.get("listening"),
-                                          audio.get((book_id, test["id"]), {}), pages_meta, issues)
-            data["reading"] = reading(source, book_id, test, test_keys.get("reading"), pages_meta, issues)
-            data["writing"] = writing(source, book_id, test, pages_meta)
+            test_audio = audio.get((book_id, test["id"]), {})
+            for skill in ("listening", "reading"):
+                name = test.get("website", {}).get(skill)
+                page = site_pages.get((book_id, name)) if name else None
+                if page:
+                    result = website_skill(book, test, skill, page, test_audio, issues,
+                                           corrections.get(book_id, {}).get(test["id"], {}).get(skill))
+                    result = add_book_material(source, book, test, skill, result, pages_meta)
+                    check_match(source, book, test, skill, result, issues)
+                elif skill == "listening":
+                    result = listening(source, book_id, test, keys.get(book_id, {}).get(test["id"], {}).get("listening"),
+                                       test_audio, pages_meta, issues)
+                else:
+                    result = reading(source, book_id, test, keys.get(book_id, {}).get(test["id"], {}).get("reading"),
+                                     pages_meta, issues)
+                if result and (book_id, test["id"], skill) in page_based:
+                    result["source"] = "book"
+                    result["note"] = " ".join(filter(None, [result.get("note"), "Shown as the book's pages; the answer key was read from a scan, so check any surprising mark against the key pages."]))
+                data[skill] = result
+            name = test.get("website", {}).get("writing")
+            page = site_pages.get((book_id, name)) if name else None
+            data["writing"] = (website_writing(source, book, test, page, pages_meta, issues) if page
+                               else writing(source, book_id, test, pages_meta))
             data["speaking"] = speaking(source, book_id, test, pages_meta)
             data = {k: v for k, v in data.items() if v is not None}
-            target = LIBRARY / "tests" / book_id / f"{test['id']}.json"
+            if not any(skill in data for skill in ("listening", "reading", "writing", "speaking")):
+                continue
+            target = LIBRARY / "tests" / book_id / f"{test['id']}.js"
             target.parent.mkdir(parents=True, exist_ok=True)
             write_data(target, data, f'.tests["{book_id}/{test["id"]}"]')
+            written.add(target)
             summary = {"id": test["id"], "title": test["title"], "track": test["track"],
-                       "file": f"tests/{book_id}/{test['id']}.json"}
+                       "file": f"tests/{book_id}/{test['id']}.js"}
             for skill in ("listening", "reading", "writing", "speaking"):
                 value = summarise(data.get(skill), skill)
                 if value:
@@ -1050,11 +1287,26 @@ def main():
             entry["tests"].append(summary)
         index["books"].append(entry)
 
-    write_data(LIBRARY / "index.json", index, ".index")
+    # The book pages the library shows, as hard links to the renders; anything else is removed.
+    shown = {}
+    for key in source.used:
+        book, page, variant = key
+        shown[LIBRARY / "pages" / book / f"{page}{'-prompt' if variant == 'prompt' else ''}.webp"] = every.get(key) or source.file(*key)
+    for target, origin in shown.items():
+        link_page(origin, target)
+    stale = [path for path in (LIBRARY / "pages").rglob("*.webp") if path not in shown]
+    stale += [path for path in (LIBRARY / "tests").rglob("*") if path.is_file() and path not in written]
+    for path in stale:
+        path.unlink()
+    meta_file.parent.mkdir(parents=True, exist_ok=True)
+    meta_file.write_text(json.dumps({f"{b}|{p}|{v}": m for (b, p, v), m in known.items()}), encoding="utf-8")
+
+    write_data(LIBRARY / "index.js", index, ".index")
+    (LIBRARY / "index.json").unlink(missing_ok=True)  # from builds before the single-file format
     keyed = [(b["id"], t["id"], s, t[s]) for b in index["books"] for t in b["tests"] for s in ("listening", "reading") if s in t]
     complete = sum(1 for *_, s in keyed if s["keyed"] >= s["questions"])
     lines = [f"Library built {index['generated']}",
-             f"{len(index['books'])} books, {sum(len(b['tests']) for b in index['books'])} tests",
+             f"{len(index['books'])} books, {sum(len(b['tests']) for b in index['books'])} tests, {len(shown)} book pages shown",
              f"Answer keys complete for {complete} of {len(keyed)} Listening/Reading sections", ""]
     lines += [f"{b} {t} {s}: {v['keyed']}/{v['questions']} keyed" for b, t, s, v in keyed if v["keyed"] < v["questions"]]
     lines += [""] + issues
@@ -1066,16 +1318,25 @@ def main():
 
 
 def write_data(target, data, slot):
-    """Write data as JSON, and as a script that stores it in window.IELTS_LIBRARY<slot>.
+    """Write data as a script that stores it in window.IELTS_LIBRARY<slot>.
 
-    The script copy is what the app reads when it is opened straight from disk.
+    The app runs the script when it is opened straight from disk, and otherwise reads the JSON
+    after ' = ' (see read_data). U+2028 and U+2029 are escaped: valid in JSON, they end a line in
+    older JavaScript engines.
     """
-    target.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    # U+2028 and U+2029 are valid in JSON but end a line in older JavaScript engines.
     compact = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
     script = f"(window.IELTS_LIBRARY = window.IELTS_LIBRARY || {{ tests: {{}} }}){slot} = {compact};\n"
     target.with_suffix(".js").write_text(script, encoding="utf-8")
 
+
+def read_data(path):
+    """The data in a library script written by write_data."""
+    text = Path(path).read_text(encoding="utf-8")
+    start = text.index(" = ", text.index("})")) + 3
+    return json.loads(text[start:text.rindex(";")])
+
+
+WEBSITE_READER = run_path(str(ROOT / "tools" / "website.py"))
 
 if __name__ == "__main__":
     main()

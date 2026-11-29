@@ -13,12 +13,5 @@ __pycache__/
 # What the library is built from: your recordings, the saved website pages, the books' page renders
 # and answer keys. It is Cambridge's copyrighted content, so it stays on your computer. The website
 # downloader stays with it.
-/data/sources/
 /tools/fetch_site.py
 
-# Built from data/sources (passages, questions, answers, page images and recordings), so it stays on
-# your computer too; the GitHub Pages site reads it from a folder you pick, without uploading it.
-/data/library/
-
-# Your practice history, recordings and settings (personal; back them up separately)
-/data/progress/

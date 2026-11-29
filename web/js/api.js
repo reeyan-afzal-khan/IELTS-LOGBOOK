@@ -8,7 +8,8 @@
 //           tools/build_library.py writes next to each JSON file.
 //   folder  A static copy of web/, such as the GitHub Pages site, which holds no library. You pick
 //           your library folder (data/library) once; the browser reads it from your computer and
-//           nothing is uploaded.
+//           nothing is uploaded. Files are looked up only when a test needs them, and this browser
+//           keeps a copy of the library's index, so the dashboard and logbook open before the folder.
 // Away from the server, progress stays in this browser: attempts and settings in localStorage,
 // Speaking recordings and the chosen library folder in IndexedDB.
 import { readJson, writeJson } from "./util.js";
@@ -38,7 +39,11 @@ const LEGACY_DONE = "ielts-logbook.entries.migrated";
 let indexPromise;
 const tests = new Map();
 let attemptsPromise;
-/** The library folder picked in folder mode: { name, files: Map<path, File>, urls: Map<path, object URL> }. */
+/**
+ * The library folder picked in folder mode: { name, root, files, dirs, urls }. root is its directory
+ * handle (null for a folder input, which lists every file up front); files holds each File once looked
+ * up, dirs the subfolders found so far and urls the object URLs made for pages and recordings.
+ */
 let folder = null;
 
 /** What a delete does, for the confirmation dialogs. */
@@ -64,6 +69,7 @@ async function getJson(url, options) {
 }
 
 const missingFile = path => Object.assign(new Error(`The library file ${path} is missing.`), { status: 404 });
+const noLibrary = () => Object.assign(new Error("Open your library folder first."), { status: "no-library" });
 
 // --- The library ----------------------------------------------------------------------------
 
@@ -110,12 +116,54 @@ function libraryScriptData(text, path) {
   return JSON.parse(text.slice(start + 3, end));
 }
 
+/** A file in the picked library folder (folder mode), looked up the first time it's needed. */
+async function folderFile(path) {
+  const current = folder;
+  if (!current) throw noLibrary();
+  const known = current.files.get(path);
+  if (known) return known;
+  if (!current.root) throw missingFile(path);
+  const names = path.split("/");
+  const name = names.pop();
+  try {
+    let directory = current.root;
+    for (let depth = 1; depth <= names.length; depth += 1) {
+      const at = names.slice(0, depth).join("/");
+      if (!current.dirs.has(at)) {
+        const parent = directory;
+        current.dirs.set(at, parent.getDirectoryHandle(names[depth - 1]).catch(error => {
+          current.dirs.delete(at);
+          throw error;
+        }));
+      }
+      directory = await current.dirs.get(at);
+    }
+    const file = await (await directory.getFileHandle(name)).getFile();
+    current.files.set(path, file);
+    return file;
+  } catch {
+    throw missingFile(path);
+  }
+}
+
 /** Read a library data file from the picked library folder (folder mode). */
 async function folderData(path) {
-  if (!folder) throw Object.assign(new Error("Choose your library folder first."), { status: "no-library" });
-  const file = folder.files.get(path);
-  if (!file) throw missingFile(path);
-  return libraryScriptData(await file.text(), path);
+  return libraryScriptData(await (await folderFile(path)).text(), path);
+}
+
+/** The library files a test shows: page images, recordings and the pictures inside its papers. */
+function libraryPaths(value, found = new Set()) {
+  if (typeof value === "string") {
+    for (const [, src] of value.matchAll(/<img\b[^>]*?\bsrc="([^"]+)"/gi)) found.add(src);
+  } else if (Array.isArray(value)) {
+    for (const item of value) libraryPaths(item, found);
+  } else if (value && typeof value === "object") {
+    for (const [key, item] of Object.entries(value)) {
+      if (key === "src" && typeof item === "string") found.add(item);
+      else libraryPaths(item, found);
+    }
+  }
+  return found;
 }
 
 async function served(path) {
@@ -131,17 +179,42 @@ function libraryData(path, key) {
 }
 
 export function loadIndex() {
-  indexPromise ??= libraryData("index").catch(error => {
+  indexPromise ??= (async () => {
+    if (MODE !== "folder") return libraryData("index");
+    // Until the folder is open, use the copy of its index saved on the last visit.
+    if (!folder) {
+      const saved = await database("cache", "readonly", store => store.get("index")).catch(() => null);
+      if (saved) return saved;
+      throw noLibrary();
+    }
+    const index = await libraryData("index");
+    database("cache", "readwrite", store => store.put(index, "index")).catch(() => {});
+    return index;
+  })().catch(error => {
     indexPromise = undefined;
     throw error;
   });
   return indexPromise;
 }
 
+/** The library can be listed: always, except in folder mode before a folder or a saved index. */
+export async function libraryReady() {
+  if (MODE !== "folder" || folder) return true;
+  return loadIndex().then(() => true, () => false);
+}
+
 export async function loadTest(book, test) {
   const key = `${book}/${test}`;
   if (!tests.has(key)) {
-    tests.set(key, libraryData(`tests/${book}/${test}`, key).catch(error => {
+    tests.set(key, (async () => {
+      const data = await libraryData(`tests/${book}/${test}`, key);
+      // Look up the test's pages and recordings now, so libraryUrl() has them the moment they're shown.
+      if (MODE === "folder") {
+        const paths = [...libraryPaths(data)].filter(path => !/^(?:[a-z]+:|\/\/)/i.test(path));
+        await Promise.all(paths.map(path => folderFile(path).catch(() => null)));
+      }
+      return data;
+    })().catch(error => {
       tests.delete(key);
       throw error;
     }));
@@ -179,26 +252,6 @@ async function libraryRoot(handle) {
   throw new Error(NOT_A_LIBRARY);
 }
 
-async function filesFromHandle(handle, onProgress) {
-  const root = await libraryRoot(handle);
-  const found = [];
-  const walk = async (directory, prefix) => {
-    for await (const [name, child] of directory.entries()) {
-      if (child.kind === "directory") await walk(child, `${prefix}${name}/`);
-      else if (LIBRARY_FILES.test(name)) found.push([`${prefix}${name}`, child]);
-    }
-  };
-  await walk(root, "");
-  const files = new Map();
-  for (let start = 0; start < found.length; start += 200) {
-    const batch = found.slice(start, start + 200);
-    const read = await Promise.all(batch.map(([, fileHandle]) => fileHandle.getFile()));
-    batch.forEach(([path], index) => files.set(path, read[index]));
-    onProgress?.(files.size, found.length);
-  }
-  return { name: root.name, files };
-}
-
 /** The files of an <input webkitdirectory>, which carry their path inside the chosen folder. */
 function filesFromInput(list) {
   const all = [...list].map(file => [file.webkitRelativePath || file.name, file]);
@@ -215,13 +268,19 @@ function filesFromInput(list) {
 
 /**
  * Use a library folder: a directory handle from the folder picker, or the files of a folder input.
- * Every file is looked up once, so pages and recordings can be shown straight away afterwards.
+ * Nothing is read yet: each file is looked up when a test first needs it, so this is immediate.
  */
-export async function connectFolder({ handle, files: list }, onProgress) {
-  const found = handle ? await filesFromHandle(handle, onProgress) : filesFromInput(list);
-  if (!found.files.has("index.js")) throw new Error(NOT_A_LIBRARY);
+export async function connectFolder({ handle, files: list }) {
+  let found;
+  if (handle) {
+    const root = await libraryRoot(handle);
+    found = { name: root.name, root, files: new Map() };
+  } else {
+    found = { ...filesFromInput(list), root: null };
+    if (!found.files.has("index.js")) throw new Error(NOT_A_LIBRARY);
+  }
   folder?.urls.forEach(url => URL.revokeObjectURL(url));
-  folder = { ...found, urls: new Map() };
+  folder = { ...found, dirs: new Map(), urls: new Map() };
   indexPromise = undefined;
   tests.clear();
   // Remember the folder, so next time it opens with one click (or none, if the browser allows).
@@ -349,13 +408,13 @@ export async function deleteAttempt(id) {
   await getJson(`/api/attempts/${encodeURIComponent(id)}`, { method: "DELETE" });
 }
 
-// --- This browser's database: Speaking recordings and the library folder -----------------------
+// --- This browser's database: Speaking recordings, the library folder and its index -------------
 
 function database(storeName, mode, work) {
   return new Promise((resolve, reject) => {
-    const open = indexedDB.open("ielts-logbook", 2);
+    const open = indexedDB.open("ielts-logbook", 3);
     open.addEventListener("upgradeneeded", () => {
-      for (const name of ["recordings", "handles"]) {
+      for (const name of ["recordings", "handles", "cache"]) {
         if (!open.result.objectStoreNames.contains(name)) open.result.createObjectStore(name);
       }
     });

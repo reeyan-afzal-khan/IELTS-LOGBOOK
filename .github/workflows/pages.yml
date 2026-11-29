@@ -1,13 +1,16 @@
-# Publishes the app (web/) to GitHub Pages. Only web/ is uploaded: the practice library stays on
-# your computer, and the site asks you to choose that folder when it opens.
+# Publishes the app (web/) to GitHub Pages, so the site's address opens IELTS Logbook itself.
+# Only web/ is published. The practice library is not: the site asks for your data/library folder
+# and reads it in the browser, without uploading anything.
 #
-# One-time setup on GitHub: Settings > Pages > Build and deployment > Source: GitHub Actions.
+# One-time setup on GitHub (done): Settings > Pages > Build and deployment > Source: GitHub Actions.
+# This is the only workflow that deploys the site. A second one, such as GitHub's Jekyll starter,
+# would overwrite it with the README.
 name: GitHub Pages
 
 on:
   push:
     branches: [main]
-    paths: ["web/**", ".github/workflows/pages.yml"]
+    paths: ["web/**", "tools/bundle_web.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -26,16 +29,31 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      # Only the app and its bundler are fetched, not the rest of the repository.
       - uses: actions/checkout@v5
+        with:
+          sparse-checkout: |
+            web
+            tools
 
       - name: Check that no library content is published
         run: |
-          found=$(find web -type f \( -iname '*.webp' -o -iname '*.webm' -o -iname '*.mp3' -o -iname '*.pdf' -o -iname '*.sqlite' \) | head -n 5)
-          if [ -n "$found" ]; then
+          found=$(find web -type f \( -iname '*.webp' -o -iname '*.webm' -o -iname '*.mp3' -o -iname '*.ogg' -o -iname '*.m4a' -o -iname '*.pdf' -o -iname '*.sqlite' \) | head -n 5)
+          if [ -n "$found" ] || [ -e web/library ] || [ -e web/data ]; then
             echo "::error::web/ contains library files, which must never be published:"
             echo "$found"
             exit 1
           fi
+
+      # The site runs the one-file bundle. Building it here keeps it in step with web/js.
+      # BUILD names this version in the offline copy (web/sw.js), so browsers replace it whole.
+      - name: Build the app bundle and stamp the offline copy
+        run: |
+          python3 tools/bundle_web.py
+          build=$(cd web && find . -type f ! -name sw.js -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-12)
+          sed -i "s/^const BUILD = \"dev\";/const BUILD = \"$build\";/" web/sw.js
+          grep -q "^const BUILD = \"$build\";" web/sw.js
+          echo "Published build $build"
 
       - uses: actions/upload-pages-artifact@v5
         with:

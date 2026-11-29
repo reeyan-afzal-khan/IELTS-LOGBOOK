@@ -6,7 +6,7 @@ Sit Cambridge IELTS 1–21 mock tests in an interface modelled on computer-deliv
 
 Every way runs the tests from your own copy of the library; nothing is uploaded.
 
-- **The GitHub Pages site.** Open the site, click **Choose your library folder** and pick `data/library` (or the whole `IELTS-LOGBOOK` folder). Edge and Chrome remember the folder, so later visits open it with one click; Firefox and Safari ask each visit. Progress is kept in that browser. See [GitHub Pages](#github-pages).
+- **The GitHub Pages site.** Open the site, click **Choose your library folder** and pick `data/library` (or the whole `IELTS-LOGBOOK` folder). Edge and Chrome remember the folder: when they next ask to let the site view it, choose **Allow on every visit** and it opens by itself from then on. Firefox and Safari ask each visit. Progress is kept in that browser. See [GitHub Pages](#github-pages).
 - **Open `web/index.html`** (double-click it in File Explorer). It runs straight from disk in Chrome or Edge, with no server, and keeps your progress in that browser. Back it up from the Logbook (**JSON**).
 - **Or run the local server**: `node tools/serve.mjs` (Node.js 20 or later; add a port number to use another port), then open [http://127.0.0.1:5178/](http://127.0.0.1:5178/). It keeps your progress as files in `data/progress`; `--progress <folder>` keeps it somewhere else, for example to try the app with sample data.
 
@@ -14,7 +14,7 @@ The sidebar's **Auto / Light / Dark** switch picks the colour theme (Auto follow
 
 Each keeps its own progress, so pick one. Editors' HTML previews, such as the one in the Claude app, show a static copy of `index.html` without its files; the page then says how to open it properly.
 
-Opened from disk, the page loads `web/js/app.bundle.js`, a single-file copy of the code in `web/js`, because browsers don't run ES modules from `file://` addresses. After changing anything in `web/js`, run `python tools/bundle_web.py` (`tools/build_library.py` runs it too).
+Opened from disk or on the GitHub Pages site, the page loads `web/js/app.bundle.js`, a single-file copy of the code in `web/js`: browsers don't run ES modules from `file://` addresses, and one file loads faster than a chain of modules. After changing anything in `web/js`, run `python tools/bundle_web.py` (`tools/build_library.py` runs it too, and the Pages workflow builds its own).
 
 ## What's in the app
 
@@ -61,10 +61,11 @@ Git holds the app, the tools, the catalog (page numbers, test names and file nam
 
 ## GitHub Pages
 
-The site publishes `web/` only: the app, with no tests, pages, recordings or answers in it. When it opens, it asks for your library folder and reads it in the browser, so the Cambridge material never leaves your computer and nothing copyrighted is on GitHub.
+The site publishes `web/` only: the app, with no tests, pages, recordings or answers in it. It reads the library from your folder in the browser, so none of it is uploaded or published by the site.
 
-- **Publishing** is automatic: [.github/workflows/pages.yml](.github/workflows/pages.yml) runs on every push to `main` that changes `web/`. It refuses to publish if a page image, recording, PDF or database ever turns up in `web/`.
+- **Publishing** is automatic: [.github/workflows/pages.yml](.github/workflows/pages.yml) runs on every push to `main` that changes `web/`. It fetches only `web/` and `tools/`, builds the bundle, and refuses to publish if a page image, recording, PDF or database ever turns up in `web/`. It must be the only workflow that deploys the site: a second one, such as GitHub's Jekyll starter, replaces the app with this README.
 - **One-time setup** on GitHub: the repository's **Settings → Pages → Build and deployment → Source: GitHub Actions**. The site is then at `https://<your user name>.github.io/IELTS-LOGBOOK/`.
+- **Fast start:** the page loads three files (two style sheets and the bundle) side by side, and `web/sw.js` keeps them in the browser, so later visits open at once, offline too. A new version downloads in the background and is used from the next visit. The library folder opens immediately, because files are looked up only when a test needs them. The browser also keeps a copy of the library's index, so the dashboard, practice list and logbook appear before the folder is open; opening a test asks for it.
 - **How the app tells where it is:** served by `tools/serve.mjs`, the page carries a `Server-Timing: ielts-logbook` header, and the app uses the server's library and saves progress as files. Opened from disk it reads the library's `.js` copies. Anywhere else, such as GitHub Pages, it asks for the library folder.
 - **Switching folders:** Settings → **Choose another folder**.
 

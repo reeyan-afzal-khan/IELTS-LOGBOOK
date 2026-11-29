@@ -1,6 +1,6 @@
 // Routing between the app's views and the full-screen exam.
 import { h, toast } from "./util.js";
-import { loadIndex, loadTest, loadSettings, migrateLegacyEntries, MODE, libraryFolder, reconnectFolder } from "./api.js";
+import { loadIndex, loadTest, loadSettings, migrateLegacyEntries, MODE, libraryFolder, libraryReady, reconnectFolder } from "./api.js";
 import { Exam } from "./exam/runner.js";
 import { SpeakingSession } from "./exam/speaking.js";
 import { renderDashboard } from "./views/dashboard.js";
@@ -66,20 +66,26 @@ async function startExam(book, testId, skill, { mock } = {}) {
   active.mount();
 }
 
+/** The "open your library" screen (folder mode), then onConnected once a folder is open. */
+async function showConnect(token, onConnected, area = "") {
+  active?.destroy?.();
+  active = null;
+  setNav(area);
+  const view = await renderConnect(onConnected);
+  if (token === renderToken) main.replaceChildren(view);
+}
+
 async function route() {
   const token = ++renderToken;
   const [path] = location.hash.replace(/^#/, "").split("?");
   const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
   const [area = "", ...rest] = parts;
 
-  // On a static copy of the app (GitHub Pages) everything needs the library folder first.
-  // #/connect opens the same screen to switch folders.
-  if (MODE === "folder" && (!libraryFolder() || area === "connect")) {
-    active?.destroy?.();
-    active = null;
-    setNav(area === "connect" ? "settings" : "");
-    const view = await renderConnect(() => (area === "connect" ? go("#/") : route()));
-    if (token === renderToken) main.replaceChildren(view);
+  // On a static copy of the app (GitHub Pages) the tests come from your library folder. Before it's
+  // open, the dashboard, practice list and logbook use the copy of its index saved on the last
+  // visit, and whatever shows a test asks for the folder first. #/connect switches folders.
+  if (MODE === "folder" && (area === "connect" || !(await libraryReady()))) {
+    if (token === renderToken) await showConnect(token, () => (area === "connect" ? go("#/") : route()), area === "connect" ? "settings" : "");
     return;
   }
 
@@ -90,6 +96,10 @@ async function route() {
     try {
       await startExam(book, testId, skill, area === "mock" ? { mock: { id: mockId || `mock-${Date.now().toString(36)}`, continue: true } } : {});
     } catch (error) {
+      if (error.status === "no-library") {
+        if (token === renderToken) await showConnect(token, route, "practice");
+        return;
+      }
       console.error(error);
       toast("That test couldn't be opened.", "bad");
       go("#/practice");
@@ -120,8 +130,12 @@ async function route() {
     main.focus({ preventScroll: true });
     window.scrollTo({ top: 0 });
   } catch (error) {
-    console.error(error);
     if (token !== renderToken) return;
+    if (error.status === "no-library") {
+      await showConnect(token, route, navArea);
+      return;
+    }
+    console.error(error);
     const retry = h("button", { class: "btn btn-primary", type: "button", text: "Try again" });
     retry.addEventListener("click", route);
     main.replaceChildren(h("div", { class: "card" },
@@ -159,6 +173,17 @@ function setupThemeSwitch() {
   }
 }
 
+// On a static copy of the app (the GitHub Pages site), keep the app's own files in this browser so
+// later visits open at once, offline too (sw.js). A new version is ready from the next visit.
+function keepOfflineCopy() {
+  if (MODE !== "folder" || !navigator.serviceWorker) return;
+  const updating = Boolean(navigator.serviceWorker.controller);
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (updating && examRoot.hidden) toast("IELTS Logbook has been updated. Reload the page to use the new version.");
+  });
+  navigator.serviceWorker.register("./sw.js").catch(error => console.warn("The offline copy of the app couldn't be set up.", error));
+}
+
 setupThemeSwitch();
 window.addEventListener("hashchange", route);
 (async () => {
@@ -169,5 +194,6 @@ window.addEventListener("hashchange", route);
   migrateLegacyEntries().then(moved => {
     if (moved) toast(`Moved ${moved} earlier logbook ${moved === 1 ? "entry" : "entries"} into your progress files.`, "good");
   }).catch(() => {});
-  route();
+  await route().catch(error => console.error(error));
+  keepOfflineCopy();
 })();

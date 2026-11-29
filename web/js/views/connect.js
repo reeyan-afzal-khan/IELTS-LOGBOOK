@@ -17,11 +17,9 @@ export async function renderConnect(onConnected) {
 
   const open = async source => {
     buttons.forEach(button => { button.disabled = true; });
-    status.textContent = "Reading your library…";
+    status.textContent = "Opening your library…";
     try {
-      const name = await connectFolder(source, (done, total) => {
-        status.textContent = `Reading your library: ${done.toLocaleString()} of ${total.toLocaleString()} files…`;
-      });
+      const name = await connectFolder(source);
       status.textContent = `Opened “${name}”.`;
       onConnected();
     } catch (error) {
@@ -59,6 +57,6 @@ export async function renderConnect(onConnected) {
     h("div", { class: "btn-row" }, buttons, input),
     status,
     h("p", { class: "tile-note", text: canPickFolder()
-      ? "Edge and Chrome remember the folder, so next time it opens with one click. Your progress is kept in this browser."
+      ? "Edge and Chrome remember the folder. When they next ask to let the site view it, choose “Allow on every visit” and it opens by itself from then on. Your progress is kept in this browser."
       : "This browser can't remember folders, so you'll choose it on each visit (Edge and Chrome remember it). Your progress is kept in this browser." }));
 }

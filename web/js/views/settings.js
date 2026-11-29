@@ -64,11 +64,13 @@ export async function renderSettings() {
           h("div", { class: "tile" }, h("span", { class: "tile-label" }, icon("check"), "Complete answer keys"), h("span", { class: "tile-value", text: `${complete}/${keyed.length}` }), h("span", { class: "tile-note", text: "Listening and Reading sections" }))),
         h("ul", { style: { marginTop: "16px", color: "var(--ink-2)" } },
           MODE === "folder"
-            ? h("li", {}, h("b", { text: "Library folder: " }), h("code", { text: libraryFolder() ?? "none" }), ", read from this computer and never uploaded. ", h("a", { href: "#/connect", text: "Choose another folder" }), ".")
+            ? libraryFolder()
+              ? h("li", {}, h("b", { text: "Library folder: " }), h("code", { text: libraryFolder() }), ", read from this computer and never uploaded. ", h("a", { href: "#/connect", text: "Choose another folder" }), ".")
+              : h("li", {}, h("b", { text: "Library folder: " }), "not open yet on this visit, so these figures come from the copy of its index this browser keeps. ", h("a", { href: "#/connect", text: "Open the folder" }), ".")
             : null,
           BROWSER_PROGRESS
             ? h("li", {}, h("b", { text: "Progress: " }), "kept in this browser. Export it from the Logbook to back it up.",
-              MODE === "disk" ? [" Run ", h("code", { text: "Start IELTS Logbook.cmd" }), " instead to keep it as files in ", h("code", { text: "data/progress" }), "."] : null)
+              MODE === "disk" ? [" Run ", h("code", { text: "node tools/serve.mjs" }), " instead to keep it as files in ", h("code", { text: "data/progress" }), "."] : null)
             : h("li", {}, h("b", { text: "Progress: " }), h("code", { text: "data/progress/attempts/*.json" }), " (one file per attempt), recordings in ", h("code", { text: "data/progress/recordings" }), ", deleted entries in ", h("code", { text: "data/progress/trash" }), "."),
           h("li", {}, h("b", { text: "Library: " }), h("code", { text: "data/library/index.js" }), " and one data file per test in ", h("code", { text: "data/library/tests" }), ". Rebuild with ", h("code", { text: "python tools/build_library.py" }), "."),
           h("li", {}, h("b", { text: "Answer key fixes: " }), "edit ", h("code", { text: "data/sources/answer-corrections.json" }), ", then rebuild the library."),

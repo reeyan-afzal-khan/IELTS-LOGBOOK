@@ -8,12 +8,29 @@
   <title>IELTS Logbook</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2323085a'/%3E%3Cpath d='M9 8h4v16H9zM15 20h8v4h-8z' fill='%23fff'/%3E%3Crect x='19' y='8' width='4' height='4' fill='%23e4002b'/%3E%3C/svg%3E">
   <script>
-    // The colour theme before the page draws, so it never flashes: Auto follows the system.
     (function () {
+      var root = document.documentElement;
+      // The colour theme before the page draws, so it never flashes: Auto follows the system.
       try {
         var theme = localStorage.getItem("ielts.theme");
-        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+        if (theme === "light" || theme === "dark") root.dataset.theme = theme;
       } catch (error) { /* storage blocked: Auto */ }
+      // How the code loads. Served by tools/serve.mjs (its Server-Timing entry says so), the app
+      // runs as ES modules. Anywhere else, from disk (file://) or a static site such as GitHub Pages,
+      // it runs js/app.bundle.js: browsers refuse modules from disk, and one file loads faster than a
+      // chain of modules. The bundle starts downloading here, alongside the style sheets.
+      var logbook = false;
+      try {
+        logbook = performance.getEntriesByType("navigation")[0].serverTiming.some(function (entry) { return entry.name === "ielts-logbook"; });
+      } catch (error) { /* no server timing: not the logbook server */ }
+      root.dataset.code = logbook ? "modules" : "bundle";
+      if (!logbook && /^(file|https?):$/.test(location.protocol)) {
+        var preload = document.createElement("link");
+        preload.rel = "preload";
+        preload.as = "script";
+        preload.href = "./js/app.bundle.js";
+        document.head.appendChild(preload);
+      }
     })();
   </script>
   <link rel="stylesheet" href="./css/app.css">
@@ -95,8 +112,8 @@
   <div id="exam" class="exam" hidden></div>
   <noscript><p class="noscript">IELTS Logbook needs JavaScript to run.</p></noscript>
   <script>
-    // Served by tools/serve.mjs, the app runs as ES modules. Opened straight from disk (file://),
-    // browsers refuse ES modules, so the same code runs from js/app.bundle.js (tools/bundle_web.py).
+    // Start the app: the ES modules or the same code bundled into one file (tools/bundle_web.py), as
+    // chosen in the head above.
     (function () {
       if (!/^(file|https?):$/.test(location.protocol)) {
         // A static snapshot, such as an editor's HTML preview: a copy of this page without its
@@ -110,11 +127,11 @@
         return;
       }
       var script = document.createElement("script");
-      if (location.protocol === "file:") {
-        script.src = "./js/app.bundle.js";
-      } else {
+      if (document.documentElement.dataset.code === "modules") {
         script.type = "module";
         script.src = "./js/main.js";
+      } else {
+        script.src = "./js/app.bundle.js";
       }
       document.body.appendChild(script);
     })();

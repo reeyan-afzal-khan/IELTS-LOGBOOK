@@ -1,0 +1,40 @@
+// The offline copy of IELTS Logbook on a static site such as GitHub Pages (js/main.js registers it in
+// folder mode only). It keeps the app's own four files in this browser, so later visits open at once,
+// offline too. Nothing from the practice library is kept here: that is read from your folder.
+//
+// .github/workflows/pages.yml stamps BUILD with a hash of the published files. Each version is stored
+// whole before it replaces the last one, so a page never mixes files from two versions.
+const BUILD = "dev";
+const CACHE = `ielts-logbook-${BUILD}`;
+const FILES = ["./", "./css/app.css", "./css/exam.css", "./js/app.bundle.js"];
+
+const page = new URL("./", self.location).href;
+const kept = new Set(FILES.map(path => new URL(path, self.location).href));
+
+self.addEventListener("install", event => {
+  event.waitUntil(caches.open(CACHE)
+    // Straight from the site, never the browser's HTTP cache, which may still hold older files.
+    .then(cache => cache.addAll(FILES.map(path => new Request(path, { cache: "reload" }))))
+    .then(() => self.skipWaiting()));
+});
+
+self.addEventListener("activate", event => {
+  event.waitUntil(caches.keys()
+    .then(names => Promise.all(names
+      .filter(name => name.startsWith("ielts-logbook-") && name !== CACHE)
+      .map(name => caches.delete(name))))
+    .then(() => self.clients.claim()));
+});
+
+self.addEventListener("fetch", event => {
+  const { request } = event;
+  if (request.method !== "GET") return;
+  const url = new URL(request.url);
+  url.search = "";
+  url.hash = "";
+  const key = request.mode === "navigate" && url.href === `${page}index.html` ? page : url.href;
+  if (!kept.has(key)) return;
+  event.respondWith(caches.open(CACHE)
+    .then(cache => cache.match(key))
+    .then(saved => saved ?? fetch(request)));
+});

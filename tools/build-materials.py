@@ -14,7 +14,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "data" / "sources" / "books"
-CATALOG = ROOT / "data" / "catalog.json"
+CATALOG = ROOT / "data" / "sources" / "catalog.json"
 OUTPUT = ROOT / "data" / "sources" / "book-pages"
 PAGE_SIZE = 1800
 QUALITY = 85

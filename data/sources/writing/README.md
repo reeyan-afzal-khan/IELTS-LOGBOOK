@@ -1,0 +1,20 @@
+# Academic Writing figures
+
+Books 6 and 10 use [typed prompts](../writing.json). Seven Task 1 figures are local practice reconstructions. The tables and drawings use the data and relationships in the references below. Their layout and artwork differ from the printed pages.
+
+| Book | Test | Local figure | Reference |
+| --- | --- | --- | --- |
+| 6 | 1 | [Water use](06/test-1-task-1.webp) | The same chart as Report 2 in the [Writing samples](../writing-samples/task-1-02.webp). |
+| 6 | 2 | [Travel in England](06/test-2-task-1.html) | [Travel table, page 11](https://vos.cpm.moscow/upload/files/Arhive_tasks/2009-2010/region_tasks/new-cut/engl/tasks-engl-9-11-reg-2009-10.pdf#page=11) |
+| 6 | 3 | [Silkworms and silk cloth](06/test-3-task-1.html) | [Process and timings](https://ieltswave.com/writing-task-1-3/) |
+| 6 | 4 | [US marriage and divorce](06/test-4-task-1.html) | [Original charts, page 5](https://www.samiielts.com/images/data/Book-6-AC-Writing.pdf#page=5). The unlabelled bar heights are **approximate**. |
+| 10 | 1 | [Household energy and emissions](10/test-1-task-1.html) | [Energy percentages](https://ieltswrites.com/questions/cambridge-10-test-1-writing-task-1) |
+| 10 | 2 | [Fairtrade sales](10/test-2-task-1.html) | [Coffee and bananas, page 54](https://fliphtml5.com/tonmoy_mollick/hhlx/CAMBRIDGE_10/54/) |
+| 10 | 3 | [Graduate destinations](10/test-3-task-1.html) | [Graduate and postgraduate figures](https://simplyielts.com/uk-graduate-destinations-cambridge-ielts-10-writing-task-1/) |
+| 10 | 4 | [Salmon life cycle](10/test-4-task-1.html) | [Habitats and stages](https://newplanet.au/2023/07/27/cambridge-ielts-10-academic-writing-test-4-task-1-page-101/) and [fish lengths](https://simplyielts.com/life-cycle-of-the-salmon-cambridge-ielts-10-writing-task-1/) |
+
+## Replace a figure
+
+For a source image you own, put a PNG, JPEG or WebP file beside the corresponding fragment. For example, `06/test-4-task-1.png` takes priority over `06/test-4-task-1.html`. The builder next looks for a self-contained HTML table or SVG. Each redrawn figure is labelled in the test details and the pre-test instructions.
+
+Run `python tools/build_library.py` and `python tools/library_status.py` from the project root. Open Task 1 and check that axes, units and category labels are legible at normal display size.

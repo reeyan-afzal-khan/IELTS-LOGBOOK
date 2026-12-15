@@ -5,13 +5,6 @@ __pycache__/
 .DS_Store
 ._*
 /tools/.local-node-path
-
-# Typst toolchain: the compiler and its Conda environment are installed per machine (.typst-setup/README.md)
-/.typst-setup/bin/
-/.typst-setup/.venv-typst/
-
-# What the library is built from: your recordings, the saved website pages, the books' page renders
-# and answer keys. It is Cambridge's copyrighted content, so it stays on your computer. The website
-# downloader stays with it.
-/tools/fetch_site.py
-
+/data/progress/
+/data/sources/audio/
+/data/sources/books/

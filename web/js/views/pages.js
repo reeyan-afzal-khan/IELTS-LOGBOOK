@@ -1,4 +1,4 @@
-// Study material: transcripts, answer keys and model answers as book pages.
+// A test's reference pages from the book: transcripts, answer keys and Writing model answers.
 import { h, icon } from "../util.js";
 import { loadIndex, loadTest } from "../api.js";
 import { pageStack } from "../exam/pages.js";

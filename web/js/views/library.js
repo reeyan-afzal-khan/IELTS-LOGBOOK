@@ -1,170 +1,260 @@
-// Practice library and the page for one test.
-import { h, icon, bandText, minutes, formatDate, SKILLS, SKILL_NAMES, TRACK_NAMES } from "../util.js";
-import { loadIndex, loadTest, listAttempts } from "../api.js";
+// Practice tests and the overview shared by individual modules and full mocks.
+import { h, icon, bandText, minutes, formatDate, SKILLS, SKILL_NAMES } from "../util.js";
+import { loadIndex, loadTest, listAttempts, getSettings } from "../api.js";
 import { attemptBand } from "../marking.js";
 import { savedExamState } from "../exam/runner.js";
 
-function attemptsByTest(attempts) {
-  const map = new Map();
-  for (const attempt of attempts) {
-    if (attempt.kind !== "test") continue;
-    const key = `${attempt.book}/${attempt.test}/${attempt.skill}`;
-    if (!map.has(key)) map.set(key, []);
-    map.get(key).push(attempt);
-  }
-  return map;
+const STATUS = [
+  ["all", "Any status"], ["active", "In progress"], ["todo", "Not attempted"],
+  ["done", "Attempted"], ["ready", "Exam ready"],
+];
+
+function issues(skill, info) {
+  if (!info) return ["Unavailable"];
+  const notes = [];
+  if (skill === "listening" && !info.audio) notes.push("No audio");
+  if (info.keyed < info.questions) notes.push(info.keyed ? `Key ${info.keyed}/${info.questions}` : "No answer key");
+  if (skill === "writing" && info.chartMissing) notes.push("No Task 1 chart");
+  return notes;
 }
 
-function availability(skill, info) {
-  if (!info) return null;
-  if (skill === "listening" || skill === "reading") {
-    const notes = [];
-    if (skill === "listening" && !info.audio) notes.push(["badge-warn", "No audio"]);
-    if (info.keyed < info.questions) notes.push(["badge-warn", info.keyed ? `Key ${info.keyed}/${info.questions}` : "No key"]);
-    return notes;
-  }
-  return [];
+// listAttempts returns newest first. Reuse the same progress and availability on both screens.
+export function testInfo(book, test, attempts, data) {
+  const mine = attempts.filter(a => a.kind === "test" && a.book === book.id && a.test === test.id);
+  const base = `${book.id}/${test.id}`;
+  const modules = SKILLS.map(skill => {
+    const info = data && !data[skill] ? null : test[skill];
+    const history = mine.filter(a => a.skill === skill);
+    const bands = history.map(attemptBand).filter(Number.isFinite);
+    const canResume = info && skill !== "speaking";
+    const saved = canResume && savedExamState(book.id, test.id, skill);
+    const mock = canResume && savedExamState(book.id, test.id, skill, true);
+    const notes = issues(skill, info);
+    if (skill === "writing" && !notes.length && data?.writing?.tasks?.some(task => task.chartMissing)) notes.push("No Task 1 chart");
+    return {
+      skill, info, notes, count: history.length, best: bands.length ? Math.max(...bands) : null,
+      label: saved ? "Resume" : history.length ? "Retake" : "Start", saved: Boolean(saved),
+      savedDate: saved?.savedAt ?? saved?.startedAt, mockDate: mock?.savedAt ?? mock?.startedAt,
+      href: `#/exam/${base}/${skill}`, mockId: mock?.mockId,
+    };
+  });
+  const available = modules.filter(m => m.info);
+  // Leaving after submitting a module, before starting the next, leaves no draft.
+  const last = mine.find(a => a.mock?.id);
+  const lastStep = available.findIndex(m => m.skill === last?.skill);
+  const next = lastStep >= 0 && available[lastStep + 1];
+  const pending = available.find(m => m.mockId);
+  const resume = pending ?? (next && { skill: next.skill, mockId: last.mock.id, mockDate: last.finishedAt });
+  const start = available.length === SKILLS.length ? `#/mock/${base}/${available[0].skill}` : null;
+  const resumeHref = resume && `#/mock/${base}/${resume.skill}/${encodeURIComponent(resume.mockId)}`;
+  return {
+    book, test, mine, modules, available, href: `#/test/${base}`,
+    start, resume, resumeHref, ready: modules.every(m => !m.notes.length),
+  };
 }
 
-function skillCell(book, test, skill, history) {
-  const info = test[skill];
-  if (!info) return h("td", {}, h("span", { class: "badge badge-muted", text: "Not in book" }));
-  const attempts = history.get(`${book.id}/${test.id}/${skill}`) ?? [];
-  const bands = attempts.map(attemptBand).filter(Number.isFinite);
-  const best = bands.length ? Math.max(...bands) : null;
-  const cell = h("div", { class: "skill-cell" });
-  if (attempts.length) {
-    cell.append(h("span", { class: "best", text: best !== null ? `Band ${bandText(best)}` : "Done" }),
-      h("span", { class: "sub", text: `${attempts.length} attempt${attempts.length === 1 ? "" : "s"}` }));
-  } else {
-    cell.append(h("a", { href: `#/exam/${book.id}/${test.id}/${skill}`, text: "Start" }));
-  }
-  const notes = availability(skill, info) ?? [];
-  if (notes.length) cell.append(h("span", {}, notes.map(([kind, text]) => h("span", { class: `badge ${kind}`, text }))));
-  return h("td", {}, cell);
+// One skill of a test: a plain row, its state on the right.
+function moduleRow(item, mod) {
+  const { skill, info, saved, label, href, count, best, notes } = mod;
+  const name = SKILL_NAMES[skill];
+  const state = !info ? "Unavailable" : saved ? "Resume" : count ? (best === null ? `${count} attempt${count === 1 ? "" : "s"}` : `Best ${bandText(best)}`) : "Start";
+  const content = [
+    h("span", { class: "module-icon" }, icon(skill)),
+    h("span", { class: "module-name" }, name, notes.length && info ? h("small", { text: notes.join(" · ") }) : null),
+    h("span", { class: "module-state" }, state),
+    info ? icon("right") : null,
+  ];
+  const style = { "--skill": `var(--series-${skill})` };
+  const kind = saved ? " is-saved" : count ? " is-done" : "";
+  if (!info) return h("span", { class: "module-row is-off", style }, ...content);
+  return h("a", { class: `module-row${kind}`, href, style, "aria-label": `${label} ${name}, ${item.book.title}, ${item.test.title}` }, ...content);
+}
+
+function testColumn(item, skills) {
+  const { book, test, href, start, ready } = item;
+  const resumeHref = ready && item.resumeHref;
+  const title = `${book.title}, ${test.title}`;
+  const shown = item.modules.filter(m => skills.includes(m.skill));
+  const done = item.available.filter(m => m.count).length;
+  const active = Boolean(item.resume) || item.modules.some(m => m.saved);
+  const [state, tone] = active ? ["In progress", "badge-warn"] : done && done === item.available.length ? ["Complete", "badge-good"]
+    : done ? [`${done} of ${item.available.length} done`, "badge-muted"] : [null, ""];
+  // Show the missing-material warning before a timed mock starts.
+  const action = resumeHref ? "Resume mock" : start && ready ? "Full mock test" : "Check details";
+  return h("article", { class: `test-col${active ? " is-active" : ""}`, "aria-label": title },
+    h("header", {},
+      h("a", { class: "test-col-title", href, "aria-label": `${title}, details and study material` }, test.title, icon("right")),
+      state ? h("span", { class: `badge ${tone}`, text: state }) : null),
+    h("div", { class: "module-list" }, shown.map(mod => moduleRow(item, mod))),
+    h("footer", {},
+      h("a", { class: `btn btn-small ${resumeHref ? "btn-primary" : "btn-secondary"}`, href: resumeHref || (ready && start) || href,
+        "aria-label": `${action}, ${title}` }, icon(resumeHref ? "play" : "clock"), action),
+      h("a", { class: "test-col-link", href, text: "Details" })));
+}
+
+function bookSection(book, tests, skills) {
+  const attempted = tests.filter(item => item.modules.some(m => skills.includes(m.skill) && m.count)).length;
+  const hasAudio = tests.every(item => item.test.listening?.audio);
+  return h("section", { class: "book-panel", "aria-label": book.title },
+    h("header", { class: "book-head" },
+      h("span", { class: "practice-cover", "aria-hidden": "true", text: book.id.replace(/^0/, "") }),
+      h("div", {}, h("h2", { text: book.title }),
+        h("small", { text: `${tests.length} test${tests.length === 1 ? "" : "s"}${hasAudio ? " · Audio included" : ""}` })),
+      h("span", { class: "practice-progress" }, `${attempted} of ${tests.length} attempted`,
+        h("span", { class: "practice-track" }, h("span", { style: { width: `${100 * attempted / tests.length}%` } })))),
+    book.note ? h("p", { class: "practice-note" }, icon("info"), book.note) : null,
+    h("div", { class: "test-row" }, tests.map(item => testColumn(item, skills))));
 }
 
 export async function renderLibrary(params) {
   const [index, attempts] = await Promise.all([loadIndex(), listAttempts()]);
-  const history = attemptsByTest(attempts);
-  const state = { skill: params.get("skill") ?? "all", track: params.get("track") ?? "all", status: params.get("status") ?? "all" };
+  const books = [...index.books].sort((a, b) => Number(b.id) - Number(a.id));
+  const collection = books.map(book => ({ book, tests: book.tests.map(test => testInfo(book, test, attempts)) }));
+  const state = { skill: SKILLS.includes(params.get("skill")) ? params.get("skill") : "all" };
+  const chips = h("div", { class: "chips", role: "group", "aria-label": "Skill" },
+    [["all", "All skills"], ...SKILLS.map(skill => [skill, SKILL_NAMES[skill]])].map(([value, text]) =>
+      h("button", { type: "button", value, onclick: () => { state.skill = value; draw(); } },
+        value === "all" ? null : icon(value), text)));
 
-  const skillChips = h("div", { class: "chips", role: "group", "aria-label": "Skill" });
-  for (const [value, label] of [["all", "All skills"], ...SKILLS.map(skill => [skill, SKILL_NAMES[skill]])]) {
-    const button = h("button", { type: "button", text: label, "aria-pressed": String(state.skill === value) });
-    button.addEventListener("click", () => {
-      state.skill = value;
-      skillChips.querySelectorAll("button").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
-      draw();
-    });
-    skillChips.append(button);
+  function filter(key, label, options) {
+    const control = h("select", { "aria-label": label, onchange: () => { state[key] = control.value; draw(); } },
+      options.map(([value, text]) => h("option", { value, text })));
+    state[key] = options.some(([value]) => value === params.get(key)) ? params.get(key) : "all";
+    return control;
   }
-  const track = h("select", { "aria-label": "Test type" },
-    [["all", "Academic and General Training"], ["academic", "Academic"], ["general", "General Training"]].map(([value, label]) => h("option", { value, text: label })));
-  track.value = state.track;
-  track.addEventListener("change", () => { state.track = track.value; draw(); });
-  const status = h("select", { "aria-label": "Status" },
-    [["all", "Any status"], ["todo", "Not attempted"], ["done", "Attempted"], ["ready", "Fully marked (key and audio)"]].map(([value, label]) => h("option", { value, text: label })));
-  status.value = state.status;
-  status.addEventListener("change", () => { state.status = status.value; draw(); });
 
-  const list = h("div", { class: "book-list" });
-  const total = h("p", { class: "tile-note", role: "status" });
+  state.book = books.some(book => book.id === params.get("book")) ? params.get("book") : "all";
+  const started = new Set(collection.filter(({ tests }) => tests.some(item => item.mine.length || item.resume || item.modules.some(m => m.saved))).map(({ book }) => book.id));
+  const bookChips = h("div", { class: "book-chips", role: "group", "aria-label": "Book" },
+    [["all", "All books"], ...books.map(book => [book.id, String(Number(book.id))])].map(([value, text]) =>
+      h("button", { type: "button", value, text, class: started.has(value) ? "has-progress" : undefined,
+        title: value === "all" ? "Every book" : `Cambridge IELTS ${text}${started.has(value) ? " (started)" : ""}`,
+        "aria-label": value === "all" ? "All books" : `Cambridge IELTS ${text}`,
+        onclick: () => { state.book = value; draw(); } })));
+  const testOptions = new Map(books.flatMap(book => book.tests.map(test => [test.id, test.title])));
+  const testSelect = filter("test", "Test", [["all", "All tests"], ...[...testOptions].sort(([a], [b]) => a.localeCompare(b, "en", { numeric: true }))]);
+  const status = filter("status", "Status", STATUS);
+  const list = h("div", { class: "practice-books" });
+  const total = h("span", { role: "status" });
+  const reset = h("button", { class: "btn btn-small btn-quiet", type: "button", text: "Clear filters",
+    onclick: () => {
+      for (const key of Object.keys(state)) state[key] = "all";
+      draw();
+      chips.querySelector("button").focus();
+    } });
 
   function draw() {
+    const selected = books.find(book => book.id === state.book);
+    // Some books have different test numbers, e.g. Cambridge 12 contains Tests 5–8.
+    for (const option of testSelect.options) {
+      option.disabled = Boolean(selected && option.value !== "all" && !selected.tests.some(test => test.id === option.value));
+      if (option.disabled && option.value === state.test) state.test = "all";
+    }
+    chips.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", String(state.skill === button.value)));
+    bookChips.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", String(state.book === button.value)));
+    testSelect.value = state.test;
+    status.value = state.status;
     const skills = state.skill === "all" ? SKILLS : [state.skill];
-    const rows = [];
+    const query = new URLSearchParams(Object.entries(state).filter(([, value]) => value !== "all")).toString();
+    const sections = [];
     let count = 0;
-    // Newest book first; the unofficial practice set (not a Cambridge book) last.
-    const order = book => (/^\d+$/.test(book.id) ? Number(book.id) : -1);
-    const books = [...index.books].sort((a, b) => order(b) - order(a));
-    books.forEach((book, position) => {
-      const tests = book.tests.filter(test => {
-        if (state.track !== "all" && test.track !== state.track && test.track !== "shared") return false;
-        if (!skills.some(skill => test[skill])) return false;
-        const done = skills.some(skill => history.has(`${book.id}/${test.id}/${skill}`));
-        if (state.status === "todo" && done) return false;
-        if (state.status === "done" && !done) return false;
-        if (state.status === "ready") {
-          return skills.some(skill => {
-            const info = test[skill];
-            if (!info) return false;
-            if (skill === "listening") return info.audio && info.keyed >= info.questions;
-            if (skill === "reading") return info.keyed >= info.questions;
-            return true;
-          });
-        }
+    for (const { book, tests } of collection) {
+      if (selected && book !== selected) continue;
+      const visible = tests.filter(item => {
+        if (state.test !== "all" && item.test.id !== state.test) return false;
+        const modules = item.available.filter(m => skills.includes(m.skill));
+        if (!modules.length) return false;
+        const done = modules.some(m => m.count);
+        const active = modules.some(m => m.saved || m.skill === item.resume?.skill);
+        if (state.status === "active") return active;
+        if (state.status === "todo") return !done && !active;
+        if (state.status === "done") return done;
+        if (state.status === "ready") return modules.length === skills.length && modules.every(m => !m.notes.length);
         return true;
       });
-      if (!tests.length) return;
-      count += tests.length;
-      const attempted = tests.filter(test => SKILLS.some(skill => history.has(`${book.id}/${test.id}/${skill}`))).length;
-      const audio = tests.filter(test => test.listening?.audio).length;
-      const details = h("details", { class: "book", open: position < 3 || state.skill !== "all" || state.status !== "all" ? true : undefined },
-        h("summary", {},
-          /^\d+$/.test(book.id)
-            ? h("span", { class: "book-cover", "aria-hidden": "true" }, h("span", {}, book.id.replace(/^0/, ""), h("small", { text: "IELTS" })))
-            : h("span", { class: "book-cover extra", "aria-hidden": "true" }, h("span", {}, "+", h("small", { text: "EXTRA" }))),
-          h("span", {}, h("span", { class: "book-title", text: book.title }),
-            h("span", { class: "book-meta" },
-              h("span", { text: `${tests.length} test${tests.length === 1 ? "" : "s"}` }),
-              tests.some(test => test.listening) ? h("span", { text: audio ? `Audio for ${audio} of ${tests.filter(test => test.listening).length}` : "No audio yet" }) : null,
-              h("span", { text: [...new Set(tests.map(test => TRACK_NAMES[test.track]))].join(" · ") }))),
-          h("span", { class: "book-progress" }, h("span", {}, h("b", { text: `${attempted}/${tests.length}` }), " attempted"),
-            h("span", { class: "meter", "aria-hidden": "true" }, h("i", { style: { width: `${tests.length ? (attempted / tests.length) * 100 : 0}%` } })))),
-        h("div", { class: "table-wrap" }, h("table", { class: "test-table" },
-          h("thead", {}, h("tr", {}, h("th", { text: "Test" }), skills.map(skill => h("th", { text: SKILL_NAMES[skill] })))),
-          h("tbody", {}, tests.map(test => h("tr", {},
-            h("td", {}, h("a", { href: `#/test/${book.id}/${test.id}`, text: test.title }), test.track === "general" ? h("div", {}, h("span", { class: "badge badge-muted", text: "General Training" })) : null),
-            skills.map(skill => skillCell(book, test, skill, history))))))),
-        book.note ? h("p", { class: "book-note", text: book.note }) : null);
-      rows.push(details);
-    });
-    total.textContent = `${count} test${count === 1 ? "" : "s"} shown`;
-    list.replaceChildren(...rows);
-    if (!rows.length) list.append(h("div", { class: "card" }, h("p", { class: "empty-note", text: "No tests match these filters." })));
-    const query = new URLSearchParams(Object.entries(state).filter(([, value]) => value !== "all"));
-    const hash = `#/practice${query.toString() ? `?${query}` : ""}`;
-    // Keep the filters in the address without triggering a re-render.
+      if (!visible.length) continue;
+      count += visible.length;
+      sections.push(bookSection(book, visible, skills));
+    }
+    reset.hidden = !query;
+    total.textContent = `${count} test${count === 1 ? "" : "s"} in ${sections.length} book${sections.length === 1 ? "" : "s"}`;
+    list.replaceChildren(...sections);
+    if (!count) list.append(h("p", { class: "card empty-note", text: "No tests match these filters. Try another book or clear the filters." }));
+    const hash = `#/practice${query ? `?${query}` : ""}`;
     if (location.hash !== hash) window.history.replaceState(null, "", hash);
   }
   draw();
 
-  return h("div", {},
+  const all = collection.flatMap(group => group.tests);
+  const active = all.filter(item => item.resume || item.modules.some(m => m.saved));
+  const modules = all.flatMap(item => item.available);
+  const attempted = all.filter(item => item.mine.length).length;
+  return h("div", { class: "practice" },
     h("div", { class: "page-head" },
-      h("div", {}, h("p", { class: "eyebrow", text: "Practice tests" }), h("h1", { text: "Cambridge IELTS library" }),
-        h("p", { text: "Pick a test to sit one module, or the full mock test. Listening and Reading are marked automatically; Writing and Speaking are marked by you against the official criteria." }))),
-    h("div", { class: "filters" }, skillChips, track, status, total),
+      h("div", {}, h("div", { class: "eyebrow", text: "Practice tests" }), h("h1", { text: "Cambridge IELTS Academic" }),
+        h("p", { text: "Start one skill or a full mock. Open a test for its transcripts, answer keys and your past attempts." })),
+      h("div", { class: "practice-summary" },
+        h("span", {}, h("b", { text: `${attempted}/${all.length}` }), "tests attempted"),
+        h("span", {}, h("b", { text: `${modules.filter(m => m.count).length}/${modules.length}` }), "modules done"),
+        active.length ? h("a", { class: "btn btn-primary", href: "#/practice?status=active" }, icon("play"), `Resume practice (${active.length})`) : null)),
+    h("div", { class: "practice-toolbar" },
+      h("div", { class: "practice-filters" }, chips, h("div", {}, testSelect, status)),
+      h("div", { class: "book-picker" }, h("span", { class: "book-picker-label", text: "Book" }), bookChips)),
+    h("div", { class: "practice-count" }, total, reset),
     list);
 }
 
-function moduleCard(book, test, data, skill, history) {
-  const info = test[skill];
-  const attempts = history.get(`${book.id}/${test.id}/${skill}`) ?? [];
-  const saved = savedExamState(book.id, test.id, skill);
-  const facts = [];
-  if (skill === "listening") {
-    facts.push(`${info.questions} questions in 4 parts`);
-    facts.push(info.audio ? `Recording: ${minutes(info.duration)} plus check time` : "No recording yet (practise with the timer only)");
-    facts.push(info.keyed >= info.questions ? "Marked automatically" : `Answer key for ${info.keyed} of ${info.questions} questions`);
-  } else if (skill === "reading") {
-    facts.push(`${info.questions} questions in 3 parts, 60 minutes`);
-    facts.push(info.keyed >= info.questions ? "Marked automatically" : `Answer key for ${info.keyed} of ${info.questions} questions`);
-  } else if (skill === "writing") {
-    facts.push("Task 1 (150+ words) and Task 2 (250+ words), 60 minutes");
-    facts.push("Word counter, then mark yourself with the four criteria");
-    if (data.writing?.samplePages?.length) facts.push("Model answers to compare with");
-  } else {
-    facts.push("Parts 1, 2 and 3 with timers, about 14 minutes");
-    facts.push("Recorded so you can listen back and mark yourself");
-  }
-  const bands = attempts.map(attemptBand).filter(Number.isFinite);
-  return h("section", { class: "module-card", style: { "--skill": `var(--series-${skill})` } },
-    h("header", {}, icon(skill), h("h2", { text: SKILL_NAMES[skill] })),
-    h("ul", {}, facts.map(fact => h("li", { text: fact }))),
-    attempts.length ? h("p", { class: "tile-note", style: { margin: 0 } }, `${attempts.length} attempt${attempts.length === 1 ? "" : "s"}`, bands.length ? ` · best band ${bandText(Math.max(...bands))}` : "") : null,
-    h("div", { class: "actions" },
-      h("a", { class: saved ? "btn btn-accent" : "btn btn-primary", href: `#/exam/${book.id}/${test.id}/${skill}` }, icon("play"), saved ? "Resume" : "Start")));
+function moduleCard(mod, data) {
+  const { skill, info, saved, label, href, count, best } = mod;
+  const check = Number(getSettings().listeningCheckMinutes) || 2;
+  const [time, format, marking] = {
+    listening: [info.audio ? `${minutes(info.duration)} + ${check} min to check` : "Timer only",
+      `${info.questions} questions in 4 parts`, "The recording plays once."],
+    reading: ["60 minutes", `${info.questions} questions in 3 parts`, "Read and answer side by side."],
+    writing: ["60 minutes", "Task 1 · 150+ words", "Task 2 · 250+ words"],
+    speaking: ["11–14 minutes", "3 parts with a virtual examiner", "Use a microphone to record your answers."],
+  }[skill];
+  const score = skill === "writing" ? (data.writing?.samplePages?.length ? "Self-marking · Model answers" : "Self-marking")
+    : skill === "speaking" ? "Self-marking" : info.keyed >= info.questions ? "Automatic marking" : "Partial marking";
+  const history = count ? `${count} attempt${count === 1 ? "" : "s"}${best === null ? "" : ` · Best ${bandText(best)}`}` : "";
+  return h("section", { class: "card practice-module", style: { "--skill": `var(--series-${skill})` } },
+    h("h2", {}, icon(skill), SKILL_NAMES[skill]),
+    h("strong", { text: time }),
+    h("div", {}, h("p", { text: format }), h("p", { text: marking }),
+      skill === "writing" && data.writing?.tasks?.some(task => task.redrawn)
+        ? h("p", { class: "tile-note", text: "Task 1 uses a redrawn figure." }) : null),
+    h("div", { class: "practice-module-actions" },
+      h("span", { text: score }),
+      history ? h("span", { text: history }) : null,
+      h("a", { class: saved ? "btn btn-primary" : "btn btn-secondary", href,
+        "aria-label": `${label} ${SKILL_NAMES[skill]}` }, icon(count && !saved ? "replay" : "play"), label)));
+}
+
+function mockBanner(item) {
+  const { available, start, resume, resumeHref } = item;
+  const skills = available.filter(m => m.skill !== "speaking").map(m => SKILL_NAMES[m.skill]);
+  const text = `Complete ${new Intl.ListFormat("en-GB").format(skills)} on computer in that order.`
+    + (available.some(m => m.skill === "speaking") ? " Finish with a simulation of the face-to-face Speaking test." : "");
+  return h("section", { class: "mock-banner" },
+    h("div", {}, h("h2", { text: "Full mock test" }), h("p", { text })),
+    h("div", { class: "btn-row" },
+      resume ? h("a", { class: "btn btn-primary", href: resumeHref }, icon("play"), `Resume · ${SKILL_NAMES[resume.skill]}`) : null,
+      h("a", { class: resume ? "btn btn-secondary" : "btn btn-primary", href: start },
+        icon(resume ? "replay" : "play"), resume ? "New mock" : "Start mock test")));
+}
+
+function attemptsPanel(attempts) {
+  return h("section", { class: "card" }, h("h2", { text: "Your attempts" }),
+    attempts.length ? attempts.map(attempt => {
+      const raw = attempt.score?.raw;
+      const mode = attempt.mock ? "Mock" : attempt.mode === "practice" ? "Practice" : "Exam";
+      const score = attemptBand(attempt);
+      return h("a", { class: "practice-resource", href: `#/review/${encodeURIComponent(attempt.id)}` },
+        icon(attempt.skill), h("span", {}, SKILL_NAMES[attempt.skill],
+          h("small", { text: `${formatDate(attempt.finishedAt)} · ${mode}` })),
+        h("span", {}, Number.isFinite(score) ? `Band ${bandText(score)}` : "Review",
+          Number.isFinite(raw) ? h("small", { text: `${raw}/${attempt.score.max}` }) : null), icon("right"));
+    }) : h("p", { class: "empty-note", text: "Your results will appear here when you submit a module." }));
 }
 
 export async function renderTest(bookId, testId) {
@@ -172,44 +262,35 @@ export async function renderTest(bookId, testId) {
   const book = index.books.find(item => item.id === bookId);
   const test = book?.tests.find(item => item.id === testId);
   if (!book || !test) throw Object.assign(new Error("Test not found"), { status: 404 });
-  const history = attemptsByTest(attempts);
-  const mine = attempts.filter(attempt => attempt.book === bookId && attempt.test === testId && attempt.kind === "test");
-  const modules = SKILLS.filter(skill => test[skill]);
-  const study = [];
-  if (data.listening?.transcript?.pages?.length) study.push(["listening-transcript", "Listening transcript"]);
-  if (data.listening?.answerPages?.length) study.push(["listening-answers", "Listening answer key"]);
-  if (data.reading?.answerPages?.length) study.push(["reading-answers", "Reading answer key"]);
-  if (data.writing?.samplePages?.length) study.push(["writing-samples", "Writing model answers"]);
+  const item = testInfo(book, test, attempts, data);
+  const notes = item.modules.flatMap(mod => {
+    const name = SKILL_NAMES[mod.skill];
+    if (test[mod.skill] && !mod.info) return [`The ${name} file is missing from your local library. Restore it and reopen the library.`];
+    return mod.notes.map(note => `${name} · ${note}`);
+  });
+  const study = [
+    ["listening-transcript", "Listening transcript", data.listening?.transcript?.pages],
+    ["listening-answers", "Listening answer key", data.listening?.answerPages],
+    ["reading-answers", "Reading answer key", data.reading?.answerPages],
+    ["writing-samples", "Writing model answers", data.writing?.samplePages],
+  ].filter(([, , pages]) => pages?.length);
 
-  return h("div", {},
-    h("nav", { class: "crumbs" }, h("a", { href: "#/practice" }, icon("arrow-left"), "Practice tests"), h("span", { text: "/" }), h("span", { text: book.title })),
-    h("div", { class: "page-head" },
-      h("div", {}, h("p", { class: "eyebrow", text: book.title }), h("h1", { text: test.title }),
-        h("p", {}, h("span", { class: "badge", text: TRACK_NAMES[test.track] }), book.note ? ` ${book.note}` : ""))),
-    modules.length >= 3 ? h("section", { class: "mock-banner" },
-      h("div", {}, h("h2", { text: "Full mock test" }),
-        h("p", { text: `${modules.map(skill => SKILL_NAMES[skill]).join(", then ")}, back to back under exam conditions, the way test day runs.` })),
-      h("a", { class: "btn btn-secondary", href: `#/mock/${book.id}/${test.id}/${modules[0]}` }, icon("play"), "Start the mock test")) : null,
-    h("div", { class: "test-hero" }, modules.map(skill => moduleCard(book, test, data, skill, history))),
-    h("div", { class: "grid grid-2" },
-      h("section", { class: "card" },
-        h("div", { class: "card-head" }, h("h2", { text: "Your attempts" })),
-        mine.length ? h("div", { class: "table-wrap" }, h("table", { class: "data" },
-          h("thead", {}, h("tr", {}, ["Date", "Module", "Mode", "Score", "Band"].map(text => h("th", { text })))),
-          h("tbody", {}, mine.map(attempt => {
-            const row = h("tr", { class: "clickable", tabindex: "0" },
-              h("td", { text: formatDate(attempt.finishedAt) }),
-              h("td", {}, h("span", { class: `skill-dot ${attempt.skill}` }), " ", SKILL_NAMES[attempt.skill]),
-              h("td", { text: attempt.mode === "practice" ? "Practice" : "Exam" }),
-              h("td", { class: "num", text: attempt.score?.raw !== null && attempt.score?.raw !== undefined ? `${attempt.score.raw}/${attempt.score.max}` : "–" }),
-              h("td", { class: "num", text: bandText(attemptBand(attempt)) }));
-            const open = () => { location.hash = `#/review/${encodeURIComponent(attempt.id)}`; };
-            row.addEventListener("click", open);
-            row.addEventListener("keydown", event => { if (event.key === "Enter") open(); });
-            return row;
-          })))) : h("p", { class: "empty-note", text: "You haven't sat this test yet." })),
-      h("section", { class: "card" },
-        h("div", { class: "card-head" }, h("h2", { text: "Study material" }), h("p", { text: "Best opened after you've sat the test" })),
-        study.length ? h("div", { class: "btn-row" }, study.map(([kind, label]) => h("a", { class: "btn btn-secondary", href: `#/pages/${book.id}/${test.id}/${kind}`, text: label })))
-          : h("p", { class: "empty-note", text: "This copy has no transcripts, keys or model answers for this test." }))));
+  return h("div", { class: "practice" },
+    h("nav", { class: "crumbs", "aria-label": "Practice tests" },
+      h("a", { href: "#/practice" }, icon("arrow-left"), "Practice tests"), "/",
+      h("a", { href: `#/practice?book=${book.id}`, text: book.title })),
+    h("div", { class: "page-head" }, h("div", {}, h("div", { class: "eyebrow", text: "Academic" }),
+      h("h1", { text: `${book.title} · ${test.title}` }),
+      book.note ? h("p", { text: book.note }) : null)),
+    notes.length ? h("div", { class: "notice notice-warn", role: "status" }, icon("alert"),
+      h("div", {}, h("strong", { text: "Full mock unavailable" }), notes.map(text => h("p", { text })),
+        item.available.length ? h("p", { text: "You can still practise the available skills individually." }) : null)) : null,
+    item.ready && item.start ? mockBanner(item) : null,
+    h("div", { class: "practice-modules" }, item.available.map(mod => moduleCard(mod, data))),
+    h("div", { class: "practice-resources" }, attemptsPanel(item.mine),
+      h("section", { class: "card" }, h("h2", { text: "Study material" }),
+        study.length ? study.map(([kind, label, pages]) => h("a", { class: "practice-resource", href: `#/pages/${book.id}/${test.id}/${kind}` },
+          icon(kind.split("-")[0]), h("span", { text: label }),
+          h("small", { text: `${pages.length} page${pages.length === 1 ? "" : "s"}` }), icon("right")))
+          : h("p", { class: "empty-note", text: "This copy has no transcripts, answer key pages or model answers for this test." }))));
 }

@@ -1,322 +1,319 @@
-"""Check the practice library for missing pages and content, and list what to gather.
+"""Validate the Academic test library without executing JavaScript or rebuilding any files.
 
-Reads the library the app uses (data/library: index.js, tests/, pages/, audio/) and the
-import catalog, then writes docs/catalogue/library-status.json: every book, test and
-module with its counts and status, and a list of material to gather. The file holds
-metadata only (titles, counts, statuses and our own notes), never text from the books,
-so it is safe to keep in Git. docs/catalogue/catalogue.typ turns it into a PDF.
-
-Usage: python tools/library_status.py [--pdf]
-  --pdf   also compile docs/catalogue/catalogue.pdf with the Typst compiler in
-          .typst-setup/bin (or typst on PATH)
+Run python tools/library_status.py [--json PATH]. Structural errors exit with status 1.
+Declared chart gaps and unavailable study extras are listed separately. A broken file
+reference is always an error, even when the link belongs to a study page.
 """
 
 import argparse
-from datetime import datetime, timezone
+from collections import Counter, defaultdict
+from html.parser import HTMLParser
 import json
+import math
 from pathlib import Path
 import re
-import shutil
-import subprocess
-import sys
 
-ROOT = Path(__file__).resolve().parents[1]
-LIBRARY = ROOT / "data" / "library"
-CATALOG = ROOT / "data" / "catalog.json"
-AUDIO_MASTERS = ROOT / "data" / "sources" / "audio"
-BOOK_PDFS = ROOT / "data" / "sources" / "books"
-OUTPUT = ROOT / "docs" / "catalogue"
-SERIES = range(1, 22)  # Cambridge IELTS 1-21
-
-# What a complete test has, module by module. General Training tests in Books 1-10 have
-# only Reading and Writing; their Listening and Speaking are the Academic tests'.
-EXPECTED = {"listening": {"questions": 40, "parts": 4},
-            "reading": {"questions": 40, "passages": 3},
-            "writing": {"tasks": 2},
-            "speaking": {"parts": 3}}
-MODULES = ("listening", "reading", "writing", "speaking")
-GATHER = {
-    "book": "Book PDF",
-    "audio": "Listening recordings",
-    "key": "Answer key pages",
-    "paper": "Question paper pages",
-    "transcript": "Listening transcripts",
-    "model": "Writing model answers",
-    "pages": "Page images",
-    "edition": "General Training edition",
-}
+LIBRARY = Path(__file__).resolve().parents[1] / "data" / "library"
+SECTIONS = {"listening": ("parts", 4), "reading": ("passages", 3),
+            "writing": ("tasks", 2), "speaking": ("parts", 3)}
+WRAPPER = "(window.IELTS_LIBRARY = window.IELTS_LIBRARY || { tests: {} })"
 
 
-def read_data(path):
-    """The JSON inside a library data file, "(window.IELTS_LIBRARY = ...)<slot> = {...};"."""
-    text = path.read_text(encoding="utf-8")
-    start = text.index(" = ", text.index("})")) + 3
-    return json.loads(text[start:text.rindex(";")])
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
 
 
-def read_json(path):
-    return json.loads(path.read_text(encoding="utf-8-sig"))
+def read_data(path, slot):
+    """Validate the slot used on disk and the JSON read by the server and folder picker."""
+    text = path.read_text(encoding="utf-8-sig").strip()
+    prefix = f"{WRAPPER}{slot} = "
+    require(text.startswith(prefix) and text.endswith(";"), f"expected a library script assigning {slot}")
+    data = json.loads(text[len(prefix):-1])
+    require(isinstance(data, dict) and data.get("schema") == 4, "expected a schema 4 object")
+    return data
 
 
-def page_refs(value):
-    """Every page or audio file a test file points to."""
-    if isinstance(value, dict):
-        source = value.get("src")
-        if isinstance(source, str) and source.startswith(("pages/", "audio/")):
-            yield source
-        for item in value.values():
-            yield from page_refs(item)
-    elif isinstance(value, list):
+def nonblank(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def keyed(question):
+    def alternatives(values):
+        return isinstance(values, list) and any(nonblank(value) for value in values)
+
+    # In a two-field answer each required field needs its own set of accepted variants.
+    both = question.get("all")
+    if both:
+        return isinstance(both, list) and all(alternatives(field) for field in both)
+    return alternatives(question.get("accept"))
+
+
+def check_sequence(row, numbers):
+    require(numbers and row["first"] == numbers[0] and row["last"] == numbers[-1]
+            and all(type(n) is int and n == numbers[0] + i for i, n in enumerate(numbers)),
+            f"invalid question sequence starting at {row.get('first')}")
+
+
+class Paper(HTMLParser):
+    """Find answer controls and image paths in rendered HTML, including quoted attributes."""
+
+    def __init__(self, markup):
+        super().__init__()
+        self.positions = set()
+        self.media = []
+        self.figure = False
+        self.feed(markup)
+        self.close()
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag in ("img", "audio", "video", "source"):
+            self.media.append(attrs.get("src"))
+        if tag in ("img", "svg", "table"):
+            self.figure = True
+        if {"q-opt", "q-slot", "q-ctl"}.intersection((attrs.get("class") or "").split()):
+            self.positions.update(int(n) for n in (attrs.get("data-q") or "").split(","))
+
+
+def media_refs(value):
+    if isinstance(value, list):
         for item in value:
-            yield from page_refs(item)
-
-
-def catalog_notes():
-    """{(book, test, skill): note} and {book: note} from the import catalog."""
-    module_notes, book_notes = {}, {}
-    for book in read_json(CATALOG)["books"] if CATALOG.is_file() else []:
-        if book.get("note"):
-            book_notes[book["id"]] = book["note"]
-        for test in book.get("tests", []):
-            for skill, material in test.get("skills", {}).items():
-                if material.get("note"):
-                    module_notes[book["id"], test["id"], skill] = material["note"]
-    return module_notes, book_notes
-
-
-# Each check returns (counts, findings). A finding is (gap, text): gap names the material to
-# gather (a GATHER key), or None for something that is just how this book is printed.
-
-def missing_parts(items, expected, noun):
-    """'Part 4 missing …' for the numbered parts, passages or tasks a module lacks."""
-    found = {item.get("number") for item in items}
-    gone = [number for number in range(1, expected + 1) if number not in found] or [expected]
-    names = f"{noun} {gone[0]}" if len(gone) == 1 else f"{noun}s {', '.join(map(str, gone[:-1]))} and {gone[-1]}"
-    return f"{names} missing from the question paper"
-
-
-def key_finding(keyed, questions, answer_pages):
-    if keyed == 0 and not answer_pages:
-        return "key", "no answer key in this copy"
-    return "key", f"{keyed} of {questions} answers keyed"
-
-
-def listening_status(data, summary):
-    findings = []
-    expected = EXPECTED["listening"]
-    parts, keyed = len(data["parts"]), summary.get("keyed", 0)
-    if parts < expected["parts"]:
-        findings.append(("paper", missing_parts(data["parts"], expected["parts"], "Part")))
-    elif data["questionCount"] != expected["questions"]:
-        findings.append((None, f"{data['questionCount']} questions, as printed in this edition"))
-    if keyed < data["questionCount"]:
-        findings.append(key_finding(keyed, data["questionCount"], data.get("answerPages")))
-    recorded = sum(1 for part in data["parts"] if part.get("audio"))
-    if not data.get("audioComplete"):
-        findings.append(("audio", "no recording" if not recorded else f"recordings for {recorded} of {parts} parts"))
-    has_transcript = bool((data.get("transcript") or {}).get("pages"))
-    if not has_transcript:
-        findings.append(("transcript", "no transcript"))
-    minutes = sum((part.get("audio") or {}).get("duration", 0) for part in data["parts"]) / 60
-    return {"questions": data["questionCount"], "keyed": keyed, "parts": parts, "recorded": recorded,
-            "minutes": round(minutes, 1), "transcript": has_transcript}, findings
-
-
-def reading_status(data, summary, track):
-    findings = []
-    expected = EXPECTED["reading"]
-    passages, keyed = len(data["passages"]), summary.get("keyed", 0)
-    if track == "academic" and passages < expected["passages"]:
-        findings.append(("paper", missing_parts(data["passages"], expected["passages"], "Passage")))
-    if data["questionCount"] != expected["questions"]:
-        findings.append((None, f"{data['questionCount']} questions, as printed in this edition"))
-    if keyed < data["questionCount"]:
-        findings.append(key_finding(keyed, data["questionCount"], data.get("answerPages")))
-    return {"questions": data["questionCount"], "keyed": keyed, "passages": passages}, findings
-
-
-def writing_status(data):
-    findings = []
-    tasks = len(data["tasks"])
-    if tasks < EXPECTED["writing"]["tasks"]:
-        findings.append(("paper", missing_parts(data["tasks"], EXPECTED["writing"]["tasks"], "Task")))
-    if not data.get("samplePages"):
-        findings.append(("model", "no model answers"))
-    return {"tasks": tasks, "models": len(data.get("samplePages") or [])}, findings
-
-
-def speaking_status(data, role_play):
-    findings = []
-    parts = data.get("parts") or []
-    if not parts and data.get("pages"):
-        findings.append((None, "role-play cue cards, as printed in this edition" if role_play
-                         else "prompts shown as the printed page; the parts aren't split out"))
-    elif len(parts) < EXPECTED["speaking"]["parts"]:
-        findings.append(("paper", missing_parts(parts, EXPECTED["speaking"]["parts"], "Part")))
-    return {"parts": len(parts)}, findings
-
-
-def module_state(findings):
-    if any(gap for gap, _ in findings):
-        return "gaps"
-    return "note" if findings else "ready"
-
-
-def test_span(titles):
-    """'Tests 1–4', 'Test 2' or 'Tests 1–4, Test A and Test B' for a list of test titles."""
-    numbers = sorted(int(match[1]) for title in titles if (match := re.fullmatch(r"Test (\d+)", title)))
-    others = [title for title in titles if not re.fullmatch(r"Test \d+", title)]
-    runs = []
-    for number in numbers:
-        if runs and number == runs[-1][1] + 1:
-            runs[-1][1] = number
-        else:
-            runs.append([number, number])
-    names = [("Tests " if len(numbers) > 1 else "Test ")
-             + ", ".join(f"{a}–{b}" if b > a else str(a) for a, b in runs)] if numbers else []
-    names += others
-    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
-
-
-def checklist_lines(tests):
-    """One line per module and finding, naming the tests it affects: 'Tests 1–4 · Listening: no recording'."""
-    grouped = {}
-    for item in tests:
-        grouped.setdefault((item["module"], item["detail"]), []).append(item["test"])
-    return [f"{test_span(titles)} · {module.title()}: {detail}" for (module, detail), titles in grouped.items()]
-
-
-def audit():
-    index = read_data(LIBRARY / "index.js")
-    module_notes, book_notes = catalog_notes()
-    manifest_path = LIBRARY / "audio" / "manifest.json"
-    manifest = read_json(manifest_path) if manifest_path.is_file() else {"parts": []}
-    audio_books = sorted({part["book"] for part in manifest["parts"]})
-    books, gather, missing_files = [], {}, []
-
-    def need(kind, book, detail, test=None, module=None, optional=False):
-        """Collect one checklist line per book and kind, with the tests it affects."""
-        item = gather.setdefault((kind, book), {"kind": kind, "label": GATHER[kind], "book": book,
-                                                "detail": "", "optional": optional, "tests": []})
-        if test:
-            item["tests"].append({"test": test, "module": module, "detail": detail})
-        else:
-            item["detail"] = detail
-
-    for book in index["books"]:
-        entry = {"id": book["id"], "number": int(re.match(r"\d+", book["id"])[0]), "title": book["title"],
-                 "note": book_notes.get(book["id"], ""), "tests": []}
-        for summary in book["tests"]:
-            test = read_data(LIBRARY / summary["file"])
-            for source in page_refs(test):
-                if not (LIBRARY / source).is_file():
-                    missing_files.append(source)
-            row = {"id": test["id"], "title": test["title"], "track": test["track"], "modules": {}}
-            for module in MODULES:
-                data = test.get(module)
-                if not data:
-                    continue
-                if module == "listening":
-                    counts, findings = listening_status(data, summary.get("listening", {}))
-                elif module == "reading":
-                    counts, findings = reading_status(data, summary.get("reading", {}), test["track"])
-                elif module == "writing":
-                    counts, findings = writing_status(data)
-                else:
-                    counts, findings = speaking_status(data, "role-play" in book_notes.get(book["id"], ""))
-                note = module_notes.get((book["id"], test["id"], module))
-                row["modules"][module] = {"state": module_state(findings), "issues": [text for _, text in findings],
-                                          "note": note or "", **counts}
-                for gap, text in findings:
-                    if gap:
-                        need(gap, book["id"], text, test["title"], module)
-            entry["tests"].append(row)
-        entry["tracks"] = sorted({test["track"] for test in entry["tests"]})
-        books.append(entry)
-
-    present = {book["id"] for book in books}
-    for number in SERIES:
-        book_id = f"{number:02d}"
-        if book_id not in present:
-            detail = "Not in the library. Needs the book PDF with its official answer key"
-            if book_id in audio_books:
-                detail += "; the recordings are already organised"
-            need("book", book_id, detail + ".")
-    for book in books:
-        # Books 1-10 print General Training Reading and Writing tests alongside the Academic ones;
-        # from Book 11 on, General Training is a separate edition.
-        if "general" not in book["tracks"] and book["id"].isdigit():
-            if book["number"] <= 10:
-                need("paper", book["id"], "The General Training Reading and Writing tests are missing from this copy.")
+            yield from media_refs(item)
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            if key == "src":
+                yield item
+            elif key.lower().endswith("html") and item:
+                yield from Paper(item).media
+            elif key in ("pages", "textPages", "questionPages", "answerPages", "samplePages"):
+                for page in item or []:
+                    yield page.get("src")
             else:
-                need("edition", book["id"], "Your copy is the Academic edition.", optional=True)
-    if not status_pdfs():
-        need("book", "all", "No book PDFs on this computer. The library already has every catalogued page; "
-             "the PDFs are only needed to re-import a book or fix its page ranges.", optional=True)
-    for item in gather.values():
-        item["lines"] = checklist_lines(item["tests"])
-
-    modules = [module for book in books for test in book["tests"] for module in test["modules"].values()]
-    listening = [test["modules"]["listening"] for book in books for test in book["tests"] if "listening" in test["modules"]]
-    status = {
-        "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-        "library": index.get("generated"),
-        "summary": {
-            "books": len(books),
-            "tests": sum(len(book["tests"]) for book in books),
-            "academic": sum(test["track"] == "academic" for book in books for test in book["tests"]),
-            "general": sum(test["track"] == "general" for book in books for test in book["tests"]),
-            "modules": len(modules),
-            "ready": sum(module["state"] != "gaps" for module in modules),
-            "listeningHours": round(sum(module["minutes"] for module in listening) / 60, 1),
-            "recordedTests": sum(module["recorded"] == module["parts"] for module in listening),
-            "listeningTests": len(listening),
-            "pages": sum(1 for _ in (LIBRARY / "pages").rglob("*.webp")),
-            "missingFiles": len(missing_files),
-            "bookPdfs": status_pdfs(),
-            "audioMasters": len(list(AUDIO_MASTERS.rglob("*.mp3"))) if AUDIO_MASTERS.is_dir() else 0,
-        },
-        "books": books,
-        "gather": sorted(gather.values(), key=lambda item: (item["optional"], list(GATHER).index(item["kind"]), item["book"])),
-        "missingFiles": missing_files[:50],
-    }
-    return status
+                yield from media_refs(item)
 
 
-def status_pdfs():
-    return len(list(BOOK_PDFS.rglob("*.pdf"))) if BOOK_PDFS.is_dir() else 0
+def check_questions(section, skill):
+    """Position numbers come from the paper, not a fixed 40-question assumption."""
+    positions, unkeyed = [], []
+    for group in section["groups"]:
+        questions = group["questions"]
+        numbers = [q["n"] for q in questions]
+        check_sequence(group, numbers)
+        require(group.get("input") in ("text", "choice", "multi"), f"Q{numbers[0]} has no input type")
+        if group["input"] != "text":
+            require(group.get("options"), f"Q{numbers[0]} has no options")
+        positions.extend(numbers)
+        unkeyed.extend(q["n"] for q in questions if not keyed(q))
+        require(all(nonblank(q.get("key")) for q in questions),
+                f"incomplete answer key text for Q{numbers[0]} to Q{numbers[-1]}")
+
+    check_sequence(section, positions)
+    if skill == "reading":
+        require(nonblank(section.get("textHtml")) or section.get("textPages"),
+                f"missing passage {section['number']}")
+        html, pages = section.get("questionsHtml"), section.get("questionPages")
+    else:
+        html, pages = section.get("html"), section.get("pages")
+    if nonblank(html):
+        mismatch = set(positions) ^ Paper(html).positions
+        require(not mismatch, f"answer controls disagree with questions {sorted(mismatch)}")
+    else:
+        require(pages, f"missing question paper in section {section['number']}")
+    return positions, unkeyed
 
 
-def compile_pdf():
-    local = ROOT / ".typst-setup" / "bin" / ("typst.exe" if sys.platform == "win32" else "typst")
-    typst = str(local) if local.is_file() else shutil.which("typst")
-    if not typst:
-        raise SystemExit("Typst is missing. Run .typst-setup/windows/step01-install.bat (or the unix script) first.")
-    subprocess.run([typst, "compile", "--root", str(ROOT), str(OUTPUT / "catalogue.typ"), str(OUTPUT / "catalogue.pdf")],
-                   check=True)
+def check_recording(parts, summary):
+    elapsed = 0
+    for part in parts:
+        audio = part.get("audio") or {}
+        require(nonblank(audio.get("src")), f"missing recording for part {part['number']}")
+        require(audio["src"] == parts[0]["audio"]["src"], "expected one recording for this test")
+        require(math.isclose(audio["start"], elapsed, abs_tol=0.1),
+                f"incorrect start time for part {part['number']}")
+        require(math.isfinite(audio["duration"]) and audio["duration"] > 0,
+                f"invalid duration for part {part['number']}")
+        elapsed += audio["duration"]
+    require(summary.get("audio") and math.isclose(summary["duration"], elapsed, abs_tol=0.1),
+            "recording summary disagrees with the parts")
+
+
+def check_speaking(parts):
+    for part in (parts[0], parts[2]):
+        require(part.get("topics") and all(topic.get("questions") and all(map(nonblank, topic["questions"]))
+                                           for topic in part["topics"]),
+                f"missing speaking questions in part {part['number']}")
+    card = parts[1]["card"]
+    require(nonblank(card.get("task")) and card.get("points") and all(map(nonblank, card["points"])),
+            "incomplete part 2 topic card")
+
+
+class Audit:
+    def __init__(self, library):
+        self.library = library.resolve()
+        self.errors = []
+        self.incomplete = []
+        self.supplements = defaultdict(list)
+        self.files = set()
+        self.counts = Counter()
+
+    def check_media(self, owner, data):
+        for src in media_refs(data):
+            if (not nonblank(src) or not re.fullmatch(r"(?:books|samples)/[\w./-]+", src)
+                    or ".." in src.split("/")):
+                self.errors.append(f"{owner}: invalid media path {src!r}")
+                continue
+            if src in self.files:
+                continue
+            self.files.add(src)
+            path = (self.library / src).resolve()
+            if self.library not in path.parents or not path.is_file() or not path.stat().st_size:
+                self.errors.append(f"{owner}: missing or empty media file {src}")
+
+    def check_module(self, folder, skill, data, summary):
+        field, expected = SECTIONS[skill]
+        sections = data[field]
+        require([s["number"] for s in sections] == list(range(1, expected + 1)),
+                f"expected {field} 1 to {expected}")
+        require(data["timeLimit"] > 0, "missing time limit")
+        if skill in ("listening", "reading"):
+            positions, missing = [], []
+            for section in sections:
+                numbers, unkeyed = check_questions(section, skill)
+                positions.extend(numbers)
+                missing.extend(unkeyed)
+            count = len(positions)
+            self.counts["questions"] += count
+            self.counts["keyed"] += count - len(missing)
+            require(positions == list(range(1, count + 1)), "question numbers skip or repeat across sections")
+            require(data.get("questionCount") == summary.get("questions") == count,
+                    f"question count disagrees with {count} positions")
+            require(not missing, f"missing answer keys for questions {missing}")
+            require(summary.get("keyed") == count, f"index should list {count} keyed questions")
+            if not data.get("answerPages"):
+                self.supplements[f"{skill} key scans"].append(folder)
+            if skill == "listening":
+                require(data.get("audioComplete"), "recording marked incomplete")
+                check_recording(sections, summary)
+                self.counts["recordings"] += 1
+                if not (data.get("transcript") or {}).get("pages"):
+                    self.supplements["transcripts"].append(folder)
+        else:
+            require(summary.get(field) == expected, f"index should list {expected} {field}")
+            if skill == "speaking":
+                check_speaking(sections)
+                return
+            for task in sections:
+                require(nonblank(task.get("html")) or task.get("pages"), f"missing task {task['number']}")
+                require(task["minWords"] > 0 and task["minutes"] > 0, "invalid Writing limits")
+            task = sections[0]
+            missing = bool(task.get("chartMissing"))
+            require(missing == summary.get("chartMissing"), "chart status disagrees with the index")
+            if missing:
+                self.incomplete.append(folder)
+            else:
+                require(task.get("pages") or Paper(task["html"]).figure, "Task 1 has no visual")
+            if not data.get("samplePages"):
+                self.supplements["writing models"].append(folder)
+
+    def check_samples(self, counts):
+        """The Study material page: Task 1 reports with a chart each, and Task 2 essays."""
+        data = read_data(self.library / "samples" / "writing.js", '.tests["samples/writing"]')
+        self.check_media("samples/writing.js", data)
+        for task, needs in (("task1", ("prompt", "figure", "answer")), ("task2", ("prompt", "title", "answer"))):
+            rows = data[task]
+            require(len(rows) == counts.get(task), f"index should list {len(rows)} {task} samples")
+            require([row["id"] for row in rows] == list(range(1, len(rows) + 1)), f"{task} IDs skip or repeat")
+            for row in rows:
+                require(all(row.get(field) for field in needs), f"{task} sample {row['id']} is incomplete")
+            self.counts[f"{task}Samples"] = len(rows)
+
+    def check_index(self):
+        index = read_data(self.library / "index.js", ".index")
+        self.check_media("index.js", index)
+        tests = set()
+        books = set()
+        for book in index["books"]:
+            book_id = book["id"]
+            require(re.fullmatch(r"\d{2}", book_id) and book_id not in books, "invalid or duplicate book ID")
+            books.add(book_id)
+            self.counts["books"] += 1
+            for test in book["tests"]:
+                if test.get("track") != "academic":
+                    continue
+                name = test["id"]
+                folder = test.get("folder")
+                if not re.fullmatch(r"test-\d+", name) or folder != f"books/{book_id}/{name}" or folder in tests:
+                    self.errors.append(f"{book_id}/{name}: invalid or duplicate test folder {folder!r}")
+                    continue
+                tests.add(folder)
+                self.counts["tests"] += 1
+                for skill in SECTIONS:
+                    path = f"{folder}/{skill}.js"
+                    self.counts["modules"] += 1
+                    try:
+                        data = read_data(self.library / path, f'.tests["{folder}/{skill}"]')
+                        require(data["book"] == book_id and data["test"] == name, "wrong book or test ID")
+                        self.check_media(path, data)
+                        require(isinstance(test.get(skill), dict), "missing skill summary in index.js")
+                        self.check_module(folder, skill, data, test[skill])
+                    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+                        self.errors.append(f"{path}: {exc}")
+        require(tests, "no Academic tests found")
+        if index.get("samples"):
+            try:
+                self.check_samples(index["samples"].get("writing") or {})
+            except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+                self.errors.append(f"samples/writing.js: {exc}")
+        # Use the catalogue only for coverage. Older books have varying question counts.
+        catalog = self.library.parent / "sources" / "catalog.json"
+        if catalog.is_file():
+            source = json.loads(catalog.read_text(encoding="utf-8-sig"))
+            expected = {f"books/{book['id']}/{test['id']}" for book in source["books"]
+                        for test in book.get("tests", []) if test["track"] == "academic"}
+            self.errors.extend(f"index.js: missing test {folder}" for folder in sorted(expected - tests))
+
+
+def audit(library=LIBRARY):
+    checks = Audit(library)
+    try:
+        checks.check_index()
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        checks.errors.append(f"index.js: {exc}")
+    checks.counts.update(mediaFiles=len(checks.files), errors=len(checks.errors),
+                         missingCharts=len(checks.incomplete))
+    return {"summary": checks.counts, "errors": checks.errors, "missingCharts": checks.incomplete,
+            "unavailableExtras": checks.supplements}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--pdf", action="store_true", help="Also compile docs/catalogue/catalogue.pdf with Typst.")
+    parser.add_argument("--json", type=Path, metavar="PATH", help="Write a detailed JSON report.")
     args = parser.parse_args()
-    if not (LIBRARY / "index.js").is_file():
-        raise SystemExit("Missing data/library/index.js. Build the library first with tools/build_library.py.")
-    status = audit()
-    OUTPUT.mkdir(parents=True, exist_ok=True)
-    target = OUTPUT / "library-status.json"
-    temporary = target.with_suffix(".tmp")
-    temporary.write_text(json.dumps(status, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    temporary.replace(target)
-    summary = status["summary"]
-    print(f"{summary['books']} books, {summary['tests']} tests; {summary['ready']} of {summary['modules']} modules "
-          f"without gaps; {summary['missingFiles']} missing files.")
-    print(f"To gather: {sum(not item['optional'] for item in status['gather'])} items "
-          f"(+{sum(item['optional'] for item in status['gather'])} optional). Wrote {target.relative_to(ROOT)}.")
-    if args.pdf:
-        compile_pdf()
-        print(f"Wrote {(OUTPUT / 'catalogue.pdf').relative_to(ROOT)}.")
+    report = audit()
+    counts = report["summary"]
+    print(f"Academic library: {counts['books']} books, {counts['tests']} tests, {counts['modules']} modules.")
+    print(f"{counts['keyed']:,}/{counts['questions']:,} answers keyed, {counts['recordings']} recordings, "
+          f"{counts['mediaFiles']:,} referenced media files.")
+    if counts["task1Samples"] or counts["task2Samples"]:
+        print(f"Writing samples: {counts['task1Samples']} Task 1 reports, {counts['task2Samples']} Task 2 essays.")
+    if report["missingCharts"]:
+        print("Incomplete Writing Task 1 (no chart): " + ", ".join(report["missingCharts"]))
+    if report["unavailableExtras"]:
+        print("Optional material unavailable: " + ", ".join(
+            f"{name} ({len(tests)})" for name, tests in sorted(report["unavailableExtras"].items())) + ".")
+    print(f"Structural errors: {counts['errors']}")
+    for message in report["errors"][:12]:
+        print(f"  {message}")
+    if counts["errors"] > 12:
+        print("  Use --json PATH for the complete list.")
+    if args.json:
+        try:
+            args.json.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+        except OSError as exc:
+            parser.error(str(exc))
+    return int(bool(report["errors"]))
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

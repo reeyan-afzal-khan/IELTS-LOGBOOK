@@ -4,15 +4,16 @@
 //   server  Served by tools/serve.mjs, which marks the page with a Server-Timing entry. The library
 //           comes over HTTP (/library) and progress is saved as files in data/progress (/api).
 //   disk    web/index.html opened straight from disk (file://). Browsers refuse fetch() for local
-//           files, so the library is read through <script> tags from the .js copies
-//           tools/build_library.py writes next to each JSON file.
+//           files, so the library's data files are run as <script> tags (each is a script holding JSON).
 //   folder  A static copy of web/, such as the GitHub Pages site, which holds no library. You pick
 //           your library folder (data/library) once; the browser reads it from your computer and
 //           nothing is uploaded. Files are looked up only when a test needs them, and this browser
 //           keeps a copy of the library's index, so the dashboard and logbook open before the folder.
 // Away from the server, progress stays in this browser: attempts and settings in localStorage,
 // Speaking recordings and the chosen library folder in IndexedDB.
-import { readJson, writeJson } from "./util.js";
+//
+// Each Academic test lives in its own folder, e.g. books/21/test-1/reading.js.
+import { readJson, writeJson, SKILLS } from "./util.js";
 
 function servedByLogbook() {
   try {
@@ -53,6 +54,7 @@ export const TRASH_NOTE = BROWSER_PROGRESS
 
 /** What to tell the user when a save didn't reach its usual place, or null when it did. */
 export function saveWarning(result) {
+  if (result.failed) return "The attempt couldn't be saved. Keep this page open and free some browser storage, then try again.";
   if (!result.offline) return null;
   return BROWSER_PROGRESS
     ? result.error?.message ?? "This couldn't be saved in this browser."
@@ -69,6 +71,9 @@ async function getJson(url, options) {
 }
 
 const missingFile = path => Object.assign(new Error(`The library file ${path} is missing.`), { status: 404 });
+
+// Older copies picked from a folder can still be used without a rebuild.
+const LEGACY_FOLDERS = { listening: "1.listening", reading: "2.reading", writing: "3.writing", speaking: "4.speaking" };
 const noLibrary = () => Object.assign(new Error("Open your library folder first."), { status: "no-library" });
 
 // --- The library ----------------------------------------------------------------------------
@@ -190,7 +195,12 @@ export function loadIndex() {
     const index = await libraryData("index");
     database("cache", "readwrite", store => store.put(index, "index")).catch(() => {});
     return index;
-  })().catch(error => {
+  })().then(index => ({
+    ...index,
+    books: index.books.filter(book => /^\d{2}$/.test(book.id))
+      .map(book => ({ ...book, tests: book.tests.filter(test => test.track === "academic") }))
+      .filter(book => book.tests.length),
+  })).catch(error => {
     indexPromise = undefined;
     throw error;
   });
@@ -203,16 +213,48 @@ export async function libraryReady() {
   return loadIndex().then(() => true, () => false);
 }
 
+/** One skill of a test, or null when the library has none. */
+async function loadSkill(book, test, skill, directory) {
+  const path = directory ? `${directory}/${skill}` : `${LEGACY_FOLDERS[skill]}/${book}/${test}`;
+  try {
+    const { schema, book: _book, test: _test, ...data } = await libraryData(path, path);
+    return data;
+  } catch (error) {
+    if (error.status === 404) return null;
+    throw error;
+  }
+}
+
+/** Make sure libraryUrl() can show these library files (folder mode looks each one up once). */
+export async function prepareFiles(paths) {
+  if (MODE !== "folder") return;
+  await Promise.all([...paths].filter(path => !/^(?:[a-z]+:|\/\/)/i.test(path)).map(path => folderFile(path).catch(() => null)));
+}
+
+/** A test with each of its skills: { book, bookTitle, id, title, track, listening, reading, writing, speaking }. */
 export async function loadTest(book, test) {
   const key = `${book}/${test}`;
   if (!tests.has(key)) {
     tests.set(key, (async () => {
-      const data = await libraryData(`tests/${book}/${test}`, key);
-      // Look up the test's pages and recordings now, so libraryUrl() has them the moment they're shown.
-      if (MODE === "folder") {
-        const paths = [...libraryPaths(data)].filter(path => !/^(?:[a-z]+:|\/\/)/i.test(path));
-        await Promise.all(paths.map(path => folderFile(path).catch(() => null)));
+      const { book: entry, summary } = await findTest(book, test);
+      if (!summary) throw missingFile(key);
+      let data;
+      if (summary.file) {
+        // Schema 2 stored the complete test in a single script.
+        data = await libraryData(summary.file.replace(/\.js$/, ""), key);
+      } else {
+        const skills = SKILLS.filter(skill => summary[skill]);
+        const found = await Promise.all(skills.map(skill => loadSkill(book, test, skill, summary.folder)));
+        if (!found.some(Boolean)) throw missingFile(summary.folder ?? key);
+        data = { book, bookTitle: entry.title, id: test, title: summary.title, track: summary.track };
+        skills.forEach((skill, at) => {
+          if (!found[at]) return;
+          const { bookTitle, title, ...content } = found[at];
+          data[skill] = content;
+        });
       }
+      // Look up the test's pages and recordings now, so libraryUrl() has them the moment they're shown.
+      await prepareFiles(libraryPaths(data));
       return data;
     })().catch(error => {
       tests.delete(key);
@@ -220,6 +262,20 @@ export async function loadTest(book, test) {
     }));
   }
   return tests.get(key);
+}
+
+let samplesPromise;
+/** The Writing samples: { task1: [...], task2: [...] }, or null when the library has none. */
+export function loadSamples() {
+  samplesPromise ??= libraryData("samples/writing", "samples/writing").then(async ({ schema, ...data }) => {
+    await prepareFiles(data.task1.map(sample => sample.figure?.src).filter(Boolean));
+    return data;
+  }).catch(error => {
+    samplesPromise = undefined;
+    if (error.status === 404) return null;
+    throw error;
+  });
+  return samplesPromise;
 }
 
 export async function findTest(book, test) {
@@ -258,7 +314,8 @@ function filesFromInput(list) {
   const index = all.map(([path]) => path)
     .filter(path => /(^|\/)index\.js$/.test(path))
     .sort((a, b) => a.length - b.length)
-    .find(path => all.some(([other]) => other.startsWith(`${path.slice(0, -"index.js".length)}tests/`)));
+    .find(path => all.some(([other]) => ["books", "tests", ...Object.values(LEGACY_FOLDERS)]
+      .some(name => other.startsWith(`${path.slice(0, -"index.js".length)}${name}/`))));
   if (!index) throw new Error(NOT_A_LIBRARY);
   const base = index.slice(0, -"index.js".length);
   const files = new Map(all.filter(([path]) => path.startsWith(base) && LIBRARY_FILES.test(path))
@@ -282,6 +339,7 @@ export async function connectFolder({ handle, files: list }) {
   folder?.urls.forEach(url => URL.revokeObjectURL(url));
   folder = { ...found, dirs: new Map(), urls: new Map() };
   indexPromise = undefined;
+  samplesPromise = undefined;
   tests.clear();
   // Remember the folder, so next time it opens with one click (or none, if the browser allows).
   if (handle) await database("handles", "readwrite", store => store.put(handle, "library")).catch(() => {});
@@ -322,67 +380,100 @@ function offline() {
   return readJson(OFFLINE_KEY, []);
 }
 
+// A refresh may replay an older copy while a review is saving new notes. Keep
+// server operations in order, and re-read the queue before clearing any entry.
+let progressPending = Promise.resolve();
+function inOrder(work) {
+  const result = progressPending.then(work);
+  progressPending = result.catch(() => {});
+  return result;
+}
+
+function clearQueued(previous) {
+  if (!previous) return;
+  const queue = offline();
+  const current = queue.find(item => item.id === previous.id);
+  if (JSON.stringify(current) === JSON.stringify(previous)) {
+    writeJson(OFFLINE_KEY, queue.filter(item => item.id !== previous.id));
+  }
+}
+
+function sendAttempt(attempt, create = false) {
+  // The local server accepts a client-supplied ID on POST and upserts by ID on PUT.
+  return getJson(create ? "/api/attempts" : `/api/attempts/${encodeURIComponent(attempt.id)}`, {
+    method: create ? "POST" : "PUT",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(attempt),
+  });
+}
+
+async function serverAttempts() {
+  let saved;
+  try {
+    saved = await getJson("/api/attempts");
+  } catch (error) {
+    console.warn("Progress server unavailable; showing attempts saved in this browser.", error);
+    return offline().sort(byDate);
+  }
+  const byId = new Map(saved.map(item => [item.id, item]));
+  for (const attempt of offline()) {
+    const remote = byId.get(attempt.id);
+    if (remote && remote.savedAt !== attempt.savedAt) {
+      // Lost acknowledgement, or the server copy was edited separately. Only
+      // clear an exact match. A conflicting local edit remains available for review.
+      if (JSON.stringify({ ...attempt, savedAt: remote.savedAt }) === JSON.stringify(remote)) {
+        clearQueued(attempt);
+      } else {
+        console.warn("Keeping a pending edit because the server version changed.", attempt.id);
+      }
+      continue;
+    }
+    try {
+      byId.set(attempt.id, await sendAttempt(attempt));
+      clearQueued(attempt);
+    } catch {
+      // Another refresh will retry this entry with the same ID.
+    }
+  }
+  // A pending edit must stay visible even if there's an older server copy.
+  for (const item of offline()) byId.set(item.id, item);
+  return [...byId.values()].sort(byDate);
+}
+
 export function listAttempts({ refresh = false } = {}) {
   if (refresh) attemptsPromise = undefined;
-  attemptsPromise ??= (async () => {
-    if (BROWSER_PROGRESS) return [...readJson(LOCAL_ATTEMPTS, [])].sort(byDate);
-    await flushOffline();
-    let saved = [];
-    try {
-      saved = await getJson("/api/attempts");
-    } catch (error) {
-      console.warn("Progress server unavailable; showing attempts saved in this browser.", error);
-    }
-    const pending = offline().filter(item => !saved.some(other => other.id === item.id));
-    return [...pending, ...saved].sort(byDate);
-  })();
+  attemptsPromise ??= BROWSER_PROGRESS
+    ? Promise.resolve([...readJson(LOCAL_ATTEMPTS, [])].sort(byDate))
+    : inOrder(serverAttempts);
   return attemptsPromise;
 }
 
 export async function saveAttempt(attempt) {
   attemptsPromise = undefined;
+  // Allocate before the first request. A lost response must not create a second
+  // attempt, and an offline review URL must still work after reconnection.
+  const create = !attempt.id;
+  attempt.id ||= newId(attempt);
   if (BROWSER_PROGRESS) {
-    attempt.id ||= newId(attempt);
     attempt.savedAt = new Date().toISOString();
     const others = readJson(LOCAL_ATTEMPTS, []).filter(item => item.id !== attempt.id);
     if (!writeJson(LOCAL_ATTEMPTS, [...others, attempt])) {
-      return { attempt, offline: true, error: new Error("This browser's storage is full, so the attempt wasn't saved.") };
+      return { attempt, offline: true, failed: true, error: new Error("This browser's storage is full, so the attempt wasn't saved.") };
     }
     return { attempt, offline: false };
   }
-  const exists = Boolean(attempt.id && attempt.savedAt);
-  try {
-    const saved = await getJson(exists ? `/api/attempts/${encodeURIComponent(attempt.id)}` : "/api/attempts", {
-      method: exists ? "PUT" : "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(attempt),
-    });
-    return { attempt: saved, offline: false };
-  } catch (error) {
-    // Keep the work in this browser and try again next time the app loads.
-    attempt.id ??= `offline-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
-    const queue = offline().filter(item => item.id !== attempt.id);
-    queue.push(attempt);
-    writeJson(OFFLINE_KEY, queue);
-    return { attempt, offline: true, error };
-  }
-}
-
-async function flushOffline() {
-  const queue = offline();
-  if (!queue.length) return;
-  const remaining = [];
-  for (const attempt of queue) {
+  return inOrder(async () => {
+    const previous = offline().find(item => item.id === attempt.id);
     try {
-      const copy = { ...attempt };
-      if (String(copy.id).startsWith("offline-")) delete copy.id;
-      delete copy.savedAt;
-      await getJson("/api/attempts", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(copy) });
-    } catch {
-      remaining.push(attempt);
+      const saved = await sendAttempt(attempt, create);
+      clearQueued(previous);
+      return { attempt: saved, offline: false };
+    } catch (error) {
+      const queue = offline().filter(item => item.id !== attempt.id);
+      queue.push(attempt);
+      return { attempt, offline: true, failed: !writeJson(OFFLINE_KEY, queue), error };
     }
-  }
-  writeJson(OFFLINE_KEY, remaining);
+  });
 }
 
 export async function getAttempt(id) {
@@ -400,12 +491,11 @@ export async function deleteAttempt(id) {
     if (gone) writeJson(LOCAL_TRASH, [...readJson(LOCAL_TRASH, []), { ...gone, deletedAt: new Date().toISOString() }].slice(-100));
     return;
   }
-  const queue = offline();
-  if (queue.some(item => item.id === id)) {
-    writeJson(OFFLINE_KEY, queue.filter(item => item.id !== id));
-    return;
-  }
-  await getJson(`/api/attempts/${encodeURIComponent(id)}`, { method: "DELETE" });
+  return inOrder(async () => {
+    const pending = offline().find(item => item.id === id);
+    if (!pending || pending.savedAt) await getJson(`/api/attempts/${encodeURIComponent(id)}`, { method: "DELETE" });
+    clearQueued(pending);
+  });
 }
 
 // --- This browser's database: Speaking recordings, the library folder and its index -------------

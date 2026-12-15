@@ -1,7 +1,7 @@
 """Render the book PDFs in data/sources/books and read their text, for tools/build_library.py.
 
 Writes data/sources/book-pages/<book>/<page>.webp (page renders) and <book>.text.json (each page's
-text: the PDF's own text layer, or Windows OCR for scans), as laid out in data/catalog.json. Only the
+text: the PDF's own text layer, or Windows OCR for scans), as laid out in data/sources/catalog.json. Only the
 PDFs you have are imported; pages already rendered and read are reused.
 
 Usage: python tools/import-cambridge.py [--workers 4]

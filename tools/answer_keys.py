@@ -28,7 +28,7 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 TOOLS = ROOT / "tools"
 SOURCE = ROOT / "data" / "sources" / "books"
-CATALOG = ROOT / "data" / "catalog.json"
+CATALOG = ROOT / "data" / "sources" / "catalog.json"
 OUTPUT = ROOT / "data" / "sources" / "answer-keys"
 CACHE = ROOT / "data" / "sources" / "answer-key-scans"
 DPI = 300

@@ -40,6 +40,7 @@ STEM = re.compile(r"^\s*\(?(\d{1,2})\s*[.):]?(?=\s|$|[A-Z‘'\"“(])")
 GAP_RUN = re.compile(r"(?:…|\.{3,}|_{3,}|·{3,})[….·_\s]*")
 NUMBER_BEFORE = re.compile(r"\(?\s*(\d{1,2})\s*\)?\s*[:.]?\s*$")
 ROMAN = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xiv", "xv"]
+SITE_INDEX = re.compile(r"Cambridge IELTS Tests? 1 to \d+", re.I)
 
 
 def text_of(node):
@@ -115,6 +116,25 @@ def answer_sets(answers):
     return sets
 
 
+def group_letters(numbers, rubric, answers, sets):
+    """Some keys list one letter per mark instead of repeating the set on each line.
+
+    Only pool answers when the question asks for exactly that many letters. In
+    particular, 'choose FOUR answers from the box' can be an ordered matching task.
+    """
+    count = {2: "TWO", 3: "THREE", 4: "FOUR", 5: "FIVE"}.get(len(numbers))
+    if not count or any(n in group for group in sets for n in numbers):
+        return
+    if not re.search(rf"\b(?:(?:choose|circle) {count} letters?|(?:which|what) {count})\b", rubric, re.I):
+        return
+    letters = [re.sub(r"\s*\(in any order\)$", "", answers.get(n, ""), flags=re.I) for n in numbers]
+    if len(set(letters)) != len(numbers) or not all(re.fullmatch("[A-Z]", letter) for letter in letters):
+        return
+    sets.append(numbers)
+    for n in numbers:
+        answers[n] = ", ".join(letters)
+
+
 # --- Blocks and headings --------------------------------------------------------------------------
 
 def tidy(soup):
@@ -133,6 +153,48 @@ def tidy(soup):
                 node.unwrap()
                 changed = True
                 break
+
+
+def repair_ranges(soup, path):
+    """Reconcile misprinted headings with the numbered tasks in the saved pages."""
+    page = f"{path.parent.name}/{path.stem}"
+    fixes = {
+        "02/listening-1": ("Part 3: Questions 31-36", "Part 4: Questions 31-35"),
+        "03/academic-reading-1": ("Questions 29-30", "Questions 29-33"),
+        "07/listening-4": ("Questions 13-17", "Questions 15-17"),
+        "17/listening-3": ("Questions 1-7", "Questions 1-10"),
+        "18/listening-3": ("Questions 1-5", "Questions 1-4"),
+        "21/listening-4": ("Questions 15 and 16", "Questions 15-20"),
+    }
+    if page in fixes:
+        before, after = fixes[page]
+        text = soup.find(string=lambda s: s and before in s)
+        if text:
+            text.replace_with(text.replace(before, after, 1))
+            # The site also prints duplicate inputs under the preceding
+            # table or following plan. Leave the actual answer places alone.
+            duplicates = {"02/listening-1": ["(36)"], "07/listening-4": ["(13)", "(14)"]}
+            for label in duplicates.get(page, []):
+                printed = soup.find("strong", string=label)
+                if printed and printed.find_next_sibling("input"):
+                    printed.find_next_sibling("input").decompose()
+                    printed.decompose()
+    if page == "21/listening-3":
+        # The next question heading is attached to the final option of Q21–22.
+        heading = "Questions 23 and 24"
+        text = soup.find(string=lambda s: s and s.endswith(". " + heading))
+        if text:
+            para = soup.new_tag("p")
+            para.append(soup.new_tag("strong"))
+            para.strong.string = heading
+            text.find_parent("p").insert_after(para)
+            text.replace_with(text[:-len(heading)].rstrip())
+    if page == "11/academic-reading-3":
+        # The two stages of the Mary Rose diagram are in reverse order.
+        first = soup.find("img", src="images/test-79-min.png")
+        second = soup.find("img", src="images/test-79-1-min.png")
+        if first and second and first.find_previous("img") is second:
+            first["src"], second["src"] = second["src"], first["src"]
 
 
 def split_paragraphs(soup):
@@ -190,12 +252,28 @@ def blocks_of(soup):
         if not text_of(child) and not child.find("img") and child.name != "img" and not child.find("input"):
             child.decompose()
             continue
+        # A diagram can be an entire top-level block. A bare <img> cannot
+        # hold controls, and clean() unwraps a <span>, losing its contents.
+        if child.name in ("img", "span"):
+            child = child.wrap(soup.new_tag("p"))
         result.append(child)
     return result
 
 
 def heading_of(block):
     text = text_of(block)
+    # These headings are printed only inside a diagram. Without a
+    # boundary, the preceding group's instructions can turn gaps into radios.
+    if not text and block.find("img"):
+        diagram = {
+            "images/test-32-min-1.png_": (20, 23, "Label the diagram. Choose ONE OR TWO WORDS."),
+            "images/test-78-min-1.png": (20, 26, "Label the diagram. Choose ONE WORD."),
+            "images/test-79-min.png": (9, 13, "Label the diagram. Choose NO MORE THAN TWO WORDS."),
+            "images/lis-test173-3.png_": (26, 31, "Label the diagram. Write NO MORE THAN THREE WORDS."),
+        }.get(block.img.get("src"))
+        if diagram:
+            first, last, rubric = diagram
+            return {"kind": "group", "first": first, "last": last, "section": None, "rubric": rubric}
     if SPEND.search(text):
         match = SPEND.search(text)
         return {"kind": "spend", "first": int(match[1]), "last": int(match[2])}
@@ -243,7 +321,9 @@ def option_lines(block):
 def is_prose(block):
     """Passage text: a long paragraph, not a question, a gap or a list of options."""
     text = text_of(block)
-    return (len(text) > 220 and not GAP_RUN.search(text) and not block.find("input") and not STEM.match(text)
+    # A single ellipsis in quoted speech is punctuation, not a blank to fill.
+    return (len(text) > 220 and not re.search(r"…{2,}|\.{3,}|_{3,}|·{3,}", text) and not block.find("input")
+            and not STEM.match(text) and not RUBRIC_RANGE.search(text)
             and option_lines(block) < 3)
 
 
@@ -377,7 +457,9 @@ def mark_dot_gaps(soup, blocks, gap_numbers, used):
                     out.append(text[position:run.end()])
                 else:
                     used.add(number)
-                    trailing = " " if run[0].endswith(" ") else ""
+                    # A word printed straight after the dots ('……etc') gets a space after the box.
+                    following = text[run.end():run.end() + 1]
+                    trailing = " " if run[0].endswith(" ") or following.isalnum() or following == "(" else ""
                     out.extend([consumed.rstrip() + (" " if consumed.strip() else ""), slot(soup, "q-slot", [number]), trailing])
                 position = run.end()
             if position == 0:
@@ -421,6 +503,203 @@ def mark_bare_numbers(soup, blocks, gap_numbers, used):
             string.insert_before(slot(soup, "q-slot", [number]))
             string.insert_before(NavigableString(" " + text[match.end():].lstrip() if text[match.end():].strip() else ""))
             string.extract()
+
+
+# A gap printed in the text with its number: '(7) ……', '(7) £……' or '…… (7)'.
+DOT_RUN = r"(?:…|\.{2,}|_{3,}|·{3,})[….·_]*"
+PRINTED_GAP = re.compile(r"\(\s*(\d{1,2})\s*\)\s*([£$€]\s*)?" + DOT_RUN + r"|" + DOT_RUN + r"\s*\(\s*(\d{1,2})\s*\)")
+# A tick table's column heading: 'A', or 'A – Strongly recommended'.
+COLUMN_LETTER = re.compile(r"^\s*([A-Z])\s*(?:$|[–—\-:.)](?:\s|$))")
+
+
+def has_class(node, name):
+    value = node.get("class") if isinstance(node, Tag) else None
+    return name in (value if isinstance(value, list) else str(value or "").split())
+
+
+def box_lists(blocks):
+    """Paragraphs that hold nothing but answer boxes and their numbers: the boxes some pages list
+    under a table or form, apart from the gaps printed in it."""
+    found = []
+    for block in blocks:
+        if not isinstance(block, Tag):
+            continue
+        for para in ([block] if block.name in ("p", "div") else []) + block.find_all(["p", "div"]):
+            if para in found or not any(has_class(span, "q-slot") for span in para.find_all("span")):
+                continue
+            rest = "".join(str(s) for s in para.find_all(string=True) if not isinstance(s, Comment))
+            if not re.sub(r"[\s\d().:]", "", rest):
+                found.append(para)
+    return found
+
+
+def move_boxes_into_gaps(soup, blocks, gap_numbers):
+    """Put each answer box that is listed apart from the text, or that found no place in its own
+    question group, into the gap printed for it, '(7) ……': on the test, the box is the gap.
+
+    Only numbers with exactly one printed gap move. Returns how many boxes moved.
+    """
+    lists = box_lists(blocks)
+    candidates = {}
+    for para in lists:
+        for span in para.find_all("span"):
+            if has_class(span, "q-slot"):
+                candidates.setdefault(int(span["data-q"]), []).append(span)
+    for block in blocks:
+        if not isinstance(block, Tag):
+            continue
+        for span in ([block] if block.name == "span" else []) + block.find_all("span"):
+            if has_class(span, "q-ctl") and re.fullmatch(r"\d{1,2}", span.get("data-q", "")):
+                candidates.setdefault(int(span["data-q"]), []).append(span)
+    boxes = {n: spans[0] for n, spans in candidates.items() if len(spans) == 1 and n in gap_numbers}
+    if not boxes:
+        return 0
+    gaps = {}
+    for block in blocks:
+        if not isinstance(block, Tag):
+            continue
+        for string in block.find_all(string=True):
+            if isinstance(string, Comment):
+                continue
+            for match in PRINTED_GAP.finditer(str(string)):
+                number = int(match[1] or match[3])
+                if number in boxes:
+                    gaps.setdefault(number, []).append((string, match))
+    by_string = {}
+    for number, found in gaps.items():
+        if len(found) == 1:
+            string, match = found[0]
+            by_string.setdefault(id(string), (string, []))[1].append((match, number))
+    moved = 0
+    for string, matches in by_string.values():
+        text = str(string)
+        pieces, position = [], 0
+        for match, number in sorted(matches, key=lambda item: item[0].start()):
+            before = text[position:match.start()]
+            symbol = (match[2] or "").strip()
+            space = " " if before and not before[-1].isspace() and before[-1] not in "(‘'\"“" else ""
+            pieces.append(before + space + (symbol + " " if symbol else ""))
+            box = boxes[number]
+            box.extract()
+            if has_class(box, "q-ctl"):
+                box = slot(soup, "q-slot", [number])
+            pieces.append(box)
+            position = match.end()
+            if text[position:position + 1].isalnum():
+                pieces.append(" ")
+            moved += 1
+        pieces.append(text[position:])
+        for piece in pieces:
+            if isinstance(piece, Tag) or piece:
+                string.insert_before(piece if isinstance(piece, Tag) else NavigableString(piece))
+        string.extract()
+    drop_empty(lists)
+    return moved
+
+
+def drop_empty(lists):
+    """A list whose boxes have all moved has nothing left to show (html_of skips a block taken out)."""
+    for para in lists:
+        if para.parent is not None and not any(has_class(span, "q-slot") for span in para.find_all("span")):
+            para.extract()
+
+
+def tick_row(string):
+    """The empty cells, with their column letters, after a question that starts a tick-table row
+    ('27. Buying a computer', then a cell under A, B and C), or None."""
+    cell = string.find_parent(["td", "th"])
+    row = cell.parent if cell is not None else None
+    if row is None or row.name != "tr":
+        return None
+    cells = row.find_all(["td", "th"], recursive=False)
+    header = row.find_parent("table").find("tr")
+    heads = header.find_all(["td", "th"], recursive=False) if header is not row else []
+    if len(cells) < 3 or cells[0] is not cell or len(heads) != len(cells):
+        return None
+    found = []
+    for head, other in zip(heads[1:], cells[1:]):
+        letter = COLUMN_LETTER.match(head.get_text())
+        if not letter or other.get_text().strip() or other.find(["img", "span", "input"]):
+            return None
+        found.append((other, letter[1]))
+    return found
+
+
+def line_of(string):
+    """The strings of the line a string starts, and what ends it: a <br> or a block inside the
+    paragraph or cell (None at the paragraph's or cell's end), with the paragraph or cell."""
+    container = string.find_parent(["p", "td", "th", "li", "div", "h2", "h3", "h4", "h5", "h6"]) or string.parent
+    strings = [string]
+    for node in string.next_elements:
+        if container not in node.parents:
+            break
+        if isinstance(node, Tag) and (node.name == "br" or node.name in BLOCKS or node.name in ("td", "th", "li")):
+            return strings, node, container
+        if isinstance(node, NavigableString) and not isinstance(node, Comment):
+            strings.append(node)
+    return strings, None, container
+
+
+def put_on_line(string, box):
+    """Put an answer box on the line that a question number starts: in its dotted gap, or at its end."""
+    strings, end, container = line_of(string)
+    for index, piece in enumerate(strings):
+        text = str(piece)
+        run = re.compile(DOT_RUN).search(text, STEM.match(text).end() if index == 0 else 0)
+        if run:
+            piece.insert_before(NavigableString(text[:run.start()].rstrip() + " "))
+            piece.insert_before(box)
+            if text[run.end():]:
+                piece.insert_before(NavigableString(text[run.end():]))
+            piece.extract()
+            return
+    if end is not None:
+        end.insert_before(NavigableString(" "))
+        end.insert_before(box)
+    else:
+        container.append(NavigableString(" "))
+        container.append(box)
+
+
+def move_boxes_to_questions(soup, blocks, gap_numbers):
+    """Boxes still listed apart from the text go to their questions: the line that starts with the
+    question's number ('37. a person interviewed in the street ……'), or, in a tick table, a radio
+    button under each column letter, as on the test. A list moves only when every box in it finds
+    exactly one such line; a lone control moves only into a tick table. Returns how many moved."""
+    blocks = [block for block in blocks if isinstance(block, Tag) and block.parent is not None]
+    lists = box_lists(blocks)
+    starts = {}
+    for string, number in line_starts(blocks):
+        if not any(para in string.parents for para in lists):
+            starts.setdefault(number, []).append(string)
+    moves = []
+    for para in lists:
+        spans = [span for span in para.find_all("span") if has_class(span, "q-slot")]
+        numbers = [int(span["data-q"]) for span in spans]
+        if all(n in gap_numbers and len(starts.get(n, [])) == 1 for n in numbers):
+            moves += list(zip(spans, numbers))
+    for block in blocks:
+        for span in ([block] if block.name == "span" else []) + block.find_all("span"):
+            if has_class(span, "q-ctl") and re.fullmatch(r"\d{1,2}", span.get("data-q", "")):
+                n = int(span["data-q"])
+                if n in gap_numbers and len(starts.get(n, [])) == 1 and tick_row(starts[n][0]):
+                    moves.append((span, n))
+    done = set()
+    for span, n in moves:
+        span.extract()
+        if n in done:
+            continue  # a second control for a question already placed
+        done.add(n)
+        line = starts[n][0]
+        cells = tick_row(line)
+        if cells:
+            for cell, letter in cells:
+                cell.clear()
+                cell.append(slot(soup, "q-opt", [n], letter))
+        else:
+            put_on_line(line, span)
+    drop_empty(lists)
+    return len(done)
 
 
 def line_starts(blocks):
@@ -489,9 +768,25 @@ def mark_options(soup, blocks, numbers, sets, used):
         if not target or not letter or None in letters or len(set(letters)) != len(letters):
             element.decompose()
             continue
+        # The radio button carries the letter, so the printed one goes: '<strong>A</strong>',
+        # or the letter at the start of the text after the box, 'A he had witnessed'.
         if isinstance(nxt, Tag) and text_of(nxt) == letter:
-            nxt.decompose()  # the radio button carries the letter
-        element.replace_with(slot(soup, "q-opt", target, letter))
+            nxt.decompose()
+        elif isinstance(nxt, NavigableString):
+            printed = re.match(rf"^\s*\(?{letter}\)?[.:)]?(?=\s|$)", str(nxt))
+            if printed:
+                rest = str(nxt)[printed.end():]
+                if rest:
+                    nxt.replace_with(NavigableString(rest))
+                else:
+                    nxt.extract()
+        place = slot(soup, "q-opt", target, letter)
+        element.replace_with(place)
+        # '<strong><input> A</strong> he had witnessed': with the letter gone the bold holds only the
+        # box, so it goes too, and the option's text follows the box on its line.
+        wrapper = place.parent
+        if wrapper is not None and wrapper.name in ("strong", "b") and not text_of(wrapper):
+            wrapper.unwrap()
         used.update(target)
 
 
@@ -594,7 +889,7 @@ def marker_class(node):
 
 
 def html_of(blocks):
-    return "".join(str(block) for block in blocks)
+    return "".join(str(block) for block in blocks if block.parent is not None)
 
 
 # --- Sections ----------------------------------------------------------------------------------------
@@ -755,9 +1050,16 @@ def passage_start(blocks, groups, k):
         return index
     start = prose[0]
     # Take in the title lines just above the first paragraph, but not the last question's options.
-    while start - 1 > previous and len(text_of(blocks[start - 1])) < 120 and not STEM.match(text_of(blocks[start - 1])) \
-            and not re.match(r"^[A-H]\s", text_of(blocks[start - 1])) and not blocks[start - 1].find("input"):
+    while start - 1 > previous:
+        block = blocks[start - 1]
+        text = text_of(block)
+        if (len(text) >= 120 or STEM.match(text) or re.match(r"^[A-H]\s", text)
+                or block.find(["input", "img"]) or option_lines(block) >= 2
+                or GAP_RUN.search(text) or "•" in text):
+            break
         start -= 1
+        if SITE_INDEX.fullmatch(text):
+            break
     return start
 
 
@@ -805,6 +1107,7 @@ def parse_page(path, skill):
     sets = answer_sets(answers)
     soup = BeautifulSoup(questions_html, "html.parser")
     tidy(soup)
+    repair_ranges(soup, path)
     split_paragraphs(soup)
     blocks = blocks_of(soup)
     count = max(answers) if answers else 40
@@ -819,26 +1122,40 @@ def parse_page(path, skill):
         extents = {k: group_extent(blocks, groups, k, end) for k in mine}
         in_group = {i for k in mine for i in range(extents[k][0], extents[k][1] + 1)}
         built_groups = []
+        section_gaps = set()
         for k in mine:
             a, b = extents[k]
             head = groups[k][1]
             group_blocks = blocks[a:b + 1]
             numbers = list(range(head["first"], head["last"] + 1))
             used = set()
+            group_letters(numbers, rubric_of(blocks, a, b, head["first"]), answers, sets)
             group_sets = [s for s in sets if s[0] in numbers]
             gap_numbers = [n for n in numbers if not any(n in s for s in group_sets)]
+            section_gaps.update(gap_numbers)
             # Places with a printed number first, then printed options, then boxes in order.
             mark_inputs(soup, group_blocks, gap_numbers, used, numbered_only=True)
             mark_dot_gaps(soup, group_blocks, gap_numbers, used)
             mark_options(soup, group_blocks, numbers, sets, used)
             mark_inputs(soup, group_blocks, gap_numbers, used)
             mark_bare_numbers(soup, group_blocks, gap_numbers, used)
-            rubric = rubric_of(blocks, a, b, head["first"])
+            rubric = head.get("rubric") or rubric_of(blocks, a, b, head["first"])
             place_controls(soup, group_blocks, numbers, used)
             built_groups.append({"first": head["first"], "last": head["last"], "rubric": rubric, "blocks": (a, b)})
+        # Boxes some pages list under a table go into the gaps printed in it, or beside their
+        # questions, as on the test.
+        move_boxes_into_gaps(soup, blocks[start:end + 1], section_gaps)
+        move_boxes_to_questions(soup, blocks[start:end + 1], section_gaps)
         text_blocks = [blocks[i] for i in range(start, end + 1) if i not in in_group]
         question_blocks = [blocks[i] for i in range(start, end + 1) if i in in_group]
         for block in blocks[start:end + 1]:
+            # The saved articles include a site navigation link between passages.
+            for link in block.find_all(string=SITE_INDEX):
+                if SITE_INDEX.fullmatch(link.strip()):
+                    link.extract()
+            if not text_of(block) and not block.find(["img", "span"]):
+                block.decompose()
+                continue
             clean(block)
         firsts = [g["first"] for g in built_groups]
         lasts = [g["last"] for g in built_groups]
@@ -942,7 +1259,8 @@ def main():
     for page in index["pages"]:
         if wanted and page["book"] not in wanted:
             continue
-        if page["skill"] == "writing":
+        # Writing pages are read elsewhere; General Training pages were taken out of the sources.
+        if page["skill"] == "writing" or not (SITE / page["file"]).is_file():
             continue
         parsed = parse_page(SITE / page["file"], page["skill"])
         places = {}

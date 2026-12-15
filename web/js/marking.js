@@ -51,6 +51,16 @@ export function displayAnswer(value) {
   return String(value ?? "").trim();
 }
 
+/** Each required part consumes a different response, in any order. */
+function matchesAll(parts, responses) {
+  if (parts.length !== responses.length) return false;
+  if (!parts.length) return true;
+  const [options, ...remaining] = parts;
+  const accepted = options.map(normalise);
+  return responses.some((answer, i) => accepted.includes(answer)
+    && matchesAll(remaining, responses.filter((_, j) => i !== j)));
+}
+
 /**
  * Mark answers against the key.
  * answers: { [questionNumber]: string | string[] }
@@ -67,13 +77,19 @@ export function markAnswers(questions, answers) {
     }
   }
   for (const members of sets.values()) {
-    const letters = new Set(members.flatMap(member => [...acceptSet(member)]));
+    // Each key earns at most one mark, even when it accepts several spellings.
+    const available = members.map(acceptSet).filter(options => options.size);
+    const keyed = available.length > 0;
     const used = new Set();
     for (const member of members) {
       const value = normalise(answers[member.n]);
-      const correct = Boolean(value) && letters.has(value) && !used.has(value);
-      if (correct) used.add(value);
-      results[member.n] = { value: displayAnswer(answers[member.n]), correct, keyed: letters.size > 0 };
+      const slot = available.findIndex(options => options.has(value));
+      const correct = slot !== -1 && !used.has(value);
+      if (correct) {
+        used.add(value);
+        available.splice(slot, 1);
+      }
+      results[member.n] = { value: displayAnswer(answers[member.n]), correct, keyed };
     }
   }
   for (const question of questions) {
@@ -82,10 +98,7 @@ export function markAnswers(questions, answers) {
     if (question.all?.length) {
       const pieces = (Array.isArray(raw) ? raw : String(raw ?? "").split(/\s*(?:,|;|\/|&|\+|\band\b)\s*/))
         .map(normalise).filter(Boolean);
-      const correct = question.all.every(options => {
-        const wanted = new Set(options.map(normalise));
-        return pieces.some(piece => wanted.has(piece));
-      });
+      const correct = matchesAll(question.all, pieces);
       results[question.n] = { value: displayAnswer(raw), correct, keyed: true };
       continue;
     }

@@ -9,10 +9,15 @@ import { renderLogbook } from "./views/logbook.js";
 import { renderReview, renderMockSummary } from "./views/review.js";
 import { renderSettings } from "./views/settings.js";
 import { renderPages } from "./views/pages.js";
+import { renderStudy, renderSample } from "./views/study.js";
 import { renderConnect } from "./views/connect.js";
 
 const main = document.querySelector("#main");
 const examRoot = document.querySelector("#exam");
+document.querySelector(".skip-link").addEventListener("click", event => {
+  event.preventDefault();
+  main.focus();
+});
 let active = null;
 let renderToken = 0;
 
@@ -30,9 +35,15 @@ export function go(hash) {
   else location.hash = hash;
 }
 
-async function startExam(book, testId, skill, { mock } = {}) {
+async function startExam(book, testId, skill, mock, token) {
   const test = await loadTest(book, testId);
-  if (!test[skill]) {
+  if (token !== renderToken) return;
+  if (mock && MOCK_ORDER.some(name => !test[name])) {
+    toast("Open the test details to check which sections are available.", "bad");
+    go(`#/test/${book}/${testId}`);
+    return;
+  }
+  if (!MOCK_ORDER.includes(skill) || !test[skill]) {
     toast("This part isn't available for this test.", "bad");
     go(`#/test/${book}/${testId}`);
     return;
@@ -40,17 +51,18 @@ async function startExam(book, testId, skill, { mock } = {}) {
   active?.destroy?.();
   const onExit = () => {
     active = null;
-    go(mock ? `#/test/${book}/${testId}` : `#/test/${book}/${testId}`);
+    go(`#/test/${book}/${testId}`);
   };
   const onSubmitted = attempt => {
     active = null;
     if (mock) {
+      const id = encodeURIComponent(attempt.mock?.id ?? mock.id);
       const next = MOCK_ORDER.slice(MOCK_ORDER.indexOf(skill) + 1).find(name => test[name]);
       if (next && mock.continue) {
-        go(`#/mock/${book}/${testId}/${next}/${mock.id}`);
+        go(`#/mock/${book}/${testId}/${next}/${id}`);
         return;
       }
-      go(`#/mock-summary/${mock.id}`);
+      go(`#/mock-summary/${id}`);
       return;
     }
     go(`#/review/${encodeURIComponent(attempt.id)}`);
@@ -91,11 +103,15 @@ async function route() {
 
   if (area === "exam" || area === "mock") {
     const [book, testId, skill, mockId] = rest;
-    if (active && active.test?.book === book && active.test?.id === testId && (active.skill ?? "speaking") === skill) return;
+    if (active && active.test?.book === book && active.test?.id === testId && (active.skill ?? "speaking") === skill
+        && Boolean(active.mock) === (area === "mock") && (!active.mock || active.mock.id === mockId)) return;
     setNav("practice");
     try {
-      await startExam(book, testId, skill, area === "mock" ? { mock: { id: mockId || `mock-${Date.now().toString(36)}`, continue: true } } : {});
+      const mock = area === "mock" ? { id: mockId || `mock-${Date.now().toString(36)}`, continue: true } : null;
+      if (mock && !mockId) history.replaceState(null, "", `#${path}/${mock.id}`);
+      await startExam(book, testId, skill, mock, token);
     } catch (error) {
+      if (token !== renderToken) return;
       if (error.status === "no-library") {
         if (token === renderToken) await showConnect(token, route, "practice");
         return;
@@ -111,15 +127,16 @@ async function route() {
     active.destroy?.();
     active = null;
   }
-  const navArea = { "": "dashboard", practice: "practice", test: "practice", pages: "practice", logbook: "logbook", review: "logbook", "mock-summary": "logbook", settings: "settings" }[area] ?? "dashboard";
+  const navArea = { "": "dashboard", practice: "practice", test: "practice", pages: "practice", study: "study", logbook: "logbook", review: "logbook", "mock-summary": "logbook", settings: "settings" }[area] ?? "dashboard";
   setNav(navArea);
   main.replaceChildren(h("p", { class: "loading", text: "Loading…" }));
   try {
     let view;
-    if (area === "" || area === "dashboard") view = await renderDashboard();
+    if (area === "" || area === "dashboard") view = await renderDashboard(rest[0] === "practice");
     else if (area === "practice") view = await renderLibrary(new URLSearchParams(location.hash.split("?")[1] ?? ""));
     else if (area === "test") view = await renderTest(rest[0], rest[1]);
     else if (area === "pages") view = await renderPages(rest[0], rest[1], rest[2]);
+    else if (area === "study") view = rest[0] ? await renderSample(rest[0], rest[1]) : await renderStudy(new URLSearchParams(location.hash.split("?")[1] ?? ""));
     else if (area === "logbook") view = await renderLogbook();
     else if (area === "review") view = await renderReview(rest[0]);
     else if (area === "mock-summary") view = await renderMockSummary(rest[0]);
@@ -152,22 +169,22 @@ async function route() {
 // The colour theme switch in the sidebar: Auto follows the system; Light and Dark stick.
 function setupThemeSwitch() {
   const buttons = [...document.querySelectorAll("[data-theme-choice]")];
-  const apply = choice => {
-    if (choice === "auto") delete document.documentElement.dataset.theme;
-    else document.documentElement.dataset.theme = choice;
+  const system = window.matchMedia("(prefers-color-scheme: dark)");
+  let choice = "light";
+  const apply = () => {
+    const dark = choice === "dark" || (choice === "auto" && system.matches);
+    document.documentElement.dataset.theme = dark ? "dark" : "light";
+    document.querySelector('meta[name="theme-color"]').content = dark ? "#111b1d" : "#f6f8f7";
     buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.themeChoice === choice)));
   };
-  let saved = "auto";
-  try { saved = localStorage.getItem("ielts.theme") || "auto"; } catch { /* storage blocked */ }
-  apply(saved);
+  try { choice = localStorage.getItem("ielts.theme") || "light"; } catch { /* storage blocked */ }
+  apply();
+  system.addEventListener("change", () => { if (choice === "auto") apply(); });
   for (const button of buttons) {
     button.addEventListener("click", () => {
-      const choice = button.dataset.themeChoice;
-      try {
-        if (choice === "auto") localStorage.removeItem("ielts.theme");
-        else localStorage.setItem("ielts.theme", choice);
-      } catch { /* storage blocked */ }
-      apply(choice);
+      choice = button.dataset.themeChoice;
+      try { localStorage.setItem("ielts.theme", choice); } catch { /* storage blocked */ }
+      apply();
       window.dispatchEvent(new CustomEvent("themechange"));
     });
   }

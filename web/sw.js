@@ -1,12 +1,12 @@
 // The offline copy of IELTS Logbook on a static site such as GitHub Pages (js/main.js registers it in
-// folder mode only). It keeps the app's own four files in this browser, so later visits open at once,
+// folder mode only). It keeps the app's own files in this browser, so later visits open at once,
 // offline too. Nothing from the practice library is kept here: that is read from your folder.
 //
 // .github/workflows/pages.yml stamps BUILD with a hash of the published files. Each version is stored
 // whole before it replaces the last one, so a page never mixes files from two versions.
 const BUILD = "dev";
 const CACHE = `ielts-logbook-${BUILD}`;
-const FILES = ["./", "./css/app.css", "./css/exam.css", "./js/app.bundle.js"];
+const FILES = ["./", "./css/app.css", "./css/dashboard.css", "./css/practice.css", "./css/study.css", "./css/exam.css", "./assets/study.svg", "./js/app.bundle.js"];
 
 const page = new URL("./", self.location).href;
 const kept = new Set(FILES.map(path => new URL(path, self.location).href));

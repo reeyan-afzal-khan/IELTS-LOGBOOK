@@ -1,38 +1,47 @@
-"""Build the practice library the app reads (data/library).
+"""Build the practice library the app reads (data/library): the Academic tests of Cambridge IELTS 1-21.
 
-Inputs (all on this computer, none of it in Git)
-  data/catalog.json                         every book and test, its page ranges and website pages
-  data/sources/website/<book>/*.html        test pages saved by tools/fetch_site.py: the Listening and
-                                            Reading questions as text, with their answer keys
-  data/sources/book-pages/<book>/<n>.webp   page renders of the books, with their text in <book>.text.json:
-                                            Writing and Speaking tasks, transcripts, model answers, and the
-                                            Listening and Reading tests the website doesn't have
-  data/sources/answer-keys/<book>.json      answer keys typed from the books' key pages, for the tests
-                                            the website lacks (OCR'd rows in answer-key-scans/ are a
-                                            fallback, if that folder exists)
-  data/sources/answer-corrections.json      your fixes to any answer key: {"17": {"test-1":
-                                            {"reading": {"5": "newspapers"}}}}; applied last
-  data/library/audio/manifest.json          organised recordings (tools/organize_audio.py)
+Inputs (data/sources)
+  catalog.json                    every book and test, its page ranges and website pages
+  website/<book>/*.html           test pages saved from the website: the Listening and Reading
+                                  questions as text, with their answer keys
+  book-pages/<book>/<n>.webp      page renders of the books, with their text in <book>.text.json:
+                                  Writing tasks, transcripts, model answers, and the Listening and
+                                  Reading tests the website doesn't have (pages.json caches crop boxes)
+  answer-keys/<book>.json         answer keys typed from the books' key pages, for the tests the
+                                  website lacks (OCR'd rows in answer-key-scans/ are a fallback)
+  answer-corrections.json         your fixes to any answer key: {"17": {"test-1":
+                                  {"reading": {"5": "newspapers"}}}}; applied last
+  speaking.json                   every test's Speaking: Part 1 and Part 3 topics with their
+                                  questions, and the Part 2 task card
+  writing.json                    Writing tasks typed in for books with no Writing pages (6 and 10);
+                                  a Task 1 chart saved as writing/<book>/<test>-task-1.(png|jpg|webp|html)
+                                  is shown with its task
+  audio.json                      where each Listening part starts in its test's recording
+  writing-samples/                samples.json (Writing Task 1 reports and Task 2 essays, with model
+                                  or sample answers) and task-1-NN.webp, the figure of each report
 
-Outputs (plain files, rebuilt on every run)
-  data/library/index.js                     every book and test, with what is available
-  data/library/tests/<book>/<test>.js       one file per test: parts, passages, questions, answers
-  data/library/images/<book>/<name>.webp    pictures from the website pages (maps, diagrams, charts)
-  data/library/pages/<book>/<page>.webp     the book pages a test shows; hard links to the page
-                                            renders, so they take no extra space
-  data/library/report.txt                   gaps and checks worth reviewing
+Outputs (data/library)
+  index.js                        every book and test, with what each skill has
+  books/<book>/<test>/            listening.js, reading.js, writing.js and speaking.js
+                                  listening.webm is supplied separately and never overwritten
+                                  figures/ holds labelled maps, diagrams and charts
+                                  pages/ holds scans named by skill, use and page number
+  samples/writing.js              the Writing samples, with samples/task-1/NN.webp figures
+The build report (gaps and checks worth reviewing) goes to data/sources/build-report.txt.
 
 Each data file is a small script holding JSON, `(window.IELTS_LIBRARY ...)<slot> = {...};`: opened
 from disk the app runs it (browsers refuse fetch() for local files), and served or read from a
-picked folder it parses the JSON after ' = '. One file per record, so nothing is stored twice.
-The run ends by refreshing the app bundle for opening web/index.html from disk (tools/bundle_web.py).
+picked folder it parses the JSON after ' = '. The run ends by refreshing the app bundle for opening
+web/index.html from disk (tools/bundle_web.py).
 
 Usage: python tools/build_library.py [--skip-images]
 """
 
 import argparse
+import filecmp
 from concurrent.futures import ProcessPoolExecutor
 from datetime import datetime, timezone
+from html import escape
 import io
 import itertools
 import json
@@ -44,16 +53,25 @@ import shutil
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-CATALOG = ROOT / "data" / "catalog.json"
 SOURCES = ROOT / "data" / "sources"
+CATALOG = SOURCES / "catalog.json"
 BOOK_PAGES = SOURCES / "book-pages"
+PAGE_META = BOOK_PAGES / "pages.json"
 WEBSITE = SOURCES / "website"
 KEY_SCANS = SOURCES / "answer-key-scans"
 EXTRACTED_KEYS = SOURCES / "answer-keys"
 CORRECTIONS = SOURCES / "answer-corrections.json"
+SPEAKING = SOURCES / "speaking.json"
+TYPED_WRITING = SOURCES / "writing.json"
+WRITING_CHARTS = SOURCES / "writing"
+AUDIO_MANIFEST = SOURCES / "audio.json"
+WRITING_SAMPLES = SOURCES / "writing-samples"
+REPORT = SOURCES / "build-report.txt"
 LIBRARY = ROOT / "data" / "library"
-AUDIO_MANIFEST = LIBRARY / "audio" / "manifest.json"
-SCHEMA_VERSION = 2
+SKILLS = ("listening", "reading", "writing", "speaking")
+SCHEMA_VERSION = 4
+# Picture path in a source paper -> original file.
+IMAGE_SOURCES = {}
 
 TYPE_LABELS = {
     "form-completion": "Form completion",
@@ -205,9 +223,14 @@ def letter_options(instructions, answers):
     listed = re.search(r"\b([A-Z])\s*,\s*([A-Z])(?:\s*,\s*([A-Z]))?(?:\s*,\s*([A-Z]))?\s*,?\s*or\s+([A-Z])\b", text)
     if listed:
         letters = [l for l in listed.groups() if l]
-        return [chr(c) for c in range(ord(min(letters)), ord(max(letters)) + 1)]
+        return [chr(c) for c in range(ord("A"), ord(max(letters)) + 1)]
     used = [a for a in answers if re.fullmatch(r"[A-Z]", a)]
+    # An unnumbered list can be the only indication of how far the options
+    # go. Include distractors beyond the last correct letter.
+    printed = set(re.findall(r"\b[A-P]\b", text))
     top = max(used + ["C"])
+    while chr(ord(top) + 1) in printed and all(chr(c) in printed for c in range(ord("A"), ord(top) + 1)):
+        top = chr(ord(top) + 1)
     return [chr(c) for c in range(ord("A"), ord(top) + 1)]
 
 
@@ -233,7 +256,7 @@ def classify(skill, instructions, answers):
     headings_rubric = "list of headings" in s or "correct heading" in s
     if roman_answers or (headings_rubric and not letters and all(a in ROMAN for a in lower)):
         return "matching-headings", "choice", roman_options(instructions, lower)
-    if re.search(r"choose (two|three|four)\b", s) and (letters or not answers):
+    if re.search(r"(?:choose|circle) (two|three|four|five) letters?\b", s) and (letters or not answers):
         options = letter_options(instructions, upper)
         # The rubric is lower-cased here, so look for the letter range in lower case.
         stated = re.search(r"\b[a-z]\s*-\s*[a-z]\b|\bor\s+[a-z]\b", s)
@@ -360,7 +383,7 @@ def measure_page(job):
 def link_page(source, target):
     """Put a page render in the library without a second copy: a hard link where the disk allows it."""
     target.parent.mkdir(parents=True, exist_ok=True)
-    if target.is_file() and target.stat().st_size == source.stat().st_size:
+    if target.is_file() and (target.samefile(source) or filecmp.cmp(target, source, shallow=False)):
         return
     target.unlink(missing_ok=True)
     try:
@@ -396,7 +419,7 @@ def clean_body(book_id, body, method):
 
 
 class BookPages:
-    """The books' page renders and page text (data/sources/book-pages), laid out by data/catalog.json."""
+    """The books' page renders and text, laid out by data/sources/catalog.json."""
 
     def __init__(self, catalog):
         self.catalog = catalog
@@ -442,17 +465,12 @@ class BookPages:
                "note": material.get("note") if kind == "pages" else None}
         return row, self.pages(book, material[kind], crops, shown)
 
-    def resources(self, book):
-        return [({"title": r["title"], "resource_kind": r["kind"], "ordinal": i}, self.pages(book["id"], r["pages"]))
-                for i, r in enumerate(book.get("resources", []))]
-
     def every_page(self):
         """All page renders the catalog mentions: (book, page, variant) -> file."""
         found = {}
         for book in self.catalog["books"]:
             ranges = [r for test in book["tests"] for material in test.get("skills", {}).values()
                       for kind, value in material.items() if kind in ("pages", "answers", "transcript", "examples") for r in value]
-            ranges += [r for resource in book.get("resources", []) for r in resource["pages"]]
             crops = {page for test in book["tests"] for material in test.get("skills", {}).values() for page in material.get("promptCrop", {})}
             for start, end in ranges:
                 for page in range(start, end + 1):
@@ -676,6 +694,9 @@ def build_group(skill, book, test_id, a, b, rubric, answers, sets, all_required,
     # A blank or stray answer ("." on the website) says nothing about the group's kind of answer.
     group_answers = [letters_only(primary(answers.get(str(n), ""))) for n in range(a, b + 1)
                      if " + " not in answers.get(str(n), "") and re.search(r"[A-Za-z0-9]", answers.get(str(n), ""))]
+    for n in range(a, b + 1):
+        if n in sets:
+            group_answers.extend(re.findall(r"\b[A-Z]\b", answers.get(str(n), "").upper()))
     kind, control, options = classify(skill, rubric, group_answers)
     if any(n in sets for n in range(a, b + 1)) and control == "choice" and kind != "matching-headings":
         kind, control = "multiple-choice-multi", "multi"
@@ -701,6 +722,10 @@ def build_group(skill, book, test_id, a, b, rubric, answers, sets, all_required,
                 question["accept"] = [value.upper()]
             elif n in sets:
                 question["accept"] = re.findall(r"\b[A-Z]\b", value.upper())
+            elif control == "multi" and re.fullmatch(r"[A-Z](?:\s*(?:,|&|\band\b)\s*[A-Z])+", value, re.I):
+                # Older tests can require two ticks for a single mark.
+                question["all"] = [[letter] for letter in re.findall(r"\b[A-Z]\b", value.upper())]
+                question["accept"] = []
             else:
                 letters = re.findall(r"\b[A-Z]\b", value.upper())
                 # "B or C" on its own: either letter scores.
@@ -911,88 +936,146 @@ def writing(source, book, test, pages_meta):
             "samplePages": [page_ref(book, p, pages_meta) for p in examples]}
 
 
-CUE_BOILERPLATE = re.compile(r"will have to talk|about the topic for|one to two minutes|minute to think|think about what|going to say|make some notes|help you if you wish|^\s*you\s*$|^\s*minutes\.\s*you\s*$", re.IGNORECASE)
-
-
-def cue_card(text):
-    """The Part 2 task card without the printed side note about timing and notes."""
-    kept = []
-    for line in text.splitlines():
-        left = re.split(r"\s{6,}", line.strip())[0] if re.search(r"\S\s{6,}\S", line) else line
-        if CUE_BOILERPLATE.search(left):
-            continue
-        kept.append(left.rstrip())
-    return "\n".join(kept)
-
-
-# OCR reads "PART 1" as "PART i", "Parti" or "PART l", so accept those for the digit 1.
-SPEAKING_PART = re.compile(r"(?m)^\s*(?i:PART)\s*([1-3Iil])(?![A-Za-z0-9])[^\n]*$")
-CUE_START = re.compile(r"(?m)^\s*Describe\b")
-DISCUSSION_START = re.compile(r"(?mi)^[^\n]*\btopics\s*:|^\s*Discussion\b|^\s*Example questions")
-RUNNING_HEAD = re.compile(r"(?mi)^\s*speaking\s*$")
-
-
-def speaking_sections(text):
-    """Split the Speaking pages into {part number: text}, by the PART headings or, failing that, by layout."""
-    pieces = SPEAKING_PART.split(text)
-    sections = {}
-    for index in range(1, len(pieces) - 1, 2):
-        sections.setdefault(int(digits(pieces[index])), pieces[index + 1])
-    if sections:
-        return sections
-    # Some text layers lose the headings. Part 2 is the cue card ("Describe ..."), and
-    # Part 3 starts at the discussion topics after it.
-    cue = CUE_START.search(text)
-    if not cue:
-        return {}
-    discussion = DISCUSSION_START.search(text, cue.end())
-    end = discussion.start() if discussion else len(text)
-    sections = {1: RUNNING_HEAD.sub("", text[:cue.start()]), 2: text[cue.start():end]}
-    if discussion:
-        sections[3] = text[discussion.start():]
-    return sections
-
-
-def speaking(source, book, test, pages_meta):
-    row, pages = source.section(book, test, "speaking", "pages")
-    if not row:
+def typed_writing(book, test, typed, pages_meta, issues):
+    """Writing typed in from the book (data/sources/writing.json), for books with no Writing pages."""
+    entry = typed.get(f"{book}/{test['id']}")
+    if not entry:
         return None
-    text = "\n".join(norm(p["body"] or "") for p in pages)
-    parts = []
-    for number, body in sorted(speaking_sections(text).items()):
-        if number not in (1, 2, 3):
-            continue
-        if number == 2:
-            body = cue_card(body)
-        # Drop the printed page numbers ("23", "-28-") that end up after the last part.
-        lines = [line.rstrip() for line in body.strip().splitlines() if not re.fullmatch(r"\W*\d{1,3}\W*", line)]
-        parts.append({"number": number, "text": re.sub(r"\n{3,}", "\n\n", "\n".join(lines).strip())[:2500]})
-    timings = {1: {"speak": 5 * 60}, 2: {"prepare": 60, "speak": 2 * 60}, 3: {"speak": 5 * 60}}
-    for part in parts:
-        part.update(timings.get(part["number"], {}))
-    return {"timeLimit": TIME_LIMITS["speaking"], "note": row["note"],
+    tasks = []
+    for task in entry["tasks"]:
+        number = task["number"]
+        words = 150 if number == 1 else 250
+        # The writing pane already displays the minimum length next to the suggested time.
+        paragraphs = [f"<p>{escape(line)}</p>" for line in task["prompt"]]
+        chart = next((path for path in sorted(WRITING_CHARTS.glob(f"{book}/{test['id']}-task-{number}.*"))
+                      if path.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp", ".gif")), None)
+        item = {"number": number, "html": "", "pages": [], "minutes": 20 if number == 1 else 40, "minWords": words,
+                "prompt": " ".join(task["prompt"])}
+        graphic = WRITING_CHARTS / book / f"{test['id']}-task-{number}.html"
+        if chart:
+            picture = f"images/{book}/{test['id']}-task-{number}.webp"
+            IMAGE_SOURCES[picture] = chart
+            paragraphs.append(f'<p><img alt="" src="{picture}"/></p>')
+        elif graphic.is_file():
+            # Locally authored tables and vector diagrams are readable at exam zoom levels.
+            markup = graphic.read_text(encoding="utf-8").strip()
+            if not markup.startswith(("<table", "<svg")) or re.search(
+                    r"<(?:script|iframe|object|embed|foreignObject|style|link)\b|\son\w+\s*=|(?:href|src)=['\"](?!#)", markup, re.I):
+                raise ValueError(f"Expected a self-contained table or SVG in {graphic}")
+            paragraphs.append(f'<div class="task-figure">{markup}</div>')
+            item["redrawn"] = True
+        if task.get("chart") and not chart and not item.get("redrawn"):
+            item["chartMissing"] = True
+            issues.append(f"{book} {test['id']} writing: no chart for Task {number}; save it as "
+                          f"data/sources/writing/{book}/{test['id']}-task-{number}.png")
+        item["html"] = "".join(paragraphs)
+        tasks.append(item)
+    note = entry.get("note") if any(task.get("redrawn") for task in tasks) else None
+    return {"timeLimit": TIME_LIMITS["writing"], "note": note, "source": "typed", "tasks": tasks,
+            "samplePages": []}
+
+
+SPEAKING_NOTES = {
+    "adapted": "This book's Speaking tests use an older role-play format, so this is a modern three-part test on the "
+               "same topic. The book's original page is under Book pages.",
+}
+
+
+def speaking(source, book, test, pages_meta, typed):
+    """Parts 1-3 from data/sources/speaking.json, with the book's Speaking page where there is one."""
+    entry = typed.get(f"{book}/{test['id']}")
+    if not entry:
+        return None
+    row, pages = source.section(book, test, "speaking", "pages")
+    note = " ".join(filter(None, [row["note"] if row else None, SPEAKING_NOTES.get(entry["source"])])) or None
+    parts = [{"number": 1, "topics": entry["part1"], "speak": 5 * 60},
+             {"number": 2, "card": entry["part2"], "prepare": 60, "speak": 2 * 60},
+             {"number": 3, "topics": entry["part3"], "speak": 5 * 60}]
+    return {"timeLimit": TIME_LIMITS["speaking"], "note": note, "source": entry["source"],
             "pages": [page_ref(book, p, pages_meta) for p in pages], "parts": parts}
 
 
 # --- Tests from the saved website pages ------------------------------------------------------------
 
 def site_images(book, html, issues):
-    """Point the page's pictures at their WebP copies in the library (made on first use)."""
+    """Point the page's pictures at their WebP copies (images/<book>/<name>.webp until the test is filed)."""
     def replace(match):
         name = match[1]
         source = WEBSITE / book / "images" / name
-        target = LIBRARY / "images" / book / (Path(name).stem + ".webp")
         if not source.is_file():
             issues.append(f"{book}: picture {name} is missing from the saved pages")
             return match[0]
-        if not target.is_file() or target.stat().st_mtime < source.stat().st_mtime:
-            from PIL import Image
-            target.parent.mkdir(parents=True, exist_ok=True)
-            with Image.open(source) as image:
-                image = image.convert("RGBA") if image.mode in ("P", "LA", "RGBA") else image.convert("RGB")
-                image.save(target, "WEBP", quality=82, method=6)
-        return f'src="images/{book}/{target.name}"'
+        picture = f"images/{book}/{Path(name).stem}.webp"
+        IMAGE_SOURCES[picture] = source
+        return f'src="{picture}"'
     return re.sub(r'src="images/([^"]+)"', replace, html)
+
+
+def place_image(source, target):
+    """A picture as WebP in the library, made again only when its source changes."""
+    if target.is_file() and target.stat().st_mtime >= source.stat().st_mtime:
+        return
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if source.suffix.lower() == ".webp":
+        shutil.copyfile(source, target)
+        return
+    from PIL import Image
+    with Image.open(source) as image:
+        image = image.convert("RGBA") if image.mode in ("P", "LA", "RGBA") else image.convert("RGB")
+        image.save(target, "WEBP", quality=82, method=6)
+
+
+SOURCE_PATH = re.compile(r"^(pages|images)/([^/\"]+)/([^/\"]+)$")
+SOURCE_PATH_IN_HTML = re.compile(r'(\bsrc=")(pages|images)/([^/"]+)/([^/"]+)(")')
+
+
+def file_under(value, folder, placed, skill=None):
+    """Give every asset a meaningful test-local name, including images embedded in HTML."""
+    figures = {}
+
+    def move(path, label):
+        match = SOURCE_PATH.match(path)
+        if not match:
+            return path
+        kind, _, name = match.groups()
+        if kind == "images":
+            names = figures.setdefault(label, [])
+            if name not in names:
+                names.append(name)
+            number = names.index(name) + 1
+            suffix = "" if number == 1 else f"-{number}"
+            new = f"{folder}/figures/{label}{suffix}.webp"
+        else:
+            page, _, extra = name.partition(".")[0].partition("-")
+            filename = f"p{int(page):03d}{'-' + extra if extra else ''}.webp"
+            new = f"{folder}/pages/{label}-{filename}" if skill else f"{folder}/{filename}"
+        if new in placed and placed[new] != path:
+            raise ValueError(f"Two different sources for {new}: {path} and {placed[new]}")
+        placed[new] = path
+        return new
+
+    labels = {"answerPages": "answers", "samplePages": "models", "transcript": "transcript",
+              "textPages": "passage", "questionPages": "questions"}
+    sections = {"parts": "part", "passages": "passage", "tasks": "task"}
+
+    def visit(item, label):
+        if isinstance(item, dict):
+            result = {}
+            for key, child in item.items():
+                if key == "src" and isinstance(child, str):
+                    result[key] = move(child, label)
+                elif key in sections and isinstance(child, list) and label == skill:
+                    result[key] = [visit(part, f"{skill}-{sections[key]}-{part['number']}") for part in child]
+                else:
+                    result[key] = visit(child, f"{skill}-{labels[key]}" if key in labels else label)
+            return result
+        if isinstance(item, list):
+            return [visit(child, label) for child in item]
+        if isinstance(item, str) and 'src="' in item:
+            return SOURCE_PATH_IN_HTML.sub(lambda m: m[1] + move(f"{m[2]}/{m[3]}/{m[4]}", label) + m[5], item)
+        return item
+
+    return visit(value, skill)
 
 
 def numbers_in(text):
@@ -1154,14 +1237,16 @@ def corrected(answers, fixes):
 
 
 def load_audio():
+    """Each test's recording and where its parts start in it: {(book, test): {part: {src, duration, start}}}."""
     if not AUDIO_MANIFEST.is_file():
         return {}
     manifest = json.loads(AUDIO_MANIFEST.read_text(encoding="utf-8"))
     audio = {}
     for part in manifest["parts"]:
-        if (LIBRARY / "audio" / part["file"]).is_file():
+        src = part["file"]
+        if (LIBRARY / src).is_file():
             audio.setdefault((part["book"], part["test"]), {})[part["part"]] = {
-                "src": f"audio/{part['file']}", "duration": part.get("duration")}
+                "src": src, "duration": part.get("duration"), "start": part.get("start", 0)}
     return audio
 
 
@@ -1179,7 +1264,7 @@ def summarise(skill_data, skill):
             summary["duration"] = round(sum(durations), 1) if durations else None
         return summary
     if skill == "writing":
-        return {"tasks": len(skill_data["tasks"])}
+        return {"tasks": len(skill_data["tasks"]), "chartMissing": any(task.get("chartMissing") for task in skill_data["tasks"])}
     return {"parts": len(skill_data["parts"])}
 
 
@@ -1190,18 +1275,21 @@ def main():
     args = parser.parse_args()
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     if not CATALOG.is_file():
-        raise SystemExit("Missing data/catalog.json.")
+        raise SystemExit(f"Missing {CATALOG.relative_to(ROOT)}.")
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+    for book in catalog["books"]:
+        book["tests"] = [test for test in book["tests"] if test["track"] == "academic"]
+    typed_speaking = json.loads(SPEAKING.read_text(encoding="utf-8")) if SPEAKING.is_file() else {}
+    typed = json.loads(TYPED_WRITING.read_text(encoding="utf-8")) if TYPED_WRITING.is_file() else {}
     source = BookPages(catalog)
     site_index = json.loads((WEBSITE / "index.json").read_text(encoding="utf-8")) if (WEBSITE / "index.json").is_file() else {"pages": []}
     site_pages = {(p["book"], Path(p["file"]).stem): p for p in site_index["pages"]}
     LIBRARY.mkdir(parents=True, exist_ok=True)
 
     # Crop boxes for every page render, measured once and kept while the file is unchanged.
-    meta_file = LIBRARY / "pages" / "pages.json"
     known = {}
-    if meta_file.is_file():
-        for key, value in json.loads(meta_file.read_text(encoding="utf-8")).items():
+    if PAGE_META.is_file():
+        for key, value in json.loads(PAGE_META.read_text(encoding="utf-8")).items():
             book, page, variant = key.split("|")
             known[(book, int(page), variant)] = value
     every = source.every_page()
@@ -1216,7 +1304,6 @@ def main():
 
     audio = load_audio()
     issues = []
-    tests_plan = []
     page_based = set()
     for book in catalog["books"]:
         for test in book["tests"]:
@@ -1234,19 +1321,15 @@ def main():
                     key["answers"] = corrected(key.get("answers", {}), fixes)
 
     index = {"schema": SCHEMA_VERSION, "generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-             "questionTypes": TYPE_LABELS, "timeLimits": TIME_LIMITS, "books": [], "resources": []}
-    written = set()
+             "questionTypes": TYPE_LABELS, "timeLimits": TIME_LIMITS, "books": []}
+    placed = {}  # library path of each page and picture -> its path before filing
     for book in catalog["books"]:
         book_id = book["id"]
-        resources = [{"id": f"{book_id}-resource-{row['ordinal'] + 1}", "title": row["title"], "kind": row["resource_kind"],
-                      "pages": [page_ref(book_id, p, pages_meta) for p in pages]} for row, pages in source.resources(book)]
         if not book["tests"]:
-            index["resources"].append({"book": book_id, "title": book["title"], "items": resources})
             continue
-        entry = {"id": book_id, "title": book["title"], "note": book.get("note"), "tests": [], "resources": resources}
+        entry = {"id": book_id, "title": book["title"], "note": book.get("note"), "tests": []}
         for test in book["tests"]:
-            data = {"schema": SCHEMA_VERSION, "book": book_id, "bookTitle": book["title"], "id": test["id"],
-                    "title": test["title"], "track": test["track"]}
+            data = {}
             test_audio = audio.get((book_id, test["id"]), {})
             for skill in ("listening", "reading"):
                 name = test.get("website", {}).get(skill)
@@ -1269,52 +1352,72 @@ def main():
             name = test.get("website", {}).get("writing")
             page = site_pages.get((book_id, name)) if name else None
             data["writing"] = (website_writing(source, book, test, page, pages_meta, issues) if page
-                               else writing(source, book_id, test, pages_meta))
-            data["speaking"] = speaking(source, book_id, test, pages_meta)
-            data = {k: v for k, v in data.items() if v is not None}
-            if not any(skill in data for skill in ("listening", "reading", "writing", "speaking")):
-                continue
-            target = LIBRARY / "tests" / book_id / f"{test['id']}.js"
-            target.parent.mkdir(parents=True, exist_ok=True)
-            write_data(target, data, f'.tests["{book_id}/{test["id"]}"]')
-            written.add(target)
-            summary = {"id": test["id"], "title": test["title"], "track": test["track"],
-                       "file": f"tests/{book_id}/{test['id']}.js"}
-            for skill in ("listening", "reading", "writing", "speaking"):
-                value = summarise(data.get(skill), skill)
-                if value:
-                    summary[skill] = value
-            entry["tests"].append(summary)
+                               else writing(source, book_id, test, pages_meta) or typed_writing(book_id, test, typed, pages_meta, issues))
+            data["speaking"] = speaking(source, book_id, test, pages_meta, typed_speaking)
+            folder = f"books/{book_id}/{test['id']}"
+            summary = {"id": test["id"], "title": test["title"], "track": test["track"], "folder": folder}
+            for skill in SKILLS:
+                if not data.get(skill):
+                    continue
+                module = {"schema": SCHEMA_VERSION, "book": book_id, "bookTitle": book["title"], "test": test["id"],
+                          "title": test["title"], **file_under(data[skill], folder, placed, skill)}
+                target = LIBRARY / folder / f"{skill}.js"
+                target.parent.mkdir(parents=True, exist_ok=True)
+                write_data(target, module, f'.tests["{folder}/{skill}"]')
+                summary[skill] = summarise(data[skill], skill)
+            if any(skill in summary for skill in SKILLS):
+                entry["tests"].append(summary)
         index["books"].append(entry)
 
-    # The book pages the library shows, as hard links to the renders; anything else is removed.
-    shown = {}
-    for key in source.used:
-        book, page, variant = key
-        shown[LIBRARY / "pages" / book / f"{page}{'-prompt' if variant == 'prompt' else ''}.webp"] = every.get(key) or source.file(*key)
-    for target, origin in shown.items():
-        link_page(origin, target)
-    stale = [path for path in (LIBRARY / "pages").rglob("*.webp") if path not in shown]
-    stale += [path for path in (LIBRARY / "tests").rglob("*") if path.is_file() and path not in written]
-    for path in stale:
-        path.unlink()
-    meta_file.parent.mkdir(parents=True, exist_ok=True)
-    meta_file.write_text(json.dumps({f"{b}|{p}|{v}": m for (b, p, v), m in known.items()}), encoding="utf-8")
+    # The pages and pictures the library shows: pages as hard links to the renders, pictures as WebP.
+    for new, old in placed.items():
+        kind, book, name = old.split("/")
+        if kind == "pages":
+            page, _, variant = Path(name).stem.partition("-")
+            key = (book, int(page), "prompt" if variant == "prompt" else "full")
+            link_page(every.get(key) or source.file(*key), LIBRARY / new)
+        else:
+            place_image(IMAGE_SOURCES[old], LIBRARY / new)
+    samples = writing_samples()
+    if samples:
+        index["samples"] = samples
+    # Only replace generated files. A rebuild must never sweep away a user's material.
+    PAGE_META.write_text(json.dumps({f"{b}|{p}|{v}": m for (b, p, v), m in known.items()}), encoding="utf-8")
 
     write_data(LIBRARY / "index.js", index, ".index")
-    (LIBRARY / "index.json").unlink(missing_ok=True)  # from builds before the single-file format
     keyed = [(b["id"], t["id"], s, t[s]) for b in index["books"] for t in b["tests"] for s in ("listening", "reading") if s in t]
     complete = sum(1 for *_, s in keyed if s["keyed"] >= s["questions"])
+    unheard = [(b["id"], t["id"]) for b in index["books"] for t in b["tests"] if "listening" in t and not t["listening"]["audio"]]
     lines = [f"Library built {index['generated']}",
-             f"{len(index['books'])} books, {sum(len(b['tests']) for b in index['books'])} tests, {len(shown)} book pages shown",
+             f"{len(index['books'])} books, {sum(len(b['tests']) for b in index['books'])} tests, "
+             f"{sum(path.startswith('pages/') for path in placed.values())} pages, "
+             f"{sum(path.startswith('images/') for path in placed.values())} figures",
              f"Answer keys complete for {complete} of {len(keyed)} Listening/Reading sections", ""]
     lines += [f"{b} {t} {s}: {v['keyed']}/{v['questions']} keyed" for b, t, s, v in keyed if v["keyed"] < v["questions"]]
+    lines += [f"{b} {t} listening: no recording in books/{b}/{t}/listening.webm" for b, t in unheard]
     lines += [""] + issues
-    (LIBRARY / "report.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines[:4]))
-    print(f"Report: {(LIBRARY / 'report.txt').relative_to(ROOT)} ({len(issues)} notes)")
+    print(f"Report: {REPORT.relative_to(ROOT)} ({len(issues)} notes)")
     bundled = run_path(str(ROOT / "tools" / "bundle_web.py"), run_name="bundle_web")["build"]()
     print("App bundle for opening web/index.html from disk: " + ("rebuilt" if bundled else "up to date"))
+
+
+def writing_samples():
+    """The Writing samples: samples/writing.js and each Task 1 figure, from data/sources/writing-samples."""
+    source = WRITING_SAMPLES / "samples.json"
+    if not source.is_file():
+        return None
+    from PIL import Image
+    data = json.loads(source.read_text(encoding="utf-8"))
+    for sample in data["task1"]:
+        figure = WRITING_SAMPLES / sample["figure"]
+        target = f"samples/task-1/{sample['id']:02d}.webp"
+        link_page(figure, LIBRARY / target)
+        with Image.open(figure) as image:
+            sample["figure"] = {"src": target, "w": image.width, "h": image.height}
+    write_data(LIBRARY / "samples" / "writing.js", {"schema": SCHEMA_VERSION, **data}, '.tests["samples/writing"]')
+    return {"writing": {"task1": len(data["task1"]), "task2": len(data["task2"])}}
 
 
 def write_data(target, data, slot):
@@ -1324,9 +1427,13 @@ def write_data(target, data, slot):
     after ' = ' (see read_data). U+2028 and U+2029 are escaped: valid in JSON, they end a line in
     older JavaScript engines.
     """
-    compact = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
-    script = f"(window.IELTS_LIBRARY = window.IELTS_LIBRARY || {{ tests: {{}} }}){slot} = {compact};\n"
-    target.with_suffix(".js").write_text(script, encoding="utf-8")
+    payload = json.dumps(data, ensure_ascii=False, indent=2).replace("\u2028", "\\u2028").replace("\u2029", "\\u2029")
+    script = f"(window.IELTS_LIBRARY = window.IELTS_LIBRARY || {{ tests: {{}} }}){slot} = {payload};\n"
+    if target.is_file() and target.read_text(encoding="utf-8") == script:
+        return
+    temp = target.with_suffix(".js.tmp")
+    temp.write_text(script, encoding="utf-8")
+    temp.replace(target)
 
 
 def read_data(path):

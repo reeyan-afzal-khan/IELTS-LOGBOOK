@@ -3,10 +3,11 @@
 //   <span class="q-slot" data-q="7">        a gap: a text box (or a letter list) goes here
 //   <span class="q-opt" data-q="11" data-v="A">   a printed option: its radio button (check box for "choose TWO")
 //   <span class="q-ctl" data-q="14">        a question without a gap: its answer control
-import { h } from "../util.js";
+import { h, icon } from "../util.js";
 import { libraryUrl } from "../api.js";
+import { bindCheckboxes, screenInstructions } from "./controls.js";
 
-const COUNT_WORDS = { 2: "TWO", 3: "THREE", 4: "FOUR" };
+const COUNT_WORDS = { 2: "TWO", 3: "THREE", 4: "FOUR", 5: "FIVE" };
 
 function groupFor(section, n) {
   return section.groups?.find(group => n >= group.first && n <= group.last);
@@ -29,6 +30,22 @@ function fragment(html) {
     img.draggable = false;
   }
   return template.content;
+}
+
+function adaptInstructions(root) {
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    if (/answer sheet/i.test(node.data)) node.data = screenInstructions(node.data);
+  }
+  // Empty lines in the original HTML marked page breaks in the printed test.
+  for (const p of root.querySelectorAll("p")) {
+    while (p.lastChild && (p.lastChild.nodeName === "BR" ||
+        (p.lastChild.nodeType === Node.TEXT_NODE && !p.lastChild.data.trim()))) {
+      p.lastChild.remove();
+    }
+    if (!p.textContent.trim() && !p.querySelector("img, .q-slot, .q-opt, .q-ctl")) p.remove();
+  }
 }
 
 /** Mark how an answer did, in the review. */
@@ -73,9 +90,9 @@ function letterList(n, options, state, hooks, { review } = {}) {
   return select;
 }
 
-/** Radio buttons in a row (TRUE / FALSE / NOT GIVEN, A B C D). */
+/** Radio buttons, one option to a row as in the official test (TRUE / FALSE / NOT GIVEN, A B C D). */
 function radioRow(n, options, state, hooks, { review } = {}) {
-  const row = h("span", { class: "x-choice x-inline-choice", role: "radiogroup", "aria-label": `Question ${n}` });
+  const row = h("span", { class: "x-choice x-inline-choice x-choice-list", role: "radiogroup", "aria-label": `Question ${n}` });
   const value = review ? review[n]?.value : state.answers[n];
   for (const option of options ?? []) {
     const radio = h("input", { type: "radio", name: `q${n}`, value: option });
@@ -91,28 +108,16 @@ function radioRow(n, options, state, hooks, { review } = {}) {
   return row;
 }
 
-/** Check boxes for a "choose TWO" set: the letters picked fill the set's questions in order. */
-function setBoxes(members, options, state, hooks, { review } = {}) {
-  const chosen = new Set(members.map(member => (review ? review[member]?.value : state.answers[member])).filter(Boolean));
-  const row = h("span", { class: "x-choice x-inline-choice multi", role: "group", "aria-label": `Questions ${members.join(" and ")}` });
+/** Check boxes for a set that doesn't have options printed on separate lines. */
+function setBoxes(members, limit, options, state, hooks, { review } = {}) {
+  const row = h("span", { class: "x-choice x-inline-choice multi", role: "group", "aria-label": `Question ${members.join(" to ")}, choose ${limit}` });
   const boxes = [];
-  const sync = () => {
-    const picked = boxes.filter(box => box.checked).map(box => box.value).sort();
-    members.forEach((member, index) => hooks.onAnswer(member, picked[index] ?? ""));
-    for (const box of boxes) box.disabled = !box.checked && picked.length >= members.length;
-  };
   for (const option of options ?? []) {
     const box = h("input", { type: "checkbox", value: option, name: `q${members[0]}` });
-    box.checked = chosen.has(option);
-    if (review) box.disabled = true;
-    else {
-      box.addEventListener("change", sync);
-      box.addEventListener("focus", () => hooks.onFocus(members[0]));
-    }
     boxes.push(box);
     row.append(h("label", {}, box, option));
   }
-  if (!review) for (const box of boxes) box.disabled = !box.checked && chosen.size >= members.length;
+  bindCheckboxes(boxes, members, limit, state, hooks, review);
   return row;
 }
 
@@ -128,51 +133,93 @@ function control(n, section, state, hooks, options) {
   const question = questionFor(section, n);
   const review = options.review;
   const members = question?.set?.length > 1 ? question.set.filter(member => groupFor(section, member)) : [n];
-  const holder = h("span", { class: "x-q x-ctl" }, h("span", { class: "x-qn", text: members.join("–") }));
+  const limit = question?.all?.length || members.length;
+  const range = members.length > 1 ? `${members[0]}–${members.at(-1)}` : n;
+  const holder = h("span", { class: "x-q x-ctl" }, h("span", { class: "x-qn", text: range }));
   anchor(holder, members);
-  if (members.length > 1) {
-    holder.append(setBoxes(members, group?.options, state, hooks, options),
-      review ? null : h("span", { class: "x-multi-note", text: `Choose ${COUNT_WORDS[members.length] ?? members.length}.` }));
-    if (review) members.forEach(member => judge(holder, review[member]));
+  if (limit > 1) {
+    holder.append(setBoxes(members, limit, group?.options, state, hooks, options));
+    if (!review) holder.append(h("span", { class: "x-multi-note", text: `Choose ${COUNT_WORDS[limit] ?? limit}.` }));
   } else if (group?.input === "choice" || group?.input === "multi") {
     const choices = group.options ?? [];
-    holder.append(group.type === "matching-headings" || choices.length > 7
+    holder.append(group.type?.startsWith("matching") || choices.length > 7
       ? letterList(n, choices, state, hooks, options) : radioRow(n, choices, state, hooks, options));
   } else {
     holder.append(textBox(n, state, hooks, { ...options, wide: group?.type === "short-answer" }));
   }
-  if (review) members.forEach(member => {
-    const note = keyNote(review[member]);
-    if (note) holder.append(note);
-  });
+  if (review) {
+    const missed = members.map(member => review[member]).find(result => result?.keyed && !result.correct);
+    if (missed) holder.append(keyNote(missed));
+  }
   return { holder, members };
 }
 
+/** Some imported papers print the options as ordinary text, followed by a
+ * single control. Put each radio or checkbox beside the words it selects.
+ * Leave shared lists and ambiguous paragraphs in their original layout. */
+function inlineOptions(root, section) {
+  for (const control of root.querySelectorAll(".q-ctl")) {
+    const members = control.dataset.q.split(",").map(Number);
+    const group = groupFor(section, members[0]);
+    if (!group?.type?.startsWith("multiple-choice")) continue;
+    const question = questionFor(section, members[0]);
+    if ((question?.set ?? [members[0]]).join(",") !== control.dataset.q) continue;
+    const paragraph = control.parentElement;
+    if (paragraph.tagName !== "P" || paragraph.querySelectorAll(".q-ctl, .q-opt, .q-slot").length !== 1) continue;
+    const labels = [];
+    for (const node of paragraph.childNodes) {
+      if (node === control) break;
+      const text = node.textContent.trim();
+      if (node.nodeType === Node.TEXT_NODE && /^[A-P]\.\s/.test(text)) {
+        if (node.previousSibling && node.previousSibling.nodeName !== "BR") continue;
+      } else if (!node.matches?.("strong, b") || !/^[A-P]\.?$/.test(text)) continue;
+      labels.push({ node, letter: text[0] });
+    }
+    if (labels.length < 3 || labels.some(({ letter }, i) => letter !== String.fromCharCode(65 + i))) continue;
+    if (group.options?.some(option => !labels.some(({ letter }) => letter === option))) continue;
+    for (const { node, letter } of labels) {
+      const place = h("span", { class: "q-opt", dataset: { q: control.dataset.q, v: letter } });
+      if (node.nodeType === Node.TEXT_NODE) {
+        node.data = node.data.replace(/^\s*[A-P]\./, "");
+        node.before(place);
+      } else node.replaceWith(place);
+    }
+    control.remove();
+  }
+}
+
 /** Turn a printed option ("A  dark red") into a labelled radio button or check box. */
-function option(span, section, state, hooks, { review }) {
+function option(span, section, state, { review }) {
   const members = span.dataset.q.split(",").map(Number);
   const value = span.dataset.v;
-  const multi = members.length > 1;
+  const multi = members.length > 1 || questionFor(section, members[0])?.all?.length > 1;
   const input = h("input", { type: multi ? "checkbox" : "radio", name: `q${members[0]}`, value });
   const label = h("label", { class: "x-opt" }, input, h("b", { class: "x-opt-letter", text: value }));
   span.replaceWith(label);
   // The option's text runs to the end of its line.
+  const description = h("span");
   let next = label.nextSibling;
   while (next && !(next.nodeName === "BR" || next.nodeType === 1 && (next.matches?.(".q-opt, .x-opt, p, div, table, ul, ol")))) {
     const moving = next;
     next = next.nextSibling;
-    label.append(moving);
+    description.append(moving);
   }
+  if (description.textContent.trim() || description.querySelector("img")) label.append(description);
   if (next?.nodeName === "BR") next.remove();
-  const current = members.map(member => (review ? review[member]?.value : state.answers[member]));
-  input.checked = current.includes(value);
-  if (review) {
+  if (!multi) input.checked = value === (review ? review[members[0]]?.value : state.answers[members[0]]);
+  return { label, input, members, value };
+}
+
+function reviewOptions(items, section, members) {
+  const keyed = members.flatMap(member => {
+    const question = questionFor(section, member);
+    return question?.all?.flat() ?? question?.accept ?? [];
+  });
+  for (const { label, input, value } of items) {
     input.disabled = true;
-    const keyed = members.flatMap(member => questionFor(section, member)?.accept ?? []);
     if (keyed.includes(value)) label.classList.add("is-key");
     if (input.checked) label.classList.add(keyed.includes(value) ? "is-right" : "is-wrong");
   }
-  return { label, input, members, value };
 }
 
 /**
@@ -183,6 +230,8 @@ function option(span, section, state, hooks, { review }) {
 export function renderPaper(html, section, state, hooks, options = {}) {
   const root = h("div", { class: "x-paper" });
   root.append(fragment(html));
+  if (html === section.questionsHtml) adaptInstructions(root);
+  inlineOptions(root, section);
 
   for (const span of [...root.querySelectorAll(".q-slot")]) {
     const n = Number(span.dataset.q.split(",")[0]);
@@ -197,14 +246,17 @@ export function renderPaper(html, section, state, hooks, options = {}) {
 
   const sets = new Map();
   for (const span of [...root.querySelectorAll(".q-opt")]) {
-    const made = option(span, section, state, hooks, options);
+    const made = option(span, section, state, options);
     const key = made.members.join(",");
     if (!sets.has(key)) sets.set(key, []);
     sets.get(key).push(made);
   }
   for (const [key, items] of sets) {
     const members = key.split(",").map(Number);
-    const block = items[0].label.closest("p, li, td, div") ?? items[0].label;
+    // In a tick table a question's options sit in separate cells: its row holds them.
+    const cells = new Set(items.map(item => item.label.closest("td, th")));
+    const row = cells.size > 1 && !cells.has(null) ? items[0].label.closest("tr") : null;
+    const block = row ?? items[0].label.closest("p, li, td, div") ?? items[0].label;
     if (!block.id) {
       block.classList.add("x-q", "x-opt-block");
       anchor(block, members);
@@ -213,24 +265,15 @@ export function renderPaper(html, section, state, hooks, options = {}) {
       items.forEach(item => item.label.classList.add("x-q"));
       anchor(items[0].label, members);
     }
-    if (options.review) {
-      members.forEach(member => judge(block, options.review[member]));
-      continue;
-    }
     const inputs = items.map(item => item.input);
-    if (members.length > 1) {
-      const sync = () => {
-        const picked = inputs.filter(input => input.checked).map(input => input.value).sort();
-        members.forEach((member, index) => hooks.onAnswer(member, picked[index] ?? ""));
-        for (const input of inputs) input.disabled = !input.checked && picked.length >= members.length;
-      };
-      inputs.forEach(input => input.addEventListener("change", sync));
-      const count = inputs.filter(input => input.checked).length;
-      for (const input of inputs) input.disabled = !input.checked && count >= members.length;
-    } else {
+    const limit = questionFor(section, members[0])?.all?.length || members.length;
+    if (limit > 1) {
+      bindCheckboxes(inputs, members, limit, state, hooks, options.review);
+    } else if (!options.review) {
       inputs.forEach(input => input.addEventListener("change", () => hooks.onAnswer(members[0], input.value)));
+      inputs.forEach(input => input.addEventListener("focus", () => hooks.onFocus(members[0])));
     }
-    inputs.forEach(input => input.addEventListener("focus", () => hooks.onFocus(members[0])));
+    if (options.review) reviewOptions(items, section, members);
   }
 
   const done = new Set(sets.size ? [...sets.keys()].flatMap(key => key.split(",").map(Number)) : []);
@@ -248,11 +291,14 @@ export function renderPaper(html, section, state, hooks, options = {}) {
   return root;
 }
 
-// --- Highlighting text ------------------------------------------------------------------------------
+// --- Highlights and notes ---------------------------------------------------------------------------
+// As in the official test: select some words, right-click them and choose Highlight or Note.
+// Right-click a highlight to clear it. Places are character offsets into the paper's text, so they
+// stay put when the paper is drawn again.
 
 function textNodes(root) {
   const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
-    acceptNode: node => node.parentElement?.closest("select, option, .x-qn, .x-key, button")
+    acceptNode: node => node.parentElement?.closest("select, option, .x-qn, .x-key, button, svg")
       ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
   });
   const nodes = [];
@@ -260,11 +306,15 @@ function textNodes(root) {
   return nodes;
 }
 
+/** How many characters of the paper's text come before a point in it. */
 function offsetOf(root, container, offset) {
+  const point = document.createRange();
+  point.setStart(container, offset);
+  point.collapse(true);
   let total = 0;
   for (const node of textNodes(root)) {
     if (node === container) return total + offset;
-    if (container.nodeType === 1 && container.contains(node) && [...container.childNodes].indexOf(node) >= offset) return total;
+    if (point.comparePoint(node, 0) >= 0) return total;
     total += node.length;
   }
   return total;
@@ -275,66 +325,162 @@ function unmark(root) {
   root.normalize();
 }
 
-function mark(root, ranges) {
+/** Wrap the highlighted and noted stretches of text in <mark>s. They may overlap. */
+function paint(root, highlights, notes) {
   unmark(root);
-  if (!ranges.length) return;
+  const spans = [
+    ...highlights.map(([a, b], index) => ({ a, b, hl: index })),
+    ...notes.map(note => ({ a: note.range[0], b: note.range[1], note: note.id })),
+  ].filter(span => span.b > span.a);
+  if (!spans.length) return;
   let position = 0;
-  const pieces = [];
+  const work = [];
   for (const node of textNodes(root)) {
     const start = position;
     const end = position + node.length;
     position = end;
-    ranges.forEach(([a, b], index) => {
-      const from = Math.max(a, start);
-      const to = Math.min(b, end);
-      if (from < to && node.data.slice(from - start, to - start).trim()) pieces.push({ node, from: from - start, to: to - start, index });
-    });
+    const touching = spans.filter(span => span.a < end && span.b > start);
+    if (!touching.length) continue;
+    const cuts = new Set([0, node.length]);
+    for (const span of touching) {
+      cuts.add(Math.max(0, span.a - start));
+      cuts.add(Math.min(node.length, span.b - start));
+    }
+    work.push({ node, start, cuts: [...cuts].sort((x, y) => x - y), touching });
   }
-  for (const piece of pieces.reverse()) {
-    let target = piece.node;
-    if (piece.to < target.length) target.splitText(piece.to);
-    if (piece.from > 0) target = target.splitText(piece.from);
-    const wrap = h("mark", { class: "x-mark", title: "Click to remove this highlight", dataset: { range: piece.index } });
-    target.replaceWith(wrap);
-    wrap.append(target);
+  for (const { node, start, cuts, touching } of work) {
+    let rest = node;
+    for (let k = 1; k < cuts.length; k += 1) {
+      const piece = rest;
+      if (k < cuts.length - 1) rest = piece.splitText(cuts[k] - cuts[k - 1]);
+      const from = start + cuts[k - 1];
+      const to = start + cuts[k];
+      const over = touching.filter(span => span.a <= from && span.b >= to);
+      if (!over.length || !piece.data.trim()) continue;
+      const highlight = over.find(span => span.hl !== undefined);
+      const note = over.find(span => span.note !== undefined);
+      const mark = h("mark", { class: `x-mark${highlight ? " is-hl" : ""}${note ? " is-note" : ""}` });
+      if (highlight) mark.dataset.hl = String(highlight.hl);
+      if (note) {
+        mark.dataset.note = note.note;
+        mark.title = "Click to open your note";
+      }
+      piece.replaceWith(mark);
+      mark.append(piece);
+    }
   }
 }
 
+let openMenu = null;
+
+/** A small right-click menu. items: [{ label, icon, run }] */
+export function contextMenu(x, y, items) {
+  openMenu?.close();
+  const menu = h("div", { class: "x-menu", role: "menu" });
+  const close = () => {
+    menu.remove();
+    document.removeEventListener("pointerdown", outside, true);
+    document.removeEventListener("keydown", onKey, true);
+    window.removeEventListener("blur", close);
+    window.removeEventListener("resize", close);
+    if (openMenu?.menu === menu) openMenu = null;
+  };
+  const outside = event => {
+    if (!menu.contains(event.target)) close();
+  };
+  const onKey = event => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      event.stopPropagation();
+      close();
+    }
+  };
+  for (const item of items) {
+    const button = h("button", { type: "button", role: "menuitem" }, icon(item.icon), h("span", { text: item.label }));
+    button.addEventListener("click", () => {
+      close();
+      item.run();
+    });
+    menu.append(button);
+  }
+  (document.querySelector("#exam:not([hidden])") ?? document.body).append(menu);
+  const box = menu.getBoundingClientRect();
+  menu.style.left = `${Math.max(4, Math.min(x, window.innerWidth - box.width - 8))}px`;
+  menu.style.top = `${Math.max(4, Math.min(y, window.innerHeight - box.height - 8))}px`;
+  document.addEventListener("pointerdown", outside, true);
+  document.addEventListener("keydown", onKey, true);
+  window.addEventListener("blur", close);
+  window.addEventListener("resize", close);
+  openMenu = { menu, close };
+}
+
 /**
- * Select text to highlight it while isActive() is true; click a highlight to remove it.
- * `store` is an array of [start, end] character offsets that is updated in place.
+ * Highlights and notes on a paper drawn from text.
+ * highlights: [[start, end]], changed in place. notes(): this paper's notes ({ id, range }).
+ * addNote(range, quote) makes a note; openNote(id) shows it; onChange() after any change.
+ * Returns { repaint } for when notes change elsewhere.
  */
-export function textHighlighter(root, store, { isActive, onChange }) {
+export function annotate(root, { highlights, notes, addNote, openNote, onChange }) {
   const merge = () => {
-    store.sort((a, b) => a[0] - b[0]);
-    for (let i = store.length - 1; i > 0; i -= 1) {
-      if (store[i][0] <= store[i - 1][1]) {
-        store[i - 1][1] = Math.max(store[i - 1][1], store[i][1]);
-        store.splice(i, 1);
+    highlights.sort((a, b) => a[0] - b[0]);
+    for (let i = highlights.length - 1; i > 0; i -= 1) {
+      if (highlights[i][0] <= highlights[i - 1][1]) {
+        highlights[i - 1][1] = Math.max(highlights[i - 1][1], highlights[i][1]);
+        highlights.splice(i, 1);
       }
     }
   };
-  root.addEventListener("mouseup", () => {
-    if (!isActive()) return;
+  const repaint = () => paint(root, highlights, notes());
+  root.addEventListener("contextmenu", event => {
+    if (event.target.closest?.("input, textarea, select, button")) return;
     const selection = window.getSelection();
-    if (!selection || selection.isCollapsed || !selection.rangeCount) return;
-    const range = selection.getRangeAt(0);
-    if (!root.contains(range.commonAncestorContainer)) return;
-    const start = offsetOf(root, range.startContainer, range.startOffset);
-    const end = offsetOf(root, range.endContainer, range.endOffset);
-    if (end - start < 2) return;
-    store.push([start, end]);
-    merge();
-    selection.removeAllRanges();
-    mark(root, store);
-    onChange?.();
+    const range = selection && !selection.isCollapsed && selection.rangeCount ? selection.getRangeAt(0) : null;
+    const inside = range && root.contains(range.startContainer) && root.contains(range.endContainer);
+    const hit = event.target.closest?.("mark.x-mark");
+    const items = [];
+    if (inside) {
+      const start = offsetOf(root, range.startContainer, range.startOffset);
+      const end = offsetOf(root, range.endContainer, range.endOffset);
+      const quote = selection.toString().replace(/\s+/g, " ").trim();
+      if (end > start && quote) {
+        items.push({ label: "Note", icon: "note", run: () => {
+          window.getSelection()?.removeAllRanges();
+          addNote([start, end], quote);
+          repaint();
+        } });
+        items.push({ label: "Highlight", icon: "highlight", run: () => {
+          window.getSelection()?.removeAllRanges();
+          highlights.push([start, end]);
+          merge();
+          repaint();
+          onChange?.();
+        } });
+      }
+    } else if (hit) {
+      if (hit.dataset.hl !== undefined) {
+        items.push({ label: "Clear", icon: "x", run: () => {
+          highlights.splice(Number(hit.dataset.hl), 1);
+          repaint();
+          onChange?.();
+        } });
+      }
+      if (highlights.length) {
+        items.push({ label: "Clear all", icon: "trash", run: () => {
+          highlights.length = 0;
+          repaint();
+          onChange?.();
+        } });
+      }
+      if (hit.dataset.note) items.push({ label: "Open note", icon: "note", run: () => openNote(hit.dataset.note) });
+    }
+    if (!items.length) return;
+    event.preventDefault();
+    contextMenu(event.clientX, event.clientY, items);
   });
   root.addEventListener("click", event => {
-    const hit = event.target.closest?.("mark.x-mark");
-    if (!hit || !isActive()) return;
-    store.splice(Number(hit.dataset.range), 1);
-    mark(root, store);
-    onChange?.();
+    const hit = event.target.closest?.("mark.x-mark.is-note");
+    if (hit && window.getSelection()?.isCollapsed !== false) openNote(hit.dataset.note);
   });
-  mark(root, store);
+  repaint();
+  return { repaint };
 }

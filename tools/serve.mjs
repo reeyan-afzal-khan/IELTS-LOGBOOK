@@ -248,8 +248,10 @@ async function serveFile(request, response, root, relative) {
     "Content-Type": type,
     "Content-Length": info.size,
     "X-Content-Type-Options": "nosniff",
-    // Library files change only when rebuilt; let the browser revalidate quickly.
-    "Cache-Control": root === libraryRoot && extension !== ".json" ? "max-age=3600" : "no-cache",
+    // The library's pictures and recordings change only when rebuilt, so the browser may keep them
+    // for an hour; its data files (index.js and each test's .js) are always checked, so a rebuild
+    // shows at once.
+    "Cache-Control": root === libraryRoot && extension !== ".js" && extension !== ".json" ? "max-age=3600" : "no-cache",
   };
   if (relative === "index.html") {
     headers["X-IELTS-Logbook"] = "2";

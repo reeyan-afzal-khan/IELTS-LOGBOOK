@@ -1,22 +1,12 @@
-"""Organise the Cambridge IELTS Listening recordings into one clean file per part.
+"""Prepare one continuous Listening recording per test.
 
-Recordings arrive with inconsistent names and shapes: one file per part, CD track
-numbers, or one long take per test. This tool maps every recording to a book, test and
-part, and writes mono Opus at 32 kbps (speech stays clear at about 40% of the size of an
-80 kbps MP3), with phase-inverted stereo repaired and loudness normalised:
+Read MP3 masters from data/sources/audio/IELTS NN/ without changing them. Supply
+Test N/Part 1.mp3 through Part 4.mp3, CD tracks in book order, or a single Test N.mp3.
+Complete tests become data/library/books/NN/test-N/listening.webm. The four start
+times and durations go in data/sources/audio.json. Absent and incomplete tests keep
+their previous recordings and entries. Rebuild the library to use updated timings.
 
-    data/library/audio/<book>/<test>/part-<n>.webm
-    data/library/audio/manifest.json
-
-Your recordings live in data/sources/audio/IELTS NN/. Before encoding, each book folder is
-tidied to the same layout as the rest, Test N/Part N.mp3: one-take recordings are cut at
-the section changes (a lossless copy, no re-encoding) and the long file is removed once
-its four parts check out. Pass --keep-takes to keep the long files as well.
-
-Once a book is organised its folder can go: books without one keep their parts in the
-library and manifest as they are.
-
-Usage: python tools/organize_audio.py [--workers 8] [--force] [--dry-run] [--keep-takes]
+Usage: python tools/organize_audio.py [--workers 4] [--force] [--dry-run]
 """
 
 import argparse
@@ -28,14 +18,15 @@ import re
 import shutil
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data" / "sources" / "audio"
-CATALOG = ROOT / "data" / "catalog.json"
-OUTPUT = ROOT / "data" / "library" / "audio"
-MANIFEST = OUTPUT / "manifest.json"
+CATALOG = ROOT / "data" / "sources" / "catalog.json"
+OUTPUT = ROOT / "data" / "library"
+MANIFEST = ROOT / "data" / "sources" / "audio.json"
 ENCODING = {"codec": "libopus", "bitrate": "32k", "rate": 48000, "loudness": -16, "container": "webm", "version": 3}
 ANALYSIS_RATE = 8000
 FRAME = 0.1
@@ -61,8 +52,8 @@ def catalog_tests():
     """Return {book_id: [test ids with listening, in book order]} from the import catalog."""
     books = {}
     for book in json.loads(CATALOG.read_text(encoding="utf-8"))["books"]:
-        books[book["id"]] = [test["id"] for test in book["tests"] if "listening" in test.get("skills", {})
-                             or "listening" in test.get("website", {})]
+        books[book["id"]] = [test["id"] for test in book["tests"] if test.get("track") == "academic"
+                             and ("listening" in test.get("skills", {}) or "listening" in test.get("website", {}))]
     return books
 
 
@@ -119,26 +110,28 @@ def classify(book_id, files, durations):
     def add(test, part, path):
         mapping.setdefault((test, part), []).append(path)
 
-    # 1. Test and part both named (Test 1 Part 2, Test1-s2, IELTS18_test1_audio2, 1.2 ...).
+    # 1. Named parts or whole tests. A single book may contain both layouts.
     named = {}
     for path in usable:
         stem = path.stem.strip()
-        if TAKE_NAME.search(stem):
-            continue
         dotted = DOTTED.match(stem)
         test_match = TEST_IN_NAME.search(stem)
         part_match = PART_IN_NAME.search(stem)
         folder_match = TEST_FOLDER.match(path.parent.name)
-        if dotted:
+        if (TAKE_NAME.search(stem) or durations[path] > 900) and (folder_match or test_match):
+            named[path] = (int((folder_match or test_match)[1]), 0)
+        elif dotted:
             named[path] = (int(dotted[1]), int(dotted[2]))
         elif folder_match and part_match:
             named[path] = (int(folder_match[1]), int(part_match[1]))
         elif test_match and part_match and test_match.start() < part_match.start():
             named[path] = (int(test_match[1]), int(part_match[1]))
-    if len(named) == len(usable) and len(set(named.values())) == len(usable) and all(1 <= p <= 4 for _, p in named.values()):
+    if len(named) == len(usable) and all(0 <= p <= 4 for _, p in named.values()):
+        if len(set(named.values())) != len(named):
+            raise ValueError(f"Book {book_id}: multiple recordings for the same test and part.")
         for path, (test, part) in named.items():
             add(test, part, path)
-        return mapping, "named parts"
+        return mapping, "named recordings" if any(p == 0 for _, p in mapping) else "named parts"
 
     # 2. Test folders holding four tracks each (test1/track_01 ... track_04).
     by_folder = {}
@@ -266,209 +259,171 @@ def section_changes(quiet, duration, sections=4):
     return best[1]
 
 
-def tidy_book(folder, keep_takes=False):
-    """Give a book folder the usual layout, Test N/Part N.mp3. Returns a list of what changed."""
-    changes = []
-    for path in sorted(folder.iterdir()):
-        match = TEST_FOLDER.match(path.name)
-        if path.is_dir() and match and path.name != f"Test {int(match[1])}":
-            target = folder / f"Test {int(match[1])}"
-            if target.exists() and target.name.lower() != path.name.lower():
-                continue
-            # Windows ignores case, so rename through a temporary name.
-            temporary = folder / f".rename-{path.name}"
-            path.rename(temporary)
-            temporary.rename(target)
-            changes.append(f"{path.name}/ -> {target.name}/")
-    for path in recordings(folder):
-        match = TEST_FOLDER.match(path.parent.name)
-        if not (match and TAKE_NAME.search(path.stem)):
-            continue
-        if any((path.parent / f"Part {part}.mp3").exists() for part in range(1, 5)):
-            continue  # already cut (kept with --keep-takes)
-        duration = probe_duration(path)
-        pan = mono_filter(channel_correlation(path), channel_count(path))
-        try:
-            cuts = section_changes(silences(path, pan), duration)
-        except ValueError as error:
-            raise ValueError(f"{path.relative_to(ROOT)}: {error}") from error
-        bounds = [0.0, *cuts, duration]
-        pieces = []
-        for part in range(1, 5):
-            target = path.parent / f"Part {part}.mp3"
-            command = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-ss", f"{bounds[part - 1]:.3f}"]
-            if part < 4:
-                command += ["-to", f"{bounds[part]:.3f}"]
-            run(command + ["-i", str(path), "-map", "0:a:0", "-c", "copy", str(target)])
-            pieces.append(target)
-        total = sum(probe_duration(piece) for piece in pieces)
-        if abs(total - duration) > 2:
-            for piece in pieces:
-                piece.unlink()
-            raise ValueError(f"{path.relative_to(ROOT)}: the parts last {total:.1f}s, the recording {duration:.1f}s")
-        cut_list = ", ".join(f"{cut:.1f}" for cut in cuts)
-        if not keep_takes:
-            path.unlink()
-        changes.append(f"{path.relative_to(folder).as_posix()} -> Part 1-4.mp3 (cut at {cut_list} s)")
-    return changes
+# --- Continuous test recordings ------------------------------------------------------------
+
+def signature(path, start, end):
+    info = path.stat()
+    return {"size": info.st_size, "modified": info.st_mtime_ns, "start": start, "end": end, **ENCODING}
 
 
-# --- Encoding ------------------------------------------------------------------------------
+def up_to_date(sources, relative, previous):
+    target = OUTPUT / relative
+    if not target.is_file() or not target.stat().st_size or len(previous) != 4:
+        return False
+    elapsed = 0.0
+    for number, part in enumerate(previous, 1):
+        source = sources[0] if len(sources) == 1 else sources[number - 1]
+        if (part["part"] != number or part["file"] != relative
+                or part.get("source") != source.relative_to(ROOT).as_posix()
+                or part.get("signature") != signature(source, part.get("sourceStart"), part.get("sourceEnd"))
+                or part.get("start") != elapsed or part.get("duration", 0) <= 0):
+            return False
+        elapsed = round(elapsed + part["duration"], 3)
+    return True
 
-def encode(job):
-    source, target, start, end, pan, tags = (job[key] for key in ("source", "target", "start", "end", "pan", "tags"))
+
+def encode(book, test, sources, relative, staging):
+    """Measure decoded parts before joining them so MP3 padding never shifts later cues."""
+    target = staging / relative
     target.parent.mkdir(parents=True, exist_ok=True)
-    temporary = target.with_name(target.stem + ".partial" + target.suffix)
-    command = ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y"]
-    if start is not None:
-        command += ["-ss", f"{start:.3f}"]
-    if end is not None:
-        command += ["-to", f"{end:.3f}"]
-    command += ["-i", str(source), "-map_metadata", "-1", "-map", "0:a:0",
-                "-af", f"{pan},loudnorm=I={ENCODING['loudness']}:TP=-1.5:LRA=11,aresample={ENCODING['rate']}",
-                "-ac", "1", "-c:a", ENCODING["codec"], "-b:a", ENCODING["bitrate"],
-                # Seek index at the start of the file, so the player can jump around without reading it all.
-                "-cues_to_front", "1"]
-    for key, value in tags.items():
-        command += ["-metadata", f"{key}={value}"]
-    command.append(str(temporary))
-    run(command)
-    temporary.replace(target)
-    return target
+    title = f"Cambridge IELTS {int(book)}" if book.isdigit() else f"IELTS practice set {book}"
+    ffmpeg = ["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error"]
+    command = ffmpeg.copy()
+    offsets, phase_fixed = [0.0], []
+    # One continuous Opus encode avoids a gap or an extra encoder delay at each join.
+    with TemporaryDirectory(dir=target.parent) as scratch:
+        for i, source in enumerate(sources):
+            channels = channel_count(source)
+            correlation = channel_correlation(source) if channels > 1 else 1.0
+            phase_fixed.append(correlation < -0.3)
+            pan = mono_filter(correlation, channels)
+            filters = f"{pan},loudnorm=I={ENCODING['loudness']}:TP=-1.5:LRA=11,aresample={ENCODING['rate']}"
+            if len(sources) == 1:
+                duration = probe_duration(source)
+                offsets.extend(section_changes(silences(source, pan), duration))
+                command += ["-i", str(source), "-map", "0:a:0", "-af", filters]
+            else:
+                wav = Path(scratch) / f"{i}.wav"
+                run(ffmpeg + ["-i", str(source), "-map", "0:a:0", "-af", filters, "-ac", "1", str(wav)])
+                command += ["-i", str(wav)]
+                offsets.append(round(offsets[-1] + probe_duration(wav), 3))
+        if len(sources) == 4:
+            duration = offsets.pop()
+            command += ["-filter_complex", "concat=n=4:v=0:a=1[out]", "-map", "[out]"]
+        run(command + ["-map_metadata", "-1", "-ac", "1", "-c:a", ENCODING["codec"], "-b:a", ENCODING["bitrate"],
+                       "-cues_to_front", "1", "-metadata", f"title={title} - {test.replace('-', ' ').title()}",
+                       "-metadata", f"album={title}", "-metadata", "artist=Cambridge IELTS Listening", str(target)])
+
+    actual = probe_duration(target)
+    if abs(actual - duration) > 1:
+        raise ValueError(f"{relative}: expected {duration:.3f}s, encoded {actual:.3f}s")
+    offsets.append(actual)
+    entries = []
+    for i, (begin, end) in enumerate(zip(offsets, offsets[1:])):
+        if end <= begin:
+            raise ValueError(f"{relative}: invalid part {i + 1} at {begin:.3f}s")
+        source = sources[0] if len(sources) == 1 else sources[i]
+        start, stop = (begin, end) if len(sources) == 1 else (None, None)
+        entries.append({
+            "book": book, "test": test, "part": i + 1, "file": relative,
+            "source": source.relative_to(ROOT).as_posix(), "sourceStart": start, "sourceEnd": stop,
+            "signature": signature(source, start, stop), "phaseFixed": phase_fixed[0 if len(sources) == 1 else i],
+            "start": begin, "duration": round(end - begin, 3),
+        })
+    return entries
+
+
+def plan(previous, books, force):
+    tests_by_book = catalog_tests()
+    folder_books = audio_folders()
+    jobs, seen = [], set()
+    folders = sorted(path for path in RAW.iterdir() if path.is_dir()) if RAW.is_dir() else []
+    for folder in folders:
+        book = book_id_for(folder, folder_books)
+        files = recordings(folder)
+        if not book or not files:
+            continue
+        if not shutil.which("ffprobe"):
+            raise RuntimeError("Install FFmpeg and add ffprobe to PATH.")
+        durations = {path: probe_duration(path) for path in files}
+        mapping, layout = classify(book, files, durations)
+        test_ids = tests_by_book.get(book, [])
+        for number in sorted({n for n, _ in mapping}):
+            # Book 12 is numbered 5–8. Accept both the printed and ordinal numbers.
+            test = f"test-{number}"
+            if test not in test_ids and 1 <= number <= len(test_ids):
+                test = test_ids[number - 1]
+            if not re.fullmatch(r"[a-zA-Z0-9_-]+", book) or not re.fullmatch(r"test-\d+", test):
+                raise ValueError(f"Invalid book or test ID: {book}/{test}")
+            if (book, test) in seen:
+                raise ValueError(f"Multiple sets of recordings map to {book}/{test}.")
+            seen.add((book, test))
+            if all((number, part) in mapping for part in range(1, 5)):
+                sources = [mapping[number, part][0] for part in range(1, 5)]
+            elif (number, 0) in mapping:
+                sources = mapping[number, 0]
+            else:
+                print(f"Skipping {book}/{test}: incomplete source parts. Existing audio is unchanged.", file=sys.stderr)
+                continue
+            relative = f"books/{book}/{test}/listening.webm"
+            if not force and up_to_date(sources, relative, previous.get((book, test), [])):
+                continue
+            jobs.append((book, test, sources, relative))
+            books[book] = {"layout": layout, "source": folder.relative_to(ROOT).as_posix()}
+    return jobs
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--workers", type=int, default=8)
-    parser.add_argument("--force", action="store_true", help="Re-encode parts that are already up to date.")
-    parser.add_argument("--dry-run", action="store_true", help="Show the mapping without tidying or encoding.")
-    parser.add_argument("--keep-takes", action="store_true", help="Keep one-take recordings after cutting them into parts.")
+    parser.add_argument("--workers", type=int, default=4)
+    parser.add_argument("--force", action="store_true", help="Re-encode complete tests even if up to date.")
+    parser.add_argument("--dry-run", action="store_true", help="Show the mapping without writing files.")
+    parser.add_argument("--keep-takes", action="store_true", help=argparse.SUPPRESS)  # Always honoured.
     args = parser.parse_args()
-    for program in ("ffmpeg", "ffprobe"):
-        if not shutil.which(program):
-            raise SystemExit(f"{program} is required. Install FFmpeg and add it to PATH.")
+    if args.workers < 1:
+        parser.error("--workers must be positive")
 
-    tests_by_book = catalog_tests()
-    previous, previous_books = {}, {}
-    if MANIFEST.is_file():
-        last = json.loads(MANIFEST.read_text(encoding="utf-8"))
-        previous = {(part["book"], part["test"], part["part"]): part for part in last.get("parts", [])}
-        previous_books = last.get("books", {})
-
-    correlations = {}
-
-    def correlation_for(path):
-        if path not in correlations:
-            correlations[path] = channel_correlation(path)
-        return correlations[path]
-
-    parts, jobs, books = [], [], {}
-    folders = sorted(path for path in RAW.iterdir() if path.is_dir()) if RAW.is_dir() else []
-    folder_books = audio_folders()
-    for folder in folders:
-        book_id = book_id_for(folder, folder_books)
-        if not book_id:
-            print(f"Skipping {folder.name}: folder name should look like 'IELTS 07'.")
-            continue
-        if not args.dry_run:
-            for change in tidy_book(folder, args.keep_takes):
-                print(f"Book {book_id}: {change}")
-        files = [path for path in recordings(folder)
-                 if not (TAKE_NAME.search(path.stem) and any(path.parent.glob("Part [1-4].mp3")))]
-        durations = {path: probe_duration(path) for path in files}
-        mapping, layout = classify(book_id, files, durations)
-        test_ids = tests_by_book.get(book_id)
-        if not test_ids:
-            print(f"Book {book_id}: not in the catalog yet. Recordings will use test-<n> IDs.")
-        numbers = sorted({test for test, _ in mapping})
-        books[book_id] = {"layout": layout, "source": folder.relative_to(ROOT).as_posix()}
-        for test_number in numbers:
-            # Book folders such as test5..test8 already use the book's own numbering.
-            if test_ids and f"test-{test_number}" in test_ids:
-                test_id = f"test-{test_number}"
-            elif test_ids and test_number <= len(test_ids):
-                test_id = test_ids[test_number - 1]
-            else:
-                test_id = f"test-{test_number}"
-            title = f"Cambridge IELTS {int(book_id)}" if book_id.isdigit() else f"IELTS practice set {book_id}"
-            if (test_number, 0) in mapping:
-                source = mapping[test_number, 0][0]
-                pan = mono_filter(correlation_for(source), channel_count(source))
-                try:
-                    cuts = section_changes(silences(source, pan), durations[source])
-                except ValueError as error:
-                    raise ValueError(f"Book {book_id} test {test_number} ({source.name}): {error}") from error
-                bounds = [0.0, *cuts, durations[source]]
-                pieces = [(index + 1, source, bounds[index], bounds[index + 1]) for index in range(4)]
-            else:
-                pieces = []
-                for part in range(1, 5):
-                    paths = mapping.get((test_number, part))
-                    if not paths:
-                        raise ValueError(f"Book {book_id} test {test_number} has no recording for part {part}.")
-                    pieces.append((part, paths[0], None, None))
-            for part, source, start, end in pieces:
-                target = OUTPUT / book_id / test_id / f"part-{part}.{ENCODING['container']}"
-                info = source.stat()
-                signature = {"size": info.st_size, "modified": info.st_mtime_ns, "start": start, "end": end, **ENCODING}
-                entry = {
-                    "book": book_id, "test": test_id, "part": part,
-                    "file": target.relative_to(OUTPUT).as_posix(),
-                    "source": source.relative_to(ROOT).as_posix(),
-                    "sourceStart": start, "sourceEnd": end,
-                    "signature": signature,
-                }
-                old = previous.get((book_id, test_id, part))
-                if not args.force and old and old.get("signature") == signature and target.is_file():
-                    entry.update({key: old[key] for key in ("duration", "phaseFixed") if key in old})
-                    parts.append(entry)
-                    continue
-                correlation = correlation_for(source)
-                pan = mono_filter(correlation, channel_count(source))
-                entry["phaseFixed"] = correlation < -0.3
-                tags = {"title": f"{title} - {test_id.replace('-', ' ').title()} - Part {part}",
-                        "album": title, "artist": "Cambridge IELTS Listening", "track": f"{part}/4"}
-                jobs.append({"source": source, "target": target, "start": start, "end": end, "pan": pan,
-                             "tags": tags, "entry": entry})
-                parts.append(entry)
-        print(f"Book {book_id}: {layout}, {len(numbers)} tests")
-
-    # A book with no raw folder keeps the parts already in the library: raw recordings can be
-    # removed once organised, and adding one book's recordings must not drop every other book.
-    kept = {}
-    for old in previous.values():
-        if old["book"] not in books and (OUTPUT / old["file"]).is_file():
-            parts.append(old)
-            kept[old["book"]] = kept.get(old["book"], 0) + 1
-    for book_id, count in sorted(kept.items()):
-        books[book_id] = {**previous_books.get(book_id, {}), "kept": True}
-        print(f"Book {book_id}: no raw recordings, so its {count} organised parts are kept as they are")
-
+    manifest = json.loads(MANIFEST.read_text(encoding="utf-8")) if MANIFEST.is_file() else {}
+    previous = {}
+    for part in manifest.get("parts", []):
+        previous.setdefault((part["book"], part["test"]), []).append(part)
+    books = manifest.get("books", {}).copy()
+    jobs = plan(previous, books, args.force)
     if args.dry_run:
-        for job in jobs:
-            span = "" if job["start"] is None else f" [{job['start']:.1f}-{job['end']:.1f}s]"
-            print(f"  {job['entry']['source']}{span} -> {job['entry']['file']}")
-        print(f"{len(jobs)} parts would be encoded.")
+        for _, _, sources, relative in jobs:
+            print(f"  {', '.join(p.relative_to(ROOT).as_posix() for p in sources)} -> {relative}")
+        print(f"{len(jobs)} tests would be encoded.")
         return
+    if not jobs:
+        print("No recordings to update.")
+        return
+    if not shutil.which("ffmpeg"):
+        raise RuntimeError("Install FFmpeg and add ffmpeg to PATH.")
 
-    if jobs:
-        print(f"Encoding {len(jobs)} parts with {args.workers} workers...")
+    # Do not replace any current recordings if another test fails analysis or encoding.
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=OUTPUT, prefix=".audio-") as directory:
+        staging = Path(directory)
         with ThreadPoolExecutor(max_workers=args.workers) as pool:
-            pending = {pool.submit(encode, job): job for job in jobs}
+            pending = {pool.submit(encode, *job, staging): job for job in jobs}
             for done, future in enumerate(as_completed(pending), 1):
-                job = pending[future]
-                future.result()
-                job["entry"]["duration"] = probe_duration(job["target"])
-                print(f"  [{done}/{len(jobs)}] {job['entry']['file']} ({job['entry']['duration']:.0f}s)", flush=True)
+                book, test, _, relative = pending[future]
+                previous[book, test] = future.result()
+                print(f"  [{done}/{len(jobs)}] {relative}", flush=True)
 
-    parts.sort(key=lambda part: (part["book"], natural_key(part["test"]), part["part"]))
-    manifest = {"encoding": ENCODING, "books": books, "parts": parts}
-    MANIFEST.parent.mkdir(parents=True, exist_ok=True)
-    temporary = MANIFEST.with_suffix(".tmp")
-    temporary.write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
-    temporary.replace(MANIFEST)
-    total = sum(part.get("duration", 0) for part in parts)
-    print(f"Audio library ready: {len(parts)} parts, {total / 3600:.1f} hours, manifest at {MANIFEST.relative_to(ROOT)}.")
+        # Merge by test, not by book. A partial import must retain its siblings.
+        parts = [part for entries in previous.values() for part in entries]
+        parts.sort(key=lambda part: (part["book"], natural_key(part["test"]), part["part"]))
+        manifest.update(encoding=ENCODING, books=books, parts=parts)
+        temporary = staging / "audio.json"
+        temporary.write_text(json.dumps(manifest, indent=1) + "\n", encoding="utf-8")
+        MANIFEST.parent.mkdir(parents=True, exist_ok=True)
+        for _, _, _, relative in jobs:
+            target = OUTPUT / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            (staging / relative).replace(target)
+        temporary.replace(MANIFEST)
+    print(f"Updated {len(jobs)} tests. Run python tools/build_library.py to refresh the library.")
 
 
 if __name__ == "__main__":

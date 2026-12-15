@@ -1,7 +1,22 @@
 // Answer controls for one group of questions, styled like the computer-delivered test.
 import { h } from "../util.js";
 
-const COUNT_WORDS = { 2: "TWO", 3: "THREE", 4: "FOUR" };
+const COUNT_WORDS = { 2: "TWO", 3: "THREE", 4: "FOUR", 5: "FIVE" };
+
+/** Adapt only complete paper directions. Instructions such as word limits,
+ * option ranges and permission to reuse a letter must survive intact. */
+export function screenInstructions(text) {
+  if (!/answer sheet/i.test(text)) return text;
+  const boxes = /\bin box(?:es|ed)?\s*(?:\d{1,3}(?:\s*(?:[-–—]|and|to|\s)\s*\d{1,2})?\s+)?(?:on|in|of) (?:your|the) answer sheet/gi;
+  return text.replace(boxes, "@boxes@")
+    .replace(/@boxes@\s*,?\s*write\b\s*:?/gi, "Choose one option for each statement.")
+    .replace(/\s*\band write (?:it|them|your answers?)\s+@boxes@/gi, "")
+    .replace(/\bwrite (?:your answers?|the (?:appropriate|correct) letters?)\s+@boxes@\.?/gi, "")
+    .replace(/\bWrite the correct [fl]etter[.,]\s*([A-Z][-–—][A-Z])\.?\s+@boxes@/g, "Choose the correct letter, $1")
+    .replace(/\bwrite (the (?:appropriate|correct) (?:letters?|numbers?)\b[^.!?@]{0,48}?),?\s+@boxes@/gi, "Choose $1")
+    .replace(/,?\s+@boxes@/g, "")
+    .replace(/@boxes@/g, "");
+}
 
 function letterSpan(options) {
   if (!options?.length) return "";
@@ -35,12 +50,42 @@ function textInput(n, value, onInput, label, wide) {
     autocapitalize: "off",
     spellcheck: "false",
     placeholder: String(label ?? n),
-    "aria-label": `Question ${n}`,
+    "aria-label": `Question ${label ?? n}`,
     maxlength: "120",
   });
   input.value = value ?? "";
   input.addEventListener("input", () => onInput(input.value));
   return input;
+}
+
+/** A set has one answer per number. Some older questions require all
+ * selections for one mark, stored as a fixed-length array at one number. */
+export function bindCheckboxes(boxes, members, limit, state, hooks, review) {
+  const chosen = new Set(members.flatMap(n => {
+    const value = review ? review[n]?.value : state.answers[n];
+    return Array.isArray(value) ? value : String(value ?? "").split(/\s*\+\s*/);
+  }).filter(Boolean));
+  const refresh = () => {
+    const picked = boxes.filter(box => box.checked).map(box => box.value).sort();
+    for (const box of boxes) box.disabled = Boolean(review) || (!box.checked && picked.length >= limit);
+    return picked;
+  };
+  const sync = () => {
+    const picked = refresh();
+    if (members.length === 1) {
+      hooks.onAnswer(members[0], Array.from({ length: limit }, (_, i) => picked[i] ?? ""));
+    } else {
+      members.forEach((n, i) => hooks.onAnswer(n, picked[i] ?? ""));
+    }
+  };
+  for (const box of boxes) {
+    box.checked = chosen.has(box.value);
+    if (!review) {
+      box.addEventListener("change", sync);
+      box.addEventListener("focus", () => hooks.onFocus(members[0]));
+    }
+  }
+  refresh();
 }
 
 /**
@@ -62,23 +107,14 @@ export function groupControls(group, state, hooks) {
     if (group.input === "multi" && question.set?.length > 1) {
       const members = question.set.filter(member => group.questions.some(q => q.n === member));
       members.forEach(member => done.add(member));
-      const chosen = new Set(members.map(member => state.answers[member]).filter(Boolean));
       const boxes = [];
-      const sync = () => {
-        const picked = boxes.filter(box => box.checked).map(box => box.value).sort();
-        members.forEach((member, index) => hooks.onAnswer(member, picked[index] ?? ""));
-        for (const box of boxes) box.disabled = !box.checked && picked.length >= members.length;
-      };
       const choice = h("div", { class: "x-choice multi", role: "group", "aria-label": `Questions ${members.join(" and ")}` });
       for (const option of group.options ?? []) {
         const box = h("input", { type: "checkbox", value: option, name: `q${members[0]}` });
-        box.checked = chosen.has(option);
-        box.addEventListener("change", sync);
-        box.addEventListener("focus", () => hooks.onFocus(members[0]));
         boxes.push(box);
         choice.append(h("label", {}, box, option));
       }
-      for (const box of boxes) box.disabled = !box.checked && chosen.size >= members.length;
+      bindCheckboxes(boxes, members, members.length, state, hooks);
       const row = questionRow(members.join("–"), choice,
         h("span", { class: "x-multi-note", text: `Choose ${COUNT_WORDS[members.length] ?? members.length}. Each correct letter scores one mark.` }));
       row.id = `q-${members[0]}`;
@@ -88,13 +124,13 @@ export function groupControls(group, state, hooks) {
     }
 
     if (question.all?.length) {
-      const parts = Array.isArray(value) ? [...value] : ["", ""];
+      const parts = question.all.map((_, i) => Array.isArray(value) ? value[i] ?? "" : "");
       const inputs = question.all.map((_, index) => textInput(n, parts[index], text => {
         parts[index] = text;
         hooks.onAnswer(n, [...parts]);
-      }, `${n}${"ab"[index] ?? ""}`));
+      }, `${n}${String.fromCharCode(97 + index)}`));
       inputs.forEach(input => input.addEventListener("focus", () => hooks.onFocus(n)));
-      section.append(questionRow(n, ...inputs, h("span", { class: "x-multi-note", text: "Both answers are needed for this mark." })));
+      section.append(questionRow(n, ...inputs, h("span", { class: "x-multi-note", text: "All answers are needed for this mark." })));
       continue;
     }
 
@@ -130,6 +166,6 @@ export function groupControls(group, state, hooks) {
 
 /** Is this question answered? Arrays need every part filled. */
 export function answered(value) {
-  if (Array.isArray(value)) return value.some(part => String(part ?? "").trim());
+  if (Array.isArray(value)) return value.length > 0 && value.every(part => String(part ?? "").trim());
   return String(value ?? "").trim().length > 0;
 }

@@ -157,6 +157,32 @@ function answersTable(attempt, index, persist) {
       body)));
 }
 
+function partPlayer(recording) {
+  const source = libraryUrl(recording.src);
+  const start = recording.start;
+  const end = start + recording.duration;
+  const clipped = source && Number.isFinite(start) && Number.isFinite(end);
+  const audio = h("audio", {
+    controls: true, preload: "none", src: clipped ? `${source}#t=${start},${end}` : source,
+    style: { width: "100%", margin: "6px 0 12px" },
+  });
+  if (clipped) {
+    audio.addEventListener("play", () => {
+      if (audio.currentTime < start || audio.currentTime >= end) audio.currentTime = start;
+    });
+    audio.addEventListener("seeking", () => {
+      if (audio.currentTime < start || audio.currentTime > end) audio.currentTime = start;
+    });
+    audio.addEventListener("timeupdate", () => {
+      if (audio.currentTime >= end) {
+        audio.pause();
+        audio.currentTime = start;
+      }
+    });
+  }
+  return audio;
+}
+
 function listenAgain(test, attempt) {
   const data = test.listening;
   const container = h("section", { class: "card" },
@@ -168,7 +194,7 @@ function listenAgain(test, attempt) {
         h("span", {}, h("b", { text: `Part ${part.number}` }), h("span", { class: "book-meta", text: `Questions ${part.first}–${part.last}${wrong.length ? ` · wrong: ${wrong.join(", ")}` : " · all correct"}` })),
         part.audio ? h("span", { class: "badge", text: clock(part.audio.duration ?? 0) }) : h("span", { class: "badge badge-warn", text: "No audio" })));
     const inner = h("div", { style: { padding: "0 18px 18px" } });
-    if (part.audio) inner.append(h("audio", { controls: true, preload: "none", src: libraryUrl(part.audio.src), style: { width: "100%", margin: "6px 0 12px" } }));
+    if (part.audio) inner.append(partPlayer(part.audio));
     if (part.html) inner.append(h("p", { class: "paper-label", text: "Your answers on the question paper" }), markedPaper(part.html, part, attempt));
     const transcriptPages = data.transcript?.pages ?? [];
     if (transcriptPages.length) {
@@ -335,7 +361,26 @@ async function speakingReview(attempt) {
           saveMarks();
         }))),
     reflectionCard(attempt, persist),
-    test.speaking?.pages?.length ? h("section", { class: "card" }, h("div", { class: "card-head" }, h("h2", { text: "The questions" })), pageStack(test.speaking.pages, { label: "Speaking" })) : null);
+    test.speaking ? speakingQuestions(test.speaking) : null);
+}
+
+/** The test's questions: Part 1 and 3 topics, the Part 2 card, and the book's page if there is one. */
+function speakingQuestions(data) {
+  const parts = data.parts ?? [];
+  const topics = list => (list ?? []).map(topic => h("div", { class: "speak-topic" },
+    h("h4", { text: topic.topic }), h("ul", {}, topic.questions.map(question => h("li", { text: question })))));
+  const card = parts.find(part => part.number === 2)?.card;
+  return h("section", { class: "card" }, h("div", { class: "card-head" }, h("h2", { text: "The questions" })),
+    data.note ? h("p", { class: "tile-note", text: data.note }) : null,
+    h("div", { class: "speak-parts" },
+      h("div", {}, h("h3", { text: "Part 1" }), topics(parts.find(part => part.number === 1)?.topics)),
+      card ? h("div", {}, h("h3", { text: "Part 2" }), h("div", { class: "speak-card" },
+        h("p", {}, h("b", { text: card.task })),
+        card.points?.length ? h("p", { text: "You should say:" }) : null,
+        card.points?.length ? h("ul", {}, card.points.map(point => h("li", { text: point }))) : null,
+        card.explain ? h("p", { text: card.explain }) : null)) : null,
+      h("div", {}, h("h3", { text: "Part 3" }), topics(parts.find(part => part.number === 3)?.topics))),
+    data.pages?.length ? h("details", { class: "table-toggle" }, h("summary", { text: "The book's Speaking page" }), pageStack(data.pages, { label: "Speaking" })) : null);
 }
 
 export async function renderReview(id) {

@@ -1,10 +1,12 @@
-// Plays a Listening test's part recordings back to back, as one continuous recording.
+// Plays a Listening test's recording and tracks the current part.
 import { libraryUrl } from "../api.js";
 
 export class ListeningAudio {
   constructor(parts, { onPart, onTime, onEnded, onError } = {}) {
     this.parts = parts.filter(part => part.audio?.src);
     this.durations = this.parts.map(part => part.audio.duration ?? 0);
+    this.merged = this.parts.length > 0 && this.parts.every(({ audio }) =>
+      audio.src === this.parts[0].audio.src && Number.isFinite(audio.start));
     this.index = 0;
     this.element = new Audio();
     this.element.preload = "auto";
@@ -12,7 +14,14 @@ export class ListeningAudio {
     this.next.preload = "auto";
     this.handlers = { onPart, onTime, onEnded, onError };
     this.finished = false;
-    this.element.addEventListener("timeupdate", () => this.handlers.onTime?.(this.position()));
+    this.element.addEventListener("timeupdate", () => {
+      const position = this.position();
+      if (this.merged && this.element.src) {
+        const index = this.partAt(position);
+        if (index !== this.index) this.load(index);
+      }
+      this.handlers.onTime?.(position);
+    });
     this.element.addEventListener("ended", () => this.advance());
     this.element.addEventListener("error", () => {
       if (this.element.src) this.handlers.onError?.(this.parts[this.index]);
@@ -24,47 +33,53 @@ export class ListeningAudio {
   }
 
   get total() {
+    if (this.merged) {
+      const last = this.parts.length - 1;
+      return this.partStart(last) + this.durations[last];
+    }
     return this.durations.reduce((a, b) => a + b, 0);
   }
 
   /** Seconds into the whole recording. */
   position() {
-    const before = this.durations.slice(0, this.index).reduce((a, b) => a + b, 0);
-    return this.finished ? this.total : before + (this.element.currentTime || 0);
+    if (this.finished) return this.total;
+    const time = this.element.currentTime || 0;
+    return this.merged ? time : this.partStart(this.index) + time;
   }
 
   partStart(index) {
+    if (this.merged && this.parts[index]) return this.parts[index].audio.start;
     return this.durations.slice(0, index).reduce((a, b) => a + b, 0);
+  }
+
+  partAt(seconds) {
+    let index = 0;
+    while (index < this.durations.length - 1 && seconds >= this.partStart(index + 1)) index += 1;
+    return index;
   }
 
   load(index) {
     this.index = index;
-    this.element.src = libraryUrl(this.parts[index].audio.src);
-    const following = this.parts[index + 1];
-    if (following) this.next.src = libraryUrl(following.audio.src);
+    if (!this.merged || !this.element.src) this.element.src = libraryUrl(this.parts[index].audio.src);
+    if (!this.merged && this.parts[index + 1]) this.next.src = libraryUrl(this.parts[index + 1].audio.src);
     this.handlers.onPart?.(this.parts[index].number, index);
   }
 
-  async play(index = this.index, time = 0) {
+  /** Start or resume at the saved position across all four parts. */
+  async play(seconds = this.position()) {
+    clearTimeout(this.nextTimer);
     this.finished = false;
+    const position = Math.min(this.total, Math.max(0, seconds));
+    const index = this.partAt(position);
+    if (this.element.error) this.element.removeAttribute("src");
     if (index !== this.index || !this.element.src) this.load(index);
-    if (time) this.element.currentTime = time;
+    const offset = this.merged ? position : position - this.partStart(index);
+    if (this.element.currentTime !== offset) this.element.currentTime = offset;
     await this.element.play();
   }
 
-  /** Jump to a point in the whole recording (practice mode). */
-  async seekTotal(seconds) {
-    let index = 0;
-    while (index < this.durations.length - 1 && seconds >= this.partStart(index + 1)) index += 1;
-    const offset = seconds - this.partStart(index);
-    const playing = !this.element.paused;
-    if (index !== this.index) this.load(index);
-    this.element.currentTime = Math.max(0, offset);
-    if (playing) await this.element.play();
-    this.handlers.onTime?.(this.position());
-  }
-
   pause() {
+    clearTimeout(this.nextTimer);
     this.element.pause();
   }
 
@@ -77,10 +92,10 @@ export class ListeningAudio {
   }
 
   advance() {
-    if (this.index + 1 < this.parts.length) {
+    if (!this.merged && this.index + 1 < this.parts.length) {
       this.load(this.index + 1);
       // A short pause between recordings, as between parts of the real test.
-      setTimeout(() => this.element.play().catch(error => this.handlers.onError?.(this.parts[this.index], error)), 600);
+      this.nextTimer = setTimeout(() => this.element.play().catch(error => this.handlers.onError?.(this.parts[this.index], error)), 600);
     } else {
       this.finished = true;
       this.handlers.onEnded?.();
@@ -88,7 +103,8 @@ export class ListeningAudio {
   }
 
   destroy() {
-    this.element.pause();
+    this.pause();
+    this.handlers = {};
     this.element.removeAttribute("src");
     this.next.removeAttribute("src");
     this.element.load();

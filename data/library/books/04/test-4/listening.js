@@ -6,8 +6,6 @@
   "title": "Test 4",
   "timeLimit": 1800,
   "questionCount": 40,
-  "note": null,
-  "source": "website",
   "parts": [
     {
       "number": 1,
@@ -20,8 +18,8 @@
           "type": "note-completion",
           "input": "text",
           "options": null,
-          "limit": "NO MORE THAN THREE WORDS OR A NUMBER",
-          "rubric": "Part 1: Questions 1-10 Complete the notes below. Write NO MORE THAN THREE WORDS OR A NUMBER for each answer. GOODBYE PARTY FOR JOHN Venue: Invitations (Tony) Who to invite: John and his wife Director The All the teachers All the Date for sending invitations: Present (Lisa) Collect money during the: Suggested amount per person: Check prices for: CD Players Coffee maker Ask guests to bring: snacks A",
+          "limit": "NO MORE THAN THREE WORDS AND/OR A NUMBER",
+          "rubric": "Complete the notes below. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
           "questions": [
             {
               "n": 1,
@@ -46,16 +44,17 @@
             },
             {
               "n": 4,
-              "key": "10 december",
+              "key": "10 December",
               "accept": [
-                "10 december"
+                "10 December"
               ]
             },
             {
               "n": 5,
-              "key": "coffee break",
+              "key": "coffee break(s)",
               "accept": [
-                "coffee break"
+                "coffee break",
+                "coffee breaks"
               ]
             },
             {
@@ -67,23 +66,27 @@
             },
             {
               "n": 7,
-              "key": "set of dictionaries",
+              "key": "(set of) dictionaries / (a) good dictionary",
               "accept": [
-                "set of dictionaries"
+                "dictionaries",
+                "set of dictionaries",
+                "good dictionary",
+                "a good dictionary"
               ]
             },
             {
               "n": 8,
-              "key": "music",
+              "key": "tapes",
               "accept": [
-                "music"
+                "tapes"
               ]
             },
             {
               "n": 9,
-              "key": "photos",
+              "key": "photos / photographs",
               "accept": [
-                "photos"
+                "photos",
+                "photographs"
               ]
             },
             {
@@ -96,7 +99,7 @@
           ]
         }
       ],
-      "html": "<p><strong>Part 1: </strong><strong>Questions 1-10</strong><br/>Complete the notes below. Write <strong>NO MORE THAN THREE WORDS OR A NUMBER</strong> for each answer.</p><p><strong>GOODBYE PARTY FOR JOHN</strong><br/>Venue:  <span class=\"q-slot\" data-q=\"1\"></span><br/>Invitations (Tony)<br/>Who to invite: John and his wife<br/>Director<br/>The  <span class=\"q-slot\" data-q=\"2\"></span><br/>All the teachers<br/>All the  <span class=\"q-slot\" data-q=\"3\"></span><br/>Date for sending invitations:  <span class=\"q-slot\" data-q=\"4\"></span><br/>Present (Lisa)<br/>Collect money during the:  <span class=\"q-slot\" data-q=\"5\"></span><br/>Suggested amount per person:  <span class=\"q-slot\" data-q=\"6\"></span><br/>Check prices for: CD Players<br/> <span class=\"q-slot\" data-q=\"7\"></span><br/>Coffee maker<br/>Ask guests to bring: snacks<br/> <span class=\"q-slot\" data-q=\"8\"></span><br/> <span class=\"q-slot\" data-q=\"9\"></span><br/>Ask student representative to prepare a:  <span class=\"q-slot\" data-q=\"10\"></span></p>",
+      "html": "<p><strong>Questions 1–10</strong></p><p>Complete the notes below. Write <strong>NO MORE THAN THREE WORDS AND/OR A NUMBER</strong> for each answer.</p><p><strong>GOODBYE PARTY FOR JOHN</strong><br/>Venue: <span class=\"q-slot\" data-q=\"1\"></span><br/>Invitations (Tony)<br/>Who to invite: John and his wife<br/>Director<br/>The <span class=\"q-slot\" data-q=\"2\"></span><br/>All the teachers<br/>All the <span class=\"q-slot\" data-q=\"3\"></span></p><p>Date for sending invitations: <span class=\"q-slot\" data-q=\"4\"></span><br/>Present (Lisa)<br/>Collect money during the: <span class=\"q-slot\" data-q=\"5\"></span><br/>Suggested amount per person: <span class=\"q-slot\" data-q=\"6\"></span><br/>Check prices for: CD Players<br/><span class=\"q-slot\" data-q=\"7\"></span><br/>Coffee maker<br/>Ask guests to bring: snacks<br/><span class=\"q-slot\" data-q=\"8\"></span><br/><span class=\"q-slot\" data-q=\"9\"></span><br/>Ask student representative to prepare a: <span class=\"q-slot\" data-q=\"10\"></span></p>",
       "audio": {
         "src": "books/04/test-4/listening.webm",
         "duration": 502.607,
@@ -119,7 +122,7 @@
             "C"
           ],
           "limit": null,
-          "rubric": "Part 2: Questions 11-15 Choose the correct letter, A, B or C.",
+          "rubric": "Choose the correct letter, A, B or C.",
           "questions": [
             {
               "n": 11,
@@ -164,8 +167,8 @@
           "type": "table-completion",
           "input": "text",
           "options": null,
-          "limit": "NO MORE THAN THREE WORDS OR A NUMBER",
-          "rubric": "Questions 16-20 Complete the table below. Write NO MORE THAN THREE WORDS OR A NUMBER . Length of holiday Cost per person Special offers included in price 3 days (16) $…………….. pick up from the (17)………………. 7 days $ 350 – book of (18)…………….. – maps 14 days (19) $…………….. as above plus membership of a (20)…………….",
+          "limit": "NO MORE THAN THREE WORDS AND/OR A NUMBER",
+          "rubric": "Complete the table below. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
           "questions": [
             {
               "n": 16,
@@ -197,15 +200,16 @@
             },
             {
               "n": 20,
-              "key": "walking club",
+              "key": "(local) walking club",
               "accept": [
-                "walking club"
+                "walking club",
+                "local walking club"
               ]
             }
           ]
         }
       ],
-      "html": "<p><strong>Part 2: Questions 11-15</strong><br/>Choose the correct letter, A, B or C.</p><p>11. To find out how much holidays cost, you should press button<br/><span class=\"q-opt\" data-q=\"11\" data-v=\"A\"></span> one<br/><span class=\"q-opt\" data-q=\"11\" data-v=\"B\"></span> two<br/><span class=\"q-opt\" data-q=\"11\" data-v=\"C\"></span> three</p><p>12. Travelite currently offer walking holidays<br/><span class=\"q-opt\" data-q=\"12\" data-v=\"A\"></span> only in Western Europe<br/><span class=\"q-opt\" data-q=\"12\" data-v=\"B\"></span> all over Europe<br/><span class=\"q-opt\" data-q=\"12\" data-v=\"C\"></span> outside Europe</p><p>13. The walks offered by Travelite<br/><span class=\"q-opt\" data-q=\"13\" data-v=\"A\"></span> cater for a range of walking abilities<br/><span class=\"q-opt\" data-q=\"13\" data-v=\"B\"></span> are planned by guides from the local area<br/><span class=\"q-opt\" data-q=\"13\" data-v=\"C\"></span> are for people with good fitness levels</p><p>14. On Travelite holidays, people holidaying alone pay<br/><span class=\"q-opt\" data-q=\"14\" data-v=\"A\"></span> the same as other clients<br/><span class=\"q-opt\" data-q=\"14\" data-v=\"B\"></span> only a little more than other clients<br/><span class=\"q-opt\" data-q=\"14\" data-v=\"C\"></span> extra only if they stay in a large room</p><p>15. Entertainment is provided<br/><span class=\"q-opt\" data-q=\"15\" data-v=\"A\"></span> when guests request it<br/><span class=\"q-opt\" data-q=\"15\" data-v=\"B\"></span> most nights<br/><span class=\"q-opt\" data-q=\"15\" data-v=\"C\"></span> every night</p><p><strong>Questions 16-20</strong><br/>Complete the table below. Write <strong>NO MORE THAN THREE WORDS OR A NUMBER</strong>.</p><table><thead><tr><th>Length of holiday</th><th>Cost per person</th><th>Special offers included in price</th></tr></thead><tbody><tr><td>3 days</td><td>$ <span class=\"q-slot\" data-q=\"16\"></span></td><td>pick up from the <span class=\"q-slot\" data-q=\"17\"></span></td></tr><tr><td>7 days</td><td>$ 350</td><td>– book of <span class=\"q-slot\" data-q=\"18\"></span><br/>– maps</td></tr><tr><td>14 days</td><td>$ <span class=\"q-slot\" data-q=\"19\"></span></td><td>as above plus membership of a <span class=\"q-slot\" data-q=\"20\"></span></td></tr></tbody></table>",
+      "html": "<p><strong>Questions 11–15</strong></p><p>Choose the correct letter, A, B or C.</p><p>11. To find out how much holidays cost, you should press button<br/><span class=\"q-opt\" data-q=\"11\" data-v=\"A\"></span> one<br/><span class=\"q-opt\" data-q=\"11\" data-v=\"B\"></span> two<br/><span class=\"q-opt\" data-q=\"11\" data-v=\"C\"></span> three</p><p>12. Travelite currently offer walking holidays<br/><span class=\"q-opt\" data-q=\"12\" data-v=\"A\"></span> only in Western Europe<br/><span class=\"q-opt\" data-q=\"12\" data-v=\"B\"></span> all over Europe<br/><span class=\"q-opt\" data-q=\"12\" data-v=\"C\"></span> outside Europe</p><p>13. The walks offered by Travelite<br/><span class=\"q-opt\" data-q=\"13\" data-v=\"A\"></span> cater for a range of walking abilities<br/><span class=\"q-opt\" data-q=\"13\" data-v=\"B\"></span> are planned by guides from the local area<br/><span class=\"q-opt\" data-q=\"13\" data-v=\"C\"></span> are for people with good fitness levels</p><p>14. On Travelite holidays, people holidaying alone pay<br/><span class=\"q-opt\" data-q=\"14\" data-v=\"A\"></span> the same as other clients<br/><span class=\"q-opt\" data-q=\"14\" data-v=\"B\"></span> only a little more than other clients<br/><span class=\"q-opt\" data-q=\"14\" data-v=\"C\"></span> extra only if they stay in a large room</p><p>15. Entertainment is provided<br/><span class=\"q-opt\" data-q=\"15\" data-v=\"A\"></span> when guests request it<br/><span class=\"q-opt\" data-q=\"15\" data-v=\"B\"></span> most nights<br/><span class=\"q-opt\" data-q=\"15\" data-v=\"C\"></span> every night</p><p><strong>Questions 16–20</strong></p><p>Complete the table below. Write <strong>NO MORE THAN THREE WORDS AND/OR A NUMBER</strong> for each answer.</p><table><tr><th>Length of holiday</th><th>Cost per person</th><th>Special offers included in price</th></tr><tr><td>3 days</td><td>$ <span class=\"q-slot\" data-q=\"16\"></span></td><td>pick up from the <span class=\"q-slot\" data-q=\"17\"></span></td></tr><tr><td>7 days</td><td>$350</td><td>– book of <span class=\"q-slot\" data-q=\"18\"></span><br/>– maps</td></tr><tr><td>14 days</td><td>$ <span class=\"q-slot\" data-q=\"19\"></span></td><td>as above plus membership of a <span class=\"q-slot\" data-q=\"20\"></span></td></tr></table>",
       "audio": {
         "src": "books/04/test-4/listening.webm",
         "duration": 334.907,
@@ -223,8 +227,8 @@
           "type": "table-completion",
           "input": "text",
           "options": null,
-          "limit": "NO MORE THAN THREE WORDS OR A NUMBER",
-          "rubric": "Part 3: Questions 21-26 Complete the table below. Write NO MORE THAN THREE WORDS OR A NUMBER. Experiment number Equipment Purpose Experiment 1 (21)……………. and a table to show how things move on a cushion of air Experiment 2 lots of paperclips to show why we need standard (22)…………… Experiment 3 (23)…………….. and a jar of water to show how (24)…………….. grow Experiment 4 cardboard, colored pens and a (25",
+          "limit": "NO MORE THAN THREE WORDS AND/OR A NUMBER",
+          "rubric": "Complete the table below. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
           "questions": [
             {
               "n": 21,
@@ -235,15 +239,19 @@
             },
             {
               "n": 22,
-              "key": "units of measurement",
+              "key": "units of measurement / measurement(s) / measurement units",
               "accept": [
-                "units of measurement"
+                "units of measurement",
+                "measurement",
+                "measurements",
+                "measurement units"
               ]
             },
             {
               "n": 23,
-              "key": "rock salt",
+              "key": "(rock) salt",
               "accept": [
+                "salt",
                 "rock salt"
               ]
             },
@@ -256,16 +264,19 @@
             },
             {
               "n": 25,
-              "key": "string",
+              "key": "(pieces of) string",
               "accept": [
-                "string"
+                "string",
+                "pieces of string"
               ]
             },
             {
               "n": 26,
-              "key": "light",
+              "key": "(ordinary/white) light",
               "accept": [
-                "light"
+                "light",
+                "ordinary light",
+                "white light"
               ]
             }
           ]
@@ -286,7 +297,7 @@
             "H"
           ],
           "limit": null,
-          "rubric": "Questions 27-30 What problems do the speakers identify for each experiment? Choose your answers from the box and write the letters A-H next to questions 27-30 Experiment 1: Experiment 2: Experiment 3: Experiment 4: (Example) F Experiment 5: Problems A too messy B too boring C too difficult D too much equipment E too long F too easy G too noisy H too dangerous",
+          "rubric": "What problems do the speakers identify for each experiment? Choose your answers from the box and write the letters A-H next to questions 27-30",
           "questions": [
             {
               "n": 27,
@@ -319,7 +330,7 @@
           ]
         }
       ],
-      "html": "<p><strong>Part 3: Questions 21-26</strong><br/>Complete the table below. Write <strong>NO MORE THAN THREE WORDS OR A NUMBER.</strong></p><table><thead><tr><th>Experiment number</th><th>Equipment</th><th>Purpose</th></tr></thead><tbody><tr><td>Experiment 1</td><td><span class=\"q-slot\" data-q=\"21\"></span>and a table</td><td>to show how things move on a cushion of air</td></tr><tr><td>Experiment 2</td><td>lots of paperclips</td><td>to show why we need standard <span class=\"q-slot\" data-q=\"22\"></span></td></tr><tr><td>Experiment 3</td><td><span class=\"q-slot\" data-q=\"23\"></span>and a jar of water</td><td>to show how <span class=\"q-slot\" data-q=\"24\"></span>grow</td></tr><tr><td>Experiment 4</td><td>cardboard, colored pens and a <span class=\"q-slot\" data-q=\"25\"></span></td><td>to teach children about how <span class=\"q-slot\" data-q=\"26\"></span>is made up</td></tr><tr><td>Experiment 5</td><td>a drill, an old record, a pin, paper, a bolt</td><td>to make a record player in order to learn about recording sound</td></tr></tbody></table><p><strong>Questions 27-30</strong></p><p>What problems do the speakers identify for each experiment?<br/>Choose your answers from the box and write the letters A-H next to questions 27-30</p><p>Experiment 1:  <span class=\"q-slot\" data-q=\"27\"></span><br/>Experiment 2:  <span class=\"q-slot\" data-q=\"28\"></span><br/>Experiment 3:  <span class=\"q-slot\" data-q=\"29\"></span><br/>Experiment 4: (Example) F<br/>Experiment 5:  <span class=\"q-slot\" data-q=\"30\"></span></p><p><strong>Problems</strong><br/><strong>A</strong> too messy<br/><strong>B</strong> too boring<br/><strong>C</strong> too difficult<br/><strong>D</strong> too much equipment<br/><strong>E</strong> too long<br/><strong>F</strong> too easy<br/><strong>G</strong> too noisy<br/><strong>H</strong> too dangerous</p>",
+      "html": "<p><strong>Questions 21–26</strong></p><p>Complete the table below. Write <strong>NO MORE THAN THREE WORDS AND/OR A NUMBER</strong> for each answer.</p><table><tr><th>Experiment number</th><th>Equipment</th><th>Purpose</th></tr><tr><td>Experiment 1</td><td><span class=\"q-slot\" data-q=\"21\"></span> and a table</td><td>to show how things move on a cushion of air</td></tr><tr><td>Experiment 2</td><td>lots of paperclips</td><td>to show why we need standard <span class=\"q-slot\" data-q=\"22\"></span></td></tr><tr><td>Experiment 3</td><td><span class=\"q-slot\" data-q=\"23\"></span> and a jar of water</td><td>to show how <span class=\"q-slot\" data-q=\"24\"></span> grow</td></tr><tr><td>Experiment 4</td><td>cardboard, coloured pens and a <span class=\"q-slot\" data-q=\"25\"></span></td><td>to teach children about how <span class=\"q-slot\" data-q=\"26\"></span> is made up</td></tr><tr><td>Experiment 5</td><td>a drill, an old record, a pin, paper, a bolt</td><td>to make a record player in order to learn about recording sound</td></tr></table><p><strong>Questions 27–30</strong></p><p>What problems do the speakers identify for each experiment?<br/>Choose your answers from the box and write the letters A-H next to questions 27-30</p><p>Experiment 1: <span class=\"q-slot\" data-q=\"27\"></span><br/>Experiment 2: <span class=\"q-slot\" data-q=\"28\"></span><br/>Experiment 3: <span class=\"q-slot\" data-q=\"29\"></span><br/>Experiment 4: (Example) F<br/>Experiment 5: <span class=\"q-slot\" data-q=\"30\"></span></p><p><strong>Problems</strong><br/><strong>A</strong> too messy<br/><strong>B</strong> too boring<br/><strong>C</strong> too difficult<br/><strong>D</strong> too much equipment<br/><strong>E</strong> too long<br/><strong>F</strong> too easy<br/><strong>G</strong> too noisy<br/><strong>H</strong> too dangerous</p>",
       "audio": {
         "src": "books/04/test-4/listening.webm",
         "duration": 458.907,
@@ -337,8 +348,8 @@
           "type": "note-completion",
           "input": "text",
           "options": null,
-          "limit": "NO MORE THAN THREE WORDS OR A NUMBER",
-          "rubric": "Part 4: Questions 31-34 Complete the notes below. Write NO MORE THAN THREE WORDS OR A NUMBER. SHARKS IN AUSTRALIA Length largest caught: 16 mts Weight heaviest: kgs Skeleton cartilage Skin texture rough barbs Swimming aide fins and Food gathered from the ocean Sharks locate food by using their",
+          "limit": "NO MORE THAN THREE WORDS",
+          "rubric": "Complete the notes below. Write NO MORE THAN THREE WORDS for each answer.",
           "questions": [
             {
               "n": 31,
@@ -356,9 +367,11 @@
             },
             {
               "n": 33,
-              "key": "floor",
+              "key": "floor / bed / bottom",
               "accept": [
-                "floor"
+                "floor",
+                "bed",
+                "bottom"
               ]
             },
             {
@@ -381,7 +394,7 @@
             "C"
           ],
           "limit": null,
-          "rubric": "Questions 35-38",
+          "rubric": "Choose the correct letter, A, B or C.",
           "questions": [
             {
               "n": 35,
@@ -423,10 +436,12 @@
             "B",
             "C",
             "D",
-            "E"
+            "E",
+            "F",
+            "G"
           ],
           "limit": null,
-          "rubric": "Questions 39 and 40 Which TWO factors reduce the benefits of shark nets? nets wrongly positioned strong waves and currents too many fish sharks cat holes in nets moving sands nets too short holes in nets scare sharks",
+          "rubric": "Choose TWO letters, A-G.",
           "questions": [
             {
               "n": 39,
@@ -455,7 +470,7 @@
           ]
         }
       ],
-      "html": "<p><strong>Part 4: Questions 31-34</strong><br/>Complete the notes below. Write <strong>NO MORE THAN THREE WORDS OR A NUMBER.</strong></p><p><strong>SHARKS IN AUSTRALIA</strong><br/>Length largest caught: 16 mts<br/>Weight heaviest:  <span class=\"q-slot\" data-q=\"31\"></span> kgs<br/>Skeleton cartilage<br/>Skin texture rough barbs<br/>Swimming aide fins and  <span class=\"q-slot\" data-q=\"32\"></span><br/>Food gathered from the ocean  <span class=\"q-slot\" data-q=\"33\"></span><br/>Sharks locate food by using their  <span class=\"q-slot\" data-q=\"34\"></span></p><p><strong>Questions 35-38</strong></p><p>35. Shark meshing uses nets laid<br/><span class=\"q-opt\" data-q=\"35\" data-v=\"A\"></span> along the coastline<br/><span class=\"q-opt\" data-q=\"35\" data-v=\"B\"></span> at an angle to the beach<br/><span class=\"q-opt\" data-q=\"35\" data-v=\"C\"></span> from the beach to the sea</p><p>36. Other places that have taken up shark meshing include<br/><span class=\"q-opt\" data-q=\"36\" data-v=\"A\"></span> South Africa<br/><span class=\"q-opt\" data-q=\"36\" data-v=\"B\"></span> New Zealand<br/><span class=\"q-opt\" data-q=\"36\" data-v=\"C\"></span> Tahiti</p><p>37. The average number of sharks caught in nets each year is<br/><span class=\"q-opt\" data-q=\"37\" data-v=\"A\"></span> 15<br/><span class=\"q-opt\" data-q=\"37\" data-v=\"B\"></span> 150<br/><span class=\"q-opt\" data-q=\"37\" data-v=\"C\"></span> 1,500</p><p>38. Most sharks are caught in<br/><span class=\"q-opt\" data-q=\"38\" data-v=\"A\"></span> spring<br/><span class=\"q-opt\" data-q=\"38\" data-v=\"B\"></span> summer<br/><span class=\"q-opt\" data-q=\"38\" data-v=\"C\"></span> winter</p><p><strong>Questions 39 and 40</strong><br/>Which <strong>TWO</strong> factors reduce the benefits of shark nets?</p><p><span class=\"q-opt\" data-q=\"39,40\" data-v=\"A\"></span> nets wrongly positioned<br/><span class=\"q-opt\" data-q=\"39,40\" data-v=\"B\"></span> strong waves and currents<br/><span class=\"q-opt\" data-q=\"39,40\" data-v=\"C\"></span> too many fish<br/><span class=\"q-opt\" data-q=\"39,40\" data-v=\"D\"></span> sharks cat holes in nets<br/><span class=\"q-opt\" data-q=\"39,40\" data-v=\"E\"></span> moving sands<br/><span class=\"q-opt\" data-q=\"39,40\" data-v=\"F\"></span> nets too short<br/><span class=\"q-opt\" data-q=\"39,40\" data-v=\"G\"></span> holes in nets scare sharks<br/><br/> <br/></p>",
+      "html": "<p><strong>Questions 31–34</strong></p><p>Complete the notes below. Write <strong>NO MORE THAN THREE WORDS</strong> for each answer.</p><p><strong>SHARKS IN AUSTRALIA</strong><br/>Length largest caught: 16 m<br/>Weight heaviest: <span class=\"q-slot\" data-q=\"31\"></span> kg<br/>Skeleton cartilage<br/>Skin texture rough barbs<br/>Swimming aide fins and <span class=\"q-slot\" data-q=\"32\"></span><br/>Food gathered from the ocean <span class=\"q-slot\" data-q=\"33\"></span><br/>Sharks locate food by using their <span class=\"q-slot\" data-q=\"34\"></span></p><p><strong>Questions 35–38</strong></p><p>Choose the correct letter, A, B or C.</p><p>35. Shark meshing uses nets laid<br/><span class=\"q-opt\" data-q=\"35\" data-v=\"A\"></span> along the coastline<br/><span class=\"q-opt\" data-q=\"35\" data-v=\"B\"></span> at an angle to the beach<br/><span class=\"q-opt\" data-q=\"35\" data-v=\"C\"></span> from the beach to the sea</p><p>36. Other places that have taken up shark meshing include<br/><span class=\"q-opt\" data-q=\"36\" data-v=\"A\"></span> South Africa<br/><span class=\"q-opt\" data-q=\"36\" data-v=\"B\"></span> New Zealand<br/><span class=\"q-opt\" data-q=\"36\" data-v=\"C\"></span> Tahiti</p><p>37. The average number of sharks caught in nets each year is<br/><span class=\"q-opt\" data-q=\"37\" data-v=\"A\"></span> 15<br/><span class=\"q-opt\" data-q=\"37\" data-v=\"B\"></span> 150<br/><span class=\"q-opt\" data-q=\"37\" data-v=\"C\"></span> 1,500</p><p>38. Most sharks are caught in<br/><span class=\"q-opt\" data-q=\"38\" data-v=\"A\"></span> spring<br/><span class=\"q-opt\" data-q=\"38\" data-v=\"B\"></span> summer<br/><span class=\"q-opt\" data-q=\"38\" data-v=\"C\"></span> winter</p><p><strong>Questions 39–40</strong></p><p>Choose <strong>TWO</strong> letters, A-G.</p><p>Which <strong>TWO</strong> factors reduce the benefits of shark nets?</p><p><span class=\"q-opt\" data-q=\"39,40\" data-v=\"A\"></span> nets wrongly positioned<br/><span class=\"q-opt\" data-q=\"39,40\" data-v=\"B\"></span> strong waves and currents<br/><span class=\"q-opt\" data-q=\"39,40\" data-v=\"C\"></span> too many fish<br/><span class=\"q-opt\" data-q=\"39,40\" data-v=\"D\"></span> sharks eat holes in nets<br/><span class=\"q-opt\" data-q=\"39,40\" data-v=\"E\"></span> moving sands<br/><span class=\"q-opt\" data-q=\"39,40\" data-v=\"F\"></span> nets too short<br/><span class=\"q-opt\" data-q=\"39,40\" data-v=\"G\"></span> holes in nets scare sharks</p>",
       "audio": {
         "src": "books/04/test-4/listening.webm",
         "duration": 360.607,
@@ -464,20 +479,5 @@
     }
   ],
   "audioComplete": true,
-  "transcript": null,
-  "answerPages": [
-    {
-      "n": 101,
-      "src": "books/04/test-4/pages/listening-answers-p101.webp",
-      "w": 1272,
-      "h": 1800,
-      "crop": [
-        0.041,
-        0.015,
-        0.9715,
-        0.8739
-      ],
-      "size": 98272
-    }
-  ]
+  "transcript": null
 };

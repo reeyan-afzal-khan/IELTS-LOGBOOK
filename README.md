@@ -10,7 +10,7 @@ Double-click `web/index.html` in File Explorer and open it in Chrome or Edge. Th
 
 1. Set your target band and optional candidate details in **Settings**. Choose Light, Dark or Auto in the sidebar. Auto follows the system theme.
 2. Choose a Cambridge book from the dashboard and select a test. **Start mock test** runs Listening, Reading and Writing in sequence, followed by a Speaking simulation. The individual skill cards open one module.
-3. Use **Practice tests** to filter by book, test number, skill and status. Each book is a panel with its tests side by side, each listing its four skills and a full mock; open a test number for transcripts, answer pages, model answers and previous attempts where available.
+3. Use **Practice tests** to filter by book, test number, skill and status. Each book is a panel with its tests side by side, each listing its four skills and a full mock; open a test number for its transcript, answer keys, example Writing answers and previous attempts where available.
 4. Use **Study material** to practise single Writing tasks: 54 Task 1 reports and 124 Task 2 essays. Write against the clock with a live word count, then compare with the sample answer, its highlighted linking language and a self-check list. Drafts save in this browser; **Save to logbook** records the session.
 5. Return to unfinished work with **Resume**. Listening, Reading and Writing drafts use this browser. Mock drafts and single-skill drafts are separate. Finish Speaking in one sitting.
 
@@ -44,7 +44,7 @@ The simulation draws on [IELTS Academic sample questions](https://ielts.org/take
 
 ## Scores and review
 
-Listening and Academic Reading are marked against the local keys. The app scales older question counts to 40 for band estimates. Review each answer, replay Listening parts and tag mistakes. Writing and Speaking use your own marks against the criteria. Scores are practice estimates.
+Listening and Academic Reading are marked against the local keys. Capitals and punctuation don't matter. American spelling and the usual ways of writing numbers, times, dates and money count; a misspelling, a wrong plural or a broken word limit doesn't. The app scales older question counts to 40 for band estimates. Review each answer, replay Listening parts and tag mistakes. Writing and Speaking use your own marks against the criteria. Scores are practice estimates.
 
 After you log an attempt, **Overview** shows recent scores, your next practice action and trends. Each skill estimate uses up to the last three scores in the selected period. The overall estimate needs all four skills. With fewer scores you see the average of the skills available.
 
@@ -52,7 +52,7 @@ After you log an attempt, **Overview** shows recent scores, your next practice a
 
 ## Organising the library
 
-[Book 21, Test 1](data/library/books/21/test-1/) is a complete example. Each test has a folder holding all four skills, its recording and any figures and scans. [Book 12](data/library/books/12/) keeps the original Test 5–8 numbering.
+[Book 21, Test 1](data/library/books/21/test-1/) is a complete example. Every test folder has the same layout: four script files, one recording and a `figures` folder. Transcripts, answer keys and example answers are text inside the scripts. [Book 12](data/library/books/12/) keeps the original Test 5–8 numbering.
 
 ```text
 data/
@@ -60,37 +60,41 @@ data/
     index.js
     books/21/
       test-1/
-        listening.js        Paper, key and audio offsets
+        listening.js        Paper, key, transcript and audio offsets
         listening.webm      Continuous recording
         reading.js          Passages, questions and key
-        writing.js          Both tasks and figure references
+        writing.js          Both tasks, with model and sample answers
         speaking.js         Prompts for all three parts
         figures/            Photos, maps, charts and diagrams
-        pages/              Scans labelled by skill, use and page
     samples/                Writing samples for Study material
   sources/                  Editable inputs and build report
+    listening/              One question paper per test with its answers, e.g. 21/test-1.md
+    reading/                One paper per test: passages, questions and answers
+    transcripts/            One Listening transcript per test
+    writing/                Both tasks per test, with example answers
   progress/                 Private local-server history
 tools/                      Import, build, inspection and server scripts
 tests/                      Automated checks
 web/                        App, styles and artwork
 ```
 
-**Back up all of `data/` before replacing any material.** The builder cannot recreate the recordings from the timing manifest alone. The [editing guide](data/README.md) explains where to change a passage, diagram, key or audio file. Rebuilding replaces generated scripts. Each script contains formatted JSON with a small wrapper for opening it from disk.
+**Back up all of `data/` before replacing any material.** The builder cannot recreate the recordings from the timing manifest alone. The [editing guide](data/README.md) explains where to change a transcript, passage, diagram, key, Writing answer or audio file. Rebuilding replaces generated scripts. Each script contains formatted JSON with a small wrapper for opening it from disk.
 
-The [catalogue](data/sources/catalog.json) maps tests to book pages and saved HTML. The [website index](data/sources/website/index.json) records the page URLs from [PracticePTEOnline](https://practicepteonline.com/official-ielts-tests/). Only Academic tests are included. For an answer fix, edit [answer-corrections.json](data/sources/answer-corrections.json) using book, test, skill and question number. Use ` / ` for alternatives and parentheses for optional words. An empty string removes a key.
+Every Listening and Reading paper is one text file with its answers at the end, such as [reading/21/test-1.md](data/sources/reading/21/test-1.md). To correct a question or an answer, edit that file and rebuild. The [paper guide](data/sources/papers.md) explains the format.
 
 ## Rebuild and verify
 
-Use Python 3 with Beautiful Soup, Pillow and NumPy for library builds. No fetch is required to rebuild the saved content. Run these commands from the project root.
+Use Python 3 with Pillow to build the library. Run these commands from the project root.
 
 ```sh
-python -m pip install beautifulsoup4 Pillow numpy
+python -m pip install Pillow
+python tools/papers.py
 python tools/build_library.py
 python tools/library_status.py
 node --test tests/library.test.mjs tests/offline.test.mjs tests/questions.test.mjs
 ```
 
-Use `--skip-images` on the builder for text-only changes. Check [build-report.txt](data/sources/build-report.txt) and run `python tools/library_status.py --json audit.json` for per-test findings. The audit reports unavailable study extras separately from broken references. The question tests check that stored keys are selectable and score correctly. They cannot verify every original answer independently.
+`tools/papers.py` checks the Listening and Reading papers; add a book number, such as `13`, to check one book. Read [build-report.txt](data/sources/build-report.txt) after a build and run `python tools/library_status.py --json audit.json` for per-test findings. The audit reports unavailable study extras separately from broken references. The question tests check that every stored answer can be given on screen and scores its mark.
 
 Edit JavaScript in `web/js/`. Run `python tools/bundle_web.py` after changes and `python tools/bundle_web.py --check` to verify the generated bundle. The library build also refreshes this bundle. The local server runs the source modules, while disk and static copies use `web/js/app.bundle.js`.
 
@@ -100,7 +104,11 @@ The [Pages workflow](.github/workflows/pages.yml) publishes only `web/`, rebuild
 
 ## Content notes
 
-- Book 3 Listening Tests 2–4 use scanned question pages. In some Listening diagrams the answer fields appear below the image.
+- Every paper is text with its answer boxes in place. For maps and diagrams, the boxes are under the picture.
+- The answer keys were checked in December 2026 against the printed keys, which this copy has for all but Book 4 Reading and Books 6 and 10. Where a printed question or key was plainly wrong, the paper follows the passage or recording. The [check report](data/sources/check-report.md) lists what changed.
+- The Listening keys of Books 6 and 10 could not be fully checked: there is no printed key or transcript to compare them with.
+- Papers, transcripts and Writing answers were read from scans and checked, so an odd word may remain. Correct it in the text file and rebuild.
+- Two Book 20 transcripts have gaps, marked in the text: Test 2 Part 3 and Test 3 Part 1.
 - Books 6 and 10 have typed Writing prompts. One chart comes from the Writing samples and seven figures were redrawn. [Book 6 Test 4 uses approximate bar heights](data/sources/writing/README.md).
-- Some tests lack optional transcript scans, answer pages or model responses. All 168 scored Listening and Reading sections have keys.
+- Books 4, 6 and 10 have no transcripts, and 15 tests have no example Writing answers. All 168 scored Listening and Reading sections have keys.
 - Books 1 and 2 use adapted three-part Speaking practice in place of their earlier role-play format.

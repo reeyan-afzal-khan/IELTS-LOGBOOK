@@ -3,6 +3,7 @@ import { h, icon, bandText, minutes, formatDate, SKILLS, SKILL_NAMES } from "../
 import { loadIndex, loadTest, listAttempts, getSettings } from "../api.js";
 import { attemptBand } from "../marking.js";
 import { savedExamState } from "../exam/runner.js";
+import { studyMaterial } from "./material.js";
 
 const STATUS = [
   ["all", "Any status"], ["active", "In progress"], ["todo", "Not attempted"],
@@ -214,7 +215,7 @@ function moduleCard(mod, data) {
     writing: ["60 minutes", "Task 1 · 150+ words", "Task 2 · 250+ words"],
     speaking: ["11–14 minutes", "3 parts with a virtual examiner", "Use a microphone to record your answers."],
   }[skill];
-  const score = skill === "writing" ? (data.writing?.samplePages?.length ? "Self-marking · Model answers" : "Self-marking")
+  const score = skill === "writing" ? (data.writing?.samples?.length ? "Self-marking · Example answers" : "Self-marking")
     : skill === "speaking" ? "Self-marking" : info.keyed >= info.questions ? "Automatic marking" : "Partial marking";
   const history = count ? `${count} attempt${count === 1 ? "" : "s"}${best === null ? "" : ` · Best ${bandText(best)}`}` : "";
   return h("section", { class: "card practice-module", style: { "--skill": `var(--series-${skill})` } },
@@ -268,12 +269,7 @@ export async function renderTest(bookId, testId) {
     if (test[mod.skill] && !mod.info) return [`The ${name} file is missing from your local library. Restore it and reopen the library.`];
     return mod.notes.map(note => `${name} · ${note}`);
   });
-  const study = [
-    ["listening-transcript", "Listening transcript", data.listening?.transcript?.pages],
-    ["listening-answers", "Listening answer key", data.listening?.answerPages],
-    ["reading-answers", "Reading answer key", data.reading?.answerPages],
-    ["writing-samples", "Writing model answers", data.writing?.samplePages],
-  ].filter(([, , pages]) => pages?.length);
+  const study = studyMaterial(data);
 
   return h("div", { class: "practice" },
     h("nav", { class: "crumbs", "aria-label": "Practice tests" },
@@ -289,8 +285,7 @@ export async function renderTest(bookId, testId) {
     h("div", { class: "practice-modules" }, item.available.map(mod => moduleCard(mod, data))),
     h("div", { class: "practice-resources" }, attemptsPanel(item.mine),
       h("section", { class: "card" }, h("h2", { text: "Study material" }),
-        study.length ? study.map(([kind, label, pages]) => h("a", { class: "practice-resource", href: `#/pages/${book.id}/${test.id}/${kind}` },
-          icon(kind.split("-")[0]), h("span", { text: label }),
-          h("small", { text: `${pages.length} page${pages.length === 1 ? "" : "s"}` }), icon("right")))
-          : h("p", { class: "empty-note", text: "This copy has no transcripts, answer key pages or model answers for this test." }))));
+        study.length ? study.map(item => h("a", { class: "practice-resource", href: `#/material/${book.id}/${test.id}/${item.kind}` },
+          icon(item.skill), h("span", { text: item.title }), h("small", { text: item.size }), icon("right")))
+          : h("p", { class: "empty-note", text: "This copy has no transcript, answer keys or example answers for this test." }))));
 }

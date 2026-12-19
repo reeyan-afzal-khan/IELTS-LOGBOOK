@@ -6,40 +6,11 @@
   "title": "Test 2",
   "timeLimit": 1800,
   "questionCount": 40,
-  "note": "Shown as the book's pages; the answer key was read from a scan, so check any surprising mark against the key pages.",
   "parts": [
     {
       "number": 1,
       "first": 1,
       "last": 10,
-      "pages": [
-        {
-          "n": 35,
-          "src": "books/03/test-2/pages/listening-part-1-p035.webp",
-          "w": 1268,
-          "h": 1800,
-          "crop": [
-            0.057,
-            0.1172,
-            0.8641,
-            0.8694
-          ],
-          "size": 33774
-        },
-        {
-          "n": 36,
-          "src": "books/03/test-2/pages/listening-part-1-p036.webp",
-          "w": 1268,
-          "h": 1800,
-          "crop": [
-            0.0696,
-            0.0817,
-            0.8767,
-            0.765
-          ],
-          "size": 43124
-        }
-      ],
       "groups": [
         {
           "first": 1,
@@ -48,7 +19,7 @@
           "input": "text",
           "options": null,
           "limit": "NO MORE THAN THREE WORDS OR A NUMBER",
-          "rubric": "Complete the table below. Write NO MORE THAN THREE WORDS OR A NUMBER for each answer. Programme of Activities for First Day Time Place Event Example 1 .........",
+          "rubric": "Complete the table below. Write NO MORE THAN THREE WORDS OR A NUMBER for each answer.",
           "questions": [
             {
               "n": 1,
@@ -60,16 +31,11 @@
             },
             {
               "n": 2,
-              "key": "(the) Director (of) (Studies) / DOS",
+              "key": "(the) Director (of Studies) / DOS",
               "accept": [
                 "Director",
-                "Director Studies",
-                "Director of",
                 "Director of Studies",
                 "the Director",
-                "the Director Studies",
-                "the Director of",
-                "the Director of Studies",
                 "DOS"
               ]
             },
@@ -89,7 +55,7 @@
             },
             {
               "n": 4,
-              "key": "eleven / 11 o'clock / 11.00 (am) / 11 (am)",
+              "key": "eleven / 11 o’clock / 11.00 (am) / 11 (am)",
               "accept": [
                 "eleven",
                 "11 o'clock",
@@ -109,62 +75,65 @@
                 "English test"
               ]
             }
-          ],
-          "page": 35
+          ]
         },
         {
           "first": 6,
           "last": 10,
-          "type": "diagram-labelling",
-          "input": "text",
-          "options": null,
+          "type": "map-labelling",
+          "input": "choice",
+          "options": [
+            "CL",
+            "DO",
+            "L",
+            "MH",
+            "S",
+            "SAR",
+            "SCR",
+            "SR"
+          ],
           "limit": null,
-          "rubric": "Label the rooms on the map below.",
+          "rubric": "Label the rooms on the map below. Choose your answers from the box below and write them next to questions 6-10.",
           "questions": [
             {
               "n": 6,
-              "key": "L / Library",
+              "key": "L",
               "accept": [
-                "L",
-                "Library"
+                "L"
               ]
             },
             {
               "n": 7,
-              "key": "MH / Main Hall",
+              "key": "MH",
               "accept": [
-                "MH",
-                "Main Hall"
+                "MH"
               ]
             },
             {
               "n": 8,
-              "key": "CL / Computer Laboratory",
+              "key": "CL",
               "accept": [
-                "CL",
-                "Computer Laboratory"
+                "CL"
               ]
             },
             {
               "n": 9,
-              "key": "SR / Staff Room",
+              "key": "SR",
               "accept": [
-                "SR",
-                "Staff Room"
+                "SR"
               ]
             },
             {
               "n": 10,
-              "key": "SCR / Student Common Room",
+              "key": "SCR",
               "accept": [
-                "SCR",
-                "Student Common Room"
+                "SCR"
               ]
             }
-          ],
-          "page": 36
+          ]
         }
       ],
+      "html": "<p><strong>Questions 1–5</strong></p><p>Complete the table below. Write <strong>NO MORE THAN THREE WORDS OR A NUMBER</strong> for each answer.</p><p class=\"center\"><strong>Programme of Activities for First Day</strong></p><table><tr><th>Time</th><th>Place</th><th>Event</th></tr><tr><td>Example: 10.00</td><td><span class=\"q-slot\" data-q=\"1\"></span></td><td>Meet the Principal and staff</td></tr><tr><td>10.15</td><td></td><td>Talk by <span class=\"q-slot\" data-q=\"2\"></span></td></tr><tr><td>10.45</td><td></td><td>Talk by <span class=\"q-slot\" data-q=\"3\"></span></td></tr><tr><td><span class=\"q-slot\" data-q=\"4\"></span></td><td>Classroom 5</td><td><span class=\"q-slot\" data-q=\"5\"></span> test</td></tr></table><p><strong>Questions 6–10</strong></p><p>Label the rooms on the map below. Choose your answers from the box below and write them next to questions 6-10.</p><p><strong>CL</strong> Computer Laboratory<br/><strong>DO</strong> Director’s Office<br/><strong>L</strong> Library<br/><strong>MH</strong> Main Hall<br/><strong>S</strong> Storeroom<br/><strong>SAR</strong> Self Access Room<br/><strong>SCR</strong> Student Common Room<br/><strong>SR</strong> Staff Room</p><p><img alt=\"Plan of the school, with the labels 6 to 10\" src=\"books/03/test-2/figures/listening-school.webp\" width=\"826\" height=\"572\"/></p><p>6. <span class=\"q-slot\" data-q=\"6\"></span><br/>7. <span class=\"q-slot\" data-q=\"7\"></span><br/>8. <span class=\"q-slot\" data-q=\"8\"></span><br/>9. <span class=\"q-slot\" data-q=\"9\"></span><br/>10. <span class=\"q-slot\" data-q=\"10\"></span></p>",
       "audio": {
         "src": "books/03/test-2/listening.webm",
         "duration": 379.308,
@@ -175,34 +144,6 @@
       "number": 2,
       "first": 11,
       "last": 20,
-      "pages": [
-        {
-          "n": 37,
-          "src": "books/03/test-2/pages/listening-part-2-p037.webp",
-          "w": 1268,
-          "h": 1800,
-          "crop": [
-            0.057,
-            0.0772,
-            0.8641,
-            0.865
-          ],
-          "size": 30646
-        },
-        {
-          "n": 38,
-          "src": "books/03/test-2/pages/listening-part-2-p038.webp",
-          "w": 1268,
-          "h": 1800,
-          "crop": [
-            0.098,
-            0.0817,
-            0.9051,
-            0.8672
-          ],
-          "size": 45154
-        }
-      ],
       "groups": [
         {
           "first": 11,
@@ -211,11 +152,11 @@
           "input": "text",
           "options": null,
           "limit": "NO MORE THAN THREE WORDS",
-          "rubric": "Complete the table below. Write NO MORE THAN THREE WORDS for each answer. TYPE OF HELP EXAMPLES FINANCIAL • grants • 11 .................",
+          "rubric": "Complete the table below. Write NO MORE THAN THREE WORDS for each answer.",
           "questions": [
             {
               "n": 11,
-              "key": "(overseas) (student) (tuition) fees / (overseas) (students') (tuition) fees",
+              "key": "(overseas) (student) (tuition) fees / (overseas) (students’) (tuition) fees",
               "accept": [
                 "fees",
                 "tuition fees",
@@ -224,11 +165,9 @@
                 "overseas fees",
                 "overseas tuition fees",
                 "overseas student fees",
-                "overseas student tuition fees",
                 "students' fees",
                 "students' tuition fees",
-                "overseas students' fees",
-                "overseas students' tuition fees"
+                "overseas students' fees"
               ]
             },
             {
@@ -243,7 +182,7 @@
             },
             {
               "n": 13,
-              "key": "(essay) deadlines / essays' deadlines / essay's deadlines",
+              "key": "(essay) deadlines / essays’ deadlines / essay’s deadlines",
               "accept": [
                 "deadlines",
                 "essay deadlines",
@@ -267,8 +206,7 @@
                 "trips"
               ]
             }
-          ],
-          "page": 37
+          ]
         },
         {
           "first": 16,
@@ -276,8 +214,8 @@
           "type": "note-completion",
           "input": "text",
           "options": null,
-          "limit": "NO MORE THAN THREE WORDS",
-          "rubric": "Complete the notes below. Write NUMBERS OR NO MORE THAN THREE WORDS for each answer. 33",
+          "limit": "NUMBERS OR NO MORE THAN THREE WORDS",
+          "rubric": "Complete the notes below. Write NUMBERS OR NO MORE THAN THREE WORDS for each answer.",
           "questions": [
             {
               "n": 16,
@@ -295,14 +233,12 @@
             },
             {
               "n": 18,
-              "key": "10 to 4 / ten to four / 10 am to 4 pm / 10am to 4pm / 10 4 / 10 am 4 pm",
+              "key": "10 (am) to 4 (pm)",
               "accept": [
                 "10 to 4",
-                "ten to four",
-                "10 am to 4 pm",
-                "10am to 4pm",
-                "10 4",
-                "10 am 4 pm"
+                "10 to 4 pm",
+                "10 am to 4",
+                "10 am to 4 pm"
               ]
             },
             {
@@ -321,10 +257,10 @@
                 "waiting list"
               ]
             }
-          ],
-          "page": 38
+          ]
         }
       ],
+      "html": "<p><strong>Questions 11–15</strong></p><p>Complete the table below. Write <strong>NO MORE THAN THREE WORDS</strong> for each answer.</p><table><tr><th>TYPE OF HELP</th><th>EXAMPLES</th></tr><tr><td>FINANCIAL</td><td>• grants<br/>• <span class=\"q-slot\" data-q=\"11\"></span></td></tr><tr><td><span class=\"q-slot\" data-q=\"12\"></span></td><td>• childcare<br/>• nurseries</td></tr><tr><td>ACADEMIC</td><td>• <span class=\"q-slot\" data-q=\"13\"></span><br/>• using the library</td></tr><tr><td><span class=\"q-slot\" data-q=\"14\"></span></td><td>• individual interests<br/>• <span class=\"q-slot\" data-q=\"15\"></span></td></tr></table><p><strong>Questions 16–20</strong></p><p>Complete the notes below. Write <strong>NUMBERS OR NO MORE THAN THREE WORDS</strong> for each answer.</p><p class=\"center\"><strong>HELPLINE DETAILS</strong></p><table><tr><td>Officer</td><td>Jackie <span class=\"q-slot\" data-q=\"16\"></span></td></tr><tr><td>Address</td><td>Student Welfare Office<br/>13 Marshall Road</td></tr><tr><td>Telephone number</td><td><span class=\"q-slot\" data-q=\"17\"></span></td></tr><tr><td>Opening hours</td><td>9.30am – 6pm (weekdays)<br/><span class=\"q-slot\" data-q=\"18\"></span> (Saturdays)<br/>Ring or visit office for <span class=\"q-slot\" data-q=\"19\"></span><br/>N.B. At peak times there may be a <span class=\"q-slot\" data-q=\"20\"></span></td></tr></table>",
       "audio": {
         "src": "books/03/test-2/listening.webm",
         "duration": 276.308,
@@ -335,34 +271,6 @@
       "number": 3,
       "first": 21,
       "last": 30,
-      "pages": [
-        {
-          "n": 39,
-          "src": "books/03/test-2/pages/listening-part-3-p039.webp",
-          "w": 1268,
-          "h": 1800,
-          "crop": [
-            0.0,
-            0.0772,
-            0.8071,
-            0.8694
-          ],
-          "size": 52826
-        },
-        {
-          "n": 40,
-          "src": "books/03/test-2/pages/listening-part-3-p040.webp",
-          "w": 1268,
-          "h": 1800,
-          "crop": [
-            0.0949,
-            0.0817,
-            0.9051,
-            0.8672
-          ],
-          "size": 79430
-        }
-      ],
       "groups": [
         {
           "first": 21,
@@ -375,7 +283,7 @@
             "C"
           ],
           "limit": null,
-          "rubric": "Choose the correct letters A-C. 21 At the start of the tutorial, the tutor emphasises the importance of A interviews. B staff selection. C question techniques. 22 An example of a person who doesn't 'fit in' is someone who A is over-qualified for the job. B lacks experience of the tasks set.",
+          "rubric": "Choose the correct letter, A, B or C.",
           "questions": [
             {
               "n": 21,
@@ -405,8 +313,7 @@
                 "C"
               ]
             }
-          ],
-          "page": 39
+          ]
         },
         {
           "first": 25,
@@ -414,8 +321,8 @@
           "type": "note-completion",
           "input": "text",
           "options": null,
-          "limit": "THREE WORDS",
-          "rubric": "Complete the notes below. Write N O MORE THAN THREE WORDS for each answer. Question 30 Choose the correct letter A-C . What is the tutor trying to do in the tutorial? A describe one selection technique B criticise traditional approaches to interviews",
+          "limit": "NO MORE THAN THREE WORDS",
+          "rubric": "Complete the notes below. Write NO MORE THAN THREE WORDS for each answer.",
           "questions": [
             {
               "n": 25,
@@ -427,7 +334,7 @@
             },
             {
               "n": 26,
-              "key": "(the) (ancient) Chinese",
+              "key": "(the) (ancient) Chinese, (the) military / army",
               "set": [
                 26,
                 27
@@ -441,7 +348,7 @@
             },
             {
               "n": 27,
-              "key": "(the) military / army",
+              "key": "(the) (ancient) Chinese, (the) military / army",
               "set": [
                 26,
                 27
@@ -467,8 +374,7 @@
                 "experts"
               ]
             }
-          ],
-          "page": 40
+          ]
         },
         {
           "first": 30,
@@ -481,7 +387,7 @@
             "C"
           ],
           "limit": null,
-          "rubric": "Choose the correct letter A-C . What is the tutor trying to do in the tutorial? A describe one selection technique B criticise traditional approaches to interviews C illustrate how she uses personality questionnaires",
+          "rubric": "Choose the correct letter, A, B or C.",
           "questions": [
             {
               "n": 30,
@@ -490,10 +396,10 @@
                 "A"
               ]
             }
-          ],
-          "page": 40
+          ]
         }
       ],
+      "html": "<p><strong>Questions 21–24</strong></p><p>Choose the correct letter, A, B or C.</p><p>21. At the start of the tutorial, the tutor emphasises the importance of<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"A\"></span> interviews.<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"B\"></span> staff selection.<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"C\"></span> question techniques.</p><p>22. An example of a person who doesn’t ‘fit in’ is someone who<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"A\"></span> is over-qualified for the job.<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"B\"></span> lacks experience of the tasks set.<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"C\"></span> disagrees with the rest of the group.</p><p>23. An important part of teamwork is having trust in your<br/><span class=\"q-opt\" data-q=\"23\" data-v=\"A\"></span> colleagues’ ability.<br/><span class=\"q-opt\" data-q=\"23\" data-v=\"B\"></span> employer’s directions.<br/><span class=\"q-opt\" data-q=\"23\" data-v=\"C\"></span> company training.</p><p>24. The tutor says that finding out personal information is<br/><span class=\"q-opt\" data-q=\"24\" data-v=\"A\"></span> a skill that needs practice.<br/><span class=\"q-opt\" data-q=\"24\" data-v=\"B\"></span> avoided by many interviewers.<br/><span class=\"q-opt\" data-q=\"24\" data-v=\"C\"></span> already a part of job interviews.</p><p><strong>Questions 25–29</strong></p><p>Complete the notes below. Write <strong>NO MORE THAN THREE WORDS</strong> for each answer.</p><p class=\"center\"><strong>Personality Questionnaires</strong></p><ul><li>completed during <span class=\"q-slot\" data-q=\"25\"></span></li><li>used in the past by the <span class=\"q-slot\" data-q=\"26\"></span> and the <span class=\"q-slot\" data-q=\"27\"></span></li><li>nowadays used by <span class=\"q-slot\" data-q=\"28\"></span> of large employers</li><li>questions about things like: working under pressure or keeping deadlines</li><li>written by <span class=\"q-slot\" data-q=\"29\"></span> who say candidates tend to be truthful</li></ul><p><strong>Question 30</strong></p><p>Choose the correct letter, A, B or C.</p><p>30. What is the tutor trying to do in the tutorial?<br/><span class=\"q-opt\" data-q=\"30\" data-v=\"A\"></span> describe one selection technique<br/><span class=\"q-opt\" data-q=\"30\" data-v=\"B\"></span> criticise traditional approaches to interviews<br/><span class=\"q-opt\" data-q=\"30\" data-v=\"C\"></span> illustrate how she uses personality questionnaires</p>",
       "audio": {
         "src": "books/03/test-2/listening.webm",
         "duration": 350.708,
@@ -504,34 +410,6 @@
       "number": 4,
       "first": 31,
       "last": 40,
-      "pages": [
-        {
-          "n": 41,
-          "src": "books/03/test-2/pages/listening-part-4-p041.webp",
-          "w": 1268,
-          "h": 1800,
-          "crop": [
-            0.0633,
-            0.0772,
-            0.8704,
-            0.8694
-          ],
-          "size": 79654
-        },
-        {
-          "n": 42,
-          "src": "books/03/test-2/pages/listening-part-4-p042.webp",
-          "w": 1268,
-          "h": 1800,
-          "crop": [
-            0.0949,
-            0.0817,
-            0.9051,
-            0.8628
-          ],
-          "size": 63278
-        }
-      ],
       "groups": [
         {
           "first": 31,
@@ -551,18 +429,15 @@
             },
             {
               "n": 32,
-              "key": "14 / fourteen / 14 year olds / fourteen year olds / 14 years old / fourteen years old",
+              "key": "14 / fourteen / 14 year olds / 14 years old",
               "accept": [
                 "14",
                 "fourteen",
                 "14 year olds",
-                "fourteen year olds",
-                "14 years old",
-                "fourteen years old"
+                "14 years old"
               ]
             }
-          ],
-          "page": 41
+          ]
         },
         {
           "first": 33,
@@ -571,7 +446,7 @@
           "input": "text",
           "options": null,
           "limit": "NO MORE THAN THREE WORDS",
-          "rubric": "Label the diagrams. Write NO MORE THAN THREE WORDS for each answer. Introduction to Hat-Making cut into centre and 33....................................the cut stick flaps to 34.........................................of circle 36",
+          "rubric": "Label the diagrams. Write NO MORE THAN THREE WORDS for each answer.",
           "questions": [
             {
               "n": 33,
@@ -592,8 +467,7 @@
                 "bottom"
               ]
             }
-          ],
-          "page": 41
+          ]
         },
         {
           "first": 35,
@@ -615,35 +489,31 @@
             },
             {
               "n": 36,
-              "key": "3 dimensional / three dimensional / 3dimensional / threedimensional / 3D / 3 D",
+              "key": "3 dimensional / three dimensional / 3D / 3 D",
               "accept": [
                 "3 dimensional",
                 "three dimensional",
-                "3dimensional",
-                "threedimensional",
                 "3D",
                 "3 D"
               ]
             },
             {
               "n": 37,
-              "key": "white + grey / gray + brown",
+              "key": "white + grey + brown",
+              "accept": [],
               "all": [
                 [
                   "white"
                 ],
                 [
-                  "grey",
-                  "gray"
+                  "grey"
                 ],
                 [
                   "brown"
                 ]
-              ],
-              "accept": []
+              ]
             }
-          ],
-          "page": 42
+          ]
         },
         {
           "first": 38,
@@ -658,7 +528,7 @@
             "E"
           ],
           "limit": null,
-          "rubric": "Indicate who made the hats below. Write the appropriate letter A-E next to each name. 38 Theresa........................ 39 Muriel........................ 40 Fabrice........................ 37",
+          "rubric": "Indicate who made the hats below. Write the appropriate letter A-E next to each name.",
           "questions": [
             {
               "n": 38,
@@ -681,10 +551,10 @@
                 "A"
               ]
             }
-          ],
-          "page": 42
+          ]
         }
       ],
+      "html": "<p><strong>Questions 31–32</strong></p><p>Complete the notes below. Write <strong>NO MORE THAN THREE WORDS AND/OR A NUMBER</strong> for each answer.</p><p class=\"center\"><strong>HAT-MAKING PROJECT</strong></p><p class=\"center\"><strong>Project Profile</strong></p><p>Example: Name of student: Vivien<br/>Type of school: <span class=\"q-slot\" data-q=\"31\"></span><br/>Age of pupils: <span class=\"q-slot\" data-q=\"32\"></span></p><p><strong>Questions 33–34</strong></p><p>Label the diagrams. Write <strong>NO MORE THAN THREE WORDS</strong> for each answer.</p><p><strong>Introduction to Hat-Making</strong></p><p><img alt=\"First hat: a circle with a cut, and the conical hat made from it\" src=\"books/03/test-2/figures/listening-first-hat.webp\" width=\"474\" height=\"123\"/></p><p>cut into centre and <span class=\"q-slot\" data-q=\"33\"></span> the cut</p><p><img alt=\"Second hat: a circle, a strip with flaps, and the pillbox hat made from them\" src=\"books/03/test-2/figures/listening-second-hat.webp\" width=\"738\" height=\"126\"/></p><p>stick flaps to <span class=\"q-slot\" data-q=\"34\"></span> of circle</p><p><strong>Questions 35–37</strong></p><p>Complete the notes below. Write <strong>NO MORE THAN THREE WORDS</strong> for each answer.</p><p class=\"center\"><strong>DESIGN PHASE</strong></p><p><strong>Stage A:</strong> Refer to research and design a hat <span class=\"q-slot\" data-q=\"35\"></span><br/><strong>Stage B:</strong> Make a small-scale <span class=\"q-slot\" data-q=\"36\"></span> hat</p><p><strong>Constraints</strong></p><ul><li>material: paper</li><li>colours: <span class=\"q-slot\" data-q=\"37\"></span></li><li>glue: must not show</li></ul><p><strong>Questions 38–40</strong></p><p>Indicate who made the hats below. Write the appropriate letter A-E next to each name.</p><p><img alt=\"Five hats, a to e\" src=\"books/03/test-2/figures/listening-hats.webp\" width=\"480\" height=\"291\"/></p><p>38. Theresa <span class=\"q-slot\" data-q=\"38\"></span><br/>39. Muriel <span class=\"q-slot\" data-q=\"39\"></span><br/>40. Fabrice <span class=\"q-slot\" data-q=\"40\"></span></p>",
       "audio": {
         "src": "books/03/test-2/listening.webm",
         "duration": 317.008,
@@ -693,95 +563,242 @@
     }
   ],
   "audioComplete": true,
-  "transcript": {
-    "pages": [
-      {
-        "n": 138,
-        "src": "books/03/test-2/pages/listening-transcript-p138.webp",
-        "w": 1268,
-        "h": 1800,
-        "crop": [
-          0.098,
-          0.0817,
-          0.9114,
-          0.8672
-        ],
-        "size": 132324
-      },
-      {
-        "n": 139,
-        "src": "books/03/test-2/pages/listening-transcript-p139.webp",
-        "w": 1268,
-        "h": 1800,
-        "crop": [
-          0.0949,
-          0.0772,
-          0.9114,
-          0.8694
-        ],
-        "size": 199464
-      },
-      {
-        "n": 140,
-        "src": "books/03/test-2/pages/listening-transcript-p140.webp",
-        "w": 1268,
-        "h": 1800,
-        "crop": [
-          0.098,
-          0.0817,
-          0.9083,
-          0.8672
-        ],
-        "size": 173228
-      },
-      {
-        "n": 141,
-        "src": "books/03/test-2/pages/listening-transcript-p141.webp",
-        "w": 1268,
-        "h": 1800,
-        "crop": [
-          0.0869,
-          0.0772,
-          0.8941,
-          0.8694
-        ],
-        "size": 173094
-      },
-      {
-        "n": 142,
-        "src": "books/03/test-2/pages/listening-transcript-p142.webp",
-        "w": 1268,
-        "h": 1800,
-        "crop": [
-          0.098,
-          0.0817,
-          0.9051,
-          0.8717
-        ],
-        "size": 131054
-      }
-    ],
-    "parts": {
-      "1": "RECEPTIONIST                  :        Sorry to keep you waiting. Well, firstly, let me give you this booklet. It tells you a bit more about\n                                                              the school, the courses and the social activities we offer. Now, on the first page, there's an outline\n                                                              of this morning's activities. There, you see? The programme starts at 10 o'clock.                                                                                                                                           Example\n                                                               Try not to be late as it's a very full day.\n                                                               At 10 o'clock, all the new students will gather in the Main Hall                                                                                                                                                                  to                                                          Ql\n                                                               meet the Principal and the rest of the staff. In fact, you spend most of the morning in the Main\n                                                              Hall.\nSTUDENT           :                        Where's that?\nRECEPTIONIST                  :        I'll show you in a minute. Just let me quickly run through this morning's events first and then I'll\n                                                              explain how to get there.\nSTUDENT           :                       Yes, OK.\nRECEPTIONIST                  :        Right. Where were we? Yes, so, the Principal's talk will last about fifteen\n                                                               minutes and then the Director of Studies will talk to you                                                                                                                                                for half an                                                                        Q2\n                                                               hour about the courses and the different requirements for each. After                                                                                                                                                                                                                                       Q3\n                                                                that, the Student Adviser will tell you about the various services and activities we offer to\n                                                              students                     . Any questions?\nSTUDENT           :                      SO, all of this is in the Main Hall?\nRECEPTIONIST                  :        That's right. And then you'll go next door to Classroom 5 at 11 o'clock                                                                                                                                                                                                              .                                                Q4\nSTUDENT           :                        What happens there?\nRECEPTIONIST                  :        You'll have a test.\nSTUDENT           :                       Test? I don't like the sound of that. What sort of test?\nRECEPTIONIST                  :         Oh, it's nothing to worry about. It's just a placement test to help us find                                                                                                                                                                                                                                                        Q5\n                                                               your level of English                                                      so that we can put you in the right class. It won't last long.\nSTUDENT           :                         But how do I find the Main Hall?\nRECEPTIONIST                  :        Right; if you look on the back of the booklet I gave you, you'll see a map of the school. Let me\n                                                              show you. Look: you came in through the Main Entrance, here, and now we're here at Reception.\n                                                              Now, to get to the Main Hall, you walk on to the end of this corridor in front of you and then you\n                                                              turn left. Walk along past the Language Laboratory and then past the Library, which is next to the\n                                                              Language Lab, on the same side, and facing you is the Main Hall, at the end of the corridor. You\n                                                               can't miss it                              .                                                                                                                                                       Q6\nSTUDENT           :                      SO it's next to the Library, in fact                                                                                                     .                                                                                                                                                 Q7\nRECEPTIONIST                  :        Yes, that's right.\nSTUDENT           :                       I should be able to find that. And do you have a Computer Laboratory?\nRECEPTIONIST                :        Yes, we do.\n\n\n\n\n\n\n\n\n\n\n                                                                                                                                                                                                                                                                                                                                                                                                         133\nTest 2\n\n\nSTUDENT           :                        Could you tell me where that is?\nRECEPTIONIST                  :        Certainly, yes. You go down to the end of this corridor again but, this                                                                                                                                                                                                                                                                                 Q8\n                                                                   time, don't turn left; turn right, away from the Main Hall. The\n                                                                   Computer Lab. is immediately on your right                                                                                                                             . OK?\nSTUDENT           :                       And where's the staff room, in case I need to find a teacher at some\n                                                                   stage?\nRECEPTIONIST                  :        The staff room is near the main entrance, on the left over there, just                                                                                                                                                                                                                                                                                 Q9\n                                                              opposite the Reception desk                                                                               . In a day or two, I'm sure you'll find your\n                                                              way around very easily.\nSTUDENT           :                       Oh, one last thing. Is there a student common room?\nRECEPTIONIST                  :         Oh yes, I forgot to mention that. It's this area here, very close to where                                                                                                                                                                                                                                                                       Q10\n                                                              we are now, to the right of the Reception desk as you come in the main\n                                                              entrance                       . There's tea and coffee facilities there.\nSTUDENT           :                       Great. Thank you very much.\nRECEPTIONIST                  :        You're welcome.",
-      "2": "Hello, everybody and welcome to this informal meeting about the University Helpline. The Helpline was set up ten\nyears ago by the Students Union and it aims to provide new students to the university with a service that they can\nuse if they need information about practical areas of student life that they are unfamiliar with.\n         Let me give you some examples of the type of help we can offer. We can provide information on financial\nmatters; for example, you may feel that your grant is insufficient to see you through college life or you may have\nsome queries regarding the fees you are                                                                                                                                                                                                                                                             Ql1\npaying if you are an overseas student                                                                                                      . In both cases, the Helpline would be able to go through things with you and\nsee what the outcome might be. Another area we can help                                                                                                                                                                                                                                                           Q12\nwith is what we generally term the 'domestic' area                                                                                                                                             ; things such as childcare and the availability of nursery\nprovision, for example, come under this. Then there's 'academic' issues that may arise while you are in the early\nstages of your course that you may not know what to do about. You may wish to know more about essay\ndeadlines                          , for example,                                                                                                                                                                          Q13\nor how to use the library - there are all kinds of questions you will find yourself asking and not knowing where to\nget quick answers from. The Helpline would be able to provide these. The last example I've given here is simply\ntermed 'social                                       ' - and yes, there is a lot of                                                                                                                                                                 Q14\nsocial life here! But you may have a particular interest you wish to pursue or you may wish                                                                                                                                                                                                                                                                                                   Q15\n to participate in outings or trips                                                                                      if you don't know many people at the moment.\n\n------------------------------------------------------------------------------------------------------------------\n\n         Let me give you some details so that you know where to go and who to see if you want to pay us a visit.\nGenerally you will see our Helpline officer Jackie Kouachi, that's K-O-U-A-                                                                                                                                                                                                                       Q16\nC-H-I                 . Jackie is a full-time employee of the Student Union and she works in the Student\nWelfare Office - that's the office that deals with all matters related to student welfare and\nit's located at 13 Marshall Road. I have some maps here for those of you who haven't been\nthere yet. If you wish to ring the office, the number is 326 99 40                                                                                                                                                                                . That's 3269940. The                                                                                        Ql    7\noffice is open between 9.30 and 6.00 on weekdays and from 10 to 4 on Saturdays                                                                                                                                                                                                                                      and                                               Q18\n\n\n\n\n134\nTipescripts\n\n\nthere'll be somebody there - usually Jackie or myself - between those times. If you want to\nmake an appointment you can phone or call at the office in person                                                                                                                                                                                                                                                                                                   . Please note that it may                                                                             Q19\nnot be possible for anyone to see you straight away - particularly if it is a busy time -\nlunch time for example                                                                                                        - and you may have to go on the waiting list                                                                                                                                                                                                     and then come back                                                                             Q20\nlater.\n                           Well, enough from me. Any questions?",
-      "3": "TUTOR       :     Good morning. So, we've looked at various aspects of staff selection this term\n                                                              and I think by now you should all be beginning to see how much more there is to\n                                                              it than just putting applicants through a short interview or asking the 'right'\n                                                              questions. So I think you should be ready for today's tutorial on 'matching the\n                                                              person to the job'.\n                                                                                  We're going to talk today about the importance of choosing that all round                                                                                                                                                                                                                                                                                                                                                                                                                                                              Q21\n                                                              'right' person.\n\n   MURIEL:                                                    Right. So we have to put ourselves into the role of the manager or supervisor?\n\n   TUTOR       :     Yes. And then we're going to imagine how different applicants would fit into the\n                                                              team or group they have to work with ... er ... we'll look at some examples later.\n   MURIEL:                                                    It's just theoretical at the moment...\n\n   TUTOR       :     Yes. The point is, you can select someone - even a friend - who has all the right\n                                                              qualifications ... degrees ... certificates, whatever. You can also check that they\n                                                              have a lot of experience .. . that they've done the sort of tasks that you want them\n                                                              to do in your office already, in a similar environment. But if they start work and                                                                                                                                                                                                                                                                                                                                                                                                                                                                         Q22\n                                                              you realise that they just don't get along with everybody else, that... say, they've\n                                                              got sharply contrasting views on how something will work . .. well                                                                                                                                                                                                                                                                                                       , with the best\n                                                              will in the world, you may be backing a loser.\n\n   DAVE     :       Wouldn't it be just a question of company training, though?\n\n   TUTOR       :     Not always. Particularly in a team situation, and I think it's important to think in\n                                                              terms of that type of working environment. People have to have faith in each                                                                                                                                                                                                                                                                                                                                                                                                                                                                               Q23\n                                                              other's ability to carry out the task their boss has set them. They have to trust that\n                                                              everyone will do their part of the job                                                                                                                                                                 , and you can't necessarily train people for\n                                                              this.\n   DAVE     :       But it's like trying to find out what someone's personality is like in a job\n                                                              interview ... I mean you just can't do that. Even if you try, you won't find out\n                                                              what they're really like until they actually start work.\n   TUTOR       :      Well, in most interviews you usually ask candidates questions about their hobbies                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  Q24\n                                                              and what they like doing in their spare time ... that sort of thing ... so employers\n                                                              are already involved in the practice of ... well, doing part of the task                                                                                                                                                                                                                                                                                                       .\n   DAVE     :       But it doesn't tell you anything. It doesn't tell you if they're easy-going or hate\n                                                              smokers or whatever.\n   TUTOR       :      Well, arguably it does give you a bit of information about an applicant's\n                                                              character.\n\n\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     135\nTest 2\n\n\n   TUTOR       :                                           Well, arguably it does give you a bit of information about an applicant's\n                                                           character, but also . .. more and more employers around the world are making\n                                                           use of what are called 'personality questionnaires' to help them select new staff\n                                                           and . . .\n   MURIEL:                                                 What's it called?\n\n   TUTOR       :                                           A Personality Questionnaire. They have to be filled out by the candidates some                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       Q25\n                                                           time during the selection procedure                                                                                                                                                                       , often just before an interview. The idea is\n                                                           actually quite old. Apparently they were used by the ancient Chinese                                                                                                                                                                                                                                                                                                                                      for picking                                                                                                                                                Q26\n                                                           out clerks and civil servants, and then later they were used by the military                                                                                                                                                                                                                                                                                                                                                          to put                                                                                                                         Q27\n                                                           people in appropriate areas of work. They've gained a lot of ground since then\n                                                           and there are about 80,000 different tests available now and almost two thirds of                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    Q28\n                                                           the large employers use them                                                                                                                                           .\n\n   MURIEL:                                                 Which makes you think that there must be something in them.\n\n   TUTOR       :                                           That's right. They ask the sort of questions that you might expect, like do you\n                                                           like working under pressure or are you good at keeping deadlines.\n   DAVE:     And what if people can see through them and just write what they think the\n                                                           employer wants to see?\n   MURIEL:                                                 Well that's always a possibility.\n\n   DAVE:           I mean, it's human nature to lie, isn't it?\n\n   TUTOR       :                                           Well, that's the point. Apparently it isn't. These tests are compiled by experts                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     Q29\n                                                           and they believe that the answers can provide a few simple indicators as to\n                                                           roughly the type of person that you are .. . that people will generally be truthful\n                                                           in that situation.\n   MURIEL:                                                 And then you can go some way towards finding out whether someone's say,\n                                                           forward-looking ... a go-ahead type of person ... or resistant to change.\n\n   TUTOR       :                                           Yes. And there are all kinds of                                              (fade out)",
-      "4": "TUTOR       :     Right. Are we all here? OK. As you know, today Vivien is going to do a                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    Example\n                                                              presentation                                                          on the hat-making project she did with her class during her last\n                                                              teaching practice. So, over to you, Vivien.\n   VIVIEN      :                                              Thanks. Um . . . Mr Yardley has asked me to describe to you the project I did as a\n                                                              student teacher at a secondary school                                                                                                                                                                                in London. I was at this school for six                                                                                                                                                                                                                                                                                                              Q31\n                                                              weeks and I taught a variety of subjects to a class of fourteen-year-old pupils                                                                                                                                                                                                                                                                                                                                                                         . The                                                                                                             Q32\n                                                              project I chose to do was a hat-making project and T think this project could\n                                                              easily be adapted to suit any age. So, to explain the project.. . After we'd done the\n                                                              research, we went back to the classroom to make two basic hat shapes using rolls\n                                                              of old wallpaper. We each made, first of all, a conical hat by ... er ... if I show you\n                                                              now . . . cutting out a circle and then making one cut up to the centre and then ...                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      Q33\n                                                              er ... overlapping the cut                                                                                                                  like this this ... a conical hat that sits on your head. The\n                                                              other hat we made was a little more complicated ... er ... first of all we cut out a\n                                                              circle again . . . like this . . . then you need a long piece with flaps on it - I've\n                                                              already made that bit which I\n\n136\nTipescripts\n\n\n                                                                                                                                                    have here - you bend the flaps over and stick them . .. with glue or prittstick . . .                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    Q34\n                                                                                                                                                    to the underside of the circle                                                                                                                                                                                                                                                                                                                                                                                   . .. like this. Again, I've prepared this so that I don't\n                                                                                                                                                    get glue everywhere. The pupils do, of course, so you need plenty of covers for\n                                                                                                                                                    the table. And there you have a pillbox hat as in                                                                      pill   and     box.       Now variations and\n                                                                                                                                                    combinations of these two hat shapes formed the basis of the pupils' final\n                                                                                                                                                    designs.\n         ------------------------------------------------------------------------------------------------------------\n                                                                                                                                                    The next stage of the project was the design phase and this involved, first of all,                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      Q35\n                                                                                                                                                    using their pages of research to draw a design of their hat on paper                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 . That's the\n                                                                                                                                                    easy part. They then had to translate their two-dimensional design into a form to\n                                                                                                                                                    fit their head. I encouraged them to make a small-scale, three-dimensional hat                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           Q36\n                                                                                                                                                    first so that they could experiment with how to achieve the form they required\n                                                                                                                                                    and I imposed certain constraints on them to keep things simple. For example,\n                                                                                                                                                    they had to use paper not card. Paper is more pliable and easier to handle. They\n                                                                                                                                                    also had to limit their colours to white, grey or brown                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            shades of paper which                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 Q37\n                                                                                                                                                    reflected the colours of the buildings they were using as a model for their hats\n                                                                                                                                                    and they had to make sure their glue didn't show! Well, it was very enjoyable\n                                                                                                                                                    and just to give you an idea of what they produced, I've brought along three hats\n                                                                                                                                                    to show you. This one here is based on a circular stairway in an old building in                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         Q38\n                                                                                                                                                    London. It uses three pillbox hats one on top of the other. This was designed by\n                                                                                                                                                    Theresa. Here's another one that has a simple strip going round the base of the                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          Q39\n                                                                                                                                                    hat but has then gone on to add strips of paper that come out from the base and\n                                                                                                                                                    that meet at the top of the hat -rather like a crown - making a fairly tall hat. This\n                                                                                                                                                    was made by Muriel. And lastly there's a combination of the pillbox or single                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            Q40\n                                                                                                                                                    strip around the base and then the conical hat shape on top to form a castle\n                                                                                                                                                    turret. This was made by Fabrice                                                                                                                                                                                                                                                                                                                                                                                                                                    , and there are many more that I could have\n                                                                                                                                                    brought.\nTUTOR       :     Thank you, Vivien. That was most interesting. Now what we can learn from this\n                                                                                                                                                 is that.. .\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      137"
-    }
-  },
-  "answerPages": [
+  "transcript": [
     {
-      "n": 156,
-      "src": "books/03/test-2/pages/listening-answers-p156.webp",
-      "w": 1268,
-      "h": 1800,
-      "crop": [
-        0.0949,
-        0.0817,
-        0.9083,
-        0.8717
-      ],
-      "size": 132524
+      "number": 1,
+      "lines": [
+        {
+          "speaker": "RECEPTIONIST",
+          "text": "Sorry to keep you waiting. Well, firstly, let me give you this booklet. It tells you a bit more about the school, the courses and the social activities we offer. Now, on the first page, there's an outline of this morning's activities. There, you see? The programme starts at 10 o'clock. Try not to be late as it's a very full day. At 10 o'clock, all the new students will gather in the Main Hall to meet the Principal and the rest of the staff. [Q1] In fact, you spend most of the morning in the Main Hall."
+        },
+        {
+          "speaker": "STUDENT",
+          "text": "Where's that?"
+        },
+        {
+          "speaker": "RECEPTIONIST",
+          "text": "I'll show you in a minute. Just let me quickly run through this morning's events first and then I'll explain how to get there."
+        },
+        {
+          "speaker": "STUDENT",
+          "text": "Yes, OK."
+        },
+        {
+          "speaker": "RECEPTIONIST",
+          "text": "Right. Where were we? Yes, so, the Principal's talk will last about fifteen minutes and then the Director of Studies will talk to you for half an hour about the courses and the different requirements for each. [Q2] After that, the Student Adviser will tell you about the various services and activities we offer to students. [Q3] Any questions?"
+        },
+        {
+          "speaker": "STUDENT",
+          "text": "So, all of this is in the Main Hall?"
+        },
+        {
+          "speaker": "RECEPTIONIST",
+          "text": "That's right. And then you'll go next door to Classroom 5 at 11 o'clock. [Q4]"
+        },
+        {
+          "speaker": "STUDENT",
+          "text": "What happens there?"
+        },
+        {
+          "speaker": "RECEPTIONIST",
+          "text": "You'll have a test."
+        },
+        {
+          "speaker": "STUDENT",
+          "text": "Test? I don't like the sound of that. What sort of test?"
+        },
+        {
+          "speaker": "RECEPTIONIST",
+          "text": "Oh, it's nothing to worry about. It's just a placement test to help us find your level of English so that we can put you in the right class. [Q5] It won't last long."
+        },
+        {
+          "speaker": "STUDENT",
+          "text": "But how do I find the Main Hall?"
+        },
+        {
+          "speaker": "RECEPTIONIST",
+          "text": "Right; if you look on the back of the booklet I gave you, you'll see a map of the school. Let me show you. Look: you came in through the Main Entrance, here, and now we're here at Reception. Now, to get to the Main Hall, you walk on to the end of this corridor in front of you and then you turn left. Walk along past the Language Laboratory and then past the Library, which is next to the Language Lab, on the same side, and facing you is the Main Hall, at the end of the corridor. [Q6] You can't miss it."
+        },
+        {
+          "speaker": "STUDENT",
+          "text": "So it's next to the Library, in fact. [Q7]"
+        },
+        {
+          "speaker": "RECEPTIONIST",
+          "text": "Yes, that's right."
+        },
+        {
+          "speaker": "STUDENT",
+          "text": "I should be able to find that. And do you have a Computer Laboratory?"
+        },
+        {
+          "speaker": "RECEPTIONIST",
+          "text": "Yes, we do."
+        },
+        {
+          "speaker": "STUDENT",
+          "text": "Could you tell me where that is?"
+        },
+        {
+          "speaker": "RECEPTIONIST",
+          "text": "Certainly, yes. You go down to the end of this corridor again but, this time, don't turn left; turn right, away from the Main Hall. [Q8] The Computer Lab, is immediately on your right. OK?"
+        },
+        {
+          "speaker": "STUDENT",
+          "text": "And where's the staffroom, in case I need to find a teacher at some stage?"
+        },
+        {
+          "speaker": "RECEPTIONIST",
+          "text": "The staff room is near the main entrance, on the left over there, just opposite the Reception desk. [Q9] In a day or two, I'm sure you'll find your way around very easily."
+        },
+        {
+          "speaker": "STUDENT",
+          "text": "Oh, one last thing. Is there a student common room?"
+        },
+        {
+          "speaker": "RECEPTIONIST",
+          "text": "Oh yes, I forgot to mention that. It's this area here, very close to where we are now, to the right of the Reception desk as you come in the main entrance. [Q10] There's tea and coffee facilities there."
+        },
+        {
+          "speaker": "STUDENT",
+          "text": "Great. Thank you very much."
+        },
+        {
+          "speaker": "RECEPTIONIST",
+          "text": "You're welcome."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "lines": [
+        {
+          "speaker": "",
+          "text": "Hello, everybody and welcome to this informal meeting about the University Helpline. The Helpline was set up ten years ago by the Students Union and it aims to provide new students to the university with a service that they can use if they need information about practical areas of student life that they are unfamiliar with."
+        },
+        {
+          "speaker": "",
+          "text": "Let me give you some examples of the type of help we can offer. We can provide information on financial matters; for example, you may feel that your grant is insufficient to see you through college life or you may have some queries regarding the fees you are paying if you are an overseas student. [Q11] In both cases, the Helpline would be able to go through things with you and see what the outcome might be. Another area we can help with is what we generally term the 'domestic' area; things such as childcare and the availability of nursery provision, for example, come under this. [Q12] Then there's 'academic' issues that may arise while you are in the early stages of your course that you may not know what to do about. You may wish to know more about essay deadlines, for example, or how to use the library - there are all kinds of questions you will find yourself asking and not knowing where to get quick answers from. [Q13] The Helpline would be able to provide these. The last example I've given here is simply termed 'social' - and yes, there is a lot of social life here! [Q14] But you may have a particular interest you wish to pursue or you may wish to participate in outings or trips if you don't know many people at the moment. [Q15]"
+        },
+        {
+          "speaker": "",
+          "text": "Let me give you some details so that you know where to go and who to see if you want to pay us a visit. Generally you will see our Helpline officer Jackie Kouachi, that's K-O-U-A- C-H-I. [Q16] Jackie is a full-time employee of the Student Union and she works in the Student Welfare Office - that's the office that deals with all matters related to student welfare and it's located at 13 Marshall Road. I have some maps here for those of you who haven't been there yet. If you wish to ring the office, the number is 326 99 40. That's 3269940. [Q17] The office is open between 9.30 and 6.00 on weekdays and from 10 to 4 on Saturdays and [Q18] there'll be somebody there - usually Jackie or myself-between those times. If you want to make an appointment you can phone or call at the office in person. [Q19] Please note that it may not be possible for anyone to see you straight away - particularly if it is a busy time - lunch time for example - and you may have to go on the waiting list and then come back later. [Q20] Well, enough from me. Any questions?"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "lines": [
+        {
+          "speaker": "TUTOR",
+          "text": "Good morning. So, we've looked at various aspects of staff selection this term and I think by now you should all be beginning to see how much more there is to it than just putting applicants through a short interview or asking the 'right' questions. So I think you should be ready for today's tutorial on 'matching the person to the job'. We're going to talk today about the importance of choosing that all round 'right' person. [Q21]"
+        },
+        {
+          "speaker": "MURIEL",
+          "text": "Right. So we have to put ourselves into the role of the manager or supervisor?"
+        },
+        {
+          "speaker": "TUTOR",
+          "text": "Yes. And then we're going to imagine how different applicants would fit into the team or group they have to work with… er… we'll look at some examples later."
+        },
+        {
+          "speaker": "MURIEL",
+          "text": "It's just theoretical at the moment…"
+        },
+        {
+          "speaker": "TUTOR",
+          "text": "Yes. The point is, you can select someone - even a friend - who has all the right qualifications… degrees… certificates, whatever. You can also check that they have a lot of experience… that they've done the sort of tasks that you want them to do in your office already, in a similar environment. But if they start work and you realise that they just don't get along with everybody else, that… say, they've got sharply contrasting views on how something will work… well, with the best will in the world, you may be backing a loser. [Q22]"
+        },
+        {
+          "speaker": "DAVE",
+          "text": "Wouldn't it be just a question of company training, though?"
+        },
+        {
+          "speaker": "TUTOR",
+          "text": "Not always. Particularly in a team situation, and I think it's important to think in terms of that type of working environment. People have to have faith in each other's ability to carry out the task their boss has set them. [Q23] They have to trust that everyone will do their part of the job, and you can't necessarily train people for this."
+        },
+        {
+          "speaker": "DAVE",
+          "text": "But it's like trying to find out what someone's personality is like in a job interview… I mean you just can't do that. Even if you try, you won't find out what they're really like until they actually start work."
+        },
+        {
+          "speaker": "TUTOR",
+          "text": "Well, in most interviews you usually ask candidates questions about their hobbies and what they like doing in their spare time… that sort of thing… so employers are already involved in the practice of… well, doing part of the task. [Q24]"
+        },
+        {
+          "speaker": "DAVE",
+          "text": "But it doesn't tell you anything. It doesn't tell you if they're easy-going or hate smokers or whatever."
+        },
+        {
+          "speaker": "TUTOR",
+          "text": "Well, arguably it does give you a bit of information about an applicant's character."
+        },
+        {
+          "speaker": "TUTOR",
+          "text": "Well, arguably it does give you a bit of information about an applicant's character, but also… more and more employers around the world are making use of what are called 'personality questionnaires' to help them select new staff and…"
+        },
+        {
+          "speaker": "MURIEL",
+          "text": "What's it called?"
+        },
+        {
+          "speaker": "TUTOR",
+          "text": "A Personality Questionnaire. They have to be filled out by the candidates some time during the selection procedure, often just before an interview. [Q25] The idea is actually quite old. Apparently they were used by the ancient Chinese for picking out clerks and civil servants, and then later they were used by the military to put people in appropriate areas of work. [Q26] [Q27] They've gained a lot of ground since then and there are about 80,000 different tests available now and almost two thirds of the large employers use them. [Q28]"
+        },
+        {
+          "speaker": "MURIEL",
+          "text": "Which makes you think that there must be something in them."
+        },
+        {
+          "speaker": "TUTOR",
+          "text": "That's right. They ask the sort of questions that you might expect, like do you like working under pressure or are you good at keeping deadlines."
+        },
+        {
+          "speaker": "DAVE",
+          "text": "And what if people can see through them and just write what they think the employer wants to see?"
+        },
+        {
+          "speaker": "MURIEL",
+          "text": "Well that's always a possibility."
+        },
+        {
+          "speaker": "DAVE",
+          "text": "I mean, it's human nature to lie, isn't it?"
+        },
+        {
+          "speaker": "TUTOR",
+          "text": "Well, that's the point. Apparently it isn't. These tests are compiled by experts and they believe that the answers can provide a few simple indicators as to roughly the type of person that you are… [Q29] that people will generally be truthful in that situation."
+        },
+        {
+          "speaker": "MURIEL",
+          "text": "And then you can go some way towards finding out whether someone's say, forward-looking… a go-ahead type of person… or resistant to change. [Q30]"
+        },
+        {
+          "speaker": "TUTOR",
+          "text": "Yes. And there are all kinds of (fade out)"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "lines": [
+        {
+          "speaker": "TUTOR",
+          "text": "Right. Are we all here? OK. As you know, today Vivien is going to do a presentation on the hat-making project she did with her class during her last teaching practice. So, over to you, Vivien."
+        },
+        {
+          "speaker": "VIVIEN",
+          "text": "Thanks. Um… Mr Yardley has asked me to describe to you the project I did as a student teacher at a secondary school in London. [Q31] I was at this school for six weeks and I taught a variety of subjects to a class of fourteen-year-old pupils. [Q32] The project I chose to do was a hat-making project and I think this project could easily be adapted to suit any age. So, to explain the project… After we'd done the research, we went back to the classroom to make two basic hat shapes using rolls of old wallpaper. We each made, first of all, a conical hat by… er… if I show you now… cutting out a circle and then making one cut up to the centre and then, er… overlapping the cut like this… [Q33] a conical hat that sits on your head. The other hat we made was a little more complicated… er… first of all we cut out a circle again… like this… then you need a long piece with flaps on it - I've already made that bit which I have here - you bend the flaps over and stick them… with glue or prittstick, to the underside of the circle… [Q34] like this. Again, I've prepared this so that I don't get glue everywhere. The pupils do, of course, so you need plenty of covers for the table. And there you have a pillbox hat as in pill and box. Now variations and combinations of these two hat shapes formed the basis of the pupils' final designs."
+        },
+        {
+          "speaker": "",
+          "text": "The next stage of the project was the design phase and this involved, first of all, using their pages of research to draw a design of their hat on paper. [Q35] That's the easy part. They then had to translate their two-dimensional design into a form to fit their head. I encouraged them to make a small-scale, three-dimensional hat first so that they could experiment with how to achieve the form they required and I imposed certain constraints on them to keep things simple. [Q36] For example, they had to use paper not card. Paper is more pliable and easier to handle. They also had to limit their colours to white, grey or brown shades of paper which reflected the colours of the buildings they were using as a model for their hats and they had to make sure their glue didn't show! [Q37] Well, it was very enjoyable and just to give you an idea of what they produced, I've brought along three hats to show you. This one here is based on a circular stairway in an old building in London. [Q38] It uses three pillbox hats one on top of the other. This was designed by Theresa. Here's another one that has a simple strip going round the base of the hat but has then gone on to add strips of paper that come out from the base and that meet at the top of the hat -rather like a crown - making a fairly tall hat. [Q39] This was made by Muriel. And lastly there's a combination of the pillbox or single strip around the base and then the conical hat shape on top to form a castle turret. [Q40] This was made by Fabrice, and there are many more that I could have brought."
+        },
+        {
+          "speaker": "TUTOR",
+          "text": "Thank you, Vivien. That was most interesting. Now what we can learn from this is that…"
+        }
+      ]
     }
-  ],
-  "source": "book"
+  ]
 };

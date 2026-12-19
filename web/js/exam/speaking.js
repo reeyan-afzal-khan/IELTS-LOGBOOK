@@ -4,7 +4,6 @@
 // app; the questions and the Part 2 card come from the library.
 import { h, icon, clock, toast } from "../util.js";
 import { getSettings, saveSettings, saveAttempt, saveWarning, uploadRecording } from "../api.js";
-import { pageStack } from "./pages.js";
 
 const PARTS = {
   1: "Introduction and interview. About 4 to 5 minutes.",
@@ -560,7 +559,6 @@ export class SpeakingSession {
         body.replaceChildren(h("h2", { text: "Options" }),
           row("Contrast", () => render("contrast"), nameOf(CONTRASTS, this.settings.examContrast ?? "standard")),
           row("Text size", () => render("size"), nameOf(SIZES, this.settings.examTextSize ?? "standard")),
-          this.data.pages?.length ? row("The book's Speaking page", () => render("pages")) : null,
           row("Leave the test", () => {
             overlay.remove();
             this.leave();
@@ -574,8 +572,6 @@ export class SpeakingSession {
           this.applyDisplaySettings();
           render(view);
         }));
-      } else if (view === "pages") {
-        body.replaceChildren(back(), h("h2", { text: "The book's Speaking page" }), pageStack(this.data.pages, { label: "Speaking" }));
       }
       body.querySelector("button")?.focus({ preventScroll: true });
     };

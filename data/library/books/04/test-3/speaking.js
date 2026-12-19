@@ -7,21 +7,6 @@
   "timeLimit": 840,
   "note": null,
   "source": "book",
-  "pages": [
-    {
-      "n": 77,
-      "src": "books/04/test-3/pages/speaking-p077.webp",
-      "w": 1391,
-      "h": 1800,
-      "crop": [
-        0.1623,
-        0.1194,
-        0.8463,
-        0.885
-      ],
-      "size": 140566
-    }
-  ],
   "parts": [
     {
       "number": 1,

@@ -1,0 +1,57 @@
+# Task 1
+
+You should spend about 20 minutes on this task.
+
+The table below gives information on consumer spending on different items in five different countries in 2002.
+
+Summarise the information by selecting and reporting the main features, and make comparisons where relevant.
+
+Write at least 150 words.
+
+![Task 1 figure](test-1-task-1.webp)
+
+# Task 2
+
+You should spend about 40 minutes on this task.
+
+Write about the following topic:
+
+It is generally believed that some people are born with certain talents, for instance for sport or music, and others are not. However, it is sometimes claimed that any child can be taught to become a good sports person or musician.
+
+Discuss both these views and give your own opinion.
+
+Give reasons for your answer and include any relevant examples from your own knowledge or experience.
+
+Write at least 250 words.
+
+# Sample answer: Task 1, Band 5.5
+
+Different countries' consumer spendings are quite different. The table shows the vary consumer spending on a seires of intems in the five countries, namely, the Ireland, Italy, Span, Sweden and Turkey in 2002.
+
+Food, drinks and tobacco were in the most important position on consumer spending in all of the five countries, and in a different percentage. In Ireland and turkey. they were near 30%, while in the other three countries they are under 20%.
+
+Clothing and footwear were the second important consumer spending in these countries. In Italy, they got 9%, and in Sweden, they were 5.4%. In the other three countries, the figure were very similar, all were near 6.5%.
+
+The last consumer spending were leisure and education. In Turkey, they were 4.35%, and in the other four countries the figure were under 4%.
+
+In conclusion, it can be said that in 2002, food, drinks and tabacoo were the most important consumer spending in the five countries, and the different countries' consumer spending were quite different.
+
+## Examiner's comment
+
+This answer focuses on the key features of the information, clearly grouping the countries, using supporting figures and presenting an overview. However, there is no clear reference to what the percentages represent and key comparisons need more expansion.
+
+Information is organised with clear signalling and some effective referencing and linking, although not all ideas are clearly linked and the overall progression is achieved by repetition in the final section.
+
+The range of vocabulary is rather narrow and just sufficient for the task. The attempt to paraphrase the rubric shows limited flexibility. There are several spelling and word form errors, and quite a lot of repetition. Similarly, the range of sentence forms is not wide, with few examples of complex structures. However, apart from one or two errors in basic grammar, simple structures are accurate and easily understood.
+
+# Model answer: Task 2
+
+The relative importance of natural talent and training is a frequent topic of discussion when people try to explain different levels of ability in, for example, sport, art or music.
+
+Obviously, education systems are based on the belief that all children can effectively be taught to acquire different skills, including those associated with sport, art or music. So from our own school experience, we can find plenty of evidence to support the view that a child can acquire these skills with continued teaching and guided practice.
+
+However, some people believe that innate talent is what differentiates a person who has been trained to play a sport or an instrument, from those who become good players. In other words, there is more to the skill than a learned technique, and this extra talent cannot be taught, no matter how good the teacher or how frequently a child practices.
+
+I personally think that some people do have talents that are probably inherited via their genes. Such talents can give individuals a facility for certain skills that allow them to excel, while more hard-working students never manage to reach a comparable level. But, as with all questions of nature versus nurture, they are not mutually exclusive. Good musicians or artists and exceptional sports stars have probably succeeded because of both good training and natural talent. Without the natural talent, continuous training would be neither attractive nor productive, and without the training, the child would not learn how to exploit and develop their talent.
+
+In conclusion, I agree that any child can be taught particular skills, but to be really good in areas such as music, art or sport, then some natural talent is required.

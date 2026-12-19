@@ -172,9 +172,9 @@ label.field small { font-weight: 400; color: var(--muted); }
 :where(input, select, textarea):focus { outline: none; border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--focus) 22%, transparent); }
 .filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 20px; }
 .chips { display: inline-flex; background: var(--surface); border: 1px solid var(--line-2); border-radius: 999px; padding: 3px; gap: 2px; }
-.chips button { font: inherit; font-size: 13px; font-weight: 700; border: 0; background: transparent; color: var(--ink-2); padding: 6px 14px; border-radius: 999px; cursor: pointer; }
-.chips button:hover { color: var(--ink); }
-.chips button[aria-pressed="true"] { background: var(--brand-soft); color: var(--brand-ink); }
+.chips :is(button, a) { font: inherit; font-size: 13px; font-weight: 700; border: 0; background: transparent; color: var(--ink-2); padding: 6px 14px; border-radius: 999px; cursor: pointer; text-decoration: none; }
+.chips :is(button, a):hover { color: var(--ink); }
+.chips button[aria-pressed="true"], .chips a[aria-current] { background: var(--brand-soft); color: var(--brand-ink); }
 .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
 .switch-row:last-child { border-bottom: 0; }
 .switch-row span { display: grid; }
@@ -351,8 +351,6 @@ table.data tr.clickable:hover td { background: var(--surface-2); }
 .answer-table .tags { display: flex; flex-wrap: wrap; gap: 4px; }
 .tag-toggle { font: inherit; font-size: 11px; font-weight: 600; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); padding: 2px 8px; border-radius: 999px; cursor: pointer; }
 .tag-toggle[aria-pressed="true"] { background: var(--brand-soft); border-color: var(--brand-ink); color: var(--brand-ink); }
-.page-strip { display: grid; gap: 14px; }
-.page-strip .paper { max-width: 900px; }
 .essay { white-space: pre-wrap; font-family: Georgia, "Times New Roman", serif; font-size: 15px; line-height: 1.65; background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; }
 .criteria { display: grid; gap: 12px; }
 .criterion { display: grid; gap: 6px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
@@ -363,9 +361,6 @@ table.data tr.clickable:hover td { background: var(--surface-2); }
 .band-picker button:hover { border-color: var(--brand-ink); }
 .band-picker button[aria-pressed="true"] { background: var(--brand); border-color: var(--brand); color: var(--on-brand); font-weight: 700; }
 
-/* Page images cropped to their content: always on white, like paper. */
-.paper { position: relative; overflow: hidden; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
-.paper img { position: absolute; max-width: none; user-select: none; -webkit-user-drag: none; }
 .paper-label { font-size: 12px; color: var(--muted); margin: 0 0 4px; }
 
 /* Marked question papers in the review: paper-white, in the exam's own styles. */

@@ -6,8 +6,6 @@
   "title": "Test 3",
   "timeLimit": 1800,
   "questionCount": 40,
-  "note": null,
-  "source": "website",
   "parts": [
     {
       "number": 1,
@@ -20,8 +18,8 @@
           "type": "form-completion",
           "input": "text",
           "options": null,
-          "limit": "NO MORE THAN ONE WORD OR A NUMBER",
-          "rubric": "Part 1: Question 1-10 Complete the form below. Write NO MORE THAN ONE WORD OR A NUMBER. OPENING A BANK ACCOUNT Application for a: Current bank account Type of current account: The account Full name of applicant: Pieter Henes Date of birth: Joint account holders: No Current address: Exeter Time at current address: Previous address: Rielsdorf 2, Utrecht, Holland Telephone: work Occupation: Identity ",
+          "limit": "NO MORE THAN ONE WORD AND/OR A NUMBER",
+          "rubric": "Complete the form below. Write NO MORE THAN ONE WORD AND/OR A NUMBER for each answer.",
           "questions": [
             {
               "n": 1,
@@ -32,16 +30,17 @@
             },
             {
               "n": 2,
-              "key": "27-1-1973",
+              "key": "27 January 1973 / 27.1.1973",
               "accept": [
-                "27-1-1973"
+                "27 January 1973",
+                "27.1.1973"
               ]
             },
             {
               "n": 3,
-              "key": "15 riverside",
+              "key": "15 Riverside",
               "accept": [
-                "15 riverside"
+                "15 Riverside"
               ]
             },
             {
@@ -96,7 +95,7 @@
           ]
         }
       ],
-      "html": "<p><strong>Part 1: </strong><strong>Question 1-10</strong><br/>Complete the form below. Write <strong>NO MORE THAN ONE WORD OR A NUMBER.</strong></p><p><strong>OPENING A BANK ACCOUNT</strong></p><p>Application for a: Current bank account<br/>Type of current account: The  <span class=\"q-slot\" data-q=\"1\"></span> account<br/>Full name of applicant: Pieter Henes<br/>Date of birth:  <span class=\"q-slot\" data-q=\"2\"></span><br/>Joint account holders: No<br/>Current address:  <span class=\"q-slot\" data-q=\"3\"></span> Exeter<br/>Time at current address:  <span class=\"q-slot\" data-q=\"4\"></span><br/>Previous address: Rielsdorf 2, Utrecht, Holland<br/>Telephone: work  <span class=\"q-slot\" data-q=\"5\"></span><br/>Occupation:  <span class=\"q-slot\" data-q=\"6\"></span><br/>Identity (security): Name of his  <span class=\"q-slot\" data-q=\"7\"></span> :Siti<br/>Opening sum: <strong>(8)</strong> £ <span class=\"q-slot\" data-q=\"8\"></span> to be transferred from Fransen Bank, Utrecht<br/>Statements: Every  <span class=\"q-slot\" data-q=\"9\"></span><br/>Requests: Supply information about the bank’s  <span class=\"q-slot\" data-q=\"10\"></span> service</p>",
+      "html": "<p><strong>Questions 1–10</strong></p><p>Complete the form below. Write <strong>NO MORE THAN ONE WORD AND/OR A NUMBER</strong> for each answer.</p><p><strong>OPENING A BANK ACCOUNT</strong></p><p>Application for a: Current bank account<br/>Type of current account: The <span class=\"q-slot\" data-q=\"1\"></span> account<br/>Full name of applicant: Pieter Henes<br/>Date of birth: <span class=\"q-slot\" data-q=\"2\"></span><br/>Joint account holders: No<br/>Current address: <span class=\"q-slot\" data-q=\"3\"></span> Exeter<br/>Time at current address: <span class=\"q-slot\" data-q=\"4\"></span><br/>Previous address: Rielsdorf 2, Utrecht, Holland<br/>Telephone: work <span class=\"q-slot\" data-q=\"5\"></span><br/>Occupation: <span class=\"q-slot\" data-q=\"6\"></span><br/>Identity (security): Name of his <span class=\"q-slot\" data-q=\"7\"></span>: Siti<br/>Opening sum: £ <span class=\"q-slot\" data-q=\"8\"></span> to be transferred from Fransen Bank, Utrecht<br/>Statements: Every <span class=\"q-slot\" data-q=\"9\"></span><br/>Requests: Supply information about the bank’s <span class=\"q-slot\" data-q=\"10\"></span> service.</p>",
       "audio": {
         "src": "books/06/test-3/listening.webm",
         "duration": 405.008,
@@ -119,7 +118,7 @@
             "C"
           ],
           "limit": null,
-          "rubric": "Part 2: Question 11-13 Choose the correct letter A, B and C. THE HISTORY OF ROSEWOOD HOUSE",
+          "rubric": "Choose the correct letter A, B or C.",
           "questions": [
             {
               "n": 11,
@@ -162,7 +161,7 @@
             "J"
           ],
           "limit": null,
-          "rubric": "Question 14-17 Label the map below. Write correct letters A-J next to questions 14-17.",
+          "rubric": "Label the map below. Write correct letters A-J next to questions 14-17.",
           "questions": [
             {
               "n": 14,
@@ -201,7 +200,7 @@
           "input": "text",
           "options": null,
           "limit": "ONE WORD ONLY",
-          "rubric": "Question 18-20 Complete the sentences below. Write ONE WORD ONLY. RIVER WALK 18. You can walk through the that goes along the river bank. 19. You can go over the and then into a wooded area. 20. On your way back, you could also go up to the",
+          "rubric": "Complete the sentences below. Write ONE WORD ONLY for each answer.",
           "questions": [
             {
               "n": 18,
@@ -227,7 +226,7 @@
           ]
         }
       ],
-      "html": "<p><strong>Part 2: Question 11-13</strong><br/>Choose the correct letter A, B and C.</p><p><strong>THE HISTORY OF ROSEWOOD HOUSE</strong></p><p>11. When the writer Sebastian George first saw Rosewood House, he<br/><span class=\"q-opt\" data-q=\"11\" data-v=\"A\"></span> thought he might rent it<br/><span class=\"q-opt\" data-q=\"11\" data-v=\"B\"></span> felt it was too expensive for him<br/><span class=\"q-opt\" data-q=\"11\" data-v=\"C\"></span> was unsure whether to buy it</p><p>12. Before buying the house. George had<br/><span class=\"q-opt\" data-q=\"12\" data-v=\"A\"></span> experienced severe family problems<br/><span class=\"q-opt\" data-q=\"12\" data-v=\"B\"></span> struggled to become a successful author<br/><span class=\"q-opt\" data-q=\"12\" data-v=\"C\"></span> suffered a serious illness</p><p>13. According to the speaker, George viewed Rosewood House as<br/><span class=\"q-opt\" data-q=\"13\" data-v=\"A\"></span> a rich source of material for his books<br/><span class=\"q-opt\" data-q=\"13\" data-v=\"B\"></span> a way to escape from his work<br/><span class=\"q-opt\" data-q=\"13\" data-v=\"C\"></span> a typical building of the region</p><p><strong>Question 14-17</strong><br/>Label the map below. Write correct letters A-J next to questions 14-17.<br/><img alt=\"\" src=\"books/06/test-3/figures/listening-part-2.webp\"/></p><p> <span class=\"q-slot\" data-q=\"14\"></span>                <span class=\"q-slot\" data-q=\"15\"></span><br/> <span class=\"q-slot\" data-q=\"16\"></span>                <span class=\"q-slot\" data-q=\"17\"></span></p><p><strong>Question 18-20</strong><br/>Complete the sentences below. Write <strong>ONE WORD ONLY.</strong></p><p><strong>RIVER WALK</strong><br/>18. You can walk through the <span class=\"q-slot\" data-q=\"18\"></span> that goes along the river bank.<br/>19. You can go over the <span class=\"q-slot\" data-q=\"19\"></span> and then into a wooded area.<br/>20. On your way back, you could also go up to the <span class=\"q-slot\" data-q=\"20\"></span></p>",
+      "html": "<p><strong>Questions 11–13</strong></p><p>Choose the correct letter A, B or C.</p><p><strong>THE HISTORY OF ROSEWOOD HOUSE</strong></p><p>11. When the writer Sebastian George first saw Rosewood House, he<br/><span class=\"q-opt\" data-q=\"11\" data-v=\"A\"></span> thought he might rent it<br/><span class=\"q-opt\" data-q=\"11\" data-v=\"B\"></span> felt it was too expensive for him<br/><span class=\"q-opt\" data-q=\"11\" data-v=\"C\"></span> was unsure whether to buy it</p><p>12. Before buying the house, George had<br/><span class=\"q-opt\" data-q=\"12\" data-v=\"A\"></span> experienced severe family problems<br/><span class=\"q-opt\" data-q=\"12\" data-v=\"B\"></span> struggled to become a successful author<br/><span class=\"q-opt\" data-q=\"12\" data-v=\"C\"></span> suffered a serious illness</p><p>13. According to the speaker, George viewed Rosewood House as<br/><span class=\"q-opt\" data-q=\"13\" data-v=\"A\"></span> a rich source of material for his books<br/><span class=\"q-opt\" data-q=\"13\" data-v=\"B\"></span> a way to escape from his work<br/><span class=\"q-opt\" data-q=\"13\" data-v=\"C\"></span> a typical building of the region</p><p><strong>Questions 14–17</strong></p><p>Label the map below. Write correct letters A-J next to questions 14-17.</p><p><img alt=\"Map of the house, garden and Information Centre, with the places A to J\" src=\"books/06/test-3/figures/listening-part-2.webp\" width=\"400\" height=\"367\"/></p><p>14. Pear Alley <span class=\"q-slot\" data-q=\"14\"></span><br/>15. Mulberry Garden <span class=\"q-slot\" data-q=\"15\"></span><br/>16. Shop <span class=\"q-slot\" data-q=\"16\"></span><br/>17. Tea Room <span class=\"q-slot\" data-q=\"17\"></span></p><p><strong>Questions 18–20</strong></p><p>Complete the sentences below. Write <strong>ONE WORD ONLY</strong> for each answer.</p><p><strong>RIVER WALK</strong><br/>18. You can walk through the <span class=\"q-slot\" data-q=\"18\"></span> that goes along the river bank.<br/>19. You can go over the <span class=\"q-slot\" data-q=\"19\"></span> and then into a wooded area.<br/>20. On your way back, you could also go up to the <span class=\"q-slot\" data-q=\"20\"></span>.</p>",
       "audio": {
         "src": "books/06/test-3/listening.webm",
         "duration": 403.708,
@@ -245,8 +244,8 @@
           "type": "sentence-completion",
           "input": "text",
           "options": null,
-          "limit": "NO MORE THAN THREE WORDS OR A NUMBER",
-          "rubric": "Part 3: Question 21-24 Complete the sentences below. Write NO MORE THAN THREE WORDS OR A NUMBER. MARKETING ASSIGNMENT 21. For their assignment, the students must investigate one part of the 22. The method the students must use to collect data is 23. In total, the students must interview people. 24. Jack thinks the music preferences of listeners are similar.",
+          "limit": "NO MORE THAN THREE WORDS AND/OR A NUMBER",
+          "rubric": "Complete the sentences below. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
           "questions": [
             {
               "n": 21,
@@ -285,7 +284,7 @@
           "input": "text",
           "options": null,
           "limit": "NO MORE THAN TWO WORDS",
-          "rubric": "Question 25-30 Complete the notes below. Write NO MORE THAN TWO WORDS. MARKETING SURVEY: MUSIC PREFERENCES Age group of interviewee • 25 or under • 45 or over Music preferences • Pop • • Folk • Easy listening • Medium for listening to music • Radio • CD • TV • Source of music • Music shops • • Internet Places for listening to music • Disco • Pub • • Concert Hall •",
+          "rubric": "Complete the notes below. Write NO MORE THAN TWO WORDS for each answer.",
           "questions": [
             {
               "n": 25,
@@ -332,7 +331,7 @@
           ]
         }
       ],
-      "html": "<p><strong>Part 3: Question 21-24</strong><br/>Complete the sentences below. Write <strong>NO MORE THAN THREE WORDS OR A NUMBER.</strong></p><p><strong>MARKETING ASSIGNMENT</strong><br/>21. For their assignment, the students must investigate one part of the <span class=\"q-slot\" data-q=\"21\"></span><br/>22. The method the students must use to collect data is <span class=\"q-slot\" data-q=\"22\"></span><br/>23. In total, the students must interview <span class=\"q-slot\" data-q=\"23\"></span> people.<br/>24. Jack thinks the music preferences of <span class=\"q-slot\" data-q=\"24\"></span> listeners are similar.</p><p><strong>Question 25-30</strong><br/>Complete the notes below. Write <strong>NO MORE THAN TWO WORDS.</strong></p><p><strong>MARKETING SURVEY: MUSIC PREFERENCES</strong><br/>Age group of interviewee<br/>• 25 or under<br/>• 45 or over</p><p>Music preferences<br/>• Pop<br/>•  <span class=\"q-slot\" data-q=\"25\"></span><br/>• Folk<br/>• Easy listening<br/>•  <span class=\"q-slot\" data-q=\"26\"></span></p><p>Medium for listening to music<br/>• Radio<br/>• CD<br/>• TV<br/>•  <span class=\"q-slot\" data-q=\"27\"></span></p><p>Source of music<br/>• Music shops<br/>•  <span class=\"q-slot\" data-q=\"28\"></span><br/>• Internet</p><p>Places for listening to music<br/>• Disco<br/>• Pub<br/>•  <span class=\"q-slot\" data-q=\"29\"></span><br/>• Concert Hall<br/>•  <span class=\"q-slot\" data-q=\"30\"></span></p>",
+      "html": "<p><strong>Questions 21–24</strong></p><p>Complete the sentences below. Write <strong>NO MORE THAN THREE WORDS AND/OR A NUMBER</strong> for each answer.</p><p><strong>MARKETING ASSIGNMENT</strong><br/>21. For their assignment, the students must investigate one part of the <span class=\"q-slot\" data-q=\"21\"></span>.<br/>22. The method the students must use to collect data is <span class=\"q-slot\" data-q=\"22\"></span>.<br/>23. In total, the students must interview <span class=\"q-slot\" data-q=\"23\"></span> people.<br/>24. Jack thinks the music preferences of <span class=\"q-slot\" data-q=\"24\"></span> listeners are similar.</p><p><strong>Questions 25–30</strong></p><p>Complete the notes below. Write <strong>NO MORE THAN TWO WORDS</strong> for each answer.</p><p><strong>MARKETING SURVEY: MUSIC PREFERENCES</strong><br/>Age group of interviewee</p><ul><li>25 or under</li><li>45 or over</li></ul><p>Music preferences</p><ul><li>Pop</li><li><span class=\"q-slot\" data-q=\"25\"></span></li><li>Folk</li><li>Easy listening</li><li><span class=\"q-slot\" data-q=\"26\"></span></li></ul><p>Medium for listening to music</p><ul><li>Radio</li><li>CD</li><li>TV</li><li><span class=\"q-slot\" data-q=\"27\"></span></li></ul><p>Source of music</p><ul><li>Music shops</li><li><span class=\"q-slot\" data-q=\"28\"></span></li><li>Internet</li></ul><p>Places for listening to music</p><ul><li>Disco</li><li>Pub</li><li><span class=\"q-slot\" data-q=\"29\"></span></li><li>Concert Hall</li><li><span class=\"q-slot\" data-q=\"30\"></span></li></ul>",
       "audio": {
         "src": "books/06/test-3/listening.webm",
         "duration": 340.108,
@@ -355,7 +354,7 @@
             "C"
           ],
           "limit": null,
-          "rubric": "Part 4: Question 31-34 Choose the correct letter A, B or C.",
+          "rubric": "Choose the correct letter A, B or C.",
           "questions": [
             {
               "n": 31,
@@ -393,8 +392,8 @@
           "type": "sentence-completion",
           "input": "text",
           "options": null,
-          "limit": null,
-          "rubric": "Question 35-40 Complete the sentences below. Write NO MORE THAN TWO WORDS each answer. STONE TOOLS 35. Ploughs could either have been pulled by or by cattle. • The farmers needed homes which were permanent dwellings. 36. In the final stages of axe-making and were necessary for grinding and polishing. 37. Irish axes were exported from Ireland to and England. POTTERY MAKING • The colonisers used cla",
+          "limit": "NO MORE THAN TWO WORDS",
+          "rubric": "Complete the sentences below. Write NO MORE THAN TWO WORDS for each answer.",
           "questions": [
             {
               "n": 35,
@@ -405,16 +404,22 @@
             },
             {
               "n": 36,
-              "key": "water, sand",
-              "accept": [
-                "water, sand"
+              "key": "water + sand",
+              "accept": [],
+              "all": [
+                [
+                  "water"
+                ],
+                [
+                  "sand"
+                ]
               ]
             },
             {
               "n": 37,
-              "key": "scotland",
+              "key": "Scotland",
               "accept": [
-                "scotland"
+                "Scotland"
               ]
             },
             {
@@ -441,7 +446,7 @@
           ]
         }
       ],
-      "html": "<p><strong>Part 4: Question 31-34</strong><br/>Choose the correct letter A, B or C.</p><p>31. According to the speaker, it is not clear<br/><span class=\"q-opt\" data-q=\"31\" data-v=\"A\"></span> when the farming economy was introduced to Ireland<br/><span class=\"q-opt\" data-q=\"31\" data-v=\"B\"></span> why people began to farm in Ireland<br/><span class=\"q-opt\" data-q=\"31\" data-v=\"C\"></span> where the early Irish farmers came from</p><p>32. What point does the speaker make about breeding animals in Neolithic Ireland?<br/><span class=\"q-opt\" data-q=\"32\" data-v=\"A\"></span> Their numbers must have been above a certain level<br/><span class=\"q-opt\" data-q=\"32\" data-v=\"B\"></span> They were under threat from wild animals<br/><span class=\"q-opt\" data-q=\"32\" data-v=\"C\"></span> Some species died out during this period</p><p>33. What does the speaker say about the transportation of animals?<br/><span class=\"q-opt\" data-q=\"33\" data-v=\"A\"></span> Livestock would have limited the distance the farmers could sail<br/><span class=\"q-opt\" data-q=\"33\" data-v=\"B\"></span> Neolithic boats were loo primitive to have been used<br/><span class=\"q-opt\" data-q=\"33\" data-v=\"C\"></span> Probably only a few breeding animals were imported</p><p>34. What is the main evidence for cereal crops in Neolithic Ireland?<br/><span class=\"q-opt\" data-q=\"34\" data-v=\"A\"></span> the remains of burnt grain in pots<br/><span class=\"q-opt\" data-q=\"34\" data-v=\"B\"></span> the marks left on pots by grains<br/><span class=\"q-opt\" data-q=\"34\" data-v=\"C\"></span> the patterns painted on the surface of pots</p><p><strong>Question 35-40</strong><br/>Complete the sentences below. Write <strong>NO MORE THAN TWO WORDS</strong> each answer.</p><p><strong>STONE TOOLS</strong><br/>35. Ploughs could either have been pulled by <span class=\"q-slot\" data-q=\"35\"></span> or by cattle.<br/>• The farmers needed homes which were permanent dwellings.<br/>36. In the final stages of axe-making <span class=\"q-slot\" data-q=\"36\"></span> and <span class=\"q-slot\" data-q=\"37\"></span> were necessary for grinding and polishing.<br/>37. Irish axes were exported from Ireland to <span class=\"q-slot\" data-q=\"38\"></span> and England.</p><p>POTTERY MAKING<br/>• The colonisers used clay to make pots.</p><p>38. The <span class=\"q-slot\" data-q=\"39\"></span> of the pots was often polished to make them watertight.<br/>39. Clay from <span class=\"q-slot\" data-q=\"40\"></span> areas was generally used.<br/>40. Decoration was only put around the  of the earliest pots.</p>",
+      "html": "<p><strong>Questions 31–34</strong></p><p>Choose the correct letter A, B or C.</p><p>31. According to the speaker, it is not clear<br/><span class=\"q-opt\" data-q=\"31\" data-v=\"A\"></span> when the farming economy was introduced to Ireland<br/><span class=\"q-opt\" data-q=\"31\" data-v=\"B\"></span> why people began to farm in Ireland<br/><span class=\"q-opt\" data-q=\"31\" data-v=\"C\"></span> where the early Irish farmers came from</p><p>32. What point does the speaker make about breeding animals in Neolithic Ireland?<br/><span class=\"q-opt\" data-q=\"32\" data-v=\"A\"></span> Their numbers must have been above a certain level<br/><span class=\"q-opt\" data-q=\"32\" data-v=\"B\"></span> They were under threat from wild animals<br/><span class=\"q-opt\" data-q=\"32\" data-v=\"C\"></span> Some species died out during this period</p><p>33. What does the speaker say about the transportation of animals?<br/><span class=\"q-opt\" data-q=\"33\" data-v=\"A\"></span> Livestock would have limited the distance the farmers could sail<br/><span class=\"q-opt\" data-q=\"33\" data-v=\"B\"></span> Neolithic boats were too primitive to have been used<br/><span class=\"q-opt\" data-q=\"33\" data-v=\"C\"></span> Probably only a few breeding animals were imported</p><p>34. What is the main evidence for cereal crops in Neolithic Ireland?<br/><span class=\"q-opt\" data-q=\"34\" data-v=\"A\"></span> the remains of burnt grain in pots<br/><span class=\"q-opt\" data-q=\"34\" data-v=\"B\"></span> the marks left on pots by grains<br/><span class=\"q-opt\" data-q=\"34\" data-v=\"C\"></span> the patterns painted on the surface of pots</p><p><strong>Questions 35–40</strong></p><p>Complete the sentences below. Write <strong>NO MORE THAN TWO WORDS</strong> for each answer.</p><p><strong>STONE TOOLS</strong><br/>35. Ploughs could either have been pulled by <span class=\"q-slot\" data-q=\"35\"></span> or by cattle.</p><ul><li>The farmers needed homes which were permanent dwellings.</li></ul><p>36. In the final stages of axe-making <span class=\"q-slot\" data-q=\"36\"></span> and <span class=\"q-slot\" data-q=\"36\"></span> were necessary for grinding and polishing.<br/>37. Irish axes were exported from Ireland to <span class=\"q-slot\" data-q=\"37\"></span> and England.</p><p>POTTERY MAKING</p><ul><li>The colonisers used clay to make pots.</li></ul><p>38. The <span class=\"q-slot\" data-q=\"38\"></span> of the pots was often polished to make them watertight.<br/>39. Clay from <span class=\"q-slot\" data-q=\"39\"></span> areas was generally used.<br/>40. Decoration was only put around the <span class=\"q-slot\" data-q=\"40\"></span> of the earliest pots.</p>",
       "audio": {
         "src": "books/06/test-3/listening.webm",
         "duration": 457.208,
@@ -450,6 +455,5 @@
     }
   ],
   "audioComplete": true,
-  "transcript": null,
-  "answerPages": []
+  "transcript": null
 };

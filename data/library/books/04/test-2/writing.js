@@ -9,46 +9,18 @@
   "tasks": [
     {
       "number": 1,
-      "pages": [
-        {
-          "n": 51,
-          "src": "books/04/test-2/pages/writing-task-1-p051.webp",
-          "w": 1391,
-          "h": 1800,
-          "crop": [
-            0.1436,
-            0.0572,
-            0.8276,
-            0.865
-          ],
-          "size": 158992
-        }
-      ],
+      "html": "<p>The graph below shows the demand for electricity in England during typical days in winter and summer. The pie chart shows how electricity is used in an average English home.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p><p><img alt=\"Task 1 figure\" src=\"books/04/test-2/figures/writing-task-1.webp\" width=\"879\" height=\"840\"/></p>",
       "minutes": 20,
       "minWords": 150,
-      "prompt": "You should spend about 20 minutes on this task.\nThe graph below shows the demand for electricity in England during\ntypical days in winter and summer. The pie chart shows how electricity is\nused in an average English home.\nSummarise the information by selecting and reporting the main featüres,\nand make comparisons where relevant.\nWrite at least 150 words.\nTypical daily demand for electricity\n4Q000\n30,000\n10,000\n3\n52.5%\n17-S%\n15%\n9\n15\n18\n21\n24\nWhat the electricity is tsed for:\n2\nHeating rooms, heating water\nkettles, washing machines\nLighting. TV. radio\nVacuum cleaners. food mixers. electric too!'\n21"
+      "prompt": "The graph below shows the demand for electricity in England during typical days in winter and summer. The pie chart shows how electricity is used in an average English home. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
     },
     {
       "number": 2,
-      "pages": [
-        {
-          "n": 52,
-          "src": "books/04/test-2/pages/writing-task-2-p052.webp",
-          "w": 1391,
-          "h": 1800,
-          "crop": [
-            0.1393,
-            0.0572,
-            0.8319,
-            0.3739
-          ],
-          "size": 33516
-        }
-      ],
+      "html": "<p>Write about the following topic:</p><p>Happiness is considered very important in life. Why is it difficult to define? What factors are important in achieving happiness?</p><p>Give reasons for your answer and include any relevant examples from your own knowledge or experience.</p>",
       "minutes": 40,
       "minWords": 250,
-      "prompt": "You shouEd spend about 40 minutes on this task\nWrite about the following topic:\nHappiness is considered very important in life.\nWhy is ir difficult to define?\nWhat factors are important in achieving happiness?\nGive reasons for your answer and include any relevant examples from your own\nknowledge or experience.\nWrite at least 250 words."
+      "prompt": "Write about the following topic: Happiness is considered very important in life. Why is it difficult to define? What factors are important in achieving happiness? Give reasons for your answer and include any relevant examples from your own knowledge or experience."
     }
   ],
-  "samplePages": []
+  "samples": []
 };

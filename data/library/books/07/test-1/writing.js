@@ -9,73 +9,49 @@
   "tasks": [
     {
       "number": 1,
-      "pages": [
-        {
-          "n": 31,
-          "src": "books/07/test-1/pages/writing-task-1-p031.webp",
-          "w": 1320,
-          "h": 1800,
-          "crop": [
-            0.0508,
-            0.0083,
-            0.9523,
-            1.0
-          ],
-          "size": 87542
-        }
-      ],
+      "html": "<p>The table below gives information on consumer spending on different items in five different countries in 2002.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p><p><img alt=\"Task 1 figure\" src=\"books/07/test-1/figures/writing-task-1.webp\" width=\"1154\" height=\"491\"/></p>",
       "minutes": 20,
       "minWords": 150,
-      "prompt": "You should spend about 20 minutes on this task.\nThe table below gives information on consumer spending on different items in five\ndifferent countries in 2002.\nSummarise the information by selecting and reporting the main features, and\nmake comparisons where relevant.\nWrite at least 150 words.\nPercentage of national consumer expenditure by category - 2002\nCountry\nIreland\nItaly\nSpain\nSweden\nTurkey\n30\nFood/Drinksnobacco Clothing/Footwear\n28.910/0\n16.360/0\n18.800/0\n15.77%\n32.14%\n6.43%\n9.00%\n6.51%\n5.40%\n6.63%\nwww.TopSage.com\nLeisure/Education\n2.21%\n3.200/0\n3.22%\n4.35%"
+      "prompt": "The table below gives information on consumer spending on different items in five different countries in 2002. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
     },
     {
       "number": 2,
-      "pages": [
-        {
-          "n": 32,
-          "src": "books/07/test-1/pages/writing-task-2-p032.webp",
-          "w": 1320,
-          "h": 1800,
-          "crop": [
-            0.0538,
-            0.0061,
-            0.9553,
-            1.0
-          ],
-          "size": 57760
-        }
-      ],
+      "html": "<p>Write about the following topic:</p><p>It is generally believed that some people are born with certain talents, for instance for sport or music, and others are not. However, it is sometimes claimed that any child can be taught to become a good sports person or musician.</p><p>Discuss both these views and give your own opinion.</p><p>Give reasons for your answer and include any relevant examples from your own knowledge or experience.</p>",
       "minutes": 40,
       "minWords": 250,
-      "prompt": "You should spend about 40 minutes on this task.\nWrite about the following topic:\nIt is generally believed that some people are born with certain talents, for\ninstance for sport or music, and others are not. However, it is sometimes\nclaimed that any child can be taught to become a good sports person or\nmusician.\nDiscuss both these views and give your own opinion.\nGive reasons for your answer and include any relevant examples from your own knowledge\nor experience.\nWrite at least 250 words.\n31\nwww.TopSage.com"
+      "prompt": "Write about the following topic: It is generally believed that some people are born with certain talents, for instance for sport or music, and others are not. However, it is sometimes claimed that any child can be taught to become a good sports person or musician. Discuss both these views and give your own opinion. Give reasons for your answer and include any relevant examples from your own knowledge or experience."
     }
   ],
-  "samplePages": [
+  "samples": [
     {
-      "n": 163,
-      "src": "books/07/test-1/pages/writing-models-p163.webp",
-      "w": 1320,
-      "h": 1800,
-      "crop": [
-        0.0447,
-        0.0506,
-        0.9432,
-        1.0
+      "task": 1,
+      "kind": "sample",
+      "band": "5.5",
+      "answer": [
+        "Different countries' consumer spendings are quite different. The table shows the vary consumer spending on a seires of intems in the five countries, namely, the Ireland, Italy, Span, Sweden and Turkey in 2002.",
+        "Food, drinks and tobacco were in the most important position on consumer spending in all of the five countries, and in a different percentage. In Ireland and turkey. they were near 30%, while in the other three countries they are under 20%.",
+        "Clothing and footwear were the second important consumer spending in these countries. In Italy, they got 9%, and in Sweden, they were 5.4%. In the other three countries, the figure were very similar, all were near 6.5%.",
+        "The last consumer spending were leisure and education. In Turkey, they were 4.35%, and in the other four countries the figure were under 4%.",
+        "In conclusion, it can be said that in 2002, food, drinks and tabacoo were the most important consumer spending in the five countries, and the different countries' consumer spending were quite different."
       ],
-      "size": 185854
+      "comment": [
+        "This answer focuses on the key features of the information, clearly grouping the countries, using supporting figures and presenting an overview. However, there is no clear reference to what the percentages represent and key comparisons need more expansion.",
+        "Information is organised with clear signalling and some effective referencing and linking, although not all ideas are clearly linked and the overall progression is achieved by repetition in the final section.",
+        "The range of vocabulary is rather narrow and just sufficient for the task. The attempt to paraphrase the rubric shows limited flexibility. There are several spelling and word form errors, and quite a lot of repetition. Similarly, the range of sentence forms is not wide, with few examples of complex structures. However, apart from one or two errors in basic grammar, simple structures are accurate and easily understood."
+      ]
     },
     {
-      "n": 164,
-      "src": "books/07/test-1/pages/writing-models-p164.webp",
-      "w": 1320,
-      "h": 1800,
-      "crop": [
-        0.0598,
-        0.0083,
-        0.9614,
-        1.0
+      "task": 2,
+      "kind": "model",
+      "band": null,
+      "answer": [
+        "The relative importance of natural talent and training is a frequent topic of discussion when people try to explain different levels of ability in, for example, sport, art or music.",
+        "Obviously, education systems are based on the belief that all children can effectively be taught to acquire different skills, including those associated with sport, art or music. So from our own school experience, we can find plenty of evidence to support the view that a child can acquire these skills with continued teaching and guided practice.",
+        "However, some people believe that innate talent is what differentiates a person who has been trained to play a sport or an instrument, from those who become good players. In other words, there is more to the skill than a learned technique, and this extra talent cannot be taught, no matter how good the teacher or how frequently a child practices.",
+        "I personally think that some people do have talents that are probably inherited via their genes. Such talents can give individuals a facility for certain skills that allow them to excel, while more hard-working students never manage to reach a comparable level. But, as with all questions of nature versus nurture, they are not mutually exclusive. Good musicians or artists and exceptional sports stars have probably succeeded because of both good training and natural talent. Without the natural talent, continuous training would be neither attractive nor productive, and without the training, the child would not learn how to exploit and develop their talent.",
+        "In conclusion, I agree that any child can be taught particular skills, but to be really good in areas such as music, art or sport, then some natural talent is required."
       ],
-      "size": 232146
+      "comment": []
     }
   ]
 };

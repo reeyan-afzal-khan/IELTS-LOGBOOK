@@ -9,73 +9,48 @@
   "tasks": [
     {
       "number": 1,
-      "pages": [
-        {
-          "n": 79,
-          "src": "books/07/test-3/pages/writing-task-1-p079.webp",
-          "w": 1320,
-          "h": 1800,
-          "crop": [
-            0.0053,
-            0.0061,
-            0.9038,
-            1.0
-          ],
-          "size": 105016
-        }
-      ],
+      "html": "<p>The chart below shows information about changes in average house prices in five different cities between 1990 and 2002 compared with the average house prices in 1989.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p><p><img alt=\"Task 1 figure\" src=\"books/07/test-3/figures/writing-task-1.webp\" width=\"801\" height=\"737\"/></p>",
       "minutes": 20,
       "minWords": 150,
-      "prompt": "You should spend about 20 minutes on this task.\nThe chart below shows information about changes in average house prices in five\ndifferent cities between 1990 and 2002 compared with the average house prices in\n1989.\nSummarise the information by selecting and reporting the main features, and\nmake comparisons where relevant.\nWrite at least 150 words.\nPercentage change in average house prices in five cities\n1990-2002 compared with 1989\n10\n1990-1995\naverage\n1996-2002\naverage\no\n78\n15\n5\n-5\n-10\na New York (USA) • Madrid (Spain)\nO Frankfurt (Germany) E London (UK)\nwww.TopSage.com\nTokyo (Japan)"
+      "prompt": "The chart below shows information about changes in average house prices in five different cities between 1990 and 2002 compared with the average house prices in 1989. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
     },
     {
       "number": 2,
-      "pages": [
-        {
-          "n": 80,
-          "src": "books/07/test-3/pages/writing-task-2-p080.webp",
-          "w": 1320,
-          "h": 1800,
-          "crop": [
-            0.0477,
-            0.0061,
-            0.9523,
-            1.0
-          ],
-          "size": 54578
-        }
-      ],
+      "html": "<p>Write about the following topic:</p><p>As most people spend a major part of their adult life at work, job satisfaction is an important element of individual wellbeing. What factors contribute to job satisfaction? How realistic is the expectation of job satisfaction for all workers?</p><p>Give reasons for your answer and include any relevant examples from your own knowledge or experience.</p>",
       "minutes": 40,
       "minWords": 250,
-      "prompt": "You should spend about 40 minutes on this task.\nWrite about the following topic:\nAs most people spend a major part of their adult life at work, job\nsatisfaction is an important element of individual wellbeing.\nWhat factors contribute to job satisfaction?\nHow realistic is the expectation of job satisfaction for all workers?\nGive reasons for your answer and include any relevant examples from your own knowledge\nor experience.\nWrite at least 250 words.\n79\nwww.TopSage.com"
+      "prompt": "Write about the following topic: As most people spend a major part of their adult life at work, job satisfaction is an important element of individual wellbeing. What factors contribute to job satisfaction? How realistic is the expectation of job satisfaction for all workers? Give reasons for your answer and include any relevant examples from your own knowledge or experience."
     }
   ],
-  "samplePages": [
+  "samples": [
     {
-      "n": 167,
-      "src": "books/07/test-3/pages/writing-models-p167.webp",
-      "w": 1320,
-      "h": 1800,
-      "crop": [
-        0.0371,
-        0.0061,
-        0.9357,
-        1.0
+      "task": 1,
+      "kind": "sample",
+      "band": "6.5",
+      "answer": [
+        "The chart gives information about the percentage change in average house prices in five different cities located in five different countries over 12 year period between 1990 and 2002 compared with the average house prices in 1989.",
+        "According to the chart, during the period from 1990 to 1995 the average prices of houses in three cities decreased significantly by five percent in New York (U,SA) and about 7.5 percent in both Tokyo (Japan) and London (UK). While the average house prices increased slightly in two cities Madrid (,Spain) and Frankfurt (Germany) by about 1.5 percent and 2 percent respectively.",
+        "As far as the next period (1996-2002) is concerned, it is clear that the average house prices decreased only in Tokyo (Japan) by 5 percent. In contrast the average house prices increased in the rest of cities. In New York it increased consideraply by 5 percent, in Madrid it increased slightly by 4 percent, in Frankfurt it increased by 2 percent.",
+        "London has the largest increase in the average house price over the 6-year period from 1996 to 2002 as it increased dramatically by 11 percent.",
+        "All in all, there are a wide differences in house prices between the five cities which illustrated in this chart. These differences may be a result of the number of population or the number of houses required in a certain city."
       ],
-      "size": 210674
+      "comment": [
+        "This answer clearly presents and illustrates the key points of the information. The writer groups the data effectively and draws clear comparisons, although these could be more appropriately extended in the overview. Information is well organised across the response and a range of linking devices is used.",
+        "The opening paragraph, however, is an inadequate paraphrase of language given in the task, and although there are some appropriate collocations in the response, overall the range of vocabulary is rather restricted. Control is good, however, with few examples of error.",
+        "A variety of structures is used with some fluency. There are occasional errors in punctuation and there are also some omissions and errors in grammar, but these tend to be minor and do not reduce communication."
+      ]
     },
     {
-      "n": 168,
-      "src": "books/07/test-3/pages/writing-models-p168.webp",
-      "w": 1320,
-      "h": 1800,
-      "crop": [
-        0.0508,
-        0.0061,
-        0.9553,
-        1.0
+      "task": 2,
+      "kind": "model",
+      "band": null,
+      "answer": [
+        "Nowadays many adults have full-time jobs and the proportion of their lives spent doing such jobs is very high. So feelings about one's job must reflect how an individual feels about his or her life as a whole, and because of this, job satisfaction is indeed very important for the wellbeing of that person.",
+        "Employees get job satisfaction in a number of ways. Firstly, a person needs to feel that they are doing valued and valuable work, so positive feedback from superiors is very important in this respect. A sense of fulfilment is also encouraged if a worker feels the job is worth doing because it contributes to the society or the economy as a whole. Secondly, when someone feels they are improving or developing their skills through training opportunities, for example, then there is a sense of progression and purpose that rewards a worker. The sense of belonging to a team or a working community also contributes to job satisfaction because colleagues help each other to enjoy their working lives. Satisfaction is also increased by a sense of responsibility for and loyalty to a team.",
+        "Of course not everyone enjoys their work. Hard economic realities mean that many people have little choice in the kind of job they can get. In some cases an employee is working in a job that suits neither their skills nor their personality. Some jobs are repetitive and boring, and labour relations may be poor and lead to resentment and insecurity rather than to job satisfaction.",
+        "However, even though it is unlikely that all workers do feel happy in their work, I think it is not unrealistic to promote more job satisfaction in any job. If the factors identified above are implemented, then any job can be improved and more workers can feel greater degrees of job satisfaction."
       ],
-      "size": 222980
+      "comment": []
     }
   ]
 };

@@ -31,7 +31,7 @@ function currentFiles() {
   const root = new URL("../data/library/", import.meta.url);
   const folder = "books/21/test-1";
   const paths = ["index.js"];
-  for (const prefix of [folder, folder + "/pages", folder + "/figures"]) {
+  for (const prefix of [folder, folder + "/figures"]) {
     for (const entry of readdirSync(new URL(prefix, root), { withFileTypes: true })) {
       if (entry.isFile()) paths.push(`${prefix}/${entry.name}`);
     }
@@ -56,7 +56,7 @@ function directory(files, reads, prefix = "project/") {
   };
 }
 
-test("folder handles read the index first, then the requested skills, pages, figures and audio", async t => {
+test("folder handles read the index first, then the requested skills, figures and audio", async t => {
   const api = await browser(t);
   assert.equal(api.MODE, "folder");
   assert.equal(await api.libraryReady(), false);
@@ -78,7 +78,9 @@ test("folder handles read the index first, then the requested skills, pages, fig
   assert.equal(data.writing.tasks.length, 2);
   assert.equal(data.speaking.parts.length, 3);
   const chart = data.writing.tasks[0].html.match(/<img[^>]+src="([^"]+)"/)[1];
-  for (const path of [data.listening.parts[0].audio.src, chart, data.reading.answerPages[0].src]) {
+  const figures = [...JSON.stringify(data.reading).matchAll(/books\/[\w./-]+\.webp/g)].map(match => match[0]);
+  assert.equal(data.listening.transcript.length, 4);
+  for (const path of [data.listening.parts[0].audio.src, chart, ...figures]) {
     const url = api.libraryUrl(path);
     assert.equal(api.libraryUrl(path), url);
     assert.equal(await resolveObjectURL(url).text(), path);

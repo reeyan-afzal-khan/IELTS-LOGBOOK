@@ -6,10 +6,12 @@ The app reads [library](library/). Open [Book 21, Test 1](library/books/21/test-
 
 | Inside a test | Contents |
 | --- | --- |
-| `listening.js`, `reading.js`, `writing.js`, `speaking.js` | Each skill’s prompts, answers where applicable and media references |
+| `listening.js` | Questions, answer key and transcript |
+| `reading.js` | Passages, questions and answer key |
+| `writing.js` | Both tasks, with model and sample answers and examiner comments |
+| `speaking.js` | Prompts for all three parts |
 | `listening.webm` | One continuous recording for all four parts |
-| [figures](library/books/21/test-1/figures/) | Individual photos, maps, diagrams and charts, where available |
-| [pages](library/books/21/test-1/pages/) | Scans named by skill, purpose and page number, such as `listening-transcript-p098.webp` |
+| [figures](library/books/21/test-1/figures/) | Photos, maps, diagrams and charts |
 
 The **Study material** page reads [samples](library/samples/): `writing.js` holds 54 Task 1 reports and 124 Task 2 essays, and `task-1/` holds one chart per report.
 
@@ -25,29 +27,44 @@ data/
 
 ## Edit the sources
 
-Find the book and test ID in [catalog.json](sources/catalog.json). The `skills` entries give page ranges. Use the filenames under `website` to locate [saved pages](sources/website/) by book. Add `.html` and follow the listed numbering even when it differs from the test number.
+Each kind of source has a folder per book and a text file per test.
 
 | To change | Edit |
 | --- | --- |
-| Questions, passages or photos | The mapped [HTML page](sources/website/21/academic-reading-1.html) and files referenced in its [images folder](sources/website/21/images/) |
-| Scans or extracted text | [Book pages](sources/book-pages/), e.g. `21/98.webp` and `21.text.json`. Editing text leaves the displayed scan unchanged. |
-| Answer keys | [Answer corrections](sources/answer-corrections.json) apply to all sources. [Book 03’s Listening keys](sources/answer-keys/03.json) cover the scanned Tests 2–4. |
+| Listening questions and answers | [listening](sources/listening/), e.g. [21/test-1.md](sources/listening/21/test-1.md), with its maps and diagrams beside it. The [paper guide](sources/papers.md) explains the format. |
+| Reading passages, questions and answers | [reading](sources/reading/), e.g. [21/test-1.md](sources/reading/21/test-1.md), in the same format |
+| Transcripts | [transcripts](sources/transcripts/), one file per test, e.g. [21/test-1.md](sources/transcripts/21/test-1.md) |
+| Writing tasks, model and sample answers | [writing](sources/writing/), one file per test, e.g. [21/test-1.md](sources/writing/21/test-1.md). The [writing guide](sources/writing/README.md) explains the headings. |
 | Speaking prompts | [speaking.json](sources/speaking.json), keyed by book and test |
-| Writing | The mapped HTML or book pages, [typed prompts](sources/writing.json) for Books 06 and 10, and [Task 1 figures](sources/writing/README.md) |
-| Writing samples | [samples.json](sources/writing-samples/samples.json) (prompts, answers, band comments, figure type) and its `task-1-NN.webp` charts |
+| Writing samples (Study material page) | [samples.json](sources/writing-samples/samples.json) (prompts, answers, band comments, figure type) and its `task-1-NN.webp` charts |
 
-Rebuilding replaces generated scripts and figures. Some library scans share a file with the source through a hard link. Make changes in [sources](sources/).
+The original [book pages](sources/book-pages/) stay in the sources to check a word against. The app never shows them.
+
+Rebuilding replaces generated scripts and figures. Some library figures share a file with the source through a hard link. Make changes in [sources](sources/).
+
+### Transcript files
+
+```text
+## Part 1
+
+RECEPTIONIST: Actually it's by minibus. [Q1] We like to keep those tours small.
+
+CUSTOMER: Oh, right.
+```
+
+Each part starts with `## Part 1` to `## Part 4`. Leave a blank line between paragraphs. A speaker's name in capitals and a colon starts a new turn; a paragraph without one continues the same speaker. `[Q1]` follows the words that answer question 1.
 
 ## Rebuild and check
 
 Run from the project root.
 
 ```sh
+python tools/papers.py
 python tools/build_library.py
 python tools/library_status.py
 ```
 
-Review the [build report](sources/build-report.txt). For text-only changes, `--skip-images` on the build command reuses saved crop boxes.
+The first command checks the Listening and Reading papers. The second builds the library and writes the [build report](sources/build-report.txt).
 
 Audio imports require NumPy, FFmpeg and ffprobe. Place `Part 1.mp3` through `Part 4.mp3` in `data/sources/audio/IELTS NN/Test N/`. Preview with `python tools/organize_audio.py --dry-run`. Run it again without `--dry-run` to update recordings and [part timings](sources/audio.json), then rebuild.
 

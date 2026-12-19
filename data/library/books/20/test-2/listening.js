@@ -6,8 +6,6 @@
   "title": "Test 2",
   "timeLimit": 1800,
   "questionCount": 40,
-  "note": null,
-  "source": "website",
   "parts": [
     {
       "number": 1,
@@ -20,83 +18,83 @@
           "type": "note-completion",
           "input": "text",
           "options": null,
-          "limit": "ONE WORD AND/ OR A NUMBER",
-          "rubric": "Part 1: Questions 1-10 Complete the notes below. Write ONE WORD AND/ OR A NUMBER for each answer. Local councils can arrange practical support to help those caring for elderly people at home. This can give the carer: • time for other responsibilities • va Assessment of mother’s needs This may include discussion of: • how much the caring involves • what types of tasks are involved, e.g. o help with",
+          "limit": "ONE WORD AND/OR A NUMBER",
+          "rubric": "Complete the notes below. Write ONE WORD AND/OR A NUMBER for each answer.",
           "questions": [
             {
               "n": 1,
-              "key": "Break",
+              "key": "break",
               "accept": [
-                "Break"
+                "break"
               ]
             },
             {
               "n": 2,
-              "key": "Time",
+              "key": "time",
               "accept": [
-                "Time"
+                "time"
               ]
             },
             {
               "n": 3,
-              "key": "Shower",
+              "key": "shower",
               "accept": [
-                "Shower"
+                "shower"
               ]
             },
             {
               "n": 4,
-              "key": "Money",
+              "key": "money",
               "accept": [
-                "Money"
+                "money"
               ]
             },
             {
               "n": 5,
-              "key": "Memory",
+              "key": "memory",
               "accept": [
-                "Memory"
+                "memory"
               ]
             },
             {
               "n": 6,
-              "key": "Lifting",
+              "key": "lifting",
               "accept": [
-                "Lifting"
+                "lifting"
               ]
             },
             {
               "n": 7,
-              "key": "Fall",
+              "key": "fall",
               "accept": [
-                "Fall"
+                "fall"
               ]
             },
             {
               "n": 8,
-              "key": "Taxi",
+              "key": "taxi",
               "accept": [
-                "Taxi"
+                "taxi"
               ]
             },
             {
               "n": 9,
-              "key": "Insurance",
+              "key": "insurance",
               "accept": [
-                "Insurance"
+                "insurance"
               ]
             },
             {
               "n": 10,
-              "key": "Stress",
+              "key": "stress",
               "accept": [
-                "Stress"
+                "stress"
               ]
             }
           ]
         }
       ],
-      "html": "<p><strong>Part 1: Questions 1-10</strong><br/>\nComplete the notes below. Write <strong>ONE WORD AND/ OR A NUMBER</strong> for each answer.</p><p>Local councils can arrange practical support to help those caring for elderly people at home.</p><p>This can give the carer:<br/>\n• time for other responsibilities<br/>\n• va <span class=\"q-slot\" data-q=\"1\"></span></p><p>Assessment of mother’s needs<br/>\nThis may include discussion of:<br/>\n• how much <span class=\"q-slot\" data-q=\"2\"></span> the caring involves<br/>\n• what types of tasks are involved, e.g.<br/>\no help with dressing<br/>\no helping her have a <span class=\"q-slot\" data-q=\"3\"></span><br/>\no shopping<br/>\no helping with meals<br/>\no dealing with <span class=\"q-slot\" data-q=\"4\"></span><br/>\n• any aspects of caring that are especially difficult, e.g.<br/>\n• loss of <span class=\"q-slot\" data-q=\"5\"></span><br/>\n• <span class=\"q-slot\" data-q=\"6\"></span> her<br/>\n• preventing a <span class=\"q-slot\" data-q=\"7\"></span></p><p>Types of support that may be offered to carers<br/>\n• transport costs, e.g. cost of a <span class=\"q-slot\" data-q=\"8\"></span><br/>\n• car-related costs, e.g. fuel and <span class=\"q-slot\" data-q=\"9\"></span><br/>\n• help with housework<br/>\n• help to reduce <span class=\"q-slot\" data-q=\"10\"></span></p>",
+      "html": "<p><strong>Questions 1–10</strong></p><p>Complete the notes below. Write <strong>ONE WORD AND/OR A NUMBER</strong> for each answer.</p><p>Local councils can arrange practical support to help those caring for elderly people at home.</p><p>This can give the carer:</p><ul><li>time for other responsibilities</li><li>a <span class=\"q-slot\" data-q=\"1\"></span></li></ul><p><strong>Assessment of mother’s needs</strong><br/>This may include discussion of:</p><ul><li>how much <span class=\"q-slot\" data-q=\"2\"></span> the caring involves</li><li>what types of tasks are involved, e.g.<ul><li>help with dressing</li><li>helping her have a <span class=\"q-slot\" data-q=\"3\"></span></li><li>shopping</li><li>helping with meals</li><li>dealing with <span class=\"q-slot\" data-q=\"4\"></span></li></ul></li><li>any aspects of caring that are especially difficult, e.g.<ul><li>loss of <span class=\"q-slot\" data-q=\"5\"></span></li><li><span class=\"q-slot\" data-q=\"6\"></span> her</li><li>preventing a <span class=\"q-slot\" data-q=\"7\"></span></li></ul></li></ul><p><strong>Types of support that may be offered to carers</strong></p><ul><li>transport costs, e.g. cost of a <span class=\"q-slot\" data-q=\"8\"></span></li><li>car-related costs, e.g. fuel and <span class=\"q-slot\" data-q=\"9\"></span></li><li>help with housework</li><li>help to reduce <span class=\"q-slot\" data-q=\"10\"></span></li></ul>",
       "audio": {
         "src": "books/20/test-2/listening.webm",
         "duration": 377.707,
@@ -125,7 +123,7 @@
             "I"
           ],
           "limit": null,
-          "rubric": "Part 2: Questions 11-16 What is the role of the volunteers in each of the following activities? Choose SIX answers from the box and write the correct letter, A-I, next to Questions 11-16.",
+          "rubric": "What is the role of the volunteers in each of the following activities? Choose SIX answers from the box and write the correct letter, A-I, next to Questions 11-16.",
           "questions": [
             {
               "n": 11,
@@ -182,7 +180,7 @@
             "C"
           ],
           "limit": null,
-          "rubric": "Questions 17 – 20 Choose the correct letter, A, B or C.",
+          "rubric": "Choose the correct letter, A, B or C.",
           "questions": [
             {
               "n": 17,
@@ -215,7 +213,7 @@
           ]
         }
       ],
-      "html": "<p><strong>Part 2: Questions 11-16</strong></p><p>What is the role of the volunteers in each of the following activities? Choose SIX answers from the box and write the correct letter, A-I, next to Questions 11-16.</p><p>11. walking around the town centre <span class=\"q-slot\" data-q=\"11\"></span><br/>\n12. helping at concerts<span class=\"q-slot\" data-q=\"12\"></span><br/>\n13. getting involved with community groups<span class=\"q-slot\" data-q=\"13\"></span><br/>\n14. helping with a magazine<span class=\"q-slot\" data-q=\"14\"></span><br/>\n15. participating at lunches for retired people<span class=\"q-slot\" data-q=\"15\"></span><br/>\n16. helping with the website<span class=\"q-slot\" data-q=\"16\"></span></p><p><strong>A</strong> providing entertainment<br/>\n<strong>B</strong> providing publicity about a council service<br/>\n<strong>C</strong> contacting local businesses<br/>\n<strong>D</strong> giving advice to visitors<br/>\n<strong>E</strong> collecting feedback on events<br/>\n<strong>F</strong> selling tickets<br/>\n<strong>G</strong> introducing guest speakers at an event<br/>\n<strong>H</strong> encouraging cooperation between local organisations<br/>\n<strong>I</strong> helping people find their seats</p><p><strong>Questions 17 – 20</strong><br/>\nChoose the correct letter, A, B or C.</p><p>17. Which event requires the largest number of volunteers?<br/>\n<span class=\"q-opt\" data-q=\"17\" data-v=\"A\"></span> the music festival<br/>\n<span class=\"q-opt\" data-q=\"17\" data-v=\"B\"></span> the science festival<br/>\n<span class=\"q-opt\" data-q=\"17\" data-v=\"C\"></span> the book festival</p><p>18. What is the most important requirement for volunteers at the festivals?<br/>\n<span class=\"q-opt\" data-q=\"18\" data-v=\"A\"></span> interpersonal skills<br/>\n<span class=\"q-opt\" data-q=\"18\" data-v=\"B\"></span> personal interest in the event<br/>\n<span class=\"q-opt\" data-q=\"18\" data-v=\"C\"></span> flexibility</p><p>19. New volunteers will start working in the week beginning<br/>\n<span class=\"q-opt\" data-q=\"19\" data-v=\"A\"></span> 2 September.<br/>\n<span class=\"q-opt\" data-q=\"19\" data-v=\"B\"></span> 9 September.<br/>\n<span class=\"q-opt\" data-q=\"19\" data-v=\"C\"></span> 23 September.</p><p>20. What is the next annual event for volunteers?<br/>\n<span class=\"q-opt\" data-q=\"20\" data-v=\"A\"></span> a boat trip<br/>\n<span class=\"q-opt\" data-q=\"20\" data-v=\"B\"></span> a barbecue<br/>\n<span class=\"q-opt\" data-q=\"20\" data-v=\"C\"></span> a party</p>",
+      "html": "<p><strong>Questions 11–16</strong></p><p>What is the role of the volunteers in each of the following activities? Choose <strong>SIX</strong> answers from the box and write the correct letter, A-I, next to Questions 11-16.</p><p>11. walking around the town centre <span class=\"q-slot\" data-q=\"11\"></span><br/>12. helping at concerts <span class=\"q-slot\" data-q=\"12\"></span><br/>13. getting involved with community groups <span class=\"q-slot\" data-q=\"13\"></span><br/>14. helping with a magazine <span class=\"q-slot\" data-q=\"14\"></span><br/>15. participating at lunches for retired people <span class=\"q-slot\" data-q=\"15\"></span><br/>16. helping with the website <span class=\"q-slot\" data-q=\"16\"></span></p><p><strong>A</strong> providing entertainment<br/><strong>B</strong> providing publicity about a council service<br/><strong>C</strong> contacting local businesses<br/><strong>D</strong> giving advice to visitors<br/><strong>E</strong> collecting feedback on events<br/><strong>F</strong> selling tickets<br/><strong>G</strong> introducing guest speakers at an event<br/><strong>H</strong> encouraging cooperation between local organisations<br/><strong>I</strong> helping people find their seats</p><p><strong>Questions 17–20</strong></p><p>Choose the correct letter, A, B or C.</p><p>17. Which event requires the largest number of volunteers?<br/><span class=\"q-opt\" data-q=\"17\" data-v=\"A\"></span> the music festival<br/><span class=\"q-opt\" data-q=\"17\" data-v=\"B\"></span> the science festival<br/><span class=\"q-opt\" data-q=\"17\" data-v=\"C\"></span> the book festival</p><p>18. What is the most important requirement for volunteers at the festivals?<br/><span class=\"q-opt\" data-q=\"18\" data-v=\"A\"></span> interpersonal skills<br/><span class=\"q-opt\" data-q=\"18\" data-v=\"B\"></span> personal interest in the event<br/><span class=\"q-opt\" data-q=\"18\" data-v=\"C\"></span> flexibility</p><p>19. New volunteers will start working in the week beginning<br/><span class=\"q-opt\" data-q=\"19\" data-v=\"A\"></span> 2 September.<br/><span class=\"q-opt\" data-q=\"19\" data-v=\"B\"></span> 9 September.<br/><span class=\"q-opt\" data-q=\"19\" data-v=\"C\"></span> 23 September.</p><p>20. What is the next annual event for volunteers?<br/><span class=\"q-opt\" data-q=\"20\" data-v=\"A\"></span> a boat trip<br/><span class=\"q-opt\" data-q=\"20\" data-v=\"B\"></span> a barbecue<br/><span class=\"q-opt\" data-q=\"20\" data-v=\"C\"></span> a party</p>",
       "audio": {
         "src": "books/20/test-2/listening.webm",
         "duration": 427.807,
@@ -242,7 +240,7 @@
             "G"
           ],
           "limit": null,
-          "rubric": "Part 3: Questions 21-25 What is Rosie and Colin’s opinion about each of the following aspects of human geography? Choose FIVE answers from the box and write the correct letter, A-G, next to Questions 21-25. Aspects of human geography",
+          "rubric": "What is Rosie and Colin’s opinion about each of the following aspects of human geography? Choose FIVE answers from the box and write the correct letter, A-G, next to Questions 21-25.",
           "questions": [
             {
               "n": 21,
@@ -292,7 +290,7 @@
             "C"
           ],
           "limit": null,
-          "rubric": "Questions 26-30 Choose the correct letter, A, B or C.",
+          "rubric": "Choose the correct letter, A, B or C.",
           "questions": [
             {
               "n": 26,
@@ -332,7 +330,7 @@
           ]
         }
       ],
-      "html": "<p><strong>Part 3: Questions 21-25</strong></p><p>What is Rosie and Colin’s opinion about each of the following aspects of human geography? Choose FIVE answers from the box and write the correct letter, A-G, next to Questions 21-25.</p><p><strong>Aspects of human geography</strong></p><p>21. Population <span class=\"q-slot\" data-q=\"21\"></span><br/>\n22. Health <span class=\"q-slot\" data-q=\"22\"></span><br/>\n23. Economies <span class=\"q-slot\" data-q=\"23\"></span><br/>\n24. Culture <span class=\"q-slot\" data-q=\"24\"></span><br/>\n25. Poverty <span class=\"q-slot\" data-q=\"25\"></span></p><p><strong>A</strong> The information given about this was too vague<br/>\n<strong>B</strong> This may not be relevant to their course.<br/>\n<strong>C</strong> This will involve only a small number of statistics.<br/>\n<strong>D</strong> It will be easy to find facts about this.<br/>\n<strong>E</strong> The facts about this may not be reliable.<br/>\n<strong>F</strong> No useful research has been done on this.<br/>\n<strong>G</strong> The information provided about this was interesting.</p><p><strong>Questions 26-30</strong><br/>\nChoose the correct letter, A, B or C.</p><p>26. Rosie says that in her own city the main problem is<br/>\n<span class=\"q-opt\" data-q=\"26\" data-v=\"A\"></span> crime.<br/>\n<span class=\"q-opt\" data-q=\"26\" data-v=\"B\"></span> housing.<br/>\n<span class=\"q-opt\" data-q=\"26\" data-v=\"C\"></span> unemployment.</p><p>27. What recent additions to the outskirts of their cities are both students happy about?<br/>\n<span class=\"q-opt\" data-q=\"27\" data-v=\"A\"></span> conference centres<br/>\n<span class=\"q-opt\" data-q=\"27\" data-v=\"B\"></span> sports centres<br/>\n<span class=\"q-opt\" data-q=\"27\" data-v=\"C\"></span> retail centres</p><p>28. The students agree that developing disused industrial sites may<br/>\n<span class=\"q-opt\" data-q=\"28\" data-v=\"A\"></span> have unexpected costs.<br/>\n<span class=\"q-opt\" data-q=\"28\" data-v=\"B\"></span> damage the urban environment.<br/>\n<span class=\"q-opt\" data-q=\"28\" data-v=\"C\"></span> destroy valuable historical buildings.</p><p>29. The students will mention Masdar City as an example of an attempt to achieve<br/>\n<span class=\"q-opt\" data-q=\"29\" data-v=\"A\"></span> daily collections for waste recycling.<br/>\n<span class=\"q-opt\" data-q=\"29\" data-v=\"B\"></span> sustainable energy use.<br/>\n<span class=\"q-opt\" data-q=\"29\" data-v=\"C\"></span> free transport for everyone.</p><p>30. When discussing the Eco town of Greenhill Abbots, Colin is uncertain about<br/>\n<span class=\"q-opt\" data-q=\"30\" data-v=\"A\"></span> what its objectives were.<br/>\n<span class=\"q-opt\" data-q=\"30\" data-v=\"B\"></span> why there was opposition to it.<br/>\n<span class=\"q-opt\" data-q=\"30\" data-v=\"C\"></span> how much of it has actually been built.</p>",
+      "html": "<p><strong>Questions 21–25</strong></p><p>What is Rosie and Colin’s opinion about each of the following aspects of human geography? Choose <strong>FIVE</strong> answers from the box and write the correct letter, A-G, next to Questions 21-25.</p><p><strong>Aspects of human geography</strong></p><p>21. Population <span class=\"q-slot\" data-q=\"21\"></span><br/>22. Health <span class=\"q-slot\" data-q=\"22\"></span><br/>23. Economies <span class=\"q-slot\" data-q=\"23\"></span><br/>24. Culture <span class=\"q-slot\" data-q=\"24\"></span><br/>25. Poverty <span class=\"q-slot\" data-q=\"25\"></span></p><p><strong>A</strong> The information given about this was too vague.<br/><strong>B</strong> This may not be relevant to their course.<br/><strong>C</strong> This will involve only a small number of statistics.<br/><strong>D</strong> It will be easy to find facts about this.<br/><strong>E</strong> The facts about this may not be reliable.<br/><strong>F</strong> No useful research has been done on this.<br/><strong>G</strong> The information provided about this was interesting.</p><p><strong>Questions 26–30</strong></p><p>Choose the correct letter, A, B or C.</p><p>26. Rosie says that in her own city the main problem is<br/><span class=\"q-opt\" data-q=\"26\" data-v=\"A\"></span> crime.<br/><span class=\"q-opt\" data-q=\"26\" data-v=\"B\"></span> housing.<br/><span class=\"q-opt\" data-q=\"26\" data-v=\"C\"></span> unemployment.</p><p>27. What recent additions to the outskirts of their cities are both students happy about?<br/><span class=\"q-opt\" data-q=\"27\" data-v=\"A\"></span> conference centres<br/><span class=\"q-opt\" data-q=\"27\" data-v=\"B\"></span> sports centres<br/><span class=\"q-opt\" data-q=\"27\" data-v=\"C\"></span> retail centres</p><p>28. The students agree that developing disused industrial sites may<br/><span class=\"q-opt\" data-q=\"28\" data-v=\"A\"></span> have unexpected costs.<br/><span class=\"q-opt\" data-q=\"28\" data-v=\"B\"></span> damage the urban environment.<br/><span class=\"q-opt\" data-q=\"28\" data-v=\"C\"></span> destroy valuable historical buildings.</p><p>29. The students will mention Masdar City as an example of an attempt to achieve<br/><span class=\"q-opt\" data-q=\"29\" data-v=\"A\"></span> daily collections for waste recycling.<br/><span class=\"q-opt\" data-q=\"29\" data-v=\"B\"></span> sustainable energy use.<br/><span class=\"q-opt\" data-q=\"29\" data-v=\"C\"></span> free transport for everyone.</p><p>30. When discussing the Eco town of Greenhill Abbots, Colin is uncertain about<br/><span class=\"q-opt\" data-q=\"30\" data-v=\"A\"></span> what its objectives were.<br/><span class=\"q-opt\" data-q=\"30\" data-v=\"B\"></span> why there was opposition to it.<br/><span class=\"q-opt\" data-q=\"30\" data-v=\"C\"></span> how much of it has actually been built.</p>",
       "audio": {
         "src": "books/20/test-2/listening.webm",
         "duration": 401.207,
@@ -351,91 +349,87 @@
           "input": "text",
           "options": null,
           "limit": "ONE WORD ONLY",
-          "rubric": "Part 4: Questions 31 – 40 Complete the notes below. Write ONE WORD ONLY for each answer. Developing food trends • The growth in interest in food fashions started with of food being shared on social media. • The UK food industry is constantly developing products which are new or different. • Influencers on social media become ‘ambassadors’ for a brand. • Sales of food brands have grown this way. • ",
+          "rubric": "Complete the notes below. Write ONE WORD ONLY for each answer.",
           "questions": [
             {
               "n": 31,
-              "key": "Photos/ photographs/ pictures",
+              "key": "photos / photographs / pictures",
               "accept": [
-                "Photos photographs pictures",
-                "Photos",
+                "photos",
                 "photographs",
                 "pictures"
               ]
             },
             {
               "n": 32,
-              "key": "Vegan",
+              "key": "vegan",
               "accept": [
-                "Vegan"
+                "vegan"
               ]
             },
             {
               "n": 33,
-              "key": "Chefs/ cooks",
+              "key": "chefs / cooks",
               "accept": [
-                "Chefs cooks",
-                "Chefs",
+                "chefs",
                 "cooks"
               ]
             },
             {
               "n": 34,
-              "key": "Journalists/ reporters",
+              "key": "journalists / reporters",
               "accept": [
-                "Journalists reporters",
-                "Journalists",
+                "journalists",
                 "reporters"
               ]
             },
             {
               "n": 35,
-              "key": "Health",
+              "key": "health",
               "accept": [
-                "Health"
+                "health"
               ]
             },
             {
               "n": 36,
-              "key": "Coffee",
+              "key": "coffee",
               "accept": [
-                "Coffee"
+                "coffee"
               ]
             },
             {
               "n": 37,
-              "key": "Environment",
+              "key": "environment",
               "accept": [
-                "Environment"
+                "environment"
               ]
             },
             {
               "n": 38,
-              "key": "Reputation",
+              "key": "reputation",
               "accept": [
-                "Reputation"
+                "reputation"
               ]
             },
             {
               "n": 39,
-              "key": "Price/ cost",
+              "key": "price / cost",
               "accept": [
-                "Price cost",
-                "Price",
+                "price",
                 "cost"
               ]
             },
             {
               "n": 40,
-              "key": "Soil",
+              "key": "soil",
               "accept": [
-                "Soil"
+                "soil"
               ]
             }
           ]
         }
       ],
-      "html": "<p><strong>Part 4: Questions 31 – 40</strong><br/>\nComplete the notes below. Write <strong>ONE WORD ONLY</strong> for each answer.</p><p><strong>Developing food trends</strong></p><p>• The growth in interest in food fashions started with <span class=\"q-slot\" data-q=\"31\"></span> of food being shared on social media.<br/>\n• The UK food industry is constantly developing products which are new or different.<br/>\n• Influencers on social media become ‘ambassadors’ for a brand.<br/>\n• Sales of <span class=\"q-slot\" data-q=\"32\"></span> food brands have grown this way.<br/>\n• Supermarkets track demand for ingredients on social media.<br/>\n• Famous <span class=\"q-slot\" data-q=\"33\"></span> are influential.</p><p>Marketing campaigns<br/>\n• The avocado:<br/>\no <span class=\"q-slot\" data-q=\"34\"></span> were invited to visit growers in South Africa.<br/>\no Advertising focused on its <span class=\"q-slot\" data-q=\"35\"></span> benefits.</p><p>• Oat milk:<br/>\no A Swedish brand’s media campaign received publicity by upsetting competitors.<br/>\no Promotion in the USA through <span class=\"q-slot\" data-q=\"36\"></span> shops reduced the need for advertising.<br/>\no It appealed to consumers who are concerned about the <span class=\"q-slot\" data-q=\"37\"></span><br/>\n• Norwegian skrei:<br/>\no has helped strengthen the <span class=\"q-slot\" data-q=\"38\"></span> of Norwegian seafood.</p><p>Ethical concerns<br/>\n• Quinoa:<br/>\no Its success led to an increase in its <span class=\"q-slot\" data-q=\"39\"></span><br/>\no Overuse of resources resulted in poor quality <span class=\"q-slot\" data-q=\"40\"></span></p>",
+      "html": "<p><strong>Questions 31–40</strong></p><p>Complete the notes below. Write <strong>ONE WORD ONLY</strong> for each answer.</p><p><strong>Developing food trends</strong></p><ul><li>The growth in interest in food fashions started with <span class=\"q-slot\" data-q=\"31\"></span> of food being shared on social media.</li><li>The UK food industry is constantly developing products which are new or different.</li><li>Influencers on social media become ‘ambassadors’ for a brand.</li><li>Sales of <span class=\"q-slot\" data-q=\"32\"></span> food brands have grown this way.</li><li>Supermarkets track demand for ingredients on social media.</li><li>Famous <span class=\"q-slot\" data-q=\"33\"></span> are influential.</li></ul><p><strong>Marketing campaigns</strong></p><ul><li>The avocado:<ul><li><span class=\"q-slot\" data-q=\"34\"></span> were invited to visit growers in South Africa.</li><li>Advertising focused on its <span class=\"q-slot\" data-q=\"35\"></span> benefits.</li></ul></li></ul><ul><li>Oat milk:<ul><li>A Swedish brand’s media campaign received publicity by upsetting competitors.</li><li>Promotion in the USA through <span class=\"q-slot\" data-q=\"36\"></span> shops reduced the need for advertising.</li><li>It appealed to consumers who are concerned about the <span class=\"q-slot\" data-q=\"37\"></span></li></ul></li><li>Norwegian skrei:<ul><li>has helped strengthen the <span class=\"q-slot\" data-q=\"38\"></span> of Norwegian seafood.</li></ul></li></ul><p><strong>Ethical concerns</strong></p><ul><li>Quinoa:<ul><li>Its success led to an increase in its <span class=\"q-slot\" data-q=\"39\"></span></li><li>Overuse of resources resulted in poor quality <span class=\"q-slot\" data-q=\"40\"></span></li></ul></li></ul>",
       "audio": {
         "src": "books/20/test-2/listening.webm",
         "duration": 446.507,
@@ -444,120 +438,334 @@
     }
   ],
   "audioComplete": true,
-  "transcript": {
-    "pages": [
-      {
-        "n": 158,
-        "src": "books/20/test-2/pages/listening-transcript-p158.webp",
-        "w": 1273,
-        "h": 1800,
-        "crop": [
-          0.0,
-          0.0,
-          0.9558,
-          0.9983
-        ],
-        "size": 213228
-      },
-      {
-        "n": 159,
-        "src": "books/20/test-2/pages/listening-transcript-p159.webp",
-        "w": 1273,
-        "h": 1800,
-        "crop": [
-          0.0,
-          0.0,
-          0.9558,
-          0.9983
-        ],
-        "size": 164596
-      },
-      {
-        "n": 160,
-        "src": "books/20/test-2/pages/listening-transcript-p160.webp",
-        "w": 1273,
-        "h": 1800,
-        "crop": [
-          0.0,
-          0.0,
-          0.9558,
-          0.9983
-        ],
-        "size": 221592
-      },
-      {
-        "n": 161,
-        "src": "books/20/test-2/pages/listening-transcript-p161.webp",
-        "w": 1273,
-        "h": 1800,
-        "crop": [
-          0.0,
-          0.0,
-          0.9558,
-          0.9983
-        ],
-        "size": 203324
-      },
-      {
-        "n": 162,
-        "src": "books/20/test-2/pages/listening-transcript-p162.webp",
-        "w": 1273,
-        "h": 1800,
-        "crop": [
-          0.0,
-          0.0,
-          0.9558,
-          0.9983
-        ],
-        "size": 211846
-      },
-      {
-        "n": 163,
-        "src": "books/20/test-2/pages/listening-transcript-p163.webp",
-        "w": 1273,
-        "h": 1800,
-        "crop": [
-          0.0,
-          0.0,
-          0.9558,
-          0.9983
-        ],
-        "size": 248674
-      },
-      {
-        "n": 164,
-        "src": "books/20/test-2/pages/listening-transcript-p164.webp",
-        "w": 1273,
-        "h": 1800,
-        "crop": [
-          0.0,
-          0.0,
-          0.9558,
-          0.9983
-        ],
-        "size": 341384
-      }
-    ],
-    "parts": {
-      "1": "Speaker 1 (Woman Carer): I'm losing touch with my friends and colleagues.\n            Speaker 2 (Friend): We really miss you in the office. We were all so sorry you had\n            to leave, but you must be relieved to have more time to look after your mother.\n            How is she?\n            Speaker 1 (Woman Carer): Well, she's very cheerful, but she needs a lot of help.\n            Speaker 2 (Friend): Have you tried to get any support from the local council?\n            Speaker 1 (Woman Carer): No, I didn't know I could.\n            Speaker  2  (Friend):       Yes,  they  offer  different  kinds  of  practical  support.  They\n            realize  that  carers  sometimes  need  time  for  all  the  other  responsibilities  they\n            have. apart from the person they're caring for and also that they sometimes need\n            a break.\n            Speaker 1 (Woman Carer): Absolutely. Okay. So, tell me more. How do I go about\n            getting this support?\n            Speaker  2  (Friend):       Well,  you'd  have  to  have  an  assessment  of  your  mother's\n            needs. That means someone would come round and talk to you about the situation\n            and what you need. So, for a start, they'd want to know the amount of time you\n            spend looking after your mother every day.\n            Speaker 1 (Woman Carer): Okay?\n            Speaker 2 (Friend): Then, they'll probably ask you what sorts of tasks you do for\n            your mother. during the day. Things like if she needs help with getting dressed,\n            for example,\n            Speaker 1 (Woman Carer): right? I.e. help her with that. And also, I help her get\n            into the shower in the morning.\n            Speaker 2 (Friend): Yes, that sort of thing. They'll probably ask you if you do the\n            shopping  for  her  and  help  her  at  meal  times  and  whether  she  can  cope  using\n            money.\n            Speaker 1 (Woman Carer): Yes, that's becoming a bit of a problem. She used to be\n            very good at it, but not anymore.\n            Speaker 1 (Woman Carer): So recently I've noticed she's started to have quite bad\n            problems  with  her  memory.  If  I  wasn't  there,  I           think  she'd  forget  to  eat,  for\n            example. And often she doesn't seem quite sure what day it is.\n\n                                                                                                                 158\n      © in this web service Cambridge University Press & Assessment                              https://ielts-thudang.com/\nCAMBRIDGE\n\n\n            Cambridge University Press & Assessment\n            978-1-009-45473-5 - IELTS 20 Academic Student's Book with Answers with Audio\n\n\n            Speaker  2  (Friend):        Yes,  tell  them  about  that.  And  are  there  any  physical\n            difficulties you have caring for her? Lifting her, for example.\n            Speaker  1  (Woman  Carer):          Yes,  she's  quite  heavy  and  I'm  afraid  of  hurting  my\n            back. I'd be in real trouble if that happened.\n            Speaker 2 (Friend): They can give you advice about that and also about how to\n            avoid the possibility of your mom having a fall.\n            Speaker 1 (Woman Carer): Great. So, once they've done this assessment, if I'm\n            eligible, what happens next?\n            Speaker 2 (Friend): Well, they might support you financially. So, they might help\n            you with transport costs, like if you have to get a taxi to take your mother for an\n            appointment, for example.\n            Speaker 1 (Woman Carer): I usually drive her myself, actually. So, could I claim for\n            the petrol?\n            Speaker 2 (Friend): You could. And you can claim for the insurance, too.\n            Speaker 1 (Woman Carer): Oh, right.\n            Speaker 2 (Friend): And if you need help with the housework, they can arrange\n            for someone to come along once or twice a week. And one other thing, I hope You\n            don't mind me saying this, but it's important you look after yourself. And it seems\n            to me you're under quite a bit of stress.\n            Speaker 1 (Woman Carer): I am. Yes.\n            Speaker 2 (Friend): Well, tell the council because they may be able to give you\n            some advice on how to minimize it.\n            Speaker 1 (Woman Carer): Really, though, actually, I feel so much better having\n            talked to you. I'll get in touch with the council straight away. Now, shall we go for\n            coffee or.\n\n\n\n\n\n\n\n\n\n\n                                                                                                                 159\n      © in this web service Cambridge University Press & Assessment                               https://ielts-thudang.com/\nCAMBRIDGE\n\n\n            Cambridge University Press & Assessment\n            978-1-009-45473-5 - IELTS 20 Academic Student's Book with Answers with Audio",
-      "2": "Steve  Wayne  Wright  (Elmley  Town  Council):  Steve  Wayne  Wright  from\n             Elmley  Town  Council  and  I  organize  the  town's  volunteer  scheme.  I'm\n             delighted you're all interested in joining the scheme. Our volunteers help to\n             create a sense of community among the many people who live in our historic\n             town of Elmley and make residents and visitors feel welcome at local events.\n             Uh first I'll mention just a few of the activities that volunteers carry out. One\n             is to walk around on the town center streets wearing our volunteer t-shirt.\n             Tourists often ask how to get to a particular shop and they might also be\n             grateful for recommendations about  what to  visit. The town  holds a large\n             number      of  concerts  each  year  and  part  of  the  volunteers  role  is  to  get\n             everyone in the audience to the right place as smoothly as possible. You'd be\n             surprised how many people buy tickets then don't check them and head for\n             the wrong section of the hall. Volunteers may get involved with community\n             groups such as sports clubs or gardeners associations. Here the volunteers\n             talk  about  how  groups  can  help  each  other.  For  instance,  a  writing  group\n             might want to travel to another town to hear a talk by a well-known author,\n             but may not know that another club has a coach they could travel in. The\n             town produces a monthly magazine and Anyone who lives in the town can\n             send  in  articles.  It's  free  to  residents  and  is  paid  for  by  local  businesses.\n             That's the responsibility of the council's advertising department. We depend\n             on  volunteers  though  to  find  out  what  people  think  of  events  they've\n             attended and any suggestions they have for the future. The volunteers then\n             send  a  summary  to  the  editors.  There  are  a  number  of  clubs  for  retired\n             people and Every year the council arranges lunch for all the members. The\n             volunteers  welcome  the  guests  and  when  everyone's  sitting  down  and\n             relaxing after the meal, some volunteers put on a show, usually around half\n             an  hour  of  songs  and  short  plays.  The  club  members  really  welcome  the\n             chance  to  chat  to  the  volunteers  at  these  events.  The  town  council  has  a\n\n\n                                                                                                                 160\n      © in this web service Cambridge University Press & Assessment                               https://ielts-thudang.com/\nCAMBRIDGE\n\n\n            Cambridge University Press & Assessment\n            978-1-009-45473-5 - IELTS 20 Academic Student's Book with Answers with Audio\n\n\n             website,  of  course,  and  volunteers  are  asked  to  help  by  making  sure\n             residents know about it. It's updated every day with information about future\n             activities and we want as many people as possible to use it.\n             Go on to some practical matters. As you probably know, the town arranges\n             three major festivals every year and they all depend on a large number of\n             volunteers. The book festival lasts three days and uses several venues which\n             all  need  volunteers.  More  are  needed  for  the  music  festival  because  that\n             lasts a whole week and even more help is required for the science festival\n             even though it's only 2 days long. It involves quite a lot of venues though. It's\n             a good idea to help at the festival you're most interested in because you can\n             attend most of the events for free. We try\n             to use volunteers who are flexible though because some festival events are\n             held outdoors and the weather may affect the size of the audience and even\n             whether the event can take place. So there can be changes at short notice.\n             What's essential though is being able to get on well with other people and\n             also to deal with someone who's behaving badly, as occasionally happens.\n             Our plan is to get your work in in September after a week's training starting\n             on the 2nd. So, we'll be timetabling you for duties the following week from\n             the 9th onward. Later in the week beginning September 23rd, we have a chat\n             with each of you to find out how you feel about being a volunteer and what\n             extra support you need. As a thank Thank you to the volunteers. We arranged\n             an annual event. In recent years, we've had a party in the town hall and last\n             year a barbecue in Chamber Park. Our fourthcoming event is a trip along the\n             canal from here to Duehurst and back. It's on Saturday, September the 28th.\n             And if you'd like to attend, you can sign up once you start work. Now, this is\n             the volunteers t-shirt.",
-      "3": "161\n      © in this web service Cambridge University Press & Assessment                             https://ielts-thudang.com/\nCAMBRIDGE\n\n\n            Cambridge University Press & Assessment\n            978-1-009-45473-5 - IELTS 20 Academic Student's Book with Answers with Audio\n\n\n            Rosie:    Colin,  I'm  really  struggling  to  think  of  a  topic  for  our  human  geography\n            assignment.\n            Colin: Me too, Rosie. I'll tell you what, let's think about the different aspects of\n            human geography and see if we can narrow the topic down a bit to help us decide.\n            Rosie:    Okay.  So,  one  aspect  is  population.  That  would  be             all  about  population\n            density and migration and so on. Lots of facts and statistics. Maybe a bit boring.\n            Colin: I thought that had been taken off the syllabus for this year.\n            Rosie: Has it? Colin: I'm not sure, but it might be best to avoid it.\n            Rosie: Okay. Maybe we could do something on culture. We had that lecture about\n            culture and geography last week. I didn't get much out of that. It was also general\n            and the lecturer didn't give any useful examples.\n            Colin: Yeah, I hardly took any notes. It didn't seem worth it.\n            Rosie: Me neither.\n            Colin: We could focus on poverty. That's something that's a global problem.\n            Rosie: The trouble is Dr. Lee was saying that you have to be careful with some of\n            the figures relating to poverty. They're sometimes deliberately manipulated.\n            Colin: Things like theft and robbery.\n            Rosie: Yes, but where I come from, that's linked to another more serious issue,\n            which is that a lot of people don't have jobs. That's getting worse and worse. And\n            we also still have quite a lot of people who are homeless, though that's not quite\n            so bad as it was.\n            Colin: It would be nice to talk about some positive developments, like some of the\n            new developments on the outskirts of cities.\n            Rosie: Yeah, they've opened some massive new shopping centers outside my city.\n            Colin: Yeah, the same with mine. But it's meant a lot of the shops in the city center\n            are closing down, but the outskirts are ideal for buildings that need a lot of space,\n            like for conferences. They've opened a couple of big ones.\n            Rosie: Yes, we've got some, too. It'd be nicer to have more facilities for things like\n            football, too, but that's not happening where I live.\n\n\n                                                                                                                   162\n      © in this web service Cambridge University Press & Assessment                                https://ielts-thudang.com/\nCAMBRIDGE\n\n\n            Cambridge University Press & Assessment\n            978-1-009-45473-5 - IELTS 20 Academic Student's Book with Answers with Audio\n\n\n            Colin: Same in my area. We could include something about developing disused\n            industrial sites. It seems like a good idea because you're not doing any harm to the\n            natural environment.\n            Rosie: Yeah, but aren't the buildings architecturally significant?\n            Colin: Not really. And what people forget is that they often used quite dangerous\n            materials, chemicals and things which haven't been properly cleared away. So, the\n            whole site has to be made safe.\n            Rosie: That can't be cheap. And I bet it's often not budgeted for.\n            Colin: You're right.\n            Rosie: Have you read about Masdar City in Abu Dhabi?\n            Colin:   Yes. It was designed to be a green city, wasn't it? That might be a good\n            example of a city which set out to depend entirely on renewable energy.\n            Rosie:   Yes,  we  should  say  something  about  that.  It  was  designed  to  be  totally\n            pedestrianized too, wasn't it? With the transport underground.\n            Colin:   Yes. And they had big plans for recycling to reduce waste to the lowest\n            possible level. But let's stick to talking about power sources.\n            Rosie:    Then  there's  that  eco  town  in  England,  Greenhill  Abbottz.  It  set  out  to\n            conform  to  the     usual  principles,  sustainability  and  so  on.  A  lot  of  people  were\n            against it at first. They said the plans were unrealistic. I'm not sure how far they've\n            got with it. Um, I'll check.\n            Colin: Right. So, it looks as if we have a sort of plan and we can work.",
-      "4": "Interest in food fashions has risen rapidly since the birth of the smartphone\n             when people first began taking photos of their food and instantly sharing\n             them with their friends. The food industry in the UK in particular is obsessed\n             with finding and exploiting the next big food trend. Marketeers aim to create\n             a huge demand for a food item which was previously unknown or not needed.\n             One of the most effective ways of promoting a new food product is by using\n             social media influencers as brand ambassadors  in  return  for  free  samples.\n             Many  influencers  will  post  content  about  a  product. Although there are\n             influencers  with  hundreds  of  thousands  of  followers  who  can  command\n             large  fees  for  their  services.  Companies  which  sell  vegan  produce  were\n             pioneers in being able to increase sales really quickly in this way. For a food\n             item to become really popular, it has to be readily available. So supermarkets\n             have a role to play in creating a new food trend. They have dedicated teams\n\n                                                                                                                  163\n      © in this web service Cambridge University Press & Assessment                               https://ielts-thudang.com/\nCAMBRIDGE\n\n\n            Cambridge University Press & Assessment\n            978-1-009-45473-5 - IELTS 20 Academic Student's Book with Answers with Audio\n\n\n             closely following which new products or ingredients are trending on social\n             media and are particularly interested in what well-known chefs are putting\n             on their menus. I'd like to look at a few examples of marketing campaigns\n             which were really successful in launching a new fashion trend. Starting in\n             the  1990s  with  the  avocado,  a  British  PR  company  was  hired  to  raise  its\n             profile and stimulate demand. They paid for a group of journalists to travel\n             out to South Africa to meet avocado farmers. Articles written following this\n             visit helped to educate the British public about the avocado, which at this\n             time  was  certainly  not  the  daily  staple  it's  since  become.  Advertisements\n             were designed to promote the avocado as a superfood rich in nutrients and\n             therefore beneficial for health. Avocados became hugely fashionable. And\n             within a few years, UK avocado sales had grown  from  13  million  pounds\n             annually  to  around  150  million,  making  it  one  of  the  most successful\n             fresh produce campaigns in UK history. Oat milk is a recent example of a new\n             product which became fashionable very quickly. Now there are many brands\n             available but one company which had early success was the Swedish brand\n             Oatley. They attracted a lot of attention with a media campaign which used\n             provocation as a way of getting their message across effectively. The fact\n             that this campaign aggravated competitors. Producing milk from dairy cows\n             was seen as a plus as it helped to make oat milk seem cool. In the USA, the\n             brand decided against a big retail launch in favor of getting the product into\n             coffee  chains,  which  removed  the  need  for  a  big  advertising  budget.  This\n             proved far more effective than offering samples in supermarkets. Oat milk\n             had an advantage over other alternative milk products such as almond milk.\n             Many   consumers   prefer   it   because   it   has   less   of   an   impact   on   the\n             environment.  It  requires  significantly  less  water  to  produce  than  other\n             alternative milk products and it also has a relatively low carbon footprint.\n             Norwegian skrei, a rarely available seasonal fish delicacy, otherwise known\n             as  Arctic  cod,  is  now  found  on  the  menus  of  Michelin  starred  restaurants\n             throughout Europe. The demand for skrei has been used by a food marketing\n             agency to build the reputation of Norway's fisheries in general. Marketing\n             surveys  have  shown  that  a  significant  number  of  shoppers  now  associate\n             Norway with excellent seafood. Food trends can be considered a good thing\n             in some ways as they can benefit farmers and food producers enormously.\n             The public can also be encouraged to buy things which are more sustainably\n             produced. But ethical concerns have been raised about the effects a surge\n             in demand can cause. Quinoa is a classic example. This plant is native to Peru.\n             And  when  demand  peaked  some  years  ago,  the  price  soared,  making  it\n             unaffordable for local people. While the popularity of quinoa has benefited\n             farmers  financially,  there  have  been  other  negative  consequences.  As\n             demand  grew,  farmers  began  working  the  land  all  year  round  in  order  to\n             produce  more  quinoa.  One  issue  has  been  that  the  fertility  of  the  soil\n             decreased  dramatically  which  could  potentially  lead  to  desertification  in\n             some areas. Another example would be the case of....\n\n                                                                                                               164\n      © in this web service Cambridge University Press & Assessment                             https://ielts-thudang.com/"
-    }
-  },
-  "answerPages": [
+  "transcript": [
     {
-      "n": 46,
-      "src": "books/20/test-2/pages/listening-answers-p046.webp",
-      "w": 1273,
-      "h": 1800,
-      "crop": [
-        0.0,
-        0.0,
-        0.9558,
-        0.9983
-      ],
-      "size": 62342
+      "number": 1,
+      "lines": [
+        {
+          "speaker": "WOMAN",
+          "text": "I'm losing touch with my friends and colleagues."
+        },
+        {
+          "speaker": "FRIEND",
+          "text": "We really miss you in the office. We were all so sorry you had to leave, but you must be relieved to have more time to look after your mother. How is she?"
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "Well, she's very cheerful, but she needs a lot of help."
+        },
+        {
+          "speaker": "FRIEND",
+          "text": "Have you tried to get any support from the local council?"
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "No, I didn't know I could."
+        },
+        {
+          "speaker": "FRIEND",
+          "text": "Yes, they offer different kinds of practical support. They realize that carers sometimes need time for all the other responsibilities they have, apart from the person they're caring for and also that they sometimes need a break."
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "Absolutely. Okay. So, tell me more. How do I go about getting this support?"
+        },
+        {
+          "speaker": "FRIEND",
+          "text": "Well, you'd have to have an assessment of your mother's needs. That means someone would come round and talk to you about the situation and what you need. So, for a start, they'd want to know the amount of time you spend looking after your mother every day."
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "Okay?"
+        },
+        {
+          "speaker": "FRIEND",
+          "text": "Then, they'll probably ask you what sorts of tasks you do for your mother, during the day. Things like if she needs help with getting dressed, for example."
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "Right? I.e. help her with that. And also, I help her get into the shower in the morning."
+        },
+        {
+          "speaker": "FRIEND",
+          "text": "Yes, that sort of thing. They'll probably ask you if you do the shopping for her and help her at meal times and whether she can cope using money."
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "Yes, that's becoming a bit of a problem. She used to be very good at it, but not anymore."
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "So recently I've noticed she's started to have quite bad problems with her memory. If I wasn't there, I think she'd forget to eat, for example. And often she doesn't seem quite sure what day it is."
+        },
+        {
+          "speaker": "FRIEND",
+          "text": "Yes, tell them about that. And are there any physical difficulties you have caring for her? Lifting her, for example."
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "Yes, she's quite heavy and I'm afraid of hurting my back. I'd be in real trouble if that happened."
+        },
+        {
+          "speaker": "FRIEND",
+          "text": "They can give you advice about that and also about how to avoid the possibility of your mom having a fall."
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "Great. So, once they've done this assessment, if I'm eligible, what happens next?"
+        },
+        {
+          "speaker": "FRIEND",
+          "text": "Well, they might support you financially. So, they might help you with transport costs, like if you have to get a taxi to take your mother for an appointment, for example."
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "I usually drive her myself, actually. So, could I claim for the petrol?"
+        },
+        {
+          "speaker": "FRIEND",
+          "text": "You could. And you can claim for the insurance, too."
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "Oh, right."
+        },
+        {
+          "speaker": "FRIEND",
+          "text": "And if you need help with the housework, they can arrange for someone to come along once or twice a week. And one other thing, I hope you don't mind me saying this, but it's important you look after yourself. And it seems to me you're under quite a bit of stress."
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "I am. Yes."
+        },
+        {
+          "speaker": "FRIEND",
+          "text": "Well, tell the council because they may be able to give you some advice on how to minimize it."
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "Really, though, actually, I feel so much better having talked to you. I'll get in touch with the council straight away. Now, shall we go for coffee or."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "lines": [
+        {
+          "speaker": "",
+          "text": "I'm Steve Wainwright from Elmley Town Council and I organize the town's volunteer scheme. I'm delighted you're all interested in joining the scheme. Our volunteers help to create a sense of community among the many people who live in our historic town of Elmley and make residents and visitors feel welcome at local events."
+        },
+        {
+          "speaker": "",
+          "text": "First I'll mention just a few of the activities that volunteers carry out. One is to walk around on the town center streets wearing our volunteer t-shirt. Tourists often ask how to get to a particular shop and they might also be grateful for recommendations about what to visit."
+        },
+        {
+          "speaker": "",
+          "text": "The town holds a large number of concerts each year and part of the volunteers' role is to get everyone in the audience to the right place as smoothly as possible. You'd be surprised how many people buy tickets then don't check them and head for the wrong section of the hall."
+        },
+        {
+          "speaker": "",
+          "text": "Volunteers may get involved with community groups such as sports clubs or gardeners' associations. Here the volunteers talk about how groups can help each other. For instance, a writing group might want to travel to another town to hear a talk by a well-known author, but may not know that another club has a coach they could travel in."
+        },
+        {
+          "speaker": "",
+          "text": "The town produces a monthly magazine and anyone who lives in the town can send in articles. It's free to residents and is paid for by local businesses. That's the responsibility of the council's advertising department. We depend on volunteers though to find out what people think of events they've attended and any suggestions they have for the future. The volunteers then send a summary to the editors."
+        },
+        {
+          "speaker": "",
+          "text": "There are a number of clubs for retired people and every year the council arranges lunch for all the members. The volunteers welcome the guests and when everyone's sitting down and relaxing after the meal, some volunteers put on a show, usually around half an hour of songs and short plays. The club members really welcome the chance to chat to the volunteers at these events."
+        },
+        {
+          "speaker": "",
+          "text": "The town council has a website, of course, and volunteers are asked to help by making sure residents know about it. It's updated every day with information about future activities and we want as many people as possible to use it."
+        },
+        {
+          "speaker": "",
+          "text": "I'll go on to some practical matters. As you probably know, the town arranges three major festivals every year and they all depend on a large number of volunteers. The book festival lasts three days and uses several venues which all need volunteers. More are needed for the music festival because that lasts a whole week and even more help is required for the science festival even though it's only 2 days long. It involves quite a lot of venues though. It's a good idea to help at the festival you're most interested in because you can attend most of the events for free."
+        },
+        {
+          "speaker": "",
+          "text": "We try to use volunteers who are flexible though because some festival events are held outdoors and the weather may affect the size of the audience and even whether the event can take place. So there can be changes at short notice. What's essential though is being able to get on well with other people and also to deal with someone who's behaving badly, as occasionally happens."
+        },
+        {
+          "speaker": "",
+          "text": "Our plan is to get your work in September after a week's training starting on the 2nd. So, we'll be timetabling you for duties the following week from the 9th onward. Later in the week beginning September 23rd, we have a chat with each of you to find out how you feel about being a volunteer and what extra support you need."
+        },
+        {
+          "speaker": "",
+          "text": "As a thank you to the volunteers, we arrange an annual event. In recent years, we've had a party in the town hall and last year a barbecue in Chamber Park. Our forthcoming event is a trip along the canal from here to Duehurst and back. It's on Saturday, September the 28th. And if you'd like to attend, you can sign up once you start work."
+        },
+        {
+          "speaker": "",
+          "text": "Now, this is the volunteers' t-shirt."
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "lines": [
+        {
+          "speaker": "ROSIE",
+          "text": "Colin, I'm really struggling to think of a topic for our human geography assignment."
+        },
+        {
+          "speaker": "COLIN",
+          "text": "Me too, Rosie. I'll tell you what, let's think about the different aspects of human geography and see if we can narrow the topic down a bit to help us decide."
+        },
+        {
+          "speaker": "ROSIE",
+          "text": "Okay. So, one aspect is population. That would be all about population density and migration and so on. Lots of facts and statistics. Maybe a bit boring."
+        },
+        {
+          "speaker": "COLIN",
+          "text": "I thought that had been taken off the syllabus for this year."
+        },
+        {
+          "speaker": "ROSIE",
+          "text": "Has it?"
+        },
+        {
+          "speaker": "COLIN",
+          "text": "I'm not sure, but it might be best to avoid it."
+        },
+        {
+          "speaker": "",
+          "text": "[Some lines about population, health and economies are missing from this transcript. The recording has them.]"
+        },
+        {
+          "speaker": "ROSIE",
+          "text": "Okay. Maybe we could do something on culture. We had that lecture about culture and geography last week. I didn't get much out of that. It was also general and the lecturer didn't give any useful examples."
+        },
+        {
+          "speaker": "COLIN",
+          "text": "Yeah, I hardly took any notes. It didn't seem worth it."
+        },
+        {
+          "speaker": "ROSIE",
+          "text": "Me neither."
+        },
+        {
+          "speaker": "COLIN",
+          "text": "We could focus on poverty. That's something that's a global problem."
+        },
+        {
+          "speaker": "ROSIE",
+          "text": "The trouble is Dr. Lee was saying that you have to be careful with some of the figures relating to poverty. They're sometimes deliberately manipulated."
+        },
+        {
+          "speaker": "COLIN",
+          "text": "Things like theft and robbery."
+        },
+        {
+          "speaker": "ROSIE",
+          "text": "Yes, but where I come from, that's linked to another more serious issue, which is that a lot of people don't have jobs. That's getting worse and worse. And we also still have quite a lot of people who are homeless, though that's not quite so bad as it was."
+        },
+        {
+          "speaker": "COLIN",
+          "text": "It would be nice to talk about some positive developments, like some of the new developments on the outskirts of cities."
+        },
+        {
+          "speaker": "ROSIE",
+          "text": "Yeah, they've opened some massive new shopping centers outside my city."
+        },
+        {
+          "speaker": "COLIN",
+          "text": "Yeah, the same with mine. But it's meant a lot of the shops in the city center are closing down, but the outskirts are ideal for buildings that need a lot of space, like for conferences. They've opened a couple of big ones."
+        },
+        {
+          "speaker": "ROSIE",
+          "text": "Yes, we've got some, too. It'd be nicer to have more facilities for things like football, too, but that's not happening where I live."
+        },
+        {
+          "speaker": "COLIN",
+          "text": "Same in my area. We could include something about developing disused industrial sites. It seems like a good idea because you're not doing any harm to the natural environment."
+        },
+        {
+          "speaker": "ROSIE",
+          "text": "Yeah, but aren't the buildings architecturally significant?"
+        },
+        {
+          "speaker": "COLIN",
+          "text": "Not really. And what people forget is that they often used quite dangerous materials, chemicals and things which haven't been properly cleared away. So, the whole site has to be made safe."
+        },
+        {
+          "speaker": "ROSIE",
+          "text": "That can't be cheap. And I bet it's often not budgeted for."
+        },
+        {
+          "speaker": "COLIN",
+          "text": "You're right."
+        },
+        {
+          "speaker": "ROSIE",
+          "text": "Have you read about Masdar City in Abu Dhabi?"
+        },
+        {
+          "speaker": "COLIN",
+          "text": "Yes. It was designed to be a green city, wasn't it? That might be a good example of a city which set out to depend entirely on renewable energy."
+        },
+        {
+          "speaker": "ROSIE",
+          "text": "Yes, we should say something about that. It was designed to be totally pedestrianized too, wasn't it? With the transport underground."
+        },
+        {
+          "speaker": "COLIN",
+          "text": "Yes. And they had big plans for recycling to reduce waste to the lowest possible level. But let's stick to talking about power sources."
+        },
+        {
+          "speaker": "ROSIE",
+          "text": "Then there's that eco town in England, Greenhill Abbots. It set out to conform to the usual principles, sustainability and so on. A lot of people were against it at first. They said the plans were unrealistic. I'm not sure how far they've got with it. Um, I'll check."
+        },
+        {
+          "speaker": "COLIN",
+          "text": "Right. So, it looks as if we have a sort of plan and we can work."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "lines": [
+        {
+          "speaker": "",
+          "text": "Interest in food fashions has risen rapidly since the birth of the smartphone when people first began taking photos of their food and instantly sharing them with their friends. The food industry in the UK in particular is obsessed with finding and exploiting the next big food trend. Marketeers aim to create a huge demand for a food item which was previously unknown or not needed."
+        },
+        {
+          "speaker": "",
+          "text": "One of the most effective ways of promoting a new food product is by using social media influencers as brand ambassadors. In return for free samples, many influencers will post content about a product, although there are influencers with hundreds of thousands of followers who can command large fees for their services. Companies which sell vegan produce were pioneers in being able to increase sales really quickly in this way."
+        },
+        {
+          "speaker": "",
+          "text": "For a food item to become really popular, it has to be readily available. So supermarkets have a role to play in creating a new food trend. They have dedicated teams closely following which new products or ingredients are trending on social media and are particularly interested in what well-known chefs are putting on their menus."
+        },
+        {
+          "speaker": "",
+          "text": "I'd like to look at a few examples of marketing campaigns which were really successful in launching a new fashion trend, starting in the 1990s with the avocado, a British PR company was hired to raise its profile and stimulate demand. They paid for a group of journalists to travel out to South Africa to meet avocado farmers. Articles written following this visit helped to educate the British public about the avocado, which at this time was certainly not the daily staple it's since become. Advertisements were designed to promote the avocado as a superfood rich in nutrients and therefore beneficial for health. Avocados became hugely fashionable. And within a few years, UK avocado sales had grown from 13 million pounds annually to around 150 million, making it one of the most successful fresh produce campaigns in UK history."
+        },
+        {
+          "speaker": "",
+          "text": "Oat milk is a recent example of a new product which became fashionable very quickly. Now there are many brands available but one company which had early success was the Swedish brand Oatley. They attracted a lot of attention with a media campaign which used provocation as a way of getting their message across effectively. The fact that this campaign aggravated competitors producing milk from dairy cows was seen as a plus as it helped to make oat milk seem cool. In the USA, the brand decided against a big retail launch in favor of getting the product into coffee chains, which removed the need for a big advertising budget. This proved far more effective than offering samples in supermarkets."
+        },
+        {
+          "speaker": "",
+          "text": "Oat milk had an advantage over other alternative milk products such as almond milk. Many consumers prefer it because it has less of an impact on the environment. It requires significantly less water to produce than other alternative milk products and it also has a relatively low carbon footprint."
+        },
+        {
+          "speaker": "",
+          "text": "Norwegian skrei, a rarely available seasonal fish delicacy, otherwise known as Arctic cod, is now found on the menus of Michelin starred restaurants throughout Europe. The demand for skrei has been used by a food marketing agency to build the reputation of Norway's fisheries in general. Marketing surveys have shown that a significant number of shoppers now associate Norway with excellent seafood."
+        },
+        {
+          "speaker": "",
+          "text": "Food trends can be considered a good thing in some ways as they can benefit farmers and food producers enormously. The public can also be encouraged to buy things which are more sustainably produced. But ethical concerns have been raised about the effects a surge in demand can cause."
+        },
+        {
+          "speaker": "",
+          "text": "Quinoa is a classic example. This plant is native to Peru. And when demand peaked some years ago, the price soared, making it unaffordable for local people. While the popularity of quinoa has benefited farmers financially, there have been other negative consequences. As demand grew, farmers began working the land all year round in order to produce more quinoa. One issue has been that the fertility of the soil decreased dramatically which could potentially lead to desertification in some areas."
+        },
+        {
+          "speaker": "",
+          "text": "Another example would be the case of…"
+        }
+      ]
     }
   ]
 };

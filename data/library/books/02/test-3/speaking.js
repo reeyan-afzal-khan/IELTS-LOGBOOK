@@ -5,23 +5,8 @@
   "test": "test-3",
   "title": "Test 3",
   "timeLimit": 840,
-  "note": "This book's Speaking tests use an older role-play format, so this is a modern three-part test on the same topic. The book's original page is under Book pages.",
+  "note": "This book's Speaking tests use an older role-play format, so this is a modern three-part test on the same topic.",
   "source": "adapted",
-  "pages": [
-    {
-      "n": 34,
-      "src": "books/02/test-3/pages/speaking-p034.webp",
-      "w": 1800,
-      "h": 1346,
-      "crop": [
-        0.0439,
-        0.0583,
-        0.9983,
-        0.7214
-      ],
-      "size": 78336
-    }
-  ],
   "parts": [
     {
       "number": 1,

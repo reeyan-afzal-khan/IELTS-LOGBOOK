@@ -6,8 +6,6 @@
   "title": "Test 1",
   "timeLimit": 1800,
   "questionCount": 40,
-  "note": null,
-  "source": "website",
   "parts": [
     {
       "number": 1,
@@ -21,13 +19,14 @@
           "input": "text",
           "options": null,
           "limit": "NO MORE THAN THREE WORDS AND/OR A NUMBER",
-          "rubric": "Part 1: Questions 1-4 Complete the notes below using NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer. NOTES ON SOCIAL PROGRAMME Visit places which have: • historical interest • good • Cost: between £5.00 and £15.00 per person Note: special trips organised for groups of people Time: departure – 8.30 a.m and return – 6.00 p.m. To reserve a seat: sign name on the 3 days in advance",
+          "rubric": "Complete the notes below using NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
           "questions": [
             {
               "n": 1,
-              "key": "shopping",
+              "key": "(variety of) shopping",
               "accept": [
-                "shopping"
+                "shopping",
+                "variety of shopping"
               ]
             },
             {
@@ -39,9 +38,10 @@
             },
             {
               "n": 3,
-              "key": "more than 12",
+              "key": "more than 12 / over 12",
               "accept": [
-                "more than 12"
+                "more than 12",
+                "over 12"
               ]
             },
             {
@@ -59,21 +59,21 @@
           "type": "table-completion",
           "input": "text",
           "options": null,
-          "limit": null,
-          "rubric": "Questions 5-10 Complete the table given below.",
+          "limit": "NO MORE THAN THREE WORDS AND/OR A NUMBER",
+          "rubric": "Complete the table below. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
           "questions": [
             {
               "n": 5,
-              "key": "13 february",
+              "key": "13 February",
               "accept": [
-                "13 february"
+                "13 February"
               ]
             },
             {
               "n": 6,
-              "key": "tower of London",
+              "key": "Tower of London",
               "accept": [
-                "tower of London"
+                "Tower of London"
               ]
             },
             {
@@ -85,9 +85,9 @@
             },
             {
               "n": 8,
-              "key": "American museum",
+              "key": "American Museum",
               "accept": [
-                "American museum"
+                "American Museum"
               ]
             },
             {
@@ -99,15 +99,15 @@
             },
             {
               "n": 10,
-              "key": "yentob",
+              "key": "Yentob",
               "accept": [
-                "yentob"
+                "Yentob"
               ]
             }
           ]
         }
       ],
-      "html": "<p><strong>Part 1: </strong><strong>Questions 1-4</strong><br/>Complete the notes below using <strong>NO MORE THAN THREE WORDS AND/OR A NUMBER</strong> for each answer.</p><p><strong>NOTES ON SOCIAL PROGRAMME</strong><br/>Visit places which have:<br/>• historical interest<br/>• good  <span class=\"q-slot\" data-q=\"1\"></span><br/>•  <span class=\"q-slot\" data-q=\"2\"></span><br/>Cost: between £5.00 and £15.00 per person<br/>Note: special trips organised for groups of  <span class=\"q-slot\" data-q=\"3\"></span> people<br/>Time: departure – 8.30 a.m and return – 6.00 p.m.<br/>To reserve a seat: sign name on the  <span class=\"q-slot\" data-q=\"4\"></span> 3 days in advance</p><p><strong>Questions 5-10</strong><br/>Complete the table given below.<br/><img alt=\"\" src=\"books/04/test-1/figures/listening-part-1.webp\"/></p><p> <span class=\"q-slot\" data-q=\"5\"></span>                         <span class=\"q-slot\" data-q=\"6\"></span><br/> <span class=\"q-slot\" data-q=\"7\"></span>                         <span class=\"q-slot\" data-q=\"8\"></span><br/> <span class=\"q-slot\" data-q=\"9\"></span>                       <span class=\"q-slot\" data-q=\"10\"></span></p>",
+      "html": "<p><strong>Questions 1–4</strong></p><p>Complete the notes below using <strong>NO MORE THAN THREE WORDS AND/OR A NUMBER</strong> for each answer.</p><p><strong>NOTES ON SOCIAL PROGRAMME</strong><br/>Visit places which have:</p><ul><li>historical interest</li><li>good <span class=\"q-slot\" data-q=\"1\"></span></li><li><span class=\"q-slot\" data-q=\"2\"></span></li></ul><p>Cost: between £5.00 and £15.00 per person<br/>Note: special trips organised for groups of <span class=\"q-slot\" data-q=\"3\"></span> people<br/>Time: departure – 8.30 a.m.; return – 6.00 p.m.<br/>To reserve a seat: sign name on the <span class=\"q-slot\" data-q=\"4\"></span> 3 days in advance</p><p><strong>Questions 5–10</strong></p><p>Complete the table below. Write <strong>NO MORE THAN THREE WORDS AND/OR A NUMBER</strong> for each answer.</p><p class=\"center\"><strong>WEEKEND TRIPS</strong></p><table><tr><th>Place</th><th>Date</th><th>Number of seats</th><th>Optional extra</th></tr><tr><td>St Ives</td><td><span class=\"q-slot\" data-q=\"5\"></span></td><td>16</td><td>Hepworth Museum</td></tr><tr><td>London</td><td>16th February</td><td>45</td><td><span class=\"q-slot\" data-q=\"6\"></span></td></tr><tr><td><span class=\"q-slot\" data-q=\"7\"></span></td><td>3rd March</td><td>18</td><td>S.S. Great Britain</td></tr><tr><td>Salisbury</td><td>18th March</td><td>50</td><td>Stonehenge</td></tr><tr><td>Bath</td><td>23rd March</td><td>16</td><td><span class=\"q-slot\" data-q=\"8\"></span></td></tr></table><p><strong>For further information:</strong><br/>Read the <span class=\"q-slot\" data-q=\"9\"></span> or see Social Assistant: Jane <span class=\"q-slot\" data-q=\"10\"></span></p>",
       "audio": {
         "src": "books/04/test-1/listening.webm",
         "duration": 452.407,
@@ -126,13 +126,19 @@
           "input": "text",
           "options": null,
           "limit": "NO MORE THAN THREE WORDS AND/OR A NUMBER",
-          "rubric": "Part 2: Questions 11-13 Complete the sentences below. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer. RIVERSIDE INDUSTRIAL VILLAGE 11. Riverside Village was a good place to start an industry because it had water, raw materials and fuels such as and 12. The metal industry was established at Riverside Village by who lived in the area. 13. There were over water-powered mills in the ar",
+          "rubric": "Complete the sentences below. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
           "questions": [
             {
               "n": 11,
-              "key": "coal and firewood",
-              "accept": [
-                "coal and firewood"
+              "key": "coal + firewood",
+              "accept": [],
+              "all": [
+                [
+                  "coal"
+                ],
+                [
+                  "firewood"
+                ]
               ]
             },
             {
@@ -154,52 +160,53 @@
         {
           "first": 14,
           "last": 20,
-          "type": "note-completion",
+          "type": "map-labelling",
           "input": "text",
           "options": null,
           "limit": "NO MORE THAN TWO WORDS",
-          "rubric": "Questions 14-20 Complete the plan below using NO MORE THAN TWO WORDS for each answer.",
+          "rubric": "Label the plan below. Write NO MORE THAN TWO WORDS for each answer.",
           "questions": [
             {
               "n": 14,
-              "key": "woodside",
+              "key": "Woodside",
               "accept": [
-                "woodside"
+                "Woodside"
               ]
             },
             {
               "n": 15,
-              "key": "ticket office",
+              "key": "Ticket Office",
               "accept": [
-                "ticket office"
+                "Ticket Office"
               ]
             },
             {
               "n": 16,
-              "key": "gift shop",
+              "key": "Gift Shop",
               "accept": [
-                "gift shop"
+                "Gift Shop"
               ]
             },
             {
               "n": 17,
-              "key": "workshop",
+              "key": "(main) Workshop",
               "accept": [
-                "workshop"
+                "Workshop",
+                "main Workshop"
               ]
             },
             {
               "n": 18,
-              "key": "showroom",
+              "key": "Showroom",
               "accept": [
-                "showroom"
+                "Showroom"
               ]
             },
             {
               "n": 19,
-              "key": "cafe",
+              "key": "Café",
               "accept": [
-                "cafe"
+                "Café"
               ]
             },
             {
@@ -212,7 +219,7 @@
           ]
         }
       ],
-      "html": "<p><strong>Part 2: Questions 11-13</strong><br/>Complete the sentences below. Write <strong>NO MORE THAN THREE WORDS AND/OR A NUMBER</strong> for each answer.</p><p><strong>RIVERSIDE INDUSTRIAL VILLAGE</strong><br/>11. Riverside Village was a good place to start an industry because it had water, raw materials and fuels such as <span class=\"q-slot\" data-q=\"11\"></span> and <span class=\"q-slot\" data-q=\"12\"></span><br/>12. The metal industry was established at Riverside Village by <span class=\"q-slot\" data-q=\"13\"></span> who lived in the area.<br/>13. There were over  water-powered mills in the area in the eighteenth century.</p><p><strong>Questions 14-20</strong><br/>Complete the plan below using <strong>NO MORE THAN TWO WORDS</strong> for each answer.<br/><img alt=\"\" src=\"books/04/test-1/figures/listening-part-2.webp\"/></p><p> <span class=\"q-slot\" data-q=\"14\"></span>                    <span class=\"q-slot\" data-q=\"15\"></span><br/> <span class=\"q-slot\" data-q=\"16\"></span>                    <span class=\"q-slot\" data-q=\"17\"></span><br/> <span class=\"q-slot\" data-q=\"18\"></span>                    <span class=\"q-slot\" data-q=\"19\"></span><br/> <span class=\"q-slot\" data-q=\"20\"></span></p>",
+      "html": "<p><strong>Questions 11–13</strong></p><p>Complete the sentences below. Write <strong>NO MORE THAN THREE WORDS AND/OR A NUMBER</strong> for each answer.</p><p><strong>RIVERSIDE INDUSTRIAL VILLAGE</strong><br/>11. Riverside Village was a good place to start an industry because it had water, raw materials and fuels such as <span class=\"q-slot\" data-q=\"11\"></span> and <span class=\"q-slot\" data-q=\"11\"></span>.<br/>12. The metal industry was established at Riverside Village by <span class=\"q-slot\" data-q=\"12\"></span> who lived in the area.<br/>13. There were over <span class=\"q-slot\" data-q=\"13\"></span> water-powered mills in the area in the eighteenth century.</p><p><strong>Questions 14–20</strong></p><p>Label the plan below. Write <strong>NO MORE THAN TWO WORDS</strong> for each answer.</p><p><img alt=\"Plan of Riverside Industrial Village, with the labels 14 to 20\" src=\"books/04/test-1/figures/listening-village.webp\" width=\"473\" height=\"531\"/></p><p><span class=\"q-slot\" data-q=\"14\"></span> Road<br/>The <span class=\"q-slot\" data-q=\"15\"></span><br/>The <span class=\"q-slot\" data-q=\"16\"></span><br/>The <span class=\"q-slot\" data-q=\"17\"></span><br/>The <span class=\"q-slot\" data-q=\"18\"></span><br/>The <span class=\"q-slot\" data-q=\"19\"></span><br/>The <span class=\"q-slot\" data-q=\"20\"></span> for the workers</p>",
       "audio": {
         "src": "books/04/test-1/listening.webm",
         "duration": 361.807,
@@ -235,7 +242,7 @@
             "C"
           ],
           "limit": null,
-          "rubric": "Part 3: Questions 21 and 22 Choose the correct letter, A, B or C.",
+          "rubric": "Choose the correct letter, A, B or C.",
           "questions": [
             {
               "n": 21,
@@ -256,45 +263,53 @@
         {
           "first": 23,
           "last": 27,
-          "type": "note-completion",
-          "input": "text",
-          "options": null,
+          "type": "matching",
+          "input": "choice",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G"
+          ],
           "limit": null,
-          "rubric": "Questions 23-27 What recommendations does Dr Johnson make about the journal articles? Choose your answers from the box and write the letters A–G next to questions 23–27.",
+          "rubric": "What recommendations does Dr Johnson make about the journal articles?",
           "questions": [
             {
               "n": 23,
-              "key": "read research methods",
+              "key": "E",
               "accept": [
-                "read research methods"
+                "E"
               ]
             },
             {
               "n": 24,
-              "key": "useful",
+              "key": "B",
               "accept": [
-                "useful"
+                "B"
               ]
             },
             {
               "n": 25,
-              "key": "don’t read",
+              "key": "G",
               "accept": [
-                "don't read"
+                "G"
               ]
             },
             {
               "n": 26,
-              "key": "read conclusion",
+              "key": "F",
               "accept": [
-                "read conclusion"
+                "F"
               ]
             },
             {
               "n": 27,
-              "key": "limited value",
+              "key": "C",
               "accept": [
-                "limited value"
+                "C"
               ]
             }
           ]
@@ -302,37 +317,46 @@
         {
           "first": 28,
           "last": 30,
-          "type": "diagram-labelling",
-          "input": "text",
-          "options": null,
+          "type": "matching",
+          "input": "choice",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E",
+            "F",
+            "G",
+            "H"
+          ],
           "limit": null,
-          "rubric": "Questions 28-30 Label the chart below. Choose your answers from the box below and write the letters A–H next to questions 28–30.",
+          "rubric": "Label the chart below. Choose your answers from the box below and write the letters A-H next to questions 28–30.",
           "questions": [
             {
               "n": 28,
-              "key": "noisy neighbours",
+              "key": "D",
               "accept": [
-                "noisy neighbours"
+                "D"
               ]
             },
             {
               "n": 29,
-              "key": "uncooperative landlord",
+              "key": "A",
               "accept": [
-                "uncooperative landlord"
+                "A"
               ]
             },
             {
               "n": 30,
-              "key": "environment",
+              "key": "B",
               "accept": [
-                "environment"
+                "B"
               ]
             }
           ]
         }
       ],
-      "html": "<p><strong>Part 3: Questions 21 and 22</strong><br/>Choose the correct letter, A, B or C.</p><p>21. Melanie says she has not started the assignment because<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"A\"></span> she was doing work for another course.<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"B\"></span> it was a really big assignment.<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"C\"></span> she hasn’t spent time in the library.</p><p>22. The lecturer says that reasonable excuses for extensions are<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"A\"></span> planning problems.<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"B\"></span> problems with assignment deadlines.<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"C\"></span> personal illness or accident.</p><p><strong>Questions 23-27</strong></p><p>What recommendations does Dr Johnson make about the journal articles?</p><p>Choose your answers from the box and write the letters A–G next to questions 23–27.</p><p>23. Jackson <span class=\"q-slot\" data-q=\"23\"></span><br/>24. Roberts <span class=\"q-slot\" data-q=\"24\"></span><br/>25. Morris <span class=\"q-slot\" data-q=\"25\"></span><br/>26. Cooper <span class=\"q-slot\" data-q=\"26\"></span><br/>27. Forster <span class=\"q-slot\" data-q=\"27\"></span></p><p><strong>A</strong> must read<br/><strong>B</strong> useful<br/><strong>C</strong> limited value<br/><strong>D</strong> read first section<br/><strong>E</strong> read research methods<br/><strong>F</strong> read conclusion<br/><strong>G</strong> don’t read</p><p><strong>Questions 28-30</strong><br/>Label the chart below. Choose your answers from the box below and write the letters A–H next to questions 28–30.<br/><img alt=\"\" src=\"books/04/test-1/figures/listening-part-3.webp\"/></p><p> <span class=\"q-slot\" data-q=\"28\"></span><br/> <span class=\"q-slot\" data-q=\"29\"></span><br/> <span class=\"q-slot\" data-q=\"30\"></span></p>",
+      "html": "<p><strong>Questions 21–22</strong></p><p>Choose the correct letter, A, B or C.</p><p>21. Melanie says she has not started the assignment because<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"A\"></span> she was doing work for another course.<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"B\"></span> it was a really big assignment.<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"C\"></span> she hasn’t spent time in the library.</p><p>22. The lecturer says that reasonable excuses for extensions are<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"A\"></span> planning problems.<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"B\"></span> problems with assignment deadlines.<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"C\"></span> personal illness or accident.</p><p><strong>Questions 23–27</strong></p><p>What recommendations does Dr Johnson make about the journal articles?</p><p>Choose your answers from the box and write the letters A-G next to questions 23–27.</p><p>Example: Anderson and Hawker A</p><p>23. Jackson <span class=\"q-slot\" data-q=\"23\"></span><br/>24. Roberts <span class=\"q-slot\" data-q=\"24\"></span><br/>25. Morris <span class=\"q-slot\" data-q=\"25\"></span><br/>26. Cooper <span class=\"q-slot\" data-q=\"26\"></span><br/>27. Forster <span class=\"q-slot\" data-q=\"27\"></span></p><p><strong>A</strong> must read<br/><strong>B</strong> useful<br/><strong>C</strong> limited value<br/><strong>D</strong> read first section<br/><strong>E</strong> read research methods<br/><strong>F</strong> read conclusion<br/><strong>G</strong> don’t read</p><p><strong>Questions 28–30</strong></p><p>Label the chart below. Choose your answers from the box below and write the letters A-H next to questions 28–30.</p><p><img alt=\"Bar chart: reasons for changing accommodation, with the labels 28 to 30\" src=\"books/04/test-1/figures/listening-chart.webp\" width=\"390\" height=\"306\"/></p><p>28. <span class=\"q-slot\" data-q=\"28\"></span><br/>29. <span class=\"q-slot\" data-q=\"29\"></span><br/>30. <span class=\"q-slot\" data-q=\"30\"></span></p><p><strong>Possible reasons</strong><br/><strong>A</strong> uncooperative landlord<br/><strong>B</strong> environment<br/><strong>C</strong> space<br/><strong>D</strong> noisy neighbours<br/><strong>E</strong> near city<br/><strong>F</strong> work location<br/><strong>G</strong> transport<br/><strong>H</strong> rent</p>",
       "audio": {
         "src": "books/04/test-1/listening.webm",
         "duration": 405.307,
@@ -351,13 +375,14 @@
           "input": "text",
           "options": null,
           "limit": "NO MORE THAN TWO WORDS",
-          "rubric": "Part 4: Questions 31-40 Complete the notes below using NO MORE THAN TWO WORDS for each answer. THE URBAN LANDSCAPE Two areas of focus: • the effect of vegetation on the urban climate • ways of planning our better Large-scale impact of trees: • they can make cities more or less • in summer they can make cities cooler • they can make inland cities more Local impact of trees: • they can make local ar",
+          "rubric": "Complete the notes below using NO MORE THAN TWO WORDS for each answer.",
           "questions": [
             {
               "n": 31,
-              "key": "cities",
+              "key": "cities / environment",
               "accept": [
-                "cities"
+                "cities",
+                "environment"
               ]
             },
             {
@@ -376,9 +401,10 @@
             },
             {
               "n": 34,
-              "key": "shady",
+              "key": "shady / shaded",
               "accept": [
-                "shady"
+                "shady",
+                "shaded"
               ]
             },
             {
@@ -404,9 +430,12 @@
             },
             {
               "n": 38,
-              "key": "reduce",
+              "key": "(considerably) reduce / decrease / filter",
               "accept": [
-                "reduce"
+                "reduce",
+                "considerably reduce",
+                "decrease",
+                "filter"
               ]
             },
             {
@@ -418,15 +447,16 @@
             },
             {
               "n": 40,
-              "key": "space",
+              "key": "space / room",
               "accept": [
-                "space"
+                "space",
+                "room"
               ]
             }
           ]
         }
       ],
-      "html": "<p><strong>Part 4: Questions 31-40</strong><br/>Complete the notes below using <strong>NO MORE THAN TWO WORDS</strong> for each answer.</p><p><strong>THE URBAN LANDSCAPE</strong><br/>Two areas of focus:<br/>• the effect of vegetation on the urban climate<br/>• ways of planning our  <span class=\"q-slot\" data-q=\"31\"></span> better</p><p>Large-scale impact of trees:<br/>• they can make cities more or less  <span class=\"q-slot\" data-q=\"32\"></span><br/>• in summer they can make cities cooler<br/>• they can make inland cities more  <span class=\"q-slot\" data-q=\"33\"></span></p><p>Local impact of trees:<br/>• they can make local areas<br/>– more  <span class=\"q-slot\" data-q=\"34\"></span><br/>– cooler<br/>– more humid<br/>– less windy<br/>– less  <span class=\"q-slot\" data-q=\"35\"></span></p><p>Comparing trees and buildings</p><p>Temperature regulation:<br/>• trees evaporate water through their  <span class=\"q-slot\" data-q=\"36\"></span><br/>• building surfaces may reach high temperatures</p><p>Wind force:<br/>• tall buildings cause more wind at  <span class=\"q-slot\" data-q=\"37\"></span> level<br/>• trees  <span class=\"q-slot\" data-q=\"38\"></span> the wind force</p><p>Noise:<br/>• trees have a small effect on traffic noise<br/>•  <span class=\"q-slot\" data-q=\"39\"></span> frequency noise passes through trees</p><p>Important points to consider:<br/>• trees require a lot of sunlight, water and <span class=\"q-slot\" data-q=\"40\"></span> to grow</p>",
+      "html": "<p><strong>Questions 31–40</strong></p><p>Complete the notes below using <strong>NO MORE THAN TWO WORDS</strong> for each answer.</p><p><strong>THE URBAN LANDSCAPE</strong><br/>Two areas of focus:</p><ul><li>the effect of vegetation on the urban climate</li><li>ways of planning our <span class=\"q-slot\" data-q=\"31\"></span> better</li></ul><p>Large-scale impact of trees:</p><ul><li>they can make cities more or less <span class=\"q-slot\" data-q=\"32\"></span></li><li>in summer they can make cities cooler</li><li>they can make inland cities more <span class=\"q-slot\" data-q=\"33\"></span></li></ul><p>Local impact of trees:</p><ul><li>they can make local areas<ul><li>more <span class=\"q-slot\" data-q=\"34\"></span></li><li>cooler</li><li>more humid</li><li>less windy</li><li>less <span class=\"q-slot\" data-q=\"35\"></span></li></ul></li></ul><p>Comparing trees and buildings</p><p>Temperature regulation:</p><ul><li>trees evaporate water through their <span class=\"q-slot\" data-q=\"36\"></span></li><li>building surfaces may reach high temperatures</li></ul><p>Wind force:</p><ul><li>tall buildings cause more wind at <span class=\"q-slot\" data-q=\"37\"></span> level</li><li>trees <span class=\"q-slot\" data-q=\"38\"></span> the wind force</li></ul><p>Noise:</p><ul><li>trees have a small effect on traffic noise</li><li><span class=\"q-slot\" data-q=\"39\"></span> frequency noise passes through trees</li></ul><p>Important points to consider:</p><ul><li>trees require a lot of sunlight, water and <span class=\"q-slot\" data-q=\"40\"></span> to grow</li></ul>",
       "audio": {
         "src": "books/04/test-1/listening.webm",
         "duration": 355.007,
@@ -435,20 +465,5 @@
     }
   ],
   "audioComplete": true,
-  "transcript": null,
-  "answerPages": [
-    {
-      "n": 100,
-      "src": "books/04/test-1/pages/listening-answers-p100.webp",
-      "w": 1272,
-      "h": 1800,
-      "crop": [
-        0.0693,
-        0.0217,
-        0.9715,
-        0.9072
-      ],
-      "size": 93666
-    }
-  ]
+  "transcript": null
 };

@@ -9,73 +9,49 @@
   "tasks": [
     {
       "number": 1,
-      "pages": [
-        {
-          "n": 92,
-          "src": "books/09/test-4/pages/writing-task-1-p092.webp",
-          "w": 1354,
-          "h": 1800,
-          "crop": [
-            0.0283,
-            0.0,
-            0.9126,
-            0.885
-          ],
-          "size": 119714
-        }
-      ],
+      "html": "<p>The graph below gives information from a 2008 report about consumption of energy in the USA since 1980 with projections until 2030.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p><p><img alt=\"Task 1 figure\" src=\"books/09/test-4/figures/writing-task-1.webp\" width=\"1113\" height=\"831\"/></p>",
       "minutes": 20,
       "minWords": 150,
-      "prompt": "You should spend about 20 minutes on this task.\ng 35\n25\na 20\nWriting\nThe graph below gives information from a 2008 report about consumption of\nenergy in the USA since 1980 with projections until 2030.\nSummarise the information by selecting and reporting the main features, and\nmake comparisons where relevant.\nWrite at least 150 words.\nU.S. Energy Consumption by Fuel (1980-2030)\no\n50\n45\n40\n30\n15\n10\n5\n1980 1985 1990 1995 2000\nHistory\nPetrol and Oil\nCoal\nNatural Gas\nNuclear\nSolar/Wind\nHydropower\n2005 2010 2015 2020 2025 2030\nProjections\n101"
+      "prompt": "The graph below gives information from a 2008 report about consumption of energy in the USA since 1980 with projections until 2030. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
     },
     {
       "number": 2,
-      "pages": [
-        {
-          "n": 93,
-          "src": "books/09/test-4/pages/writing-task-2-p093.webp",
-          "w": 1354,
-          "h": 1800,
-          "crop": [
-            0.0638,
-            0.0,
-            0.9481,
-            0.405
-          ],
-          "size": 66424
-        }
-      ],
+      "html": "<p>Write about the following topic:</p><p>Every year several languages die out. Some people think that this is not important because life will be easier if there are fewer languages in the world.</p><p>To what extent do you agree or disagree with this opinion?</p><p>Give reasons for your answer and include any relevant examples from your own knowledge or experience.</p>",
       "minutes": 40,
       "minWords": 250,
-      "prompt": "You should spend about 40 minutes on this task.\nWrite about the following topic:\nEvery year several languages die out. Some people think that this is not\nimportant because life will be easier if there are fewer languages in the world.\nTo what extent do you agree or disagree with this opinion?\nGive reasons for your answer and include any relevant examples from your own\nknowledge or experience.\nWrite at least 250 words.\n102"
+      "prompt": "Write about the following topic: Every year several languages die out. Some people think that this is not important because life will be easier if there are fewer languages in the world. To what extent do you agree or disagree with this opinion? Give reasons for your answer and include any relevant examples from your own knowledge or experience."
     }
   ],
-  "samplePages": [
+  "samples": [
     {
-      "n": 159,
-      "src": "books/09/test-4/pages/writing-models-p159.webp",
-      "w": 1354,
-      "h": 1800,
-      "crop": [
-        0.0623,
-        0.0,
-        0.9466,
-        0.6517
+      "task": 1,
+      "kind": "model",
+      "band": null,
+      "answer": [
+        "The graph shows energy consumption in the US from 1980 to 2012, and projected consumption to 2030.",
+        "Petrol and oil are the dominant fuel sources throughout this period, with 35 quadrillion (35q) units used in 1980, rising to 42q in 2012. Despite some initial fluctuation, from 1995 there was a steady increase. This is expected to continue, reaching 47q in 2030.",
+        "Consumption of energy derived from natural gas and coal is similar over the period. From 20q and 15q respectively in 1980, gas showed an initial fall and coal a gradual increase, with the two fuels equal between 1985 and 1990. Consumption has fluctuated since 1990 but both now provide 24q. Coal is predicted to increase steadily to 31q in 2030, whereas after 2014, gas will remain stable at 25q.",
+        "In 1980, energy from nuclear, hydro- and solar/wind power was equal at only 4q. Nuclear has risen by 3q, and solar/wind by 2. After slight increases, hydropower has fallen back to the 1980 figure. It is expected to maintain this level until 2030, while the others should rise slightly after 2025.",
+        "Overall, the US will continue to rely on fossil fuels, with sustainable and nuclear energy sources remaining relatively insignificant."
       ],
-      "size": 448126
+      "comment": []
     },
     {
-      "n": 160,
-      "src": "books/09/test-4/pages/writing-models-p160.webp",
-      "w": 1354,
-      "h": 1800,
-      "crop": [
-        0.0283,
-        0.0,
-        0.9126,
-        0.8339
+      "task": 2,
+      "kind": "sample",
+      "band": "4",
+      "answer": [
+        "I agree about this opinion.",
+        "Nowadays, Several languages die out. I think this situation is right. In the world. already have to much languages minimum 100 languages include small country. But we know Just some languages, kind of English, French Japanese, Chinies.",
+        "At this moment, we live in the world, So we need frist language in the world. Therefor several languages need to die out.",
+        "Also, small country language is almost difficult to learn and not usuful. so we don't need to learn this languages. Even if we learning this languages not using in the world. Just usuful this country And we don't find small language education academy.",
+        "So I think small country languages make spend money and time also we need find first language using all of country. This is very important for all country of developing.",
+        "After when decide first language our communication will be more easier with another country people. Beside we don't need invest of another language education, and we can invest another part kind of economic and culture developing by decrease education money.",
+        "Accordng to this opinion,"
       ],
-      "size": 229582
+      "comment": [
+        "This answer expresses a position on the topic, but the ideas are not always clear because of repetition and a lack of development (the answer is unfinished and underlength). The information is not organised coherently and it is difficult to follow a progression through the answer. Although some linking devices occur, substitution and referencing are not used, and connections between the ideas are unclear. The range of vocabulary is limited and repetitive, and inappropriate word choices, e.g. small country language; invest, make it difficult for the reader to follow the meaning. There are some attempts to produce complex sentences and some grammatical structures are produced accurately, but frequent errors and omissions in basic sentence formation and in punctuation make the writing difficult to understand."
+      ]
     }
   ]
 };

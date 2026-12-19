@@ -8,7 +8,7 @@ import { renderLibrary, renderTest } from "./views/library.js";
 import { renderLogbook } from "./views/logbook.js";
 import { renderReview, renderMockSummary } from "./views/review.js";
 import { renderSettings } from "./views/settings.js";
-import { renderPages } from "./views/pages.js";
+import { renderMaterial } from "./views/material.js";
 import { renderStudy, renderSample } from "./views/study.js";
 import { renderConnect } from "./views/connect.js";
 
@@ -127,7 +127,7 @@ async function route() {
     active.destroy?.();
     active = null;
   }
-  const navArea = { "": "dashboard", practice: "practice", test: "practice", pages: "practice", study: "study", logbook: "logbook", review: "logbook", "mock-summary": "logbook", settings: "settings" }[area] ?? "dashboard";
+  const navArea = { "": "dashboard", practice: "practice", test: "practice", material: "practice", study: "study", logbook: "logbook", review: "logbook", "mock-summary": "logbook", settings: "settings" }[area] ?? "dashboard";
   setNav(navArea);
   main.replaceChildren(h("p", { class: "loading", text: "Loading…" }));
   try {
@@ -135,7 +135,7 @@ async function route() {
     if (area === "" || area === "dashboard") view = await renderDashboard(rest[0] === "practice");
     else if (area === "practice") view = await renderLibrary(new URLSearchParams(location.hash.split("?")[1] ?? ""));
     else if (area === "test") view = await renderTest(rest[0], rest[1]);
-    else if (area === "pages") view = await renderPages(rest[0], rest[1], rest[2]);
+    else if (area === "material") view = await renderMaterial(rest[0], rest[1], rest[2]);
     else if (area === "study") view = rest[0] ? await renderSample(rest[0], rest[1]) : await renderStudy(new URLSearchParams(location.hash.split("?")[1] ?? ""));
     else if (area === "logbook") view = await renderLogbook();
     else if (area === "review") view = await renderReview(rest[0]);

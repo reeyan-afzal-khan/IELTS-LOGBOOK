@@ -56,6 +56,40 @@ test("any-order text answers cannot score twice for two spellings of one answer"
   assert.equal(answered([]), false);
 });
 
+const mark = (key, given, limit) => markAnswers([{ n: 1, accept: [key], group: { limit } }], { 1: given })[1].correct;
+
+test("numbers, dates, times and spellings count however they are usually written", () => {
+  for (const [key, ...answers] of [
+    ["28 June", "June 28th", "the 28th of June", "28/6"], ["9.30 am", "9:30am", "9.30 a.m."], ["£15", "15", "15 pounds", "fifteen"],
+    ["3,000", "3000", "three thousand"], ["20%", "20 per cent", "twenty percent"], ["2-5", "2 to 5", "two to five"],
+    ["250", "two hundred and fifty"], ["free-range", "free range"], ["co-operative", "cooperative", "co operative"], ["11 am", "11.00am"], ["WS6 2YH", "ws62yh"], ["men's", "mens"],
+    ["3.30", "three thirty", "3:30"], ["67.50", "sixty-seven fifty", "£67.50"],
+    ["27 January 1973", "27-1-1973", "27/01/1973", "27.1.1973"],
+    ["theatre", "Theater"], ["organisation", "organization"], ["travelling", "traveling"], ["harbour", "harbor"],
+  ]) for (const answer of answers) assert.ok(mark(key, answer), `${answer} for ${key}`);
+});
+
+test("misspellings, wrong plurals and wrong figures are wrong answers", () => {
+  for (const [key, answer] of [["library", "libary"], ["socks", "sock"], ["15", "50"], ["9 am", "9 pm"], ["5 June", "5 July"],
+    ["2-5", "25"], ["3.30", "330"], ["3.30", "three thirteen"], ["wildlife", "wild life"], ["part-time", "par-ttime"], ["library", ""]]) assert.ok(!mark(key, answer), `${answer} for ${key}`);
+});
+
+test("an extra article counts only inside the word limit", () => {
+  assert.ok(mark("library", "the library", "NO MORE THAN TWO WORDS"));
+  assert.ok(!mark("library", "the library", "ONE WORD ONLY"));
+  assert.ok(mark("village hall", "a village hall", "NO MORE THAN THREE WORDS AND/OR A NUMBER"));
+  assert.ok(mark("brother-in-law", "the brother-in-law", "NO MORE THAN TWO WORDS"));
+});
+
+test("a question with two gaps takes the answers in two boxes or in one", () => {
+  const key = [{ n: 1, all: [["10 am", "10"], ["4.30 pm", "4.30"]] }];
+  for (const given of [["10", "4.30"], ["4.30 pm", "10am"], ["10 and 4.30", ""], "10 am to 4.30 pm"]) {
+    assert.ok(markAnswers(key, { 1: given })[1].correct, JSON.stringify(given));
+  }
+  assert.ok(!markAnswers(key, { 1: ["10", ""] })[1].correct);
+  assert.ok(!markAnswers(key, { 1: ["10", "10 am"] })[1].correct);
+});
+
 test("remove print directions while preserving limits, option ranges and reuse rules", () => {
   const limit = "Choose ONE WORD ONLY from the passage for each answer.";
   assert.equal(screenInstructions(limit + " Write your answers in boxes 18–21 on your answer sheet.").trim(), limit);
@@ -107,7 +141,7 @@ test("every keyed Listening and Reading question offers and accepts its answer",
         const responses = {};
         for (const q of questions) {
           const key = q.all ? q.all.map(options => options[0])
-            : q.set && q.input === "multi" ? q.accept[q.set.length - q.set.indexOf(q.n) - 1] : q.accept[0];
+            : q.set && q.options ? q.accept[q.set.length - q.set.indexOf(q.n) - 1] : q.accept[0];
           responses[q.n] = key;
           const section = sections.find(item => item.number === q.section);
           const html = section.html ?? section.questionsHtml;

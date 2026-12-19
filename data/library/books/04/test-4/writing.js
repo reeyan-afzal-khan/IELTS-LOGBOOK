@@ -9,46 +9,18 @@
   "tasks": [
     {
       "number": 1,
-      "pages": [
-        {
-          "n": 97,
-          "src": "books/04/test-4/pages/writing-task-1-p097.webp",
-          "w": 1391,
-          "h": 1800,
-          "crop": [
-            0.1608,
-            0.1306,
-            0.8449,
-            0.9006
-          ],
-          "size": 62714
-        }
-      ],
+      "html": "<p>The charts below give information about travel to and from the UK, and about the most popular countries for UK residents to visit.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p><p><img alt=\"Task 1 figure\" src=\"books/04/test-4/figures/writing-task-1.webp\" width=\"835\" height=\"794\"/></p>",
       "minutes": 20,
       "minWords": 150,
-      "prompt": "You should spend about 20 minutes oa this task.\nUK\nSummo•ise tk by\nWrite Ia.st\noo•d"
+      "prompt": "The charts below give information about travel to and from the UK, and about the most popular countries for UK residents to visit. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
     },
     {
       "number": 2,
-      "pages": [
-        {
-          "n": 98,
-          "src": "books/04/test-4/pages/writing-task-2-p098.webp",
-          "w": 1391,
-          "h": 1800,
-          "crop": [
-            0.158,
-            0.135,
-            0.842,
-            0.4539
-          ],
-          "size": 24034
-        }
-      ],
+      "html": "<p>Write about the following topic:</p><p>In many countries schools have severe problems with student behaviour.</p><p>What do you think are the causes of this?</p><p>What solutions can you suggest?</p><p>Give reasons for your answer and include any relevant examples from your own knowledge or experience.</p>",
       "minutes": 40,
       "minWords": 250,
-      "prompt": "You should spend Öout 40 rrgoutes oa this task.\nWrie about the following\ncountries schools have sorre problems with student\nWhat solution,' you suggest?\nGive resoa,s and izclu& any rehant from ova\nWrite at Least 250 words"
+      "prompt": "Write about the following topic: In many countries schools have severe problems with student behaviour. What do you think are the causes of this? What solutions can you suggest? Give reasons for your answer and include any relevant examples from your own knowledge or experience."
     }
   ],
-  "samplePages": []
+  "samples": []
 };

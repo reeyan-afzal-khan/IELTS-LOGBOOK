@@ -7,21 +7,6 @@
   "timeLimit": 840,
   "note": null,
   "source": "book",
-  "pages": [
-    {
-      "n": 53,
-      "src": "books/04/test-2/pages/speaking-p053.webp",
-      "w": 1391,
-      "h": 1800,
-      "crop": [
-        0.1248,
-        0.0594,
-        0.8089,
-        0.8072
-      ],
-      "size": 106336
-    }
-  ],
   "parts": [
     {
       "number": 1,

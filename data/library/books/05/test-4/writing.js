@@ -9,73 +9,47 @@
   "tasks": [
     {
       "number": 1,
-      "pages": [
-        {
-          "n": 99,
-          "src": "books/05/test-4/pages/writing-task-1-p099.webp",
-          "w": 1286,
-          "h": 1800,
-          "crop": [
-            0.0404,
-            0.0017,
-            1.0,
-            0.6694
-          ],
-          "size": 90348
-        }
-      ],
+      "html": "<p>The table below gives information about the underground railway systems in six cities.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p><p><img alt=\"Task 1 figure\" src=\"books/05/test-4/figures/writing-task-1.webp\" width=\"1201\" height=\"535\"/></p>",
       "minutes": 20,
       "minWords": 150,
-      "prompt": "You should spend about 20 minutes on this task.\nThe table below gives information about the underground railway systems\nin six cities.\nSummarise the information by selecting and reporting the main features,\nand make comparisons where relevant.\nWrite at least 150 words.\nUnderground Railway Systems\nCity\nLondon\nParis\nTokyo\nWashington DC\nKyoto\nLos Angeles\n98\nDate opened\n1863\n1900\n1927\n1976\n1981\n2001\nKilometres of route\n394\n199\n155\n126\n11\n28\nPassengers per year\n(in millions)\n775\n1191\n1927\n144\n45\n50"
+      "prompt": "The table below gives information about the underground railway systems in six cities. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
     },
     {
       "number": 2,
-      "pages": [
-        {
-          "n": 100,
-          "src": "books/05/test-4/pages/writing-task-2-p100.webp",
-          "w": 1286,
-          "h": 1800,
-          "crop": [
-            0.0,
-            0.0,
-            0.9565,
-            0.3694
-          ],
-          "size": 56892
-        }
-      ],
+      "html": "<p>Write about the following topic:</p><p>Research indicates that the characteristics we are born with have much more influence on our personality and development than any experiences we may have in our life. Which do you consider to be the major influence?</p><p>Give reasons for your answer and include any relevant examples from your own knowledge or experience.</p>",
       "minutes": 40,
       "minWords": 250,
-      "prompt": "You should spend about 40 minutes on this task.\nWrite about the following topic:\nResearch indicates that the characteristics we are born with have much\nmore influence on our personality and development than any experiences\nwe may have in our life.\nWhich do you consider to be the major influence?\nGive reasons for your answer and include any relevant examples from your own knowledge\nor experience.\nWrite at least 250 words.\n99"
+      "prompt": "Write about the following topic: Research indicates that the characteristics we are born with have much more influence on our personality and development than any experiences we may have in our life. Which do you consider to be the major influence? Give reasons for your answer and include any relevant examples from your own knowledge or experience."
     }
   ],
-  "samplePages": [
+  "samples": [
     {
-      "n": 169,
-      "src": "books/05/test-4/pages/writing-models-p169.webp",
-      "w": 1286,
-      "h": 1800,
-      "crop": [
-        0.0124,
-        0.0,
-        0.9689,
-        0.8428
+      "task": 1,
+      "kind": "sample",
+      "band": "7",
+      "answer": [
+        "The table shows the details regarding the underground railway systems in six cities.",
+        "London has the oldest underground railway systems among the six cities. It was opened in the year 1863, and it is already 140 years old. Paris is the second oldest, in which it was opened in the year 1900. This was then followed by the opening of the railway systems in Tokyo, Washington DC and Kyoto. Los Angeles has the newest underground railway system, and was only opened in the year 2001. In terms of the size of the railway systems, London, for certain, has the largest underground railway systems. It has 394 kilometres of route in total, which is nearly twice as large as the system in Paris. Kyoto, in contrast, has the smallest system. It only has 11 kilometres of route, which is more than 30 times less than that of London.",
+        "Interestingly, Tokyo, which only has 155 kilometres of route, serves the greatest number of passengers per year, at 1927 millions passengers. The system in Paris has the second greatest number of passengers, at 1191 millions passengers per year. The smalest underground railway system, Kyoto, serves the smallest number of passengers per year as predicted.",
+        "In conclusion, the underground railway systems in different cities vary a lot in the size of the system, the number of passengers served per year and in the age of the system."
       ],
-      "size": 227696
+      "comment": [
+        "This answer selects and describes the information well. Key features are clearly identified, while unexpected differences are highlighted and illustrated. The answer is relevant and accurate with a clear overview.",
+        "Information is well-organised using a good range of signals and link words. These are generally accurate and appropriate, although occasional errors occur.",
+        "The writer successfully uses some less common words. There is a clear awareness of style but there are occasional inaccuracies and there is some repetition. Grammar is well-controlled and sentences are varied and generally accurate with only minor errors."
+      ]
     },
     {
-      "n": 170,
-      "src": "books/05/test-4/pages/writing-models-p170.webp",
-      "w": 1286,
-      "h": 1800,
-      "crop": [
-        0.003,
-        0.0017,
-        0.9596,
-        0.6761
+      "task": 2,
+      "kind": "model",
+      "band": null,
+      "answer": [
+        "Today the way we consider human psychology and mental development is heavily influenced by the genetic sciences. We now understand the importance of inherited characteristics more than ever before. Yet we are still unable to decide whether an individual's personality and development are more influenced by genetic factors (nature) or by the environment (nurture).",
+        "Research, relating to identical twins, has highlighted how significant inherited characteristics can be for an individual's life. But whether these characteristics are able to develop within the personality of an individual surely depends on whether the circumstances allow such a development. It seems that the experiences we have in life are so unpredictable and so powerful, that they can boost or over-ride other influences, and there seems to be plenty of research findings to confirm this.",
+        "My own view is that there is no one major influence in a person's life. Instead, the traits we inherit from our parents and the situations and experiences that we encounter in life are constantly interacting. It is the interaction of the two that shapes a person's personality and dictates how that personality develops. If this were not true, then we would be able to predict the behaviour and character of a person from the moment they were born.",
+        "In conclusion, I do not think that either nature or nurture is the major influence on a person, but that both have powerful effects. How these factors interact is still unknown today and they remain largely unpredictable in a person's life."
       ],
-      "size": 187614
+      "comment": []
     }
   ]
 };

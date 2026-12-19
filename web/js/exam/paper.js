@@ -1,5 +1,5 @@
-// Question papers as text (from the saved website pages), with the answer boxes where the
-// questions are, as in computer-delivered IELTS. The library marks each answer place:
+// Question papers, with the answer boxes where the questions are, as in computer-delivered IELTS.
+// The library (tools/papers.py) marks each answer place:
 //   <span class="q-slot" data-q="7">        a gap: a text box (or a letter list) goes here
 //   <span class="q-opt" data-q="11" data-v="A">   a printed option: its radio button (check box for "choose TWO")
 //   <span class="q-ctl" data-q="14">        a question without a gap: its answer control
@@ -60,25 +60,32 @@ function keyNote(result) {
   return h("span", { class: "x-key", title: "Correct answer", text: result.key || "–" });
 }
 
-function textBox(n, state, hooks, { review, wide = false } = {}) {
+/** A box to type in. A question with two gaps has a box for each, and a list of answers. */
+function textBox(n, state, hooks, { review, wide = false, part = 0, parts = 1 } = {}) {
   const input = h("input", {
     class: wide ? "x-gap wide" : "x-gap", type: "text", autocomplete: "off", autocapitalize: "off", spellcheck: "false",
-    placeholder: String(n), "aria-label": `Question ${n}`, maxlength: "120",
+    placeholder: String(n), "aria-label": parts > 1 ? `Question ${n}, box ${part + 1} of ${parts}` : `Question ${n}`, maxlength: "120",
   });
-  input.value = review ? (review[n]?.value ?? "") : (state.answers[n] ?? "");
+  const value = review ? review[n]?.value : state.answers[n];
+  const typed = Array.isArray(value) ? value : parts > 1 && review ? String(value ?? "").split(" + ") : [value];
+  input.value = typed[part] ?? "";
   if (review) {
     input.readOnly = true;
     judge(input, review[n]);
   } else {
-    input.addEventListener("input", () => hooks.onAnswer(n, input.value));
+    input.addEventListener("input", () => {
+      if (parts === 1) return hooks.onAnswer(n, input.value);
+      const given = [state.answers[n]].flat();
+      hooks.onAnswer(n, Array.from({ length: parts }, (_, i) => i === part ? input.value : given[i] ?? ""));
+    });
     input.addEventListener("focus", () => hooks.onFocus(n));
   }
   return input;
 }
 
-function letterList(n, options, state, hooks, { review } = {}) {
+function letterList(n, options, state, hooks, { review, placeholder = String(n) } = {}) {
   const select = h("select", { class: "x-gap x-gap-select", "aria-label": `Question ${n}` },
-    h("option", { value: "", text: String(n) }), (options ?? []).map(option => h("option", { value: option, text: option })));
+    h("option", { value: "", text: placeholder }), (options ?? []).map(option => h("option", { value: option, text: option })));
   select.value = review ? (review[n]?.value ?? "") : (state.answers[n] ?? "");
   if (review) {
     select.disabled = true;
@@ -137,15 +144,16 @@ function control(n, section, state, hooks, options) {
   const range = members.length > 1 ? `${members[0]}–${members.at(-1)}` : n;
   const holder = h("span", { class: "x-q x-ctl" }, h("span", { class: "x-qn", text: range }));
   anchor(holder, members);
-  if (limit > 1) {
+  if (group?.input === "text") {
+    const wide = group.type === "short-answer";
+    for (let part = 0; part < limit; part += 1) holder.append(textBox(n, state, hooks, { ...options, wide, part, parts: limit }));
+  } else if (limit > 1) {
     holder.append(setBoxes(members, limit, group?.options, state, hooks, options));
     if (!review) holder.append(h("span", { class: "x-multi-note", text: `Choose ${COUNT_WORDS[limit] ?? limit}.` }));
-  } else if (group?.input === "choice" || group?.input === "multi") {
-    const choices = group.options ?? [];
-    holder.append(group.type?.startsWith("matching") || choices.length > 7
-      ? letterList(n, choices, state, hooks, options) : radioRow(n, choices, state, hooks, options));
   } else {
-    holder.append(textBox(n, state, hooks, { ...options, wide: group?.type === "short-answer" }));
+    const choices = group?.options ?? [];
+    holder.append(group?.type?.startsWith("matching") || choices.length > 7
+      ? letterList(n, choices, state, hooks, { ...options, placeholder: "" }) : radioRow(n, choices, state, hooks, options));
   }
   if (review) {
     const missed = members.map(member => review[member]).find(result => result?.keyed && !result.correct);
@@ -154,38 +162,18 @@ function control(n, section, state, hooks, options) {
   return { holder, members };
 }
 
-/** Some imported papers print the options as ordinary text, followed by a
- * single control. Put each radio or checkbox beside the words it selects.
- * Leave shared lists and ambiguous paragraphs in their original layout. */
-function inlineOptions(root, section) {
-  for (const control of root.querySelectorAll(".q-ctl")) {
-    const members = control.dataset.q.split(",").map(Number);
-    const group = groupFor(section, members[0]);
-    if (!group?.type?.startsWith("multiple-choice")) continue;
-    const question = questionFor(section, members[0]);
-    if ((question?.set ?? [members[0]]).join(",") !== control.dataset.q) continue;
-    const paragraph = control.parentElement;
-    if (paragraph.tagName !== "P" || paragraph.querySelectorAll(".q-ctl, .q-opt, .q-slot").length !== 1) continue;
-    const labels = [];
-    for (const node of paragraph.childNodes) {
-      if (node === control) break;
-      const text = node.textContent.trim();
-      if (node.nodeType === Node.TEXT_NODE && /^[A-P]\.\s/.test(text)) {
-        if (node.previousSibling && node.previousSibling.nodeName !== "BR") continue;
-      } else if (!node.matches?.("strong, b") || !/^[A-P]\.?$/.test(text)) continue;
-      labels.push({ node, letter: text[0] });
-    }
-    if (labels.length < 3 || labels.some(({ letter }, i) => letter !== String.fromCharCode(65 + i))) continue;
-    if (group.options?.some(option => !labels.some(({ letter }) => letter === option))) continue;
-    for (const { node, letter } of labels) {
-      const place = h("span", { class: "q-opt", dataset: { q: control.dataset.q, v: letter } });
-      if (node.nodeType === Node.TEXT_NODE) {
-        node.data = node.data.replace(/^\s*[A-P]\./, "");
-        node.before(place);
-      } else node.replaceWith(place);
-    }
-    control.remove();
-  }
+/** Take the printed number off "14. Paragraph B", so its number box can stand there instead. */
+function takeNumber(text, n) {
+  const number = text?.nodeType === Node.TEXT_NODE && text.data.match(new RegExp(`^\\s*${n}\\.?\\s+`));
+  if (number) text.data = text.data.slice(number[0].length);
+  return Boolean(number);
+}
+
+/** Give a statement and its control one row: [14] Paragraph B, and its answer. */
+function joinStatement(span, holder, n) {
+  const line = [];
+  for (let node = span.previousSibling; node && node.nodeName !== "BR"; node = node.previousSibling) line.unshift(node);
+  if (takeNumber(line[0], n)) holder.querySelector(".x-qn").after(h("span", { class: "x-statement" }, line));
 }
 
 /** Turn a printed option ("A  dark red") into a labelled radio button or check box. */
@@ -231,15 +219,18 @@ export function renderPaper(html, section, state, hooks, options = {}) {
   const root = h("div", { class: "x-paper" });
   root.append(fragment(html));
   if (html === section.questionsHtml) adaptInstructions(root);
-  inlineOptions(root, section);
 
-  for (const span of [...root.querySelectorAll(".q-slot")]) {
-    const n = Number(span.dataset.q.split(",")[0]);
+  const gaps = [...root.querySelectorAll(".q-slot")];
+  for (const span of gaps) {
+    const n = Number(span.dataset.q);
     const group = groupFor(section, n);
+    const own = gaps.filter(gap => gap.dataset.q === span.dataset.q);
+    const part = own.indexOf(span);
     const box = group?.input === "choice" || group?.input === "multi"
-      ? letterList(n, group.options, state, hooks, options) : textBox(n, state, hooks, options);
-    const holder = h("span", { class: "x-q x-slot", id: `q-${n}`, dataset: { q: n } }, box);
-    const note = options.review ? keyNote(options.review[n]) : null;
+      ? letterList(n, group.options, state, hooks, options)
+      : textBox(n, state, hooks, { ...options, part, parts: own.length });
+    const holder = h("span", { class: "x-q x-slot", id: part ? null : `q-${n}`, dataset: { q: n } }, box);
+    const note = options.review && part === own.length - 1 ? keyNote(options.review[n]) : null;
     if (note) holder.append(note);
     span.replaceWith(holder);
   }
@@ -259,6 +250,7 @@ export function renderPaper(html, section, state, hooks, options = {}) {
     const block = row ?? items[0].label.closest("p, li, td, div") ?? items[0].label;
     if (!block.id) {
       block.classList.add("x-q", "x-opt-block");
+      if (members.length === 1 && takeNumber(block.firstChild, members[0])) block.prepend(h("span", { class: "x-qn", text: members[0] }));
       anchor(block, members);
     } else {
       // Another question already owns this paragraph: anchor on this question's own options.
@@ -284,6 +276,7 @@ export function renderPaper(html, section, state, hooks, options = {}) {
       if (done.has(n)) continue;
       const { holder, members } = control(n, section, state, hooks, options);
       members.forEach(member => done.add(member));
+      if (numbers.length === 1) joinStatement(span, holder, n);
       holders.push(holder);
     }
     span.replaceWith(...holders);

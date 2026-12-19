@@ -6,8 +6,6 @@
   "title": "Test 4",
   "timeLimit": 1800,
   "questionCount": 40,
-  "note": null,
-  "source": "website",
   "parts": [
     {
       "number": 1,
@@ -17,11 +15,11 @@
         {
           "first": 1,
           "last": 10,
-          "type": "form-completion",
+          "type": "note-completion",
           "input": "text",
           "options": null,
-          "limit": "NO MORE THAN TWO WORDS OR A NUMBER",
-          "rubric": "Part 1: Questions 1-10 Complete the notes below. Write NO MORE THAN TWO WORDS OR A NUMBER. Title of conference: Future directions in computing Three day cost: (1) £ Payment by or on arrival Accommodation: Conference centre • (3) £ per night • Near to conference rooms Guest house • (4) £ per night • Approximately walk from conference centre Further documents to be sent: • • An application form Loca",
+          "limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "rubric": "Complete the notes below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
           "questions": [
             {
               "n": 1,
@@ -60,9 +58,9 @@
             },
             {
               "n": 6,
-              "key": "conference park",
+              "key": "Conference Park",
               "accept": [
-                "conference park"
+                "Conference Park"
               ]
             },
             {
@@ -88,15 +86,15 @@
             },
             {
               "n": 10,
-              "key": "21 A",
+              "key": "21A",
               "accept": [
-                "21 A"
+                "21A"
               ]
             }
           ]
         }
       ],
-      "html": "<p><strong>Part 1: </strong><strong>Questions 1-10</strong><br/>Complete the notes below. Write <strong>NO MORE THAN TWO WORDS OR A NUMBER.</strong></p><p>Title of conference: Future directions in computing<br/>Three day cost: <strong>(1)</strong> £ <span class=\"q-slot\" data-q=\"1\"></span><br/>Payment by  <span class=\"q-slot\" data-q=\"2\"></span> or on arrival<br/>Accommodation:<br/>Conference centre<br/>• <strong>(3)</strong> £ <span class=\"q-slot\" data-q=\"3\"></span> per night<br/>• Near to conference rooms<br/>Guest house<br/>• <strong>(4)</strong> £ <span class=\"q-slot\" data-q=\"4\"></span> per night<br/>• Approximately  <span class=\"q-slot\" data-q=\"5\"></span> walk from conference centre<br/>Further documents to be sent:<br/>•  <span class=\"q-slot\" data-q=\"6\"></span><br/>• An application form<br/>Location:<br/>Conference centre is on  <span class=\"q-slot\" data-q=\"7\"></span> Park road next to  <span class=\"q-slot\" data-q=\"8\"></span><br/>Taxi costs <strong>(9)</strong> £ <span class=\"q-slot\" data-q=\"9\"></span> or take bus number  <span class=\"q-slot\" data-q=\"10\"></span> from station.</p>",
+      "html": "<p><strong>Questions 1–10</strong></p><p>Complete the notes below. Write <strong>NO MORE THAN TWO WORDS AND/OR A NUMBER</strong> for each answer.</p><p>Title of conference: Future directions in computing<br/>Three day cost: £ <span class=\"q-slot\" data-q=\"1\"></span><br/>Payment by <span class=\"q-slot\" data-q=\"2\"></span> or on arrival<br/>Accommodation:<br/>Conference centre</p><ul><li>£ <span class=\"q-slot\" data-q=\"3\"></span> per night</li><li>Near to conference rooms</li></ul><p>Guest house</p><ul><li>£ <span class=\"q-slot\" data-q=\"4\"></span> per night</li><li>Approximately <span class=\"q-slot\" data-q=\"5\"></span> walk from conference centre</li></ul><p>Further documents to be sent:</p><ul><li><span class=\"q-slot\" data-q=\"6\"></span></li><li>An application form</li></ul><p>Location:<br/>Conference centre is on <span class=\"q-slot\" data-q=\"7\"></span> Park Road next to <span class=\"q-slot\" data-q=\"8\"></span><br/>Taxi costs £ <span class=\"q-slot\" data-q=\"9\"></span> or take bus number <span class=\"q-slot\" data-q=\"10\"></span> from station.</p>",
       "audio": {
         "src": "books/06/test-4/listening.webm",
         "duration": 343.408,
@@ -111,7 +109,7 @@
         {
           "first": 11,
           "last": 13,
-          "type": "multiple-choice",
+          "type": "matching",
           "input": "choice",
           "options": [
             "A",
@@ -120,7 +118,7 @@
             "D"
           ],
           "limit": null,
-          "rubric": "Part 2: Questions 11-13 Which team will do each of the following jobs? Choose THREE answers from the box and write the correct letter A-D next to questions 11-13",
+          "rubric": "Which team will do each of the following jobs?",
           "questions": [
             {
               "n": 11,
@@ -151,8 +149,8 @@
           "type": "table-completion",
           "input": "text",
           "options": null,
-          "limit": "NO MORE THAN THREE WORDS OR A NUMBER",
-          "rubric": "Questions 14-20 Complete the table below. Write NO MORE THAN THREE WORDS OR A NUMBER. Travel Expo (Temporary Staff Orientation Prgoramme) Time Event Detials 9.30 am Talk by Anne Smith – information about pay – will give out the (14)………….. forms 10.00 am Talk by Peter Chang – will discuss conference centre plan – will explain about arrangements for (15)…………… and fire exits 10.30 am Coffee break – g",
+          "limit": "NO MORE THAN THREE WORDS AND/OR A NUMBER",
+          "rubric": "Complete the table below. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
           "questions": [
             {
               "n": 14,
@@ -206,7 +204,7 @@
           ]
         }
       ],
-      "html": "<p><strong>Part 2: Questions 11-13</strong><br/>Which team will do each of the following jobs?</p><p>Choose <strong>THREE</strong> answers from the box and write the correct letter A-D next to questions 11-13</p><p>11. checking entrance tickets <span class=\"q-slot\" data-q=\"11\"></span><br/>12. preparing refreshments <span class=\"q-slot\" data-q=\"12\"></span><br/>13. directing car park traffic <span class=\"q-slot\" data-q=\"13\"></span></p><p><strong>Teams</strong><br/><strong>A</strong> the blue team<br/><strong>B</strong> the yellow team<br/><strong>C</strong> the green team<br/><strong>D</strong> the red team</p><p><strong>Questions 14-20</strong><br/>Complete the table below. Write <strong>NO MORE THAN THREE WORDS OR A NUMBER.</strong></p><h2>Travel Expo (Temporary Staff Orientation Prgoramme)</h2><table><thead><tr><th>Time</th><th>Event</th><th>Detials</th></tr></thead><tbody><tr><td>9.30 am</td><td>Talk by Anne Smith</td><td>– information about pay<br/>– will give out the <span class=\"q-slot\" data-q=\"14\"></span>forms</td></tr><tr><td>10.00 am</td><td>Talk by Peter Chang</td><td>– will discuss conference centre plan<br/>– will explain about arrangements for <span class=\"q-slot\" data-q=\"15\"></span>and fire exits</td></tr><tr><td>10.30 am</td><td>Coffee break</td><td>– go to staff canteen on the <span class=\"q-slot\" data-q=\"16\"></span></td></tr><tr><td>11.00 am</td><td>Video presentation</td><td>– go to <span class=\"q-slot\" data-q=\"17\"></span><br/>– video title: <span class=\"q-slot\" data-q=\"18\"></span></td></tr><tr><td>12.00</td><td>Buffet lunch</td><td>– go to the <span class=\"q-slot\" data-q=\"19\"></span> on 1st floor</td></tr><tr><td>1.00 pm</td><td>Meet the <span class=\"q-slot\" data-q=\"20\"></span></td><td> </td></tr><tr><td>3.00 pm</td><td>Finish</td><td> </td></tr></tbody></table>",
+      "html": "<p><strong>Questions 11–13</strong></p><p>Which team will do each of the following jobs?</p><p>Choose <strong>THREE</strong> answers from the box and write the correct letter A-D next to questions 11-13</p><p>11. checking entrance tickets <span class=\"q-slot\" data-q=\"11\"></span><br/>12. preparing refreshments <span class=\"q-slot\" data-q=\"12\"></span><br/>13. directing car park traffic <span class=\"q-slot\" data-q=\"13\"></span></p><p><strong>Teams</strong><br/><strong>A</strong> the blue team<br/><strong>B</strong> the yellow team<br/><strong>C</strong> the green team<br/><strong>D</strong> the red team</p><p><strong>Questions 14–20</strong></p><p>Complete the table below. Write <strong>NO MORE THAN THREE WORDS AND/OR A NUMBER</strong> for each answer.</p><h3>Travel Expo (Temporary Staff Orientation Programme)</h3><table><tr><th>Time</th><th>Event</th><th>Details</th></tr><tr><td>9.30 am</td><td>Talk by Anne Smith</td><td>– information about pay<br/>– will give out the <span class=\"q-slot\" data-q=\"14\"></span> forms</td></tr><tr><td>10.00 am</td><td>Talk by Peter Chang</td><td>– will discuss conference centre plan<br/>– will explain about arrangements for <span class=\"q-slot\" data-q=\"15\"></span> and fire exits</td></tr><tr><td>10.30 am</td><td>Coffee break</td><td>– go to staff canteen on the <span class=\"q-slot\" data-q=\"16\"></span></td></tr><tr><td>11.00 am</td><td>Video presentation</td><td>– go to <span class=\"q-slot\" data-q=\"17\"></span><br/>– video title: <span class=\"q-slot\" data-q=\"18\"></span></td></tr><tr><td>12.00</td><td>Buffet lunch</td><td>– go to the <span class=\"q-slot\" data-q=\"19\"></span> on 1st floor</td></tr><tr><td>1.00 pm</td><td>Meet the <span class=\"q-slot\" data-q=\"20\"></span></td><td></td></tr><tr><td>3.00 pm</td><td>Finish</td><td></td></tr></table>",
       "audio": {
         "src": "books/06/test-4/listening.webm",
         "duration": 385.808,
@@ -225,7 +223,7 @@
           "input": "text",
           "options": null,
           "limit": "ONE WORD ONLY",
-          "rubric": "Part 3: Questions 21-25 Complete the summary below. Write ONE WORD ONLY for each answer. The school of education libraries The libraries on both sites provide internet access and have a variety of materials on education. The Castle Road library has books on sociology together with and other resources relevant to the majority of school subjects. The Fordham library includes resources for teaching i",
+          "rubric": "Complete the summary below. Write ONE WORD ONLY for each answer.",
           "questions": [
             {
               "n": 21,
@@ -270,8 +268,8 @@
           "type": "short-answer",
           "input": "text",
           "options": null,
-          "limit": "NO MORE THAN TWO WORDS OR A NUMBER",
-          "rubric": "Questions 26 and 27 Answer the questions below. Write NO MORE THAN TWO WORDS OR A NUMBER.",
+          "limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "rubric": "Answer the questions below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
           "questions": [
             {
               "n": 26,
@@ -304,7 +302,7 @@
             "G"
           ],
           "limit": null,
-          "rubric": "Questions 28-30 Choose THREE letters, A-G. Which THREE topics do this term’s study skills workshops cover? An introduction to the Internet How to carry out research for a dissertation Making good use of the whole range of library services Planning a dissertation Standard requirements when writing a dissertation Using the Internet when doing research What books and technical resources are available",
+          "rubric": "Choose THREE letters, A-G.",
           "questions": [
             {
               "n": 28,
@@ -351,7 +349,7 @@
           ]
         }
       ],
-      "html": "<p><strong>Part 3: Questions 21-25</strong><br/>Complete the summary below. Write <strong>ONE WORD ONLY</strong> for each answer.</p><p><strong>The school of education libraries</strong><br/>The libraries on both sites provide internet access and have a variety of  <span class=\"q-slot\" data-q=\"21\"></span> materials on education. The Castle Road library has books on sociology together with  <span class=\"q-slot\" data-q=\"22\"></span> and other resources relevant to the majority of  <span class=\"q-slot\" data-q=\"23\"></span> school subjects.</p><p>The Fordham library includes resources for teaching in  <span class=\"q-slot\" data-q=\"24\"></span> education and special needs. Current issues of periodicals are available at both libraries although  <span class=\"q-slot\" data-q=\"25\"></span> issues are only available at Fordham.</p><p><strong>Questions 26 and 27</strong><br/>Answer the questions below. Write <strong>NO MORE THAN TWO WORDS OR A NUMBER.</strong></p><p>26. Which books cannot be renewed by telephone or email? <span class=\"q-slot\" data-q=\"26\"></span><br/>27. How much time is allowed to return recalled books? <span class=\"q-slot\" data-q=\"27\"></span></p><p><strong>Questions 28-30</strong><br/>Choose <strong>THREE</strong> letters, A-G.</p><p>Which <strong>THREE</strong> topics do this term’s study skills workshops cover?<br/><span class=\"q-opt\" data-q=\"28,29,30\" data-v=\"A\"></span> An introduction to the Internet<br/><span class=\"q-opt\" data-q=\"28,29,30\" data-v=\"B\"></span> How to carry out research for a dissertation<br/><span class=\"q-opt\" data-q=\"28,29,30\" data-v=\"C\"></span> Making good use of the whole range of library services<br/><span class=\"q-opt\" data-q=\"28,29,30\" data-v=\"D\"></span> Planning a dissertation<br/><span class=\"q-opt\" data-q=\"28,29,30\" data-v=\"E\"></span> Standard requirements when writing a dissertation<br/><span class=\"q-opt\" data-q=\"28,29,30\" data-v=\"F\"></span> Using the Internet when doing research<br/><span class=\"q-opt\" data-q=\"28,29,30\" data-v=\"G\"></span> What books and technical resources are available in the library</p>",
+      "html": "<p><strong>Questions 21–25</strong></p><p>Complete the summary below. Write <strong>ONE WORD ONLY</strong> for each answer.</p><p><strong>The school of education libraries</strong><br/>The libraries on both sites provide internet access and have a variety of <span class=\"q-slot\" data-q=\"21\"></span> materials on education. The Castle Road library has books on sociology together with <span class=\"q-slot\" data-q=\"22\"></span> and other resources relevant to the majority of <span class=\"q-slot\" data-q=\"23\"></span> school subjects.</p><p>The Fordham library includes resources for teaching in <span class=\"q-slot\" data-q=\"24\"></span> education and special needs. Current issues of periodicals are available at both libraries although <span class=\"q-slot\" data-q=\"25\"></span> issues are only available at Fordham.</p><p><strong>Questions 26–27</strong></p><p>Answer the questions below. Write <strong>NO MORE THAN TWO WORDS AND/OR A NUMBER</strong> for each answer.</p><p>26. Which books cannot be renewed by telephone or email? <span class=\"q-slot\" data-q=\"26\"></span><br/>27. How much time is allowed to return recalled books? <span class=\"q-slot\" data-q=\"27\"></span></p><p><strong>Questions 28–30</strong></p><p>Choose <strong>THREE</strong> letters, A-G.</p><p>Which <strong>THREE</strong> topics do this term’s study skills workshops cover?<br/><span class=\"q-opt\" data-q=\"28,29,30\" data-v=\"A\"></span> An introduction to the Internet<br/><span class=\"q-opt\" data-q=\"28,29,30\" data-v=\"B\"></span> How to carry out research for a dissertation<br/><span class=\"q-opt\" data-q=\"28,29,30\" data-v=\"C\"></span> Making good use of the whole range of library services<br/><span class=\"q-opt\" data-q=\"28,29,30\" data-v=\"D\"></span> Planning a dissertation<br/><span class=\"q-opt\" data-q=\"28,29,30\" data-v=\"E\"></span> Standard requirements when writing a dissertation<br/><span class=\"q-opt\" data-q=\"28,29,30\" data-v=\"F\"></span> Using the Internet when doing research<br/><span class=\"q-opt\" data-q=\"28,29,30\" data-v=\"G\"></span> What books and technical resources are available in the library</p>",
       "audio": {
         "src": "books/06/test-4/listening.webm",
         "duration": 369.408,
@@ -374,7 +372,7 @@
             "C"
           ],
           "limit": null,
-          "rubric": "Part 4: Questions 31-34 Choose the correct letter A, B or C.",
+          "rubric": "Choose the correct letter A, B or C.",
           "questions": [
             {
               "n": 31,
@@ -412,8 +410,8 @@
           "type": "sentence-completion",
           "input": "text",
           "options": null,
-          "limit": "NO MORE THAN TWO WORDS OR A NUMBER",
-          "rubric": "Questions 35-40 Complete the sentences below. Write NO MORE THAN TWO WORDS OR A NUMBER. THE GIR SANCTUARY 35. The sanctuary has an area of approximately square kilometers 36. One threat to the lions in the sanctuary is 37. The ancestors of the Gir Sanctuary lions were protected by a 38. A large part of lions’ consists of animals belonging to local farmers 39. The lions sometimes especially when wa",
+          "limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "rubric": "Complete the sentences below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
           "questions": [
             {
               "n": 35,
@@ -460,7 +458,7 @@
           ]
         }
       ],
-      "html": "<p><strong>Part 4: Questions 31-34</strong><br/>Choose the correct letter A, B or C.</p><p>31. When did Asiatic lions develop as a separate sub-species?<br/><span class=\"q-opt\" data-q=\"31\" data-v=\"A\"></span> about 10,000 years ago<br/><span class=\"q-opt\" data-q=\"31\" data-v=\"B\"></span> about 100,000 years ago<br/><span class=\"q-opt\" data-q=\"31\" data-v=\"C\"></span> about 1,000,000 years ago</p><p>32. Pictures of Asiatic lions can be seen on ancient coins from<br/><span class=\"q-opt\" data-q=\"32\" data-v=\"A\"></span> Greece<br/><span class=\"q-opt\" data-q=\"32\" data-v=\"B\"></span> The Middle East<br/><span class=\"q-opt\" data-q=\"32\" data-v=\"C\"></span> India</p><p>33. Asiatic lions disappeared from Europe<br/><span class=\"q-opt\" data-q=\"33\" data-v=\"A\"></span> 2,500 years ago<br/><span class=\"q-opt\" data-q=\"33\" data-v=\"B\"></span> 2,000 years ago<br/><span class=\"q-opt\" data-q=\"33\" data-v=\"C\"></span> 1,900 years ago</p><p>34. Very few African lions have<br/><span class=\"q-opt\" data-q=\"34\" data-v=\"A\"></span> a long mane<br/><span class=\"q-opt\" data-q=\"34\" data-v=\"B\"></span> a coat with varied colours<br/><span class=\"q-opt\" data-q=\"34\" data-v=\"C\"></span> a fold of skin on their stomach</p><p><strong>Questions 35-40</strong><br/>Complete the sentences below. Write <strong>NO MORE THAN TWO WORDS OR A NUMBER.</strong></p><p><strong>THE GIR SANCTUARY</strong><br/>35. The sanctuary has an area of approximately <span class=\"q-slot\" data-q=\"35\"></span> square kilometers<br/>36. One threat to the lions in the sanctuary is <span class=\"q-slot\" data-q=\"36\"></span><br/>37. The ancestors of the Gir Sanctuary lions were protected by a <span class=\"q-slot\" data-q=\"37\"></span><br/>38. A large part of lions’ <span class=\"q-slot\" data-q=\"38\"></span> consists of animals belonging to local farmers<br/>39. The lions sometimes <span class=\"q-slot\" data-q=\"39\"></span> especially when water is short<br/>40. In ancient India a man would fight a lion as a test of <span class=\"q-slot\" data-q=\"40\"></span><br/><br/> <br/></p>",
+      "html": "<p><strong>Questions 31–34</strong></p><p>Choose the correct letter A, B or C.</p><p>31. When did Asiatic lions develop as a separate sub-species?<br/><span class=\"q-opt\" data-q=\"31\" data-v=\"A\"></span> about 10,000 years ago<br/><span class=\"q-opt\" data-q=\"31\" data-v=\"B\"></span> about 100,000 years ago<br/><span class=\"q-opt\" data-q=\"31\" data-v=\"C\"></span> about 1,000,000 years ago</p><p>32. Pictures of Asiatic lions can be seen on ancient coins from<br/><span class=\"q-opt\" data-q=\"32\" data-v=\"A\"></span> Greece<br/><span class=\"q-opt\" data-q=\"32\" data-v=\"B\"></span> The Middle East<br/><span class=\"q-opt\" data-q=\"32\" data-v=\"C\"></span> India</p><p>33. Asiatic lions disappeared from Europe<br/><span class=\"q-opt\" data-q=\"33\" data-v=\"A\"></span> 2,500 years ago<br/><span class=\"q-opt\" data-q=\"33\" data-v=\"B\"></span> 2,000 years ago<br/><span class=\"q-opt\" data-q=\"33\" data-v=\"C\"></span> 1,900 years ago</p><p>34. Very few African lions have<br/><span class=\"q-opt\" data-q=\"34\" data-v=\"A\"></span> a long mane<br/><span class=\"q-opt\" data-q=\"34\" data-v=\"B\"></span> a coat with varied colours<br/><span class=\"q-opt\" data-q=\"34\" data-v=\"C\"></span> a fold of skin on their stomach</p><p><strong>Questions 35–40</strong></p><p>Complete the sentences below. Write <strong>NO MORE THAN TWO WORDS AND/OR A NUMBER</strong> for each answer.</p><p><strong>THE GIR SANCTUARY</strong><br/>35. The sanctuary has an area of approximately <span class=\"q-slot\" data-q=\"35\"></span> square kilometres<br/>36. One threat to the lions in the sanctuary is <span class=\"q-slot\" data-q=\"36\"></span>.<br/>37. The ancestors of the Gir Sanctuary lions were protected by a <span class=\"q-slot\" data-q=\"37\"></span>.<br/>38. A large part of lions’ <span class=\"q-slot\" data-q=\"38\"></span> consists of animals belonging to local farmers<br/>39. The lions sometimes <span class=\"q-slot\" data-q=\"39\"></span> especially when water is short<br/>40. In ancient India a man would fight a lion as a test of <span class=\"q-slot\" data-q=\"40\"></span>.</p>",
       "audio": {
         "src": "books/06/test-4/listening.webm",
         "duration": 363.908,
@@ -469,6 +467,5 @@
     }
   ],
   "audioComplete": true,
-  "transcript": null,
-  "answerPages": []
+  "transcript": null
 };

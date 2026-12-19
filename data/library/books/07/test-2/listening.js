@@ -6,8 +6,6 @@
   "title": "Test 2",
   "timeLimit": 1800,
   "questionCount": 40,
-  "note": null,
-  "source": "website",
   "parts": [
     {
       "number": 1,
@@ -20,35 +18,36 @@
           "type": "form-completion",
           "input": "text",
           "options": null,
-          "limit": "NO MORE THAN THREE WORDS OR A NUMBER",
-          "rubric": "Part 1: Questions 1-10 Complete the form below. Write NO MORE THAN THREE WORDS OR A NUMBER. CAR INSURANCE Name: Patrick Jones Address: , Greendale Contact number: Size of car engine: 1200cc Type of car: Manufacturer: Hewton Model: Year: 1997 Previous insurance company: Any insurance claims in the last five year? Yes If yes, give brief details: Car was in 1999 Name(s) of other driver(s): Simon Rela",
+          "limit": "NO MORE THAN THREE WORDS AND/OR A NUMBER",
+          "rubric": "Complete the form below. Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
           "questions": [
             {
               "n": 1,
-              "key": "27 bank road",
+              "key": "27 Bank Road",
               "accept": [
-                "27 bank road"
+                "27 Bank Road"
               ]
             },
             {
               "n": 2,
-              "key": "730453",
+              "key": "(a) dentist",
               "accept": [
-                "730453"
+                "dentist",
+                "a dentist"
               ]
             },
             {
               "n": 3,
-              "key": "sable",
+              "key": "Sable",
               "accept": [
-                "sable"
+                "Sable"
               ]
             },
             {
               "n": 4,
-              "key": "northern star",
+              "key": "Northern Star",
               "accept": [
-                "northern star"
+                "Northern Star"
               ]
             },
             {
@@ -67,23 +66,28 @@
             },
             {
               "n": 7,
-              "key": "brother in law",
+              "key": "brother-in-law",
               "accept": [
-                "brother in law"
+                "brother-in-law"
               ]
             },
             {
               "n": 8,
-              "key": "to work",
+              "key": "(travelling/travel) (to) work",
               "accept": [
-                "to work"
+                "work",
+                "to work",
+                "travelling work",
+                "travelling to work",
+                "travel work",
+                "travel to work"
               ]
             },
             {
               "n": 9,
-              "key": "red flag",
+              "key": "Red Flag",
               "accept": [
-                "red flag"
+                "Red Flag"
               ]
             },
             {
@@ -96,7 +100,7 @@
           ]
         }
       ],
-      "html": "<p><strong>Part 1: </strong><strong>Questions 1-10</strong><br/>Complete the form below. Write <strong>NO MORE THAN THREE WORDS OR A NUMBER.</strong></p><p><strong>CAR INSURANCE</strong><br/>Name: Patrick Jones<br/>Address:  <span class=\"q-slot\" data-q=\"1\"></span> , Greendale<br/>Contact number:  <span class=\"q-slot\" data-q=\"2\"></span><br/>Size of car engine: 1200cc<br/>Type of car: Manufacturer: Hewton<br/>Model:  <span class=\"q-slot\" data-q=\"3\"></span><br/>Year: 1997<br/>Previous insurance company:  <span class=\"q-slot\" data-q=\"4\"></span><br/>Any insurance claims in the last five year? Yes<br/>If yes, give brief details: Car was  <span class=\"q-slot\" data-q=\"5\"></span> in 1999<br/>Name(s) of other driver(s): Simon  <span class=\"q-slot\" data-q=\"6\"></span><br/>Relationship to main driver:  <span class=\"q-slot\" data-q=\"7\"></span><br/>Uses of car: Social and  <span class=\"q-slot\" data-q=\"8\"></span><br/>Start date: 31st January<br/>Recommended insurance arrangement: Name of company:  <span class=\"q-slot\" data-q=\"9\"></span><br/>Annual Cost: <strong>(10)</strong> $ <span class=\"q-slot\" data-q=\"10\"></span></p>",
+      "html": "<p><strong>Questions 1–10</strong></p><p>Complete the form below. Write <strong>NO MORE THAN THREE WORDS AND/OR A NUMBER</strong> for each answer.</p><p><strong>CAR INSURANCE</strong><br/>Name: Patrick Jones<br/>Address: <span class=\"q-slot\" data-q=\"1\"></span>, Greendale<br/>Contact number: 730453<br/>Occupation: <span class=\"q-slot\" data-q=\"2\"></span><br/>Size of car engine: 1200cc<br/>Type of car: Manufacturer: Hewton<br/>Model: <span class=\"q-slot\" data-q=\"3\"></span><br/>Year: 1997<br/>Previous insurance company: <span class=\"q-slot\" data-q=\"4\"></span><br/>Any insurance claims in the last five years? Yes<br/>If yes, give brief details: Car was <span class=\"q-slot\" data-q=\"5\"></span> in 1999<br/>Name(s) of other driver(s): Simon <span class=\"q-slot\" data-q=\"6\"></span><br/>Relationship to main driver: <span class=\"q-slot\" data-q=\"7\"></span><br/>Uses of car: Social and <span class=\"q-slot\" data-q=\"8\"></span><br/>Start date: 31 January<br/>Recommended insurance arrangement: Name of company: <span class=\"q-slot\" data-q=\"9\"></span><br/>Annual Cost: $ <span class=\"q-slot\" data-q=\"10\"></span></p>",
       "audio": {
         "src": "books/07/test-2/listening.webm",
         "duration": 418.507,
@@ -111,24 +115,24 @@
         {
           "first": 11,
           "last": 12,
-          "type": "diagram-labelling",
+          "type": "map-labelling",
           "input": "text",
           "options": null,
           "limit": "NO MORE THAN TWO WORDS",
-          "rubric": "Part 2: Questions 11 and 12 Label the map below. Write NO MORE THAN TWO WORDS.",
+          "rubric": "Label the map below. Write NO MORE THAN TWO WORDS for each answer.",
           "questions": [
             {
               "n": 11,
-              "key": "city bridge",
+              "key": "City Bridge",
               "accept": [
-                "city bridge"
+                "City Bridge"
               ]
             },
             {
               "n": 12,
-              "key": "newton",
+              "key": "Newtown",
               "accept": [
-                "newton"
+                "Newtown"
               ]
             }
           ]
@@ -139,8 +143,8 @@
           "type": "table-completion",
           "input": "text",
           "options": null,
-          "limit": "NO MORE THAN TWO WORDS OR A NUMBER",
-          "rubric": "Questions 13-18 Complete the table below. Write NO MORE THAN TWO WORDS OR A NUMBER. Attraction Further information STOP A: Main booking office First boat: 8 am Last boat: (13)…………. pm Palace – has lovely (14)…………….. STOP B: (15)…………….. – has good (16)………………. of city centre STOP C: Museum – bookshop specializing in the (17)……………… of the local area STOP D: Entertainment Complex – (18)………………. cinema ",
+          "limit": "NO MORE THAN TWO WORDS AND/OR A NUMBER",
+          "rubric": "Complete the table below. Write NO MORE THAN TWO WORDS AND/OR A NUMBER for each answer.",
           "questions": [
             {
               "n": 13,
@@ -151,22 +155,27 @@
             },
             {
               "n": 14,
-              "key": "garden",
+              "key": "(formal) garden(s)",
               "accept": [
-                "garden"
+                "garden",
+                "gardens",
+                "formal garden",
+                "formal gardens"
               ]
             },
             {
               "n": 15,
-              "key": "restaurant",
+              "key": "(Tower) Restaurant",
               "accept": [
-                "restaurant"
+                "Restaurant",
+                "Tower Restaurant"
               ]
             },
             {
               "n": 16,
-              "key": "views",
+              "key": "view(s)",
               "accept": [
+                "view",
                 "views"
               ]
             },
@@ -193,7 +202,7 @@
           "input": "text",
           "options": null,
           "limit": "NO MORE THAN THREE WORDS AND/OR A NUMBER",
-          "rubric": "Questions 19 and 20 Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
+          "rubric": "Write NO MORE THAN THREE WORDS AND/OR A NUMBER for each answer.",
           "questions": [
             {
               "n": 19,
@@ -204,15 +213,17 @@
             },
             {
               "n": 20,
-              "key": "central station",
+              "key": "(from) (the) Central Station",
               "accept": [
-                "central station"
+                "Central Station",
+                "the Central Station",
+                "from Central Station"
               ]
             }
           ]
         }
       ],
-      "html": "<p><strong>Part 2: Questions 11 and 12</strong><br/>Label the map below. Write <strong>NO MORE THAN TWO WORDS.</strong></p><p><img alt=\"\" src=\"books/07/test-2/figures/listening-part-2.webp\"/></p><p> <span class=\"q-slot\" data-q=\"11\"></span><br/> <span class=\"q-slot\" data-q=\"12\"></span></p><p><strong>Questions 13-18</strong><br/>Complete the table below. Write <strong>NO MORE THAN TWO WORDS OR A NUMBER.</strong></p><table><thead><tr><th> </th><th>Attraction</th><th>Further information</th></tr></thead><tbody><tr><td>STOP A:<br/>Main booking office<br/>First boat: 8 am<br/>Last boat: <span class=\"q-slot\" data-q=\"13\"></span>pm</td><td>Palace</td><td>– has lovely <span class=\"q-slot\" data-q=\"14\"></span></td></tr><tr><td>STOP B:</td><td><span class=\"q-slot\" data-q=\"15\"></span></td><td>– has good <span class=\"q-slot\" data-q=\"16\"></span>of city centre</td></tr><tr><td>STOP C:</td><td>Museum</td><td>– bookshop specializing in the <span class=\"q-slot\" data-q=\"17\"></span>of the local area</td></tr><tr><td>STOP D:</td><td>Entertainment Complex</td><td>– <span class=\"q-slot\" data-q=\"18\"></span>cinema<br/>– bowling alley<br/>– video games arcade</td></tr></tbody></table><p><strong>Questions 19 and 20</strong><br/>Write <strong>NO MORE THAN THREE WORDS AND/OR A NUMBER</strong> for each answer.</p><p>19. How often do the Top Bus Company tours run? <span class=\"q-slot\" data-q=\"19\"></span><br/>20. Where can you catch a Number One Sightseeing Tour from? <span class=\"q-slot\" data-q=\"20\"></span></p>",
+      "html": "<p><strong>Questions 11–12</strong></p><p>Label the map below. Write <strong>NO MORE THAN TWO WORDS</strong> for each answer.</p><p><img alt=\"Map of the boat trip along a river, with stops A to D\" src=\"books/07/test-2/figures/listening-part-2.webp\" width=\"559\" height=\"264\"/></p><p>STOP B: <span class=\"q-slot\" data-q=\"11\"></span><br/>STOP D: <span class=\"q-slot\" data-q=\"12\"></span></p><p><strong>Questions 13–18</strong></p><p>Complete the table below. Write <strong>NO MORE THAN TWO WORDS AND/OR A NUMBER</strong> for each answer.</p><table><tr><th></th><th>Attraction</th><th>Further information</th></tr><tr><td>STOP A:<br/>Main booking office<br/>First boat: 8 am<br/>Last boat: <span class=\"q-slot\" data-q=\"13\"></span> pm</td><td>Palace</td><td>– has lovely <span class=\"q-slot\" data-q=\"14\"></span></td></tr><tr><td>STOP B:</td><td><span class=\"q-slot\" data-q=\"15\"></span></td><td>– has good <span class=\"q-slot\" data-q=\"16\"></span> of city centre</td></tr><tr><td>STOP C:</td><td>Museum</td><td>– bookshop specialising in the <span class=\"q-slot\" data-q=\"17\"></span> of the local area</td></tr><tr><td>STOP D:</td><td>Entertainment Complex</td><td>– <span class=\"q-slot\" data-q=\"18\"></span> cinema<br/>– bowling alley<br/>– video games arcade</td></tr></table><p><strong>Questions 19–20</strong></p><p>Write <strong>NO MORE THAN THREE WORDS AND/OR A NUMBER</strong> for each answer.</p><p>19. How often do the Top Bus Company tours run? <span class=\"q-slot\" data-q=\"19\"></span><br/>20. Where can you catch a Number One Sightseeing Tour from? <span class=\"q-slot\" data-q=\"20\"></span></p>",
       "audio": {
         "src": "books/07/test-2/listening.webm",
         "duration": 315.207,
@@ -235,7 +246,7 @@
             "C"
           ],
           "limit": null,
-          "rubric": "Part 3: Questions 21-26 Choose the correct letter A, B or C.",
+          "rubric": "Choose the correct letter A, B or C.",
           "questions": [
             {
               "n": 21,
@@ -287,14 +298,21 @@
           "type": "table-completion",
           "input": "text",
           "options": null,
-          "limit": "ONE WORD OR TWO NUMBERS",
-          "rubric": "Questions 27 and 28 Complete the table below. Write ONE WORD OR TWO NUMBERS. ANTARCTIC TREATY Date Event 1870 polar search meeting (27)…………… to…………. 1st international polar year 1957 Antarctic treaty was proposed 1959 Antarctic treaty was (28)…………………….",
+          "limit": "ONE WORD AND/OR TWO NUMBERS",
+          "rubric": "Complete the table below. Write ONE WORD AND/OR TWO NUMBERS for each answer.",
           "questions": [
             {
               "n": 27,
-              "key": "1882 to 1883",
-              "accept": [
-                "1882 to 1883"
+              "key": "1882 + 1883 / 83",
+              "accept": [],
+              "all": [
+                [
+                  "1882"
+                ],
+                [
+                  "1883",
+                  "83"
+                ]
               ]
             },
             {
@@ -319,7 +337,7 @@
             "E"
           ],
           "limit": null,
-          "rubric": "Questions 29 and 30 Choose TWO letters A-E. Which TWO achievements of the Antarctic Treaty are mentioned by the speakers? no military use animals protected historic sites reserved no nuclear testing fishing rites protected",
+          "rubric": "Choose TWO letters, A-E.",
           "questions": [
             {
               "n": 29,
@@ -348,7 +366,7 @@
           ]
         }
       ],
-      "html": "<p><strong>Part 3: Questions 21-26</strong><br/>Choose the correct letter A, B or C.</p><p>21. The Antarctic Centre was established in Christchurch because<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"A\"></span> New Zealand is a member of the Antarctic Treaty<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"B\"></span> Christchurch is geographically well positioned<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"C\"></span> the climate of Christchurch is suitable</p><p>22. One role of the Antarctic Centre is to<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"A\"></span> provide expeditions with suitable equipment<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"B\"></span> provide researchers with financial assistance<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"C\"></span> ensure that research is internationally relevant</p><p>23. The purpose of the Visitors’ Centre is to<br/><span class=\"q-opt\" data-q=\"23\" data-v=\"A\"></span> provide accommodation<br/><span class=\"q-opt\" data-q=\"23\" data-v=\"B\"></span> run training sessions<br/><span class=\"q-opt\" data-q=\"23\" data-v=\"C\"></span> show people what Antarctica is like</p><p>24. Dr Merrywhether says that Antarctica is<br/><span class=\"q-opt\" data-q=\"24\" data-v=\"A\"></span> unlike any other country<br/><span class=\"q-opt\" data-q=\"24\" data-v=\"B\"></span> extremely beautiful<br/><span class=\"q-opt\" data-q=\"24\" data-v=\"C\"></span> too cold for tourists</p><p>25. According to Dr Merrywhether, Antarctica is very cold because<br/><span class=\"q-opt\" data-q=\"25\" data-v=\"A\"></span> of the shape of the continent<br/><span class=\"q-opt\" data-q=\"25\" data-v=\"B\"></span> it is surrounded by a frozen sea<br/><span class=\"q-opt\" data-q=\"25\" data-v=\"C\"></span> it is an extremely dry continent</p><p>26. Dr Merrywhether thinks Antarctica was part of another continent because<br/><span class=\"q-opt\" data-q=\"26\" data-v=\"A\"></span> he has done his own research in the area<br/><span class=\"q-opt\" data-q=\"26\" data-v=\"B\"></span> there is geological evidence of this<br/><span class=\"q-opt\" data-q=\"26\" data-v=\"C\"></span> it is very close to South America</p><p><strong>Questions 27 and 28</strong><br/>Complete the table below. Write <strong>ONE WORD OR TWO NUMBERS.</strong></p><h2>ANTARCTIC TREATY</h2><table><thead><tr><th>Date</th><th>Event</th></tr></thead><tbody><tr><td>1870</td><td>polar search meeting</td></tr><tr><td><span class=\"q-slot\" data-q=\"27\"></span>to………….</td><td>1st international polar year</td></tr><tr><td>1957</td><td>Antarctic treaty was proposed</td></tr><tr><td>1959</td><td>Antarctic treaty was <span class=\"q-slot\" data-q=\"28\"></span></td></tr></tbody></table><p><strong>Questions 29 and 30</strong><br/>Choose <strong>TWO</strong> letters A-E.</p><p>Which <strong>TWO</strong> achievements of the Antarctic Treaty are mentioned by the speakers?<br/><span class=\"q-opt\" data-q=\"29,30\" data-v=\"A\"></span> no military use<br/><span class=\"q-opt\" data-q=\"29,30\" data-v=\"B\"></span> animals protected<br/><span class=\"q-opt\" data-q=\"29,30\" data-v=\"C\"></span> historic sites reserved<br/><span class=\"q-opt\" data-q=\"29,30\" data-v=\"D\"></span> no nuclear testing<br/><span class=\"q-opt\" data-q=\"29,30\" data-v=\"E\"></span> fishing rites protected</p>",
+      "html": "<p><strong>Questions 21–26</strong></p><p>Choose the correct letter A, B or C.</p><p>21. The Antarctic Centre was established in Christchurch because<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"A\"></span> New Zealand is a member of the Antarctic Treaty<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"B\"></span> Christchurch is geographically well positioned<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"C\"></span> the climate of Christchurch is suitable</p><p>22. One role of the Antarctic Centre is to<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"A\"></span> provide expeditions with suitable equipment<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"B\"></span> provide researchers with financial assistance<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"C\"></span> ensure that research is internationally relevant</p><p>23. The purpose of the Visitors’ Centre is to<br/><span class=\"q-opt\" data-q=\"23\" data-v=\"A\"></span> provide accommodation<br/><span class=\"q-opt\" data-q=\"23\" data-v=\"B\"></span> run training sessions<br/><span class=\"q-opt\" data-q=\"23\" data-v=\"C\"></span> show people what Antarctica is like</p><p>24. Dr Merrywhether says that Antarctica is<br/><span class=\"q-opt\" data-q=\"24\" data-v=\"A\"></span> unlike any other country<br/><span class=\"q-opt\" data-q=\"24\" data-v=\"B\"></span> extremely beautiful<br/><span class=\"q-opt\" data-q=\"24\" data-v=\"C\"></span> too cold for tourists</p><p>25. According to Dr Merrywhether, Antarctica is very cold because<br/><span class=\"q-opt\" data-q=\"25\" data-v=\"A\"></span> of the shape of the continent<br/><span class=\"q-opt\" data-q=\"25\" data-v=\"B\"></span> it is surrounded by a frozen sea<br/><span class=\"q-opt\" data-q=\"25\" data-v=\"C\"></span> it is an extremely dry continent</p><p>26. Dr Merrywhether thinks Antarctica was part of another continent because<br/><span class=\"q-opt\" data-q=\"26\" data-v=\"A\"></span> he has done his own research in the area<br/><span class=\"q-opt\" data-q=\"26\" data-v=\"B\"></span> there is geological evidence of this<br/><span class=\"q-opt\" data-q=\"26\" data-v=\"C\"></span> it is very close to South America</p><p><strong>Questions 27–28</strong></p><p>Complete the table below. Write <strong>ONE WORD AND/OR TWO NUMBERS</strong> for each answer.</p><h3>ANTARCTIC TREATY</h3><table><tr><th>Date</th><th>Event</th></tr><tr><td>1870</td><td>polar research meeting</td></tr><tr><td><span class=\"q-slot\" data-q=\"27\"></span> to <span class=\"q-slot\" data-q=\"27\"></span></td><td>1st international polar year</td></tr><tr><td>1957</td><td>Antarctic treaty was proposed</td></tr><tr><td>1959</td><td>Antarctic treaty was <span class=\"q-slot\" data-q=\"28\"></span></td></tr></table><p><strong>Questions 29–30</strong></p><p>Choose <strong>TWO</strong> letters, A-E.</p><p>Which <strong>TWO</strong> achievements of the Antarctic Treaty are mentioned by the speakers?<br/><span class=\"q-opt\" data-q=\"29,30\" data-v=\"A\"></span> no military use<br/><span class=\"q-opt\" data-q=\"29,30\" data-v=\"B\"></span> animals protected<br/><span class=\"q-opt\" data-q=\"29,30\" data-v=\"C\"></span> historic sites preserved<br/><span class=\"q-opt\" data-q=\"29,30\" data-v=\"D\"></span> no nuclear testing<br/><span class=\"q-opt\" data-q=\"29,30\" data-v=\"E\"></span> fishing rights protected</p>",
       "audio": {
         "src": "books/07/test-2/listening.webm",
         "duration": 428.408,
@@ -371,7 +389,7 @@
             "C"
           ],
           "limit": null,
-          "rubric": "Part 4: Questions 31-35 Choose the correct letter A, B or C. Left and Right Handedness in Sport",
+          "rubric": "Choose the correct letter A, B or C.",
           "questions": [
             {
               "n": 31,
@@ -416,8 +434,8 @@
           "type": "table-completion",
           "input": "text",
           "options": null,
-          "limit": "NO MORE THAN TWO WORDS OR A NUMBER",
-          "rubric": "Questions 36-40 Complete the table below. Write NO MORE THAN TWO WORDS OR A NUMBER. Sport Best laterality Comments Hockey mixed laterality – hockey stick has to be used in (36)…………… – mixed-handed players found to be much more (37)…………… than others Tennis single laterality – gives a larger relevant field of (38)………….. – cross lateral players make (39)………………. too late Gymnastics cross laterality – ",
+          "limit": "ONE WORD AND/OR A NUMBER",
+          "rubric": "Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.",
           "questions": [
             {
               "n": 36,
@@ -457,7 +475,7 @@
           ]
         }
       ],
-      "html": "<p><strong>Part 4: Questions 31-35</strong><br/>Choose the correct letter A, B or C.</p><p><strong>Left and Right Handedness in Sport</strong></p><p>31. Anita first felt the Matthews article was of value when she realised<br/><span class=\"q-opt\" data-q=\"31\" data-v=\"A\"></span> how it would help her difficulties with left-handedness<br/><span class=\"q-opt\" data-q=\"31\" data-v=\"B\"></span> the relevance of connections he made with music<br/><span class=\"q-opt\" data-q=\"31\" data-v=\"C\"></span> the impressive size of his research project</p><p>32. Anita feels that the findings on handedness will be of value in<br/><span class=\"q-opt\" data-q=\"32\" data-v=\"A\"></span> helping sportspeople identify their weaknesses<br/><span class=\"q-opt\" data-q=\"32\" data-v=\"B\"></span> aiding sportspeople as they plan tactics for each game<br/><span class=\"q-opt\" data-q=\"32\" data-v=\"C\"></span> developing suitable training programmes for sportspeople</p><p>33. Anita feels that most sports coaches<br/><span class=\"q-opt\" data-q=\"33\" data-v=\"A\"></span> know nothing about the influence of handedness<br/><span class=\"q-opt\" data-q=\"33\" data-v=\"B\"></span> focus on the wrong aspects of performance<br/><span class=\"q-opt\" data-q=\"33\" data-v=\"C\"></span> underestimate what science has to offer sport</p><p>34. A German study showed there was greater ‘mixed handedness’ in musicians who<br/><span class=\"q-opt\" data-q=\"34\" data-v=\"A\"></span> started playing instruments in early youth<br/><span class=\"q-opt\" data-q=\"34\" data-v=\"B\"></span> play a string instrument such as the violin<br/><span class=\"q-opt\" data-q=\"34\" data-v=\"C\"></span> practise a great deal on their instrument</p><p>35. Studies on ape behaviour show that<br/><span class=\"q-opt\" data-q=\"35\" data-v=\"A\"></span> apes which always use the same hand to get food are most successful<br/><span class=\"q-opt\" data-q=\"35\" data-v=\"B\"></span> apes have the same proportion of left- and right-handers as humans<br/><span class=\"q-opt\" data-q=\"35\" data-v=\"C\"></span> more apes are left-handed than right-handed</p><p><strong>Questions 36-40</strong><br/>Complete the table below. Write <strong>NO MORE THAN TWO WORDS OR A NUMBER.</strong></p><table><thead><tr><th>Sport</th><th>Best laterality</th><th>Comments</th></tr></thead><tbody><tr><td>Hockey</td><td>mixed laterality</td><td>– hockey stick has to be used in <span class=\"q-slot\" data-q=\"36\"></span><br/>– mixed-handed players found to be much more <span class=\"q-slot\" data-q=\"37\"></span>than others</td></tr><tr><td>Tennis</td><td>single laterality</td><td>– gives a larger relevant field of <span class=\"q-slot\" data-q=\"38\"></span><br/>– cross lateral players make <span class=\"q-slot\" data-q=\"39\"></span>too late</td></tr><tr><td>Gymnastics</td><td>cross laterality</td><td>– gymnasts’ <span class=\"q-slot\" data-q=\"40\"></span>is important for performances</td></tr></tbody></table>",
+      "html": "<p><strong>Questions 31–35</strong></p><p>Choose the correct letter A, B or C.</p><p><strong>Left and Right Handedness in Sport</strong></p><p>31. Anita first felt the Matthews article was of value when she realised<br/><span class=\"q-opt\" data-q=\"31\" data-v=\"A\"></span> how it would help her difficulties with left-handedness<br/><span class=\"q-opt\" data-q=\"31\" data-v=\"B\"></span> the relevance of connections he made with music<br/><span class=\"q-opt\" data-q=\"31\" data-v=\"C\"></span> the impressive size of his research project</p><p>32. Anita feels that the findings on handedness will be of value in<br/><span class=\"q-opt\" data-q=\"32\" data-v=\"A\"></span> helping sportspeople identify their weaknesses<br/><span class=\"q-opt\" data-q=\"32\" data-v=\"B\"></span> aiding sportspeople as they plan tactics for each game<br/><span class=\"q-opt\" data-q=\"32\" data-v=\"C\"></span> developing suitable training programmes for sportspeople</p><p>33. Anita feels that most sports coaches<br/><span class=\"q-opt\" data-q=\"33\" data-v=\"A\"></span> know nothing about the influence of handedness<br/><span class=\"q-opt\" data-q=\"33\" data-v=\"B\"></span> focus on the wrong aspects of performance<br/><span class=\"q-opt\" data-q=\"33\" data-v=\"C\"></span> underestimate what science has to offer sport</p><p>34. A German study showed there was greater ‘mixed handedness’ in musicians who<br/><span class=\"q-opt\" data-q=\"34\" data-v=\"A\"></span> started playing instruments in early youth<br/><span class=\"q-opt\" data-q=\"34\" data-v=\"B\"></span> play a string instrument such as the violin<br/><span class=\"q-opt\" data-q=\"34\" data-v=\"C\"></span> practise a great deal on their instrument</p><p>35. Studies on ape behaviour show that<br/><span class=\"q-opt\" data-q=\"35\" data-v=\"A\"></span> apes which always use the same hand to get food are most successful<br/><span class=\"q-opt\" data-q=\"35\" data-v=\"B\"></span> apes have the same proportion of left- and right-handers as humans<br/><span class=\"q-opt\" data-q=\"35\" data-v=\"C\"></span> more apes are left-handed than right-handed</p><p><strong>Questions 36–40</strong></p><p>Complete the table below. Write <strong>ONE WORD AND/OR A NUMBER</strong> for each answer.</p><table><tr><th>Sport</th><th>Best laterality</th><th>Comments</th></tr><tr><td>Hockey</td><td>mixed laterality</td><td>– hockey stick has to be used in <span class=\"q-slot\" data-q=\"36\"></span><br/>– mixed-handed players found to be much more <span class=\"q-slot\" data-q=\"37\"></span> than others</td></tr><tr><td>Tennis</td><td>single laterality</td><td>– gives a larger relevant field of <span class=\"q-slot\" data-q=\"38\"></span><br/>– cross lateral players make <span class=\"q-slot\" data-q=\"39\"></span> too late</td></tr><tr><td>Gymnastics</td><td>cross laterality</td><td>– gymnasts’ <span class=\"q-slot\" data-q=\"40\"></span> is important for performances</td></tr></table>",
       "audio": {
         "src": "books/07/test-2/listening.webm",
         "duration": 443.907,
@@ -466,107 +484,438 @@
     }
   ],
   "audioComplete": true,
-  "transcript": {
-    "pages": [
-      {
-        "n": 136,
-        "src": "books/07/test-2/pages/listening-transcript-p136.webp",
-        "w": 1320,
-        "h": 1800,
-        "crop": [
-          0.0598,
-          0.0017,
-          0.9614,
-          1.0
-        ],
-        "size": 191922
-      },
-      {
-        "n": 137,
-        "src": "books/07/test-2/pages/listening-transcript-p137.webp",
-        "w": 1320,
-        "h": 1800,
-        "crop": [
-          0.0113,
-          0.0017,
-          0.9099,
-          1.0
-        ],
-        "size": 158008
-      },
-      {
-        "n": 138,
-        "src": "books/07/test-2/pages/listening-transcript-p138.webp",
-        "w": 1320,
-        "h": 1800,
-        "crop": [
-          0.0568,
-          0.0039,
-          0.9583,
-          1.0
-        ],
-        "size": 211298
-      },
-      {
-        "n": 139,
-        "src": "books/07/test-2/pages/listening-transcript-p139.webp",
-        "w": 1320,
-        "h": 1800,
-        "crop": [
-          0.0189,
-          0.0083,
-          0.9174,
-          1.0
-        ],
-        "size": 226374
-      },
-      {
-        "n": 140,
-        "src": "books/07/test-2/pages/listening-transcript-p140.webp",
-        "w": 1320,
-        "h": 1800,
-        "crop": [
-          0.0629,
-          0.0083,
-          0.9644,
-          1.0
-        ],
-        "size": 236512
-      },
-      {
-        "n": 141,
-        "src": "books/07/test-2/pages/listening-transcript-p141.webp",
-        "w": 1320,
-        "h": 1800,
-        "crop": [
-          0.0159,
-          0.0061,
-          0.9144,
-          1.0
-        ],
-        "size": 225764
-      }
-    ],
-    "parts": {
-      "1": "WOMAN:\nMAN:\nWOMAN:\nMAN:\nWOMAN:\nMAN'.\nWOMAN:\nMAN:\nWOMAN:\nMAN:\nWOMAN:\nMAN:\nHello ... motor insurance department ...\nOh hello ... I'd like to ask about insurance for my car.\nYes, of course. I'll just take a few details. What's your name?\nPatrick Jones.\nAnd your address?\nIt's 27 Bank Road.\n27 Bank Road. Is that in Greendale?\nYee\nAnd what's your daytime phone number?\nMy work number is 730453.\nAnd could I ask what your occupation is?\nDentist.\nwww.TopSage.com\nExample\nQI\nQ2\n135\nTapescripts\nWOMAN:\nMAN:\nWOMAN:\nMAN:\nWOMAN:\nMAN:\nWOMAN:\nMAN:\nWOMAN:\nMAN:\nWOMAN:\nMAN:\nWOMAN:\nMAN:\nWOMAN:\nMAN:\nWOMAN:\nWOMAN :\nMAN:\nWOMAN:\nMAN:\nWOMAN:\nMAN:\nWOMAN:\nMAN:\nWOMAN:\nMAN:\nWOMAN:\nMAN.'\nWOMAN:\nMAN:\nWOMAN:\nMAN:\nWOMAN:\nMAN:\nWOMAN:\nMAN:\nWOMAN:\nMAN:\nWOMAN:\n136\n0K ... now a few details about your car ... What size is the engine?\nIt's 1200 ccs.\nThank you ... and the make and model?\nIt's a Hewton Sable.\nCould you spell the model name please?\nYes... S-A-B-L-E.\nAh yes ... thanks. And when was it made?\n1997.\nLovely ... right ... I presume you've had a previous insurer?\nYes.\nRight ... we need to know the name of the company.\nYes ... it was Northern Star.\nThank you, and have you made any insurance claims in the last five\nyears?\nYes... one in 1999.\nAnd what was the problem?\nIt was stolen ... but\nThat's fine, Mr Jones ... that's all we need to know at the moment\nAnd will there be any other named drivers?\nJust the one ...\nAnd his name?\nSimon Paynter.\nCould you spell the surname please?\nP-A-Y-N-T-E-R.\n0K thank you ... And what relationship is he to you?\nHe's my brother-in-law.\nAnd what will you or Mr Paynter be using the car for?\nWell ... mainly for social use ..\nSocial use (murmuring). Will you be using it to travel to work?\nYes ... sometimes.\nAnything else?\nNo. That's it\nAnd finally ... when would you like to start the insurance?\nI'll need it from the 31st of January.\nRight ... Mr Jones ... I'm getting a couple of quotes coming up on\nthe computer now ... and the best bet looks like being with a\ncompany called Red Flag.\nYeah.\nAnd that comes out at $450 per year ..\nthat seems 0K ... it's quite a bit lower than I've been paying\nWell ...\nup to now\nGreat ... so would you like me to go ahead with that?\nSure ... why not?\nHow would you like to pay?\nwww.TopSage.com\n03\nQ4\n06\n07\nQ8\nQ9\nQIO\nTest 2",
-      "2": "Thank you for calling the Tourist Line. There are many different ways of getting round the\ncity and we'd like to suggest some you may not have thought of.\nHow about a city trip by boat? There are four main stopping points - from west to east: stop\nA Green Banks, stop B City Bridge, stop C Roman Landing and stop D Newtown.\nQI! Q12\nYou can find the main booking office at stop A.\nThe first boat leaves at 8 a.m. and the last one at 6.30 p.m. There are also many attractions Q13\nyou can visit along the river. At Stop A, if you have time, you can visit the fine 16th century\npalace here built for the king with its beautiful formal gardens. It's very near the booking Q14\noffice. Now you can enjoy every corner of this superb residence.\nStop B Why don't you visit Tower Restaurant with its wide range of refreshments? This isa Q15\nplace where you can sit and enjoy the wonderful views over the old commercial and banking Q16\ncentre of the city.\nStop C is the area where, in the first century AD, invading soldiers crossed the river; this was\nmuch shallower than it is now. That's why this area is called Roman Landing. There's an\ninteractive Museum to visit here with a large shop whi s a good range of local history\nbooks.\nAt the furthest point of the trip, stop D, the ostecitingp ace to visit is the new\nEntertainment Complex with seven-screen cinema, bowling alley and video games arcade.\nBesides the boat tours, there are city buses. Two companies offer special services:\nThe Top Bus Company runs all its tours with a live commentary in English. Tours leave\nfrom 8.30 a.m. every 20 minutes. There are departures from Central Station, Castle Hill\nand Long Walk. This is a hop-on hop-off service and tickets are valid for 24 hours.\nFor further details call Top Bus on 0208 9447810.\nQ17\nQ18\nQI 9\nThe Number One Sightseeing Tour is available with a commentary in eight languages. Buses\ndepart from Central Station every five to six minutes from about 9 a.m. with the last bus at Q20\naround 7 p.m. There are also Number One services with an English-speaking ...",
-      "3": "INTERVIEWER:\nINTERVIEWER:\nWe're pleased to welcome Dr Martin Merrywhether of the Antarctic\nCentre in Christchurch, New Zealand who has come along to talk to\nus today about the role of the Centre and the Antarctic Treaty.\nNow my first question is about the choice of location for the centre.\nWhy Christchurch? Was it because of the climate?\n137\nwww.TopSage.com\nTapescripts\nDOCTOR:\nINTERVIEWER:\nDOCTOR:\nINTERVIEWER:\nDOCTOR:\nINTERVIEWER:\nDOCTOR:\nINTERVIEWER:\nDOCTOR:\nINTERVIEWER:\nDOCTOR:\nINTERVIEWER:\nDOCTOR :\nINTERVIEWER:\nDOCTOR:\nINTERVIEWER:\nDOCTOR:\nINTERVIEWER:\nDOCTOR:\nINTERVIEWER:\n138\nWell actually New Zealand is the second closest country to Antarctica\nand Christchurch is often used on Antarctic expeditions.\nRight, so it's because of where we are ... coupled with our historical\nrole. So tell us - what is the main purpose of the centre?\nWell ... we have two complementary roles. One is as a scientific base\nfor expeditions and research and the other is as an information centre.\nTell us something about the role as a scientific base.\nWe're able to provide information about what scientists should take\nwith them to the South Pole - for example, the centre contains a\nclothing warehouse where expeditions are supplied with suitable\nclothing for the extreme conditions.\nI suppose you need a bit more than your normal winter coat!\nYes, exactly and then there's also the specialist library and mapping\nservices.\nRight. And which countries are actually located at the centre?\n. the centre houses research programmes for New Zealand, for\nWell ..\nThe United States as well as for Italy ... there's even a US post office\nat the American airforce base here.\nReally? And what does the visitor's centre offer?\nWell, since very few people will ever experience the Antarctic first\nhand, the visitors' centre aims to recreate the atmosphere of\nAntarctica. There's a mock camp site where you can see inside an\nAntarctic tent and imagine yourself sleeping there. And the centre\nalso acts as a showcase for the unique international co-operation\nwhich exists in Antarctica today.\nWhat is it actually like at the South Pole? I know you've been there on\na number of occasions.\nYes, I have and each time I'm struck by the awesome beauty of the\nplace. It's magnificent but you can really only visit it in the summer\nmonths.\nOctober to March.\nYes, because it's completely dark for four months of the year (pause)\n. and in addition it has to be the coldest place on earth.\nColder than the North Pole? Why's that?\nWell, unlike the North Pole, which is actually a frozen sea, Antarctica\nis a land mass shaped like a dome, with the result that the winds blow\ndown the slopes at speeds of up to 150 km an hour and that's what\nmakes it so cold. And one other interesting thing is that Antarctica is\nthe driest continent on earth, surprisingly, and so you have to drink\nlarge amounts of water when you're there.\nHow old is Antarctica?\nWe're pretty sure it was part of a larger land mass but it broke away\nfrom the rest of the continent 170 million years ago.\nHow can you be certain of this?\nwww.TopSage.com\n021\nQ22\n023\n024\n025\nDOCTOR:\nINTERVIEWER:\nINTERVIEWER:\nDOCTOR:\nINTERVIEWER:\nDOCTOR:\nINTERVIEWER:\nDOCTOR:\nINTERVIEWER:\nDOCTOR :\nINTERVIEWER:\nDOCTOR:\nINTERVIEWER:\nDOCTOR:\nINTERVIEWER:\nbecause fossils and rocks have been discovered in Antarctica\nwhich are the same as those found in places such as Africa and\nAustralia.\nAmazing ... To think that it was once attached to Africa ..\nNow let's just have a look at the Antarctic Treaty. How far back does\nthe idea of an international treaty go?\nWell, as far back as the 19th century, when eleven nations organised\nan international event.\nWhen was that exactly?\nIn 1870. And it was called the Polar Research Meeting. And then, not\nlong after that, they organised something called the First International\nPolar Year.\nAnd that took place when exactly?\nOver two years from 1882 to 1883. But it wasn't until the 1950s that\nthe idea of an international treaty was proposed. And in 1959 the\nTreaty was actually signed.\nWhat do you see as the main achievements of the treaty?\nWell, firstly it means that the continent is reserved for peaceful use.\nThat's Article 1, isn't it?\nYes ...\nThat's important since the territory belongs to everyone.\nYes but not as important as Article 5, which prohibits any nuclear\nexplosions or waste disposal.\nWhich is marvellous. Well, I'm afraid going to have to stop there\nbecause I'm afraid we've run out of time. Thanks for coming along\ntoday and telling us all about the centre and its work.\nTest 2\nQ26\nQ27\nQ28\n029 Q30\n029 Q30",
-      "4": "My topic is handedness - whether in different sports it is better to be left- or right-sided or\nwhether a more balanced approach is more successful. I'm left-handed myself and I actually\ndidn't see any relevance to my own life when I happened to start reading an article by a sports\npsychologist called Peter Matthews. He spent the first part of the article talking about\nhandedness in music instead of sport, which I have to say almost put me off from reading\nfurther. But what I soon became struck by was the sheer volume of both observation and Q31\ninvestigation he had done in many different sports and I felt persuaded that what he had to\nsay would be of real interest. I think Matthews' findings will be beneficial, not so much in\nhelping sportspeople to work on their weaker side, but more that they can help them\nidentify the most suitable strategies to use in a given game. Although most trainers know\nhow important handedness is, at present they are rather reluctant to make use of the\ninsights scientists like Matthews can give, which I think is rather short-sighted because\nfocusing on individual flexibility is only part of the story.\nwww.TopSage.com\n232\nQ33\n139\nTapescripts\nAnyway, back to the article.\nMatthews found a German study which looked at what he called 'mixed-handedness', that is,\nthe capacity to use both left and right hands equally. It looked at mixed-handedness in 40\nmusicians on a variety of instruments. Researchers examined a number of variables, e.g. type\nof instrument played, regularity of practice undertaken and length of time playing\ninstrument ... and found the following: keyboard players had high levels of mixed-\nhandedness, whereas string players like cellists and violinists strongly favoured one hand.\nAlso those who started younger were more mixed-handed.\n234\nMatthews also reports studies of handedness in apes. Apes get a large proportion of their\nfood by 'fishing' ants from ant hills. The studies show that apes, like humans, show\nhandedness - though for them right- and left-handedness is about equal, whereas about 85%\nof humans are right-handed. Studies showed that apes consistently using the same hand Q35\nfished out 30% more ants than those varying between the two.\nMatthews started researching several different sports and found different types of handedness\nin each. By the way, he uses 'handedness' to refer to the dominant side for feet and eyes as\nwell as hands. Anyway, his team measured tGe hang,.fe9Åpd ey 2,61 1 players and found\nthat there were really three main types of lateralipy: mixed\" +9Wwo equally well on both\nsides - both hand and eye; single -you tend to favoüéonüide but th hand and eye favour\nthe same side; and cross-laterality -a player's hands and eyes favour only one side but they\nare opposite sides Let's start with hockey. Matthews found that it was best to be mixed-\nhanded - this is because a hockey stick must be deployed in two directions - it would be a Q36\ndrawback to have hand or eye favouring one side. An interesting finding is that mixed-handed\nhockey players were significantly more confident than their single-handed counterparts. 037\nThings are slightly different in racket sports like tennis. Here the important thing is to have\nthe dominant hand and eye on the one side. This means that there is a bigger area of vision Q38\non the side where most of the action occurs. If a player is cross lateral the racket is invisible\nfrom the dominant eye for much of the swing. It means that they can only make corrections Q39\nmuch later ... and often the damage has been done by then.\nAnd moving to a rather different type of sport which involves large but precise movements -\ngymnastics. It's been found that cross hand-eye favouring is best. The predominant reason for\nthis is because it aids balance- which is of course absolutely central to performance in this Q40\nsport.\n140\nwww.TopSage.com"
-    }
-  },
-  "answerPages": [
+  "transcript": [
     {
-      "n": 155,
-      "src": "books/07/test-2/pages/listening-answers-p155.webp",
-      "w": 1320,
-      "h": 1800,
-      "crop": [
-        0.0356,
-        0.0,
-        0.9371,
-        1.0
-      ],
-      "size": 108566
+      "number": 1,
+      "lines": [
+        {
+          "speaker": "WOMAN",
+          "text": "Hello… motor insurance department…"
+        },
+        {
+          "speaker": "MAN",
+          "text": "Oh hello… I'd like to ask about insurance for my car."
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "Yes, of course. I'll just take a few details. What's your name?"
+        },
+        {
+          "speaker": "MAN",
+          "text": "Patrick Jones."
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "And your address?"
+        },
+        {
+          "speaker": "MAN",
+          "text": "It's 27 Bank Road. [Q1]"
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "27 Bank Road. Is that in Greendale?"
+        },
+        {
+          "speaker": "MAN",
+          "text": "Yes."
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "And what's your daytime phone number?"
+        },
+        {
+          "speaker": "MAN",
+          "text": "My work number is 730453."
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "And could I ask what your occupation is?"
+        },
+        {
+          "speaker": "MAN",
+          "text": "Dentist. [Q2]"
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "OK… now a few details about your car… What size is the engine?"
+        },
+        {
+          "speaker": "MAN",
+          "text": "It's 1200 ccs."
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "Thank you… and the make and model?"
+        },
+        {
+          "speaker": "MAN",
+          "text": "It's a Hewton Sable."
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "Could you spell the model name please?"
+        },
+        {
+          "speaker": "MAN",
+          "text": "Yes… S-A-B-L-E. [Q3]"
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "Ah yes… thanks. And when was it made?"
+        },
+        {
+          "speaker": "MAN",
+          "text": "1997."
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "Lovely… right… I presume you've had a previous insurer?"
+        },
+        {
+          "speaker": "MAN",
+          "text": "Yes."
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "Right… we need to know the name of the company."
+        },
+        {
+          "speaker": "MAN",
+          "text": "Yes… it was Northern Star. [Q4]"
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "Thank you, and have you made any insurance claims in the last five years?"
+        },
+        {
+          "speaker": "MAN",
+          "text": "Yes… one in 1999."
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "And what was the problem?"
+        },
+        {
+          "speaker": "MAN",
+          "text": "It was stolen… [Q5] but…"
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "That's fine, Mr Jones… that's all we need to know at the moment…"
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "And will there be any other named drivers?"
+        },
+        {
+          "speaker": "MAN",
+          "text": "Just the one…"
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "And his name?"
+        },
+        {
+          "speaker": "MAN",
+          "text": "Simon Paynter."
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "Could you spell the surname please?"
+        },
+        {
+          "speaker": "MAN",
+          "text": "P-A-Y-N-T-E-R. [Q6]"
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "OK thank you… And what relationship is he to you?"
+        },
+        {
+          "speaker": "MAN",
+          "text": "He's my brother-in-law. [Q7]"
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "And what will you or Mr Paynter be using the car for?"
+        },
+        {
+          "speaker": "MAN",
+          "text": "Well… mainly for social use…"
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "Social use (murmuring). Will you be using it to travel to work? [Q8]"
+        },
+        {
+          "speaker": "MAN",
+          "text": "Yes… sometimes."
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "Anything else?"
+        },
+        {
+          "speaker": "MAN",
+          "text": "No. That's it…"
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "And finally… when would you like to start the insurance?"
+        },
+        {
+          "speaker": "MAN",
+          "text": "I'll need it from the 31st of January."
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "Right… Mr Jones… I'm getting a couple of quotes coming up on the computer now… and the best bet looks like being with a company called Red Flag. [Q9]"
+        },
+        {
+          "speaker": "MAN",
+          "text": "Yeah."
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "And that comes out at $450 per year… [Q10]"
+        },
+        {
+          "speaker": "MAN",
+          "text": "Well… that seems OK… it's quite a bit lower than I've been paying up to now…"
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "Great… so would you like me to go ahead with that?"
+        },
+        {
+          "speaker": "MAN",
+          "text": "Sure… why not?"
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "How would you like to pay?"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "lines": [
+        {
+          "speaker": "",
+          "text": "Thank you for calling the Tourist Line. There are many different ways of getting round the city and we'd like to suggest some you may not have thought of. How about a city trip by boat? There are four main stopping points – from west to east: stop A Green Banks, stop B City Bridge, stop C Roman Landing and stop D Newtown. [Q11] [Q12]"
+        },
+        {
+          "speaker": "",
+          "text": "You can find the main booking office at stop A."
+        },
+        {
+          "speaker": "",
+          "text": "The first boat leaves at 8 a.m. and the last one at 6.30 p.m. [Q13] There are also many attractions you can visit along the river. At Stop A, if you have time, you can visit the fine 16th century palace here built for the king with its beautiful formal gardens. It's very near the booking office. [Q14] Now you can enjoy every corner of this superb residence."
+        },
+        {
+          "speaker": "",
+          "text": "Stop B Why don't you visit Tower Restaurant with its wide range of refreshments? [Q15] This is a place where you can sit and enjoy the wonderful views over the old commercial and banking centre of the city. [Q16]"
+        },
+        {
+          "speaker": "",
+          "text": "Stop C is the area where, in the first century AD, invading soldiers crossed the river; this was much shallower than it is now. That's why this area is called Roman Landing. There's an interactive Museum to visit here with a large shop which has a good range of local history books. [Q17]"
+        },
+        {
+          "speaker": "",
+          "text": "At the furthest point of the trip, stop D, the most exciting place to visit is the new Entertainment Complex with seven-screen cinema, bowling alley and video games arcade. [Q18]"
+        },
+        {
+          "speaker": "",
+          "text": "Besides the boat tours, there are city buses. Two companies offer special services: The Top Bus Company runs all its tours with a live commentary in English. Tours leave from 8.30 a.m. every 20 minutes. [Q19] There are departures from Central Station, Castle Hill and Long Walk. This is a hop-on hop-off service and tickets are valid for 24 hours. For further details call Top Bus on 0208 9447810."
+        },
+        {
+          "speaker": "",
+          "text": "The Number One Sightseeing Tour is available with a commentary in eight languages. Buses depart from Central Station every five to six minutes from about 9 a.m. [Q20] with the last bus at around 7 p.m. There are also Number One services with an English-speaking…"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "lines": [
+        {
+          "speaker": "INTERVIEWER",
+          "text": "We're pleased to welcome Dr Martin Merrywhether of the Antarctic Centre in Christchurch, New Zealand who has come along to talk to us today about the role of the Centre and the Antarctic Treaty."
+        },
+        {
+          "speaker": "INTERVIEWER",
+          "text": "Now my first question is about the choice of location for the centre. Why Christchurch? Was it because of the climate?"
+        },
+        {
+          "speaker": "DOCTOR",
+          "text": "Well actually New Zealand is the second closest country to Antarctica and Christchurch is often used on Antarctic expeditions. [Q21]"
+        },
+        {
+          "speaker": "INTERVIEWER",
+          "text": "Right, so it's because of where we are… coupled with our historical role. So tell us what is the main purpose of the centre?"
+        },
+        {
+          "speaker": "DOCTOR",
+          "text": "Well… we have two complementary roles. One is as a scientific base for expeditions and research and the other is as an information centre."
+        },
+        {
+          "speaker": "INTERVIEWER",
+          "text": "Tell us something about the role as a scientific base."
+        },
+        {
+          "speaker": "DOCTOR",
+          "text": "We're able to provide information about what scientists should take with them to the South Pole for example, the centre contains a clothing warehouse where expeditions are supplied with suitable clothing for the extreme conditions. [Q22]"
+        },
+        {
+          "speaker": "INTERVIEWER",
+          "text": "I suppose you need a bit more than your normal winter coat!"
+        },
+        {
+          "speaker": "DOCTOR",
+          "text": "Yes, exactly and then there's also the specialist library and mapping services."
+        },
+        {
+          "speaker": "INTERVIEWER",
+          "text": "Right. And which countries are actually located at the centre?"
+        },
+        {
+          "speaker": "DOCTOR",
+          "text": "Well… the centre houses research programmes for New Zealand, for The United States as well as for Italy… there's even a US post office at the American airforce base here."
+        },
+        {
+          "speaker": "INTERVIEWER",
+          "text": "Really? And what does the visitor's centre offer?"
+        },
+        {
+          "speaker": "DOCTOR",
+          "text": "Well, since very few people will ever experience the Antarctic first hand, the visitors' centre aims to recreate the atmosphere of Antarctica. [Q23] There's a mock camp site where you can see inside an Antarctic tent and imagine yourself sleeping there. And the centre also acts as a showcase for the unique international co-operation which exists in Antarctica today."
+        },
+        {
+          "speaker": "INTERVIEWER",
+          "text": "What is it actually like at the South Pole? I know you've been there on a number of occasions."
+        },
+        {
+          "speaker": "DOCTOR",
+          "text": "Yes, I have and each time I'm struck by the awesome beauty of the place. [Q24] It's magnificent but you can really only visit it in the summer months."
+        },
+        {
+          "speaker": "INTERVIEWER",
+          "text": "October to March."
+        },
+        {
+          "speaker": "DOCTOR",
+          "text": "Yes, because it's completely dark for four months of the year (pause)… and in addition it has to be the coldest place on earth."
+        },
+        {
+          "speaker": "INTERVIEWER",
+          "text": "Colder than the North Pole? Why's that?"
+        },
+        {
+          "speaker": "DOCTOR",
+          "text": "Well, unlike the North Pole, which is actually a frozen sea, Antarctica is a land mass shaped like a dome, with the result that the winds blow down the slopes at speeds of up to 150 km an hour and that's what makes it so cold. [Q25] And one other interesting thing is that Antarctica is the driest continent on earth, surprisingly, and so you have to drink large amounts of water when you're there."
+        },
+        {
+          "speaker": "INTERVIEWER",
+          "text": "How old is Antarctica?"
+        },
+        {
+          "speaker": "DOCTOR",
+          "text": "We're pretty sure it was part of a larger land mass but it broke away from the rest of the continent 170 million years ago."
+        },
+        {
+          "speaker": "INTERVIEWER",
+          "text": "How can you be certain of this?"
+        },
+        {
+          "speaker": "DOCTOR",
+          "text": "…because fossils and rocks have been discovered in Antarctica which are the same as those found in places such as Africa and Australia. [Q26]"
+        },
+        {
+          "speaker": "INTERVIEWER",
+          "text": "Amazing… To think that it was once attached to Africa."
+        },
+        {
+          "speaker": "INTERVIEWER",
+          "text": "Now let's just have a look at the Antarctic Treaty. How far back does the idea of an international treaty go?"
+        },
+        {
+          "speaker": "DOCTOR",
+          "text": "Well, as far back as the 19th century, when eleven nations organised an international event."
+        },
+        {
+          "speaker": "INTERVIEWER",
+          "text": "When was that exactly?"
+        },
+        {
+          "speaker": "DOCTOR",
+          "text": "In 1870. And it was called the Polar Research Meeting. And then, not long after that, they organised something called the First International Polar Year."
+        },
+        {
+          "speaker": "INTERVIEWER",
+          "text": "And that took place when exactly?"
+        },
+        {
+          "speaker": "DOCTOR",
+          "text": "Over two years from 1882 to 1883. [Q27] But it wasn't until the 1950s that the idea of an international treaty was proposed. And in 1959 the Treaty was actually signed. [Q28]"
+        },
+        {
+          "speaker": "INTERVIEWER",
+          "text": "What do you see as the main achievements of the treaty?"
+        },
+        {
+          "speaker": "DOCTOR",
+          "text": "Well, firstly it means that the continent is reserved for peaceful use. [Q29]"
+        },
+        {
+          "speaker": "INTERVIEWER",
+          "text": "That's Article 1, isn't it?"
+        },
+        {
+          "speaker": "DOCTOR",
+          "text": "Yes…"
+        },
+        {
+          "speaker": "INTERVIEWER",
+          "text": "That's important since the territory belongs to everyone."
+        },
+        {
+          "speaker": "DOCTOR",
+          "text": "Yes but not as important as Article 5, which prohibits any nuclear explosions or waste disposal. [Q30]"
+        },
+        {
+          "speaker": "INTERVIEWER",
+          "text": "Which is marvellous. Well, I'm afraid we're going to have to stop there because I'm afraid we've run out of time. Thanks for coming along today and telling us all about the centre and its work."
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "lines": [
+        {
+          "speaker": "",
+          "text": "My topic is handedness whether in different sports it is better to be left- or right-sided or whether a more balanced approach is more successful. I'm left-handed myself and I actually didn't see any relevance to my own life when I happened to start reading an article by a sports psychologist called Peter Matthews. He spent the first part of the article talking about handedness in music instead of sport, which I have to say almost put me off from reading further. But what I soon became struck by was the sheer volume of both observation and investigation he had done in many different sports and I felt persuaded that what he had to say would be of real interest. [Q31] I think Matthews' findings will be beneficial, not so much in helping sportspeople to work on their weaker side, but more that they can help them identify the most suitable strategies to use in a given game. [Q32] Although most trainers know how important handedness is, at present they are rather reluctant to make use of the insights scientists like Matthews can give, which I think is rather short-sighted because focusing on individual flexibility is only part of the story. [Q33]"
+        },
+        {
+          "speaker": "",
+          "text": "Anyway, back to the article."
+        },
+        {
+          "speaker": "",
+          "text": "Matthews found a German study which looked at what he called 'mixed-handedness', that is, the capacity to use both left and right hands equally. It looked at mixed-handedness in 40 musicians on a variety of instruments. Researchers examined a number of variables, e.g. type of instrument played, regularity of practice undertaken and length of time playing instrument… and found the following: keyboard players had high levels of mixed-handedness, whereas string players like cellists and violinists strongly favoured one hand. Also those who started younger were more mixed-handed. [Q34]"
+        },
+        {
+          "speaker": "",
+          "text": "Matthews also reports studies of handedness in apes. Apes get a large proportion of their food by 'fishing' ants from ant hills. The studies show that apes, like humans, show handedness – though for them right- and left-handedness is about equal, whereas about 85% of humans are right-handed. Studies showed that apes consistently using the same hand fished out 30% more ants than those varying between the two. [Q35]"
+        },
+        {
+          "speaker": "",
+          "text": "Matthews started researching several different sports and found different types of handedness in each. By the way, he uses 'handedness' to refer to the dominant side for feet and eyes as well as hands. Anyway, his team measured the hand, feet and eyes of 2,611 players and found that there were really three main types of laterality: mixed – you work equally well on both sides – both hand and eye; single – you tend to favour one side but both hand and eye favour the same side; and cross-laterality – a player's hands and eyes favour only one side but they are opposite sides. Let's start with hockey. Matthews found that it was best to be mixed-handed this is because a hockey stick must be deployed in two directions – it would be a drawback to have hand or eye favouring one side. [Q36] An interesting finding is that mixed-handed hockey players were significantly more confident than their single-handed counterparts. [Q37] Things are slightly different in racket sports like tennis. Here the important thing is to have the dominant hand and eye on the one side. This means that there is a bigger area of vision on the side where most of the action occurs. [Q38] If a player is cross lateral the racket is invisible from the dominant eye for much of the swing. It means that they can only make corrections much later… [Q39] and often the damage has been done by then."
+        },
+        {
+          "speaker": "",
+          "text": "And moving to a rather different type of sport which involves large but precise movements – gymnastics. It's been found that cross hand-eye favouring is best. The predominant reason for this is because it aids balance – which is of course absolutely central to performance in this sport. [Q40]"
+        }
+      ]
     }
   ]
 };

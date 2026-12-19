@@ -6,8 +6,6 @@
   "title": "Test 1",
   "timeLimit": 1800,
   "questionCount": 40,
-  "note": null,
-  "source": "website",
   "parts": [
     {
       "number": 1,
@@ -17,11 +15,11 @@
         {
           "first": 1,
           "last": 10,
-          "type": "form-completion",
+          "type": "table-completion",
           "input": "text",
           "options": null,
-          "limit": "ONE WORD OR A NUMBER",
-          "rubric": "Part 1: Questions 1-10 Complete the form below. Write ONE WORD OR A NUMBER. Cookery Classes Cookery Classes Focus Other Information The food studio how to (1)……………… and cook with seasonal products – small classes – also offers (2)……….. classes – clients who return get a (3)………… discount Bond’s cookery school food that is (4)……………… – includes recipes to strengthen your (5)………….. – they have a free ",
+          "limit": "ONE WORD AND/OR A NUMBER",
+          "rubric": "Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.",
           "questions": [
             {
               "n": 1,
@@ -67,9 +65,9 @@
             },
             {
               "n": 7,
-              "key": "arretsa",
+              "key": "Arretsa",
               "accept": [
-                "arretsa"
+                "Arretsa"
               ]
             },
             {
@@ -96,7 +94,7 @@
           ]
         }
       ],
-      "html": "<p><strong>Part 1: </strong><strong>Questions 1-10</strong><br/>Complete the form below. Write <strong>ONE WORD OR A NUMBER.</strong></p><h2>Cookery Classes</h2><table><thead><tr><th>Cookery Classes</th><th>Focus</th><th>Other Information</th></tr></thead><tbody><tr><td>The food studio</td><td>how to <span class=\"q-slot\" data-q=\"1\"></span>and cook with seasonal products</td><td>– small classes<br/>– also offers <span class=\"q-slot\" data-q=\"2\"></span>classes<br/>– clients who return get a <span class=\"q-slot\" data-q=\"3\"></span>discount</td></tr><tr><td>Bond’s cookery school</td><td>food that is <span class=\"q-slot\" data-q=\"4\"></span></td><td>– includes recipes to strengthen your <span class=\"q-slot\" data-q=\"5\"></span><br/>– they have a free <span class=\"q-slot\" data-q=\"6\"></span>every Thursday</td></tr><tr><td>The <span class=\"q-slot\" data-q=\"7\"></span>Centre</td><td>mainly <span class=\"q-slot\" data-q=\"8\"></span>food</td><td>– located near the <span class=\"q-slot\" data-q=\"9\"></span><br/>– a special course in skills with a <span class=\"q-slot\" data-q=\"10\"></span>is sometimes available</td></tr></tbody></table>",
+      "html": "<p><strong>Questions 1–10</strong></p><p>Complete the table below. Write <strong>ONE WORD AND/OR A NUMBER</strong> for each answer.</p><h3>Cookery Classes</h3><table><tr><th>Cookery Classes</th><th>Focus</th><th>Other Information</th></tr><tr><td>The food studio</td><td>how to <span class=\"q-slot\" data-q=\"1\"></span> and cook with seasonal products</td><td>– small classes<br/>– also offers <span class=\"q-slot\" data-q=\"2\"></span> classes<br/>– clients who return get a <span class=\"q-slot\" data-q=\"3\"></span> discount</td></tr><tr><td>Bond’s cookery school</td><td>food that is <span class=\"q-slot\" data-q=\"4\"></span></td><td>– includes recipes to strengthen your <span class=\"q-slot\" data-q=\"5\"></span><br/>– they have a free <span class=\"q-slot\" data-q=\"6\"></span> every Thursday</td></tr><tr><td>The <span class=\"q-slot\" data-q=\"7\"></span> Centre</td><td>mainly <span class=\"q-slot\" data-q=\"8\"></span> food</td><td>– located near the <span class=\"q-slot\" data-q=\"9\"></span><br/>– a special course in skills with a <span class=\"q-slot\" data-q=\"10\"></span> is sometimes available</td></tr></table>",
       "audio": {
         "src": "books/13/test-1/listening.webm",
         "duration": 449.007,
@@ -119,7 +117,7 @@
             "C"
           ],
           "limit": null,
-          "rubric": "Part 2: Questions 11-13 Choose the correct letter A, B or C. Traffic Changes in Granford",
+          "rubric": "Choose the correct letter A, B or C.",
           "questions": [
             {
               "n": 11,
@@ -161,7 +159,7 @@
             "I"
           ],
           "limit": null,
-          "rubric": "Questions 14-20 Label the map below. Write the correct letter A-I next to questions 14-20.",
+          "rubric": "Label the map below. Write the correct letter A-I next to questions 14-20.",
           "questions": [
             {
               "n": 14,
@@ -215,7 +213,7 @@
           ]
         }
       ],
-      "html": "<p><strong>Part 2: Questions 11-13</strong><br/>Choose the correct letter A, B or C.</p><p><strong>Traffic Changes in Granford</strong></p><p>11. Why are changes needed to traffic systems in Granford?<br/><span class=\"q-opt\" data-q=\"11\" data-v=\"A\"></span> The number of traffic accidents has risen.<br/><span class=\"q-opt\" data-q=\"11\" data-v=\"B\"></span> The amount of traffic on the roads has increased.<br/><span class=\"q-opt\" data-q=\"11\" data-v=\"C\"></span> The types of vehicles on the roads have changed.</p><p>12. In a survey, local residents particularly complained about<br/><span class=\"q-opt\" data-q=\"12\" data-v=\"A\"></span> dangerous driving by parents.<br/><span class=\"q-opt\" data-q=\"12\" data-v=\"B\"></span> pollution from trucks and lorries.<br/><span class=\"q-opt\" data-q=\"12\" data-v=\"C\"></span> inconvenience from parked cars.</p><p>13. According to the speaker, one problem with the new regulations will be<br/><span class=\"q-opt\" data-q=\"13\" data-v=\"A\"></span> raising money to pay for them.<br/><span class=\"q-opt\" data-q=\"13\" data-v=\"B\"></span> finding a way to make people follow them.<br/><span class=\"q-opt\" data-q=\"13\" data-v=\"C\"></span> getting the support of the police.</p><p><strong>Questions 14-20</strong><br/>Label the map below. Write the correct letter A-I next to questions 14-20.</p><p><img alt=\"\" src=\"books/13/test-1/figures/listening-part-2.webp\"/></p><p>14. New traffic lights <span class=\"q-slot\" data-q=\"14\"></span><br/>15. Pedestrian crossing <span class=\"q-slot\" data-q=\"15\"></span><br/>16. Parking allowed <span class=\"q-slot\" data-q=\"16\"></span><br/>17. New ‘no parking’ sign <span class=\"q-slot\" data-q=\"17\"></span><br/>18. New disabled parking spaces <span class=\"q-slot\" data-q=\"18\"></span><br/>19. Widened pavement <span class=\"q-slot\" data-q=\"19\"></span><br/>20. Lorry loading/ unloading restrictions <span class=\"q-slot\" data-q=\"20\"></span></p>",
+      "html": "<p><strong>Questions 11–13</strong></p><p>Choose the correct letter A, B or C.</p><p><strong>Traffic Changes in Granford</strong></p><p>11. Why are changes needed to traffic systems in Granford?<br/><span class=\"q-opt\" data-q=\"11\" data-v=\"A\"></span> The number of traffic accidents has risen.<br/><span class=\"q-opt\" data-q=\"11\" data-v=\"B\"></span> The amount of traffic on the roads has increased.<br/><span class=\"q-opt\" data-q=\"11\" data-v=\"C\"></span> The types of vehicles on the roads have changed.</p><p>12. In a survey, local residents particularly complained about<br/><span class=\"q-opt\" data-q=\"12\" data-v=\"A\"></span> dangerous driving by parents.<br/><span class=\"q-opt\" data-q=\"12\" data-v=\"B\"></span> pollution from trucks and lorries.<br/><span class=\"q-opt\" data-q=\"12\" data-v=\"C\"></span> inconvenience from parked cars.</p><p>13. According to the speaker, one problem with the new regulations will be<br/><span class=\"q-opt\" data-q=\"13\" data-v=\"A\"></span> raising money to pay for them.<br/><span class=\"q-opt\" data-q=\"13\" data-v=\"B\"></span> finding a way to make people follow them.<br/><span class=\"q-opt\" data-q=\"13\" data-v=\"C\"></span> getting the support of the police.</p><p><strong>Questions 14–20</strong></p><p>Label the map below. Write the correct letter A-I next to questions 14-20.</p><p><img alt=\"Map of proposed traffic changes in Granford, with the places A to I\" src=\"books/13/test-1/figures/listening-part-2.webp\" width=\"505\" height=\"454\"/></p><p>14. New traffic lights <span class=\"q-slot\" data-q=\"14\"></span><br/>15. Pedestrian crossing <span class=\"q-slot\" data-q=\"15\"></span><br/>16. Parking allowed <span class=\"q-slot\" data-q=\"16\"></span><br/>17. New ‘no parking’ sign <span class=\"q-slot\" data-q=\"17\"></span><br/>18. New disabled parking spaces <span class=\"q-slot\" data-q=\"18\"></span><br/>19. Widened pavement <span class=\"q-slot\" data-q=\"19\"></span><br/>20. Lorry loading/ unloading restrictions <span class=\"q-slot\" data-q=\"20\"></span></p>",
       "audio": {
         "src": "books/13/test-1/listening.webm",
         "duration": 406.307,
@@ -238,7 +236,7 @@
             "C"
           ],
           "limit": null,
-          "rubric": "Part 3: Questions 21-25 Choose the correct letter A, B or C.",
+          "rubric": "Choose the correct letter A, B or C.",
           "questions": [
             {
               "n": 21,
@@ -280,7 +278,7 @@
         {
           "first": 26,
           "last": 30,
-          "type": "note-completion",
+          "type": "flow-chart-completion",
           "input": "choice",
           "options": [
             "A",
@@ -293,7 +291,7 @@
             "H"
           ],
           "limit": null,
-          "rubric": "Questions 26-30 Complete the flow chart below. Choose FIVE answers from the box and write the correct letter A-H next to questions 26-30. A . container B . soil C . weight D . condition E . height F . colour G . types H . depths Stages in the experiment Select seeds of different (26)…………………. and sizes Measure and record the (27)……………… and size of each one Decide on the (28)………………. to be used Use a",
+          "rubric": "Complete the flow chart below. Choose FIVE answers from the box and write the correct letter A-H next to questions 26-30.",
           "questions": [
             {
               "n": 26,
@@ -333,7 +331,7 @@
           ]
         }
       ],
-      "html": "<p><strong>Part 3: Questions 21-25</strong><br/>Choose the correct letter A, B or C.</p><p>21. Why is Jack interested in investigating seed germination?<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"A\"></span> He may do a module on a related topic later on<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"B\"></span> He wants to have a career in plant science<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"C\"></span> He is thinking of choosing this topic for his dissertation</p><p>22. Jack and Emma agree the main advantage of their present experiment is that it can be<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"A\"></span> described very easily<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"B\"></span> carried out inside the laboratory<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"C\"></span> completed in the time available</p><p>23. What do they decide to check with their tutor?<br/><span class=\"q-opt\" data-q=\"23\" data-v=\"A\"></span> whether their aim is appropriate<br/><span class=\"q-opt\" data-q=\"23\" data-v=\"B\"></span> whether anyone else has chosen this topic<br/><span class=\"q-opt\" data-q=\"23\" data-v=\"C\"></span> whether the assignment contributes to their final grade</p><p>24. They agree that Grave’s book on seed germination is disappointing because<br/><span class=\"q-opt\" data-q=\"24\" data-v=\"A\"></span> it fails to cover recent advances in seed science<br/><span class=\"q-opt\" data-q=\"24\" data-v=\"B\"></span> the content is irrelevant for them<br/><span class=\"q-opt\" data-q=\"24\" data-v=\"C\"></span> its focus is very theoretical</p><p>25. What does Jack say about the article on seed germination by Lee Hall?<br/><span class=\"q-opt\" data-q=\"25\" data-v=\"A\"></span> the diagrams of plant development are useful<br/><span class=\"q-opt\" data-q=\"25\" data-v=\"B\"></span> the analysis of seed germination statistics is thorough<br/><span class=\"q-opt\" data-q=\"25\" data-v=\"C\"></span> the findings on seed germination after fires are surprising</p><p><strong>Questions 26-30</strong><br/>Complete the flow chart below. Choose <strong>FIVE</strong> answers from the box and write the correct letter A-H next to questions 26-30.</p><table><tbody><tr><td><strong>A</strong>. container</td><td><strong>B</strong>. soil</td><td><strong>C</strong>. weight</td><td><strong>D</strong>. condition</td></tr><tr><td><strong>E</strong>. height</td><td><strong>F</strong>. colour</td><td><strong>G</strong>. types</td><td><strong>H</strong>. depths</td></tr></tbody></table><table><thead><tr><th>Stages in the experiment</th></tr></thead><tbody><tr><td>Select seeds of different <span class=\"q-slot\" data-q=\"26\"></span>and sizes</td></tr><tr><td>Measure and record the <span class=\"q-slot\" data-q=\"27\"></span>and size of each one</td></tr><tr><td>Decide on the <span class=\"q-slot\" data-q=\"28\"></span>to be used</td></tr><tr><td>Use a different <span class=\"q-slot\" data-q=\"29\"></span>for each seed and label it</td></tr><tr><td>After about 3 weeks record the plant’s <span class=\"q-slot\" data-q=\"30\"></span></td></tr><tr><td>Investigate the findings</td></tr></tbody></table>",
+      "html": "<p><strong>Questions 21–25</strong></p><p>Choose the correct letter A, B or C.</p><p>21. Why is Jack interested in investigating seed germination?<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"A\"></span> He may do a module on a related topic later on<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"B\"></span> He wants to have a career in plant science<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"C\"></span> He is thinking of choosing this topic for his dissertation</p><p>22. Jack and Emma agree the main advantage of their present experiment is that it can be<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"A\"></span> described very easily<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"B\"></span> carried out inside the laboratory<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"C\"></span> completed in the time available</p><p>23. What do they decide to check with their tutor?<br/><span class=\"q-opt\" data-q=\"23\" data-v=\"A\"></span> whether their aim is appropriate<br/><span class=\"q-opt\" data-q=\"23\" data-v=\"B\"></span> whether anyone else has chosen this topic<br/><span class=\"q-opt\" data-q=\"23\" data-v=\"C\"></span> whether the assignment contributes to their final grade</p><p>24. They agree that Graves’ book on seed germination is disappointing because<br/><span class=\"q-opt\" data-q=\"24\" data-v=\"A\"></span> it fails to cover recent advances in seed science<br/><span class=\"q-opt\" data-q=\"24\" data-v=\"B\"></span> the content is irrelevant for them<br/><span class=\"q-opt\" data-q=\"24\" data-v=\"C\"></span> its focus is very theoretical</p><p>25. What does Jack say about the article on seed germination by Lee Hall?<br/><span class=\"q-opt\" data-q=\"25\" data-v=\"A\"></span> the diagrams of plant development are useful<br/><span class=\"q-opt\" data-q=\"25\" data-v=\"B\"></span> the analysis of seed germination statistics is thorough<br/><span class=\"q-opt\" data-q=\"25\" data-v=\"C\"></span> the findings on seed germination after fires are surprising</p><p><strong>Questions 26–30</strong></p><p>Complete the flow chart below. Choose <strong>FIVE</strong> answers from the box and write the correct letter A-H next to questions 26-30.</p><table><tr><td><strong>A</strong> container</td><td><strong>B</strong> soil</td><td><strong>C</strong> weight</td><td><strong>D</strong> condition</td></tr><tr><td><strong>E</strong> height</td><td><strong>F</strong> colour</td><td><strong>G</strong> types</td><td><strong>H</strong> depths</td></tr></table><table><tr><th>Stages in the experiment</th></tr><tr><td>Select seeds of different <span class=\"q-slot\" data-q=\"26\"></span> and sizes</td></tr><tr><td>Measure and record the <span class=\"q-slot\" data-q=\"27\"></span> and size of each one</td></tr><tr><td>Decide on the <span class=\"q-slot\" data-q=\"28\"></span> to be used</td></tr><tr><td>Use a different <span class=\"q-slot\" data-q=\"29\"></span> for each seed and label it</td></tr><tr><td>After about 3 weeks record the plant’s <span class=\"q-slot\" data-q=\"30\"></span></td></tr><tr><td>Investigate the findings</td></tr></table>",
       "audio": {
         "src": "books/13/test-1/listening.webm",
         "duration": 427.307,
@@ -352,7 +350,7 @@
           "input": "text",
           "options": null,
           "limit": "ONE WORD ONLY",
-          "rubric": "Part 4: Questions 31-40. Complete the notes below. Write ONE WORD ONLY for each answer. Effects of urban environment on animals Introduction Recent urban developments represent massive environmental changes. It was previously thought that only a few animals were suitable for city life e.g. • The Because of its general adaptability • The pigeon – because walls of city buildings are similar to In fa",
+          "rubric": "Complete the notes below. Write ONE WORD ONLY for each answer.",
           "questions": [
             {
               "n": 31,
@@ -377,8 +375,9 @@
             },
             {
               "n": 34,
-              "key": "brains",
+              "key": "brain(s)",
               "accept": [
+                "brain",
                 "brains"
               ]
             },
@@ -391,9 +390,10 @@
             },
             {
               "n": 36,
-              "key": "behaviour",
+              "key": "behaviour(s)",
               "accept": [
-                "behaviour"
+                "behaviour",
+                "behaviours"
               ]
             },
             {
@@ -412,8 +412,9 @@
             },
             {
               "n": 39,
-              "key": "tails",
+              "key": "tail(s)",
               "accept": [
+                "tail",
                 "tails"
               ]
             },
@@ -427,7 +428,7 @@
           ]
         }
       ],
-      "html": "<p><strong>Part 4: Questions 31-40.</strong><br/>Complete the notes below. Write <strong>ONE WORD ONLY</strong> for each answer.</p><p><strong>Effects of urban environment on animals</strong><br/><strong>Introduction</strong><br/>Recent urban developments represent massive environmental changes. It was previously thought that only a few animals were suitable for city life e.g.<br/>• The  <span class=\"q-slot\" data-q=\"31\"></span> Because of its general adaptability<br/>• The pigeon – because walls of city buildings are similar to  <span class=\"q-slot\" data-q=\"32\"></span><br/>In fact, many urban animals are adapting with unusual  <span class=\"q-slot\" data-q=\"33\"></span></p><p><strong>Recent research</strong><br/>• Emilie Snell-Rood studied urbanized mammal specimens from museums in Minnesota<br/>o She found the size of their  <span class=\"q-slot\" data-q=\"34\"></span> had increased<br/>o She suggests this may be due to the need to locate new sources of  <span class=\"q-slot\" data-q=\"35\"></span> and to deal with new dangers<br/>• Catarina Miranda focused on the  <span class=\"q-slot\" data-q=\"36\"></span> of urban and rural blackbirds.<br/>o She found urban birds were often braver but were afraid of situations that were  <span class=\"q-slot\" data-q=\"37\"></span><br/>• Jonathan Atwell studies how animals respond to urban environments<br/>o He found that some animals respond to  <span class=\"q-slot\" data-q=\"38\"></span> by producing lower levels of hormones.<br/>• Sarah Partan’s team found urban squirrels use their  <span class=\"q-slot\" data-q=\"39\"></span> to help them communicate</p><p><strong>Long- term possibilities</strong></p><p>Species of animals may develop which are unique to cities. However, some changes may not be  <span class=\"q-slot\" data-q=\"40\"></span><br/><br/> <br/><br/></p>",
+      "html": "<p><strong>Questions 31–40</strong></p><p>Complete the notes below. Write <strong>ONE WORD ONLY</strong> for each answer.</p><p><strong>Effects of urban environments on animals</strong><br/><strong>Introduction</strong><br/>Recent urban developments represent massive environmental changes. It was previously thought that only a few animals were suitable for city life, e.g.</p><ul><li>The <span class=\"q-slot\" data-q=\"31\"></span> – because of its general adaptability</li><li>The pigeon – because walls of city buildings are similar to <span class=\"q-slot\" data-q=\"32\"></span></li></ul><p>In fact, many urban animals are adapting with unusual <span class=\"q-slot\" data-q=\"33\"></span></p><p><strong>Recent research</strong></p><ul><li>Emilie Snell-Rood studied small urbanised mammal specimens from museums in Minnesota<ul><li>She found the size of their <span class=\"q-slot\" data-q=\"34\"></span> had increased</li><li>She suggests this may be due to the need to locate new sources of <span class=\"q-slot\" data-q=\"35\"></span> and to deal with new dangers</li></ul></li><li>Catarina Miranda focused on the <span class=\"q-slot\" data-q=\"36\"></span> of urban and rural blackbirds.<ul><li>She found urban birds were often braver, but were afraid of situations that were <span class=\"q-slot\" data-q=\"37\"></span></li></ul></li><li>Jonathan Atwell studies how animals respond to urban environments<ul><li>He found that some animals respond to <span class=\"q-slot\" data-q=\"38\"></span> by producing lower levels of hormones.</li></ul></li><li>Sarah Partan’s team found urban squirrels use their <span class=\"q-slot\" data-q=\"39\"></span> to help them communicate</li></ul><p><strong>Long-term possibilities</strong></p><p>Species of animals may develop which are unique to cities. However, some changes may not be <span class=\"q-slot\" data-q=\"40\"></span></p>",
       "audio": {
         "src": "books/13/test-1/listening.webm",
         "duration": 419.807,
@@ -436,94 +437,294 @@
     }
   ],
   "audioComplete": true,
-  "transcript": {
-    "pages": [
-      {
-        "n": 98,
-        "src": "books/13/test-1/pages/listening-transcript-p098.webp",
-        "w": 1274,
-        "h": 1800,
-        "crop": [
-          0.0819,
-          0.0617,
-          0.9401,
-          0.9872
-        ],
-        "size": 226210
-      },
-      {
-        "n": 99,
-        "src": "books/13/test-1/pages/listening-transcript-p099.webp",
-        "w": 1268,
-        "h": 1800,
-        "crop": [
-          0.0337,
-          0.0194,
-          0.8906,
-          0.8983
-        ],
-        "size": 270420
-      },
-      {
-        "n": 100,
-        "src": "books/13/test-1/pages/listening-transcript-p100.webp",
-        "w": 1277,
-        "h": 1800,
-        "crop": [
-          0.0753,
-          0.0128,
-          0.9372,
-          0.8983
-        ],
-        "size": 238998
-      },
-      {
-        "n": 101,
-        "src": "books/13/test-1/pages/listening-transcript-p101.webp",
-        "w": 1264,
-        "h": 1800,
-        "crop": [
-          0.0399,
-          0.0172,
-          0.8968,
-          0.945
-        ],
-        "size": 273998
-      },
-      {
-        "n": 102,
-        "src": "books/13/test-1/pages/listening-transcript-p102.webp",
-        "w": 1281,
-        "h": 1800,
-        "crop": [
-          0.0812,
-          0.015,
-          0.9406,
-          0.6561
-        ],
-        "size": 206370
-      }
-    ],
-    "parts": {
-      "1": "OFFICIAL:           Hello, To urist Information Centre, Mike speaking, how can I help you?\nWOMAN:              Oh, hi. I wanted to find out about cookery classes. I believe there are some\n                    one-day classes for tourists?\nOFFICIAL:          Well, they're open to everyone, but tourists are always welcome. OK, let me\n                   give you some details of what's available. There are several classes. One very\n                   popular one is at the Food Studio.                                                                          Example\nWOMAN:             OK.\nOFFICIAL:          They focus on seasonal products, and as well as teaching you how to cook\n                   them, they also show you how to choose them.                                                     Qt\nWOMAN:             Right, that sounds good. How big are the classes?\nOFFICIAL:          I'm not sure exactly, but they'll be quite small.\nWOMAN:             And could I get a private lesson there?                                                                   02\nOFFICIAL:          I think so ... let me check, yes, they do offer those. Though in fact most of\n                   the people who attend the classes find it's a nice way of getting to know one\n                   another.\nWOMAN:             I suppose it must be, yes.\nOFFICIAL:          And this company has a special deal for clients where they offer a discount of\n                   20 percent if you return for a further class.                                                          03\nWOMAN:             OK. But you said there were several classes?\nOFFICIAL:          That's right. Another one you might be interested in is Bond's Cookery School.\n                   They're quite new, they just opened six months ago, but I've heard good things\n                   about them. They concentrate on teaching you to prepare healthy food, and        Q4\n                   they have quite a lot of specialist staff.\nWOMAN:             So is that food for people on a diet and things like that? I don't know if I'd be\n                   interested in that.\nOFFICIAL:          Well,  I don't think they particularly focus on low calorie diets or weight loss.  It's\n                   more to do with recipes that look at specific needs,  like including ingredients\n                   that will help build up your bones and make them stronger, that sort of thing.       05\nWOMAN:             I see. Well, I might be interested, I'm not sure. Do they have a website I could\n                   check?\nOFFICIAL:          Yes, just key in the name of the school - it'll come up. And if you want to know\n                   more about them, every Thursday evening they have a lecture at the school.       06\n                   It's free and you don't need to book or anything, just turn up at 7.30. And that\n                   might give you an idea of whether you want to go to an actual class.\n\n\n\nOFFICIAL:          OK, there's one more place you might be interested in. That's got a rather\n                   strange name, it's called The Arretsa Centre - that's spelled A-R-R-E-T-S-A.        07\nWOMAN:             OK.\nOFFICIAL:          They've got a very good reputation. They do a bit of meat and fish cookery but\n                   they mostly specialise in vegetarian dishes.                                                           QB\nWOMAN:             Right. That's certainly an area I'd like to learn more about. I've got lots of\n                   friends who don't eat meat. In fact, I think I might have seen that school today.\n                   Is it just by the market?                                                                                            09\n                                                                                                                                       97\nAudioscripts\n\n\n\nOFFICIAL:         That's right. So they don't have any problem getting their ingredients. They're\n                  right next door. And         they also offer a special two-hour course in how to use a\n                  knife. They cover all the different skills - buying them, sharpening, chopping       Q10\n                  techniques. It gets booked up quickly though so you'd need to check it was\n                  available.\nWOMAN:            Right, well thank you very much. I'll go and ...",
-      "2": "Good evening everyone. My name's Phil Sutton, and I'm chairman of the Highways\nCommittee. We've called this meeting to inform members of the public about the new\nregulations for traffic and parking we're proposing for Granford. I'll start by summarising these\nchanges before we open the meeting to questions.\nSo, why do we need to make these changes to traffic systems in Granford? Well, we're very\naware that traffic is becoming an increasing problem. It's been especially noticeable with the\nincrease in heavy traffic while they've been building the new hospital. But it's the overall rise     Q11\nin the volume of traffic of all kinds that's concerning us. To  date there's not been any increase\nin traffic accidents, but that's not something we want to see happen, obviously.\nWe recently carried out a survey of local residents, and their responses were interesting.\nPeople were very concerned about the lack of visibility on some roads due to cars parked         Q12\nalong the sides of the roads. We'd expected complaints about the congestion near the school\nwhen parents are dropping off their children or picking them up, but this wasn't top of the list,\nand nor were noise and fumes from trucks and lorries, though they were mentioned by some\npeople.\nWe think these new traffic regulations would make a lot of difference. But we still have a long\nway to go. We've managed to keep our proposals within budget, just, so they can be covered\nby the Council. But, of course, it's no good introducing new regulations if we don't have a way   Q13\nof making sure that everyone obeys them, and that's an area we're still working on with the\nhelp of representatives from the police force.\n\n\nOK, so this slide shows a map of the central area of Granford, with the High Street in the\nmiddle and School Road on the right. Now, we already have a set of traffic lights in the High     Q14\nStreet at the junction with Station Road, but we're planning to have another set at the other\nend, atthe School Road junction, to regulate the flow of traffic along the High Street.\nWe've decided we definitely need a pedestrian crossing. We considered putting this on\nSchool Road, just outside the school, but in the end we decided that could lead to a lot of\ntraffic congestion so we decided to locate it on the High Street  crossing the road in front of      Qt 5\nthe supermarket. That's a very busy area, so it should help things there.\nWe're proposing some changes to parking. At present, parking isn't allowed on the High           Q16\nStreet outside the library but we're going to change that  and allow parking there, but not at\nthe other end of the High Street near School Road.\nThere'll be a new 'No Parking' sign on School Road  just by the entrance to the school,              Q17\nforbidding parking for 25 metres. This should improve visibility for drivers and pedestrians,\nespecially on the bend just to the north of the school.\n\n\n\n98\nTest 1\n\n\nAs far as disabled drivers are concerned, at present they have parking outside the\nsupermarket, but lorries also use those spaces, so we've got two new disabled parking              Q18\nspaces on the side road up towards the bank. It's not ideal, but probably better than the\npresent arrangement.\nWe also plan to widen the pavement on School Road. We think we can manage to get an        Q19\nextra half-metre on the bend just before you get to the school. on the same side of the road.\nFinally, we've introduced new restrictions on loading and unloading for the supermarket, so       020\nlorries will only be allowed to stop there before 8 am. That's the supermarket on School Road\n- we kept to the existing arrangements with the High Street supermarket.\nOK. So that's about it. Now, would anyone ...",
-      "3": "EMMA:        We've got to choose a topic for our experiment, haven't we, Jack? Were you\n             thinking of something to do with seeds?\nJACK:         That's right. I thought we could look at seed germination - how a seed begins to\n             grow.\nEMMA:        OK. Any particular reason? I know you're hoping to work in plant science\n             eventually ...\nJACK:          Yeah, but practically everything we do is going to feed into that. No, there's an           021\n             optional module on seed structure and function in the third year that I might do,\n             so I thought it might be useful for that. If I choose that option, I don't have to do a\n             dissertation module.\nEMMA:        Good idea.\nJACK:         Well, I thought for this experiment we could look at the relationship between seed\n             size and the way the seeds are planted. So, we could plant different sized seeds in\n             different ways, and see which grow best.\nEMMA:        OK. We'd need to allow time for the seeds to come up.                                                022\nJACK:          That should be fine if we start now. A lot of the other possible experiments need\n             quite a bit longer.\nEMMA:         So that'd make it a good one to choose. And I don't suppose it'd need much\n             equipment; we're not doing chemical analysis or anything. Though that's not really\n             an issue, we've got plenty of equipment in the laboratory.\nJACK:         Yeah. We need to have a word    with the tutor if we're going to go ahead with it\n             though. I'm sure our aim's OK. It's not very ambitious but the assignment's only ten\n             percent of our final mark, isn't it? But we need to be sure we're the only ones doing  023\n             it.\nEMMA:        Yeah, it's only five percent actually, but it'd be a bit boring if everyone was doing        it.\nJACK:          Did you read that book on seed germination on our reading list?\nEMMA:        The one by Graves? I looked through it for my last experiment, though it wasn't all\n             that relevant there. It would be for this experiment, though. I found it quite hard to      024\n             follow - lots about the theory, which I hadn't   expected.\nJACK:         Yes, I'd been hoping for something more practical. It does include references to the\n             recent findings on genetically-modified seeds, though.\nEMMA:        Yes, that was interesting.\nJACK:          I read   an article about seed germination by Lee Hall.\n\n\n\n\n                                                                                                                                    99\nAudioscripts\n\n\n\nEMMA:        About seeds           that lie in the ground for ages and only germinate after a fire?\nJACK:          That's the one. I knew a bit about it already, but not about this research. His              025\n             analysis of figures comparing the times of the fires and the proportion of seeds that\n             germinated was done in a lot of detail - very impressive.\nEMMA:        Was that the article with the illustrations of early stages of plant development?\n             They were very clear.\nJACK:          I think those diagrams were in another article.\n\n\n\nEMMA:        Anyway, shall we have a look at the procedure for our experiment? We'll need to\n             get going with it quite soon.\nJACK:         Right. So the first thing we have to do is find our seeds. I think vegetable seeds\n             would be best. And obviously they mustn't all be the same size. So  how many         026\n             sorts do we need? About four different ones?\nEMMA:        I think that would be enough. There'll be quite a large number of seeds for each\n             one.\nJACK:         Then. for each seed we need to find out how much it weighs, and also measure its    027\n             dimensions, and we need to keep a careful record of all that.\nEMMA:        That'll be quite time-consuming. And we also need to decide how deep we're            028\n             going to plant the seeds - right on the surface, a few millimetres down, or several\n             centimetres.\nJACK:         OK. So then we get planting. Do you think we can plant several seeds together in     029\n             the same plant pot?\nEMMA:         No. I think we need a different one for each seed.\nJACK:          Right. And we'll need         to label them - we can use different coloured labels. Then we\n             wait for the seeds to germinate - I reckon that'll be about three weeks, depending\n             on what the weather's like. Then we see if our plants have come up, and write           030\n             down how tall they've grown.\nEMMA:        Then all we have to do is look at our numbers, and see if there's any relation\n             between them.\nJACK:         That's right. So ...",
-      "4": "Hi. Today we're going to be looking at animals in urban environments and I'm going to be\ntelling you about some research on how they're affected by these environments.\nNow, in evolutionary terms, urban environments represent huge upheavals, the sorts of\nmassive changes that usually happen over millions of years. And we used to think that only a\nfew species could adapt to this new environment. One species which is well known as being     031\nhighly adaptable is the crow. and there've been various studies about how they manage to\nlearn new skills. Another successful species is the pigeon  because they're able to perch on      032\nledges on the walls of city buildings, just like they once perched on cliffs by the sea.\nBut in fact, we're now finding that                    these early immigrants were just the start of a more general\nmovement of animals into cities, and of adaptation by these animals to city life. And one thing   033\nthat researchers are finding especially interesting is the speed with which they're doing this -\nwe're not talking about gradual evolution here - these animals are changing fast.\nLet me tell you about some of the studies that have been carried out in this area. So, in the\nUniversity of Minnesota, a biologist called Emilie Snell-Rood and her colleagues looked at\nspedmens ot urbanised small mammals such as mice and gophers that had been collected\nin Minnesota, and that are now kept in museums there. And she looked at specimens that\n\n100\nTest 1\n\n\nhad been collected over the last hundred years, which is a very short time in evolutionary\nterms. And she found that during that time, these small mammals had experienced a jump in    Q34\nbrain size when compared to rural mammals. Now, we can't be sure this means they're more\nintelligent, but since the sizes of other parts of the body didn't change, it does suggest that\nsomething cognitive was going on. And Snell-Rood thinks that this change might reflect the       Q35\ncognitive demands of adjusting to city life - having to look in different places to find food. for\nexample  and coping with a whole new set of dangers.\nThen over in Germany at the Max Planck Institute, there's another biologist called Catarina       Q36\nMiranda who's done some experiments with blackbirds living in urban and rural areas. And\nshe's been looking not at their anatomy but at their behaviour. So as you might expect, she's\nfound that the urban blackbirds tend to be quite bold - they're prepared to face up to a lot of\nthreats that would frighten away their country counterparts. But there's one type of situation      Q37\nthat does seem to frighten the urban blackbirds, and that's anything new - anything they\nhaven't experienced before. And if you think about it, that's quite sensible for               a bird living in\nthe city.\n\n\nJonathan Atwell,  in  Indiana University, is looking at how a range of animals respond to urban\nenvironments. He's found that when they're under stress. their endocrine systems react by       Q38\nreducing the amount of hormones such as corticosterone into their blood. It's a sensible-\nseeming adaptation. A rat that gets scared every time a subway train rolls past won't be very\nsuccessful.\nThere's just one more study I'd like to mention which is by Sarah Partan and her team, and\nthey've been looking at how squirrels communicate in an urban environment  and they've         Q39\nfound that           a routine part of their communication is carried out by waving their tails. You\ndo also see this in the country, but it's much more prevalent in cities, possibly because it's\neffective in a noisy environment.\nSo what are the long-term implications of this? One possibility is that we may see completely    Q40\nnew species developing in cities. But on the other hand  it's possible that not all of these\nadaptations will be permanent. Once the animal's got accustomed to its new environment, it\nmay no longer need the features it's developed.\nSo, now we've had a look ...\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n                                                                                                                                101"
-    }
-  },
-  "answerPages": [
+  "transcript": [
     {
-      "n": 119,
-      "src": "books/13/test-1/pages/listening-answers-p119.webp",
-      "w": 1268,
-      "h": 1800,
-      "crop": [
-        0.0542,
-        0.0683,
-        0.9111,
-        0.8406
-      ],
-      "size": 119762
+      "number": 1,
+      "lines": [
+        {
+          "speaker": "OFFICIAL",
+          "text": "Hello, Tourist Information Centre, Mike speaking, how can I help you?"
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "Oh, hi. I wanted to find out about cookery classes. I believe there are some one-day classes for tourists?"
+        },
+        {
+          "speaker": "OFFICIAL",
+          "text": "Well, they're open to everyone, but tourists are always welcome. OK, let me give you some details of what's available. There are several classes. One very popular one is at the Food Studio."
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "OK."
+        },
+        {
+          "speaker": "OFFICIAL",
+          "text": "They focus on seasonal products, and as well as teaching you how to cook them, they also show you how to choose them. [Q1]"
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "Right, that sounds good. How big are the classes?"
+        },
+        {
+          "speaker": "OFFICIAL",
+          "text": "I'm not sure exactly, but they'll be quite small."
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "And could I get a private lesson there? [Q2]"
+        },
+        {
+          "speaker": "OFFICIAL",
+          "text": "I think so… let me check, yes, they do offer those. Though in fact most of the people who attend the classes find it's a nice way of getting to know one another."
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "I suppose it must be, yes."
+        },
+        {
+          "speaker": "OFFICIAL",
+          "text": "And this company has a special deal for clients where they offer a discount of 20 percent if you return for a further class. [Q3]"
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "OK. But you said there were several classes?"
+        },
+        {
+          "speaker": "OFFICIAL",
+          "text": "That's right. Another one you might be interested in is Bond's Cookery School. They're quite new, they just opened six months ago, but I've heard good things about them. They concentrate on teaching you to prepare healthy food, and they have quite a lot of specialist staff. [Q4]"
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "So is that food for people on a diet and things like that? I don't know if I'd be interested in that."
+        },
+        {
+          "speaker": "OFFICIAL",
+          "text": "Well, I don't think they particularly focus on low calorie diets or weight loss. It's more to do with recipes that look at specific needs, like including ingredients that will help build up your bones and make them stronger, that sort of thing. [Q5]"
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "I see. Well, I might be interested, I'm not sure. Do they have a website I could check?"
+        },
+        {
+          "speaker": "OFFICIAL",
+          "text": "Yes, just key in the name of the school – it'll come up. And if you want to know more about them, every Thursday evening they have a lecture at the school. [Q6] It's free and you don't need to book or anything, just turn up at 7.30. And that might give you an idea of whether you want to go to an actual class."
+        },
+        {
+          "speaker": "OFFICIAL",
+          "text": "OK, there's one more place you might be interested in. That's got a rather strange name, it's called The Arretsa Centre – that's spelled A-R-R-E-T-S-A. [Q7]"
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "OK."
+        },
+        {
+          "speaker": "OFFICIAL",
+          "text": "They've got a very good reputation. They do a bit of meat and fish cookery but they mostly specialise in vegetarian dishes. [Q8]"
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "Right. That's certainly an area I'd like to learn more about. I've got lots of friends who don't eat meat. In fact, I think I might have seen that school today. Is it just by the market? [Q9]"
+        },
+        {
+          "speaker": "OFFICIAL",
+          "text": "That's right. So they don't have any problem getting their ingredients. They're right next door. And they also offer a special two-hour course in how to use a knife. [Q10] They cover all the different skills – buying them, sharpening, chopping techniques. It gets booked up quickly though so you'd need to check it was available."
+        },
+        {
+          "speaker": "WOMAN",
+          "text": "Right, well thank you very much. I'll go and…"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "lines": [
+        {
+          "speaker": "",
+          "text": "Good evening everyone. My name's Phil Sutton, and I'm chairman of the Highways Committee. We've called this meeting to inform members of the public about the new regulations for traffic and parking we're proposing for Granford. I'll start by summarising these changes before we open the meeting to questions."
+        },
+        {
+          "speaker": "",
+          "text": "So, why do we need to make these changes to traffic systems in Granford? Well, we're very aware that traffic is becoming an increasing problem. It's been especially noticeable with the increase in heavy traffic while they've been building the new hospital. But it's the overall rise in the volume of traffic of all kinds that's concerning us. [Q11] To date there's not been any increase in traffic accidents, but that's not something we want to see happen, obviously."
+        },
+        {
+          "speaker": "",
+          "text": "We recently carried out a survey of local residents, and their responses were interesting. People were very concerned about the lack of visibility on some roads due to cars parked along the sides of the roads. [Q12] We'd expected complaints about the congestion near the school when parents are dropping off their children or picking them up, but this wasn't top of the list, and nor were noise and fumes from trucks and lorries, though they were mentioned by some people."
+        },
+        {
+          "speaker": "",
+          "text": "We think these new traffic regulations would make a lot of difference. But we still have a long way to go. We've managed to keep our proposals within budget, just, so they can be covered by the Council. But, of course, it's no good introducing new regulations if we don't have a way of making sure that everyone obeys them, and that's an area we're still working on with the help of representatives from the police force. [Q13]"
+        },
+        {
+          "speaker": "",
+          "text": "OK, so this slide shows a map of the central area of Granford, with the High Street in the middle and School Road on the right. Now, we already have a set of traffic lights in the High Street at the junction with Station Road, but we're planning to have another set at the other end, at the School Road junction, to regulate the flow of traffic along the High Street. [Q14]"
+        },
+        {
+          "speaker": "",
+          "text": "We've decided we definitely need a pedestrian crossing. We considered putting this on School Road, just outside the school, but in the end we decided that could lead to a lot of traffic congestion so we decided to locate it on the High Street, crossing the road in front of the supermarket. [Q15] That's a very busy area, so it should help things there."
+        },
+        {
+          "speaker": "",
+          "text": "We're proposing some changes to parking. At present, parking isn't allowed on the High Street outside the library, but we're going to change that, and allow parking there, but not at the other end of the High Street near School Road. [Q16]"
+        },
+        {
+          "speaker": "",
+          "text": "There'll be a new 'No Parking' sign on School Road, just by the entrance to the school, forbidding parking for 25 metres. [Q17] This should improve visibility for drivers and pedestrians, especially on the bend just to the north of the school. As far as disabled drivers are concerned, at present they have parking outside the supermarket, but lorries also use those spaces, so we've got two new disabled parking spaces on the side road up towards the bank. [Q18] It's not ideal, but probably better than the present arrangement. We also plan to widen the pavement on School Road. We think we can manage to get an extra half-metre on the bend just before you get to the school, on the same side of the road. [Q19] Finally, we've introduced new restrictions on loading and unloading for the supermarket, so lorries will only be allowed to stop there before 8 am. [Q20] That's the supermarket on School Road – we kept to the existing arrangements with the High Street supermarket. OK. So that's about it. Now, would anyone…"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "lines": [
+        {
+          "speaker": "EMMA",
+          "text": "We've got to choose a topic for our experiment, haven't we, Jack? Were you thinking of something to do with seeds?"
+        },
+        {
+          "speaker": "JACK",
+          "text": "That's right. I thought we could look at seed germination – how a seed begins to grow."
+        },
+        {
+          "speaker": "EMMA",
+          "text": "OK. Any particular reason? I know you're hoping to work in plant science eventually…"
+        },
+        {
+          "speaker": "JACK",
+          "text": "Yeah, but practically everything we do is going to feed into that. No, there's an optional module on seed structure and function in the third year that I might do, so I thought it might be useful for that, if I choose that option, I don't have to do a dissertation module. [Q21]"
+        },
+        {
+          "speaker": "EMMA",
+          "text": "Good idea."
+        },
+        {
+          "speaker": "JACK",
+          "text": "Well, I thought for this experiment we could look at the relationship between seed size and the way the seeds are planted. So, we could plant different sized seeds in different ways, and see which grow best."
+        },
+        {
+          "speaker": "EMMA",
+          "text": "OK. We'd need to allow time for the seeds to come up. [Q22]"
+        },
+        {
+          "speaker": "JACK",
+          "text": "That should be fine if we start now. A lot of the other possible experiments need quite a bit longer."
+        },
+        {
+          "speaker": "EMMA",
+          "text": "So that'd make it a good one to choose. And I don't suppose it'd need much equipment; we're not doing chemical analysis or anything. Though that's not really an issue, we've got plenty of equipment in the laboratory."
+        },
+        {
+          "speaker": "JACK",
+          "text": "Yeah. We need to have a word with the tutor if we're going to go ahead with it though. I'm sure our aim's OK. It's not very ambitious but the assignment's only ten percent of our final mark, isn't it? But we need to be sure we're the only ones doing it. [Q23]"
+        },
+        {
+          "speaker": "EMMA",
+          "text": "Yeah, it's only five percent actually, but it'd be a bit boring if everyone was doing it."
+        },
+        {
+          "speaker": "JACK",
+          "text": "Did you read that book on seed germination on our reading list?"
+        },
+        {
+          "speaker": "EMMA",
+          "text": "The one by Graves? I looked through it for my last experiment, though it wasn't all that relevant there. It would be for this experiment, though. I found it quite hard to follow – lots about the theory, which I hadn't expected. [Q24]"
+        },
+        {
+          "speaker": "JACK",
+          "text": "Yes, I'd been hoping for something more practical. It does include references to the recent findings on genetically-modified seeds, though."
+        },
+        {
+          "speaker": "EMMA",
+          "text": "Yes, that was interesting."
+        },
+        {
+          "speaker": "JACK",
+          "text": "I read an article about seed germination by Lee Hall."
+        },
+        {
+          "speaker": "EMMA",
+          "text": "About seeds that lie in the ground for ages and only germinate after a fire?"
+        },
+        {
+          "speaker": "JACK",
+          "text": "That's the one. I knew a bit about it already, but not about this research. His analysis of figures comparing the times of the fires and the proportion of seeds that germinated was done in a lot of detail - very impressive. [Q25]"
+        },
+        {
+          "speaker": "EMMA",
+          "text": "Was that the article with the illustrations of early stages of plant development? They were very clear."
+        },
+        {
+          "speaker": "JACK",
+          "text": "I think those diagrams were in another article."
+        },
+        {
+          "speaker": "EMMA",
+          "text": "Anyway, shall we have a look at the procedure for our experiment? We'll need to get going with it quite soon."
+        },
+        {
+          "speaker": "JACK",
+          "text": "Right. So the first thing we have to do is find our seeds. I think vegetable seeds would be best. And obviously they mustn't all be the same size. So, how many sorts do we need? [Q26] About four different ones?"
+        },
+        {
+          "speaker": "EMMA",
+          "text": "I think that would be enough. There'll be quite a large number of seeds for each one."
+        },
+        {
+          "speaker": "JACK",
+          "text": "Then, for each seed we need to find out how much it weighs, and also measure its dimensions, and we need to keep a careful record of all that. [Q27]"
+        },
+        {
+          "speaker": "EMMA",
+          "text": "That'll be quite time-consuming. And we also need to decide how deep we're going to plant the seeds – right on the surface, a few millimetres down, or several centimetres. [Q28]"
+        },
+        {
+          "speaker": "JACK",
+          "text": "OK. So then we get planting. Do you think we can plant several seeds together in the same plant pot? [Q29]"
+        },
+        {
+          "speaker": "EMMA",
+          "text": "No I think we need a different one for each seed."
+        },
+        {
+          "speaker": "JACK",
+          "text": "Right. And we'll need to label them – we can use different coloured labels. Then we wait for the seeds to germinate – I reckon that'll be about three weeks, depending on what the weather's like. Then we see if our plants have come up, and write down how tall they've grown. [Q30]"
+        },
+        {
+          "speaker": "EMMA",
+          "text": "Then all we have to do is look at our numbers, and see if there's any relation between them."
+        },
+        {
+          "speaker": "JACK",
+          "text": "That's right. So…"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "lines": [
+        {
+          "speaker": "",
+          "text": "Hi. Today we're going to be looking at animals in urban environments and I'm going to be telling you about some research on how they're affected by these environments. Now, in evolutionary terms, urban environments represent huge upheavals, the sorts of massive changes that usually happen over millions of years. And we used to think that only a few species could adapt to this new environment. One species which is well known as being highly adaptable is the crow, and there've been various studies about how they manage to learn new skills. [Q31] Another successful species is the pigeon, because they're able to perch on ledges on the walls of city buildings, just like they once perched on cliffs by the sea. [Q32] But in fact, we're now finding that these early immigrants were just the start of a more general movement of animals into cities, and of adaptation by these animals to city life. And one thing that researchers are finding especially interesting is the speed with which they're doing this – we're not talking about gradual evolution here – these animals are changing fast. [Q33] Let me tell you about some of the studies that have been carried out in this area. So, in the University of Minnesota, a biologist called Emilie Snell-Rood and her colleagues looked at specimens of urbanised small mammals such as mice and gophers that had been collected in Minnesota, and that are now kept in museums there. And she looked at specimens that had been collected over the last hundred years, which is a very short time in evolutionary terms. And she found that during that time, these small mammals had experienced a jump in brain size when compared to rural mammals. [Q34] Now, we can't be sure this means they're more intelligent, but since the sizes of other parts of the body didn't change, it does suggest that something cognitive was going on. And Snell-Rood thinks that this change might reflect the cognitive demands of adjusting to city life – having to look in different places to find food, for example, and coping with a whole new set of dangers. [Q35]"
+        },
+        {
+          "speaker": "",
+          "text": "Then over in Germany at the Max Planck Institute, there's another biologist called Catarina Miranda who's done some experiments with blackbirds living in urban and rural areas. And she's been looking not at their anatomy but at their behaviour. [Q36] So as you might expect, she's found that the urban blackbirds tend to be quite bold – they're prepared to face up to a lot of threats that would frighten away their country counterparts. But there's one type of situation that does seem to frighten the urban blackbirds, and that's anything new – anything they haven't experienced before. [Q37] And if you think about it, that's quite sensible for a bird living in the city."
+        },
+        {
+          "speaker": "",
+          "text": "Jonathan Atwell, in Indiana University, is looking at how a range of animals respond to urban environments. He's found that when they're under stress, their endocrine systems react by reducing the amount of hormones such as corticosterone into their blood. [Q38] It's a sensible-seeming adaptation. A rat that gets scared every time a subway train rolls past won't be very successful."
+        },
+        {
+          "speaker": "",
+          "text": "There's just one more study I'd like to mention which is by Sarah Partan and her team, and they've been looking at how squirrels communicate in an urban environment, and they've found that a routine part of their communication is carried out by waving their tails. [Q39] You do also see this in the country, but it's much more prevalent in cities, possibly because it's effective in a noisy environment."
+        },
+        {
+          "speaker": "",
+          "text": "So what are the long-term implications of this? One possibility is that we may see completely new species developing in cities. But on the other hand, it's possible that not all of these adaptations will be permanent. [Q40] Once the animal's got accustomed to its new environment, it may no longer need the features it's developed."
+        },
+        {
+          "speaker": "",
+          "text": "So, now we've had a look…"
+        }
+      ]
     }
   ]
 };

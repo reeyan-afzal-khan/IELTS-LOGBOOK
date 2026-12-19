@@ -3,8 +3,8 @@ import { h, icon, bandText, minutes, clock, formatDate, formatTime, percent, wor
 import { listAttempts, getAttempt, saveAttempt, deleteAttempt, loadTest, loadIndex, libraryUrl, recordingSource, saveWarning, TRASH_NOTE } from "../api.js";
 import { ERROR_TAGS, WRITING_CRITERIA, SPEAKING_CRITERIA, BAND_GUIDE, criteriaBand, writingBand, attemptBand, overallBand } from "../marking.js";
 import { accuracyBars } from "../charts.js";
-import { pageStack } from "../exam/pages.js";
 import { renderPaper } from "../exam/paper.js";
+import { taskPaper, transcriptParts, transcriptText, writingAnswer } from "./material.js";
 
 function scoreTile(label, value, note) {
   return h("div", { class: "tile" }, h("span", { class: "tile-label", text: label }), h("span", { class: "tile-value", text: value }), note ? h("span", { class: "tile-note", text: note }) : null);
@@ -185,8 +185,11 @@ function partPlayer(recording) {
 
 function listenAgain(test, attempt) {
   const data = test.listening;
+  const marks = Object.fromEntries(attempt.questions.map(q => [q.n, { key: q.key, correct: q.keyed ? q.correct : undefined }]));
+  const script = transcriptParts(data);
   const container = h("section", { class: "card" },
-    h("div", { class: "card-head" }, h("h2", { text: "Listen again with the transcript" }), h("p", { text: "Play each part and follow the script to find what you missed" })));
+    h("div", { class: "card-head" }, h("h2", { text: script.length ? "Listen again with the transcript" : "Listen again" }),
+      h("p", { text: script.length ? "Play each part and follow the script to find what you missed" : "Play each part to find what you missed. This test has no transcript." })));
   for (const part of data.parts) {
     const wrong = attempt.questions.filter(q => q.section === part.number && q.keyed && !q.correct).map(q => q.n);
     const details = h("details", { class: "book", style: { marginBottom: "10px" } },
@@ -196,11 +199,8 @@ function listenAgain(test, attempt) {
     const inner = h("div", { style: { padding: "0 18px 18px" } });
     if (part.audio) inner.append(partPlayer(part.audio));
     if (part.html) inner.append(h("p", { class: "paper-label", text: "Your answers on the question paper" }), markedPaper(part.html, part, attempt));
-    const transcriptPages = data.transcript?.pages ?? [];
-    if (transcriptPages.length) {
-      inner.append(h("p", { class: "paper-label", text: "Transcript (all parts; scroll to this part)" }));
-      inner.append(pageStack(transcriptPages, { label: "Transcript" }));
-    }
+    const spoken = script.find(item => item.number === part.number);
+    if (spoken) inner.append(h("p", { class: "paper-label", text: "Transcript. Each number marks the words that answer that question." }), transcriptText(spoken, marks));
     details.append(inner);
     container.append(details);
   }
@@ -251,10 +251,9 @@ async function objectiveReview(attempt) {
     attempt.skill === "reading" ? h("section", { class: "card" },
       h("div", { class: "card-head" }, h("h2", { text: "Passages" }), h("p", { text: "Find where each answer came from" })),
       test.reading.passages.map(passage => h("details", { class: "book", style: { marginBottom: "10px" } },
-        h("summary", { style: { gridTemplateColumns: "1fr" } }, h("b", { text: `Passage ${passage.number}: ${passage.title}` })),
-        h("div", { style: { padding: "0 18px 18px" } }, typeof passage.textHtml === "string"
-          ? h("div", { class: "review-split" }, markedPaper(passage.textHtml, passage, attempt), markedPaper(passage.questionsHtml, passage, attempt))
-          : pageStack([...(passage.textPages ?? []), ...(passage.questionPages ?? []).filter(page => !(passage.textPages ?? []).some(other => other.n === page.n))], { label: "Reading" }))))) : null);
+        h("summary", { style: { gridTemplateColumns: "1fr" } }, h("b", { text: passage.title === `Reading Passage ${passage.number}` ? `Passage ${passage.number}` : `Passage ${passage.number}: ${passage.title}` })),
+        h("div", { style: { padding: "0 18px 18px" } },
+          h("div", { class: "review-split" }, markedPaper(passage.textHtml, passage, attempt), markedPaper(passage.questionsHtml, passage, attempt)))))) : null);
   return view;
 }
 
@@ -273,6 +272,7 @@ async function writingReview(attempt) {
   const test = await loadTest(attempt.book, attempt.test);
   const persist = persistFor(attempt);
   const tasks = attempt.writing?.tasks ?? [];
+  const samples = test.writing?.samples ?? [];
   const overall = h("span", { class: "tile-value" });
   const refresh = () => {
     for (const task of tasks) task.band = criteriaBand(task.scores);
@@ -292,19 +292,18 @@ async function writingReview(attempt) {
       h("div", { class: "grid grid-2" },
         h("div", {},
           h("div", { class: "essay", text: task.text || "No answer written." }),
-          h("p", { class: "tile-note", text: `${stats.paragraphs} paragraphs · ${stats.sentences} sentences · ${stats.average.toFixed(1)} words per sentence · ${percent(stats.variety)} different words` })),
+          h("p", { class: "tile-note", text: `${stats.paragraphs} paragraphs · ${stats.sentences} sentences · ${stats.average.toFixed(1)} words per sentence · ${percent(stats.variety)} different words` }),
+          prompt ? h("details", { class: "table-toggle" }, h("summary", { text: "Show the task" }), taskPaper(prompt)) : null,
+          samples.filter(sample => sample.task === task.number).map(sample => h("details", { class: "table-toggle" },
+            h("summary", { text: sample.kind === "model" ? "Show the model answer" : `Show the Band ${sample.band} sample answer` }), writingAnswer(sample)))),
         h("div", {},
           h("h3", {}, "Mark this task (band ", taskBand, ")"),
           criteriaForm(WRITING_CRITERIA, task.scores ??= {}, () => {
             refresh();
             taskBand.textContent = bandText(task.band);
             saveMarks();
-          }),
-          prompt ? h("details", { class: "table-toggle" }, h("summary", { text: "Show the task" }),
-            prompt.html ? h("div", { class: "review-paper" }, renderPaper(prompt.html, { groups: [] }, { answers: {} }, { onAnswer() {}, onFocus() {} }))
-              : pageStack(prompt.pages, { label: "Writing task" })) : null)));
+          }))));
   });
-  const samples = test.writing?.samplePages ?? [];
   return h("div", {}, ...header(attempt, actions(attempt)),
     h("div", { class: "score-strip" },
       h("div", { class: "tile" }, h("span", { class: "tile-label", text: "Writing band" }), overall, h("span", { class: "tile-note", text: "Task 2 counts twice as much as Task 1" })),
@@ -312,10 +311,11 @@ async function writingReview(attempt) {
       scoreTile("Task 2 length", `${tasks.find(t => t.number === 2)?.words ?? 0} words`, "At least 250"),
       scoreTile("Time used", minutes(attempt.durationSec), `of ${minutes(attempt.timeLimitSec)}`)),
     h("div", { class: "notice", style: { marginBottom: "18px" } }, icon("info"),
-      h("p", { text: "Read each answer critically, compare it with the model answers below, then choose a band for each criterion. Hover over a band to see what it means." })),
+      h("p", { text: samples.length
+        ? "Read each answer critically and compare it with the example answer for the task. Then choose a band for each criterion. Hover over a band to see what it means."
+        : "Read each answer critically, then choose a band for each criterion. Hover over a band to see what it means." })),
     ...cards,
-    reflectionCard(attempt, persist),
-    samples.length ? h("section", { class: "card" }, h("div", { class: "card-head" }, h("h2", { text: "Model answers and examiner comments" })), pageStack(samples, { label: "Model answer" })) : null);
+    reflectionCard(attempt, persist));
 }
 
 // --- Speaking -----------------------------------------------------------------------------------------
@@ -364,7 +364,7 @@ async function speakingReview(attempt) {
     test.speaking ? speakingQuestions(test.speaking) : null);
 }
 
-/** The test's questions: Part 1 and 3 topics, the Part 2 card, and the book's page if there is one. */
+/** The test's questions: Part 1 and 3 topics, and the Part 2 card. */
 function speakingQuestions(data) {
   const parts = data.parts ?? [];
   const topics = list => (list ?? []).map(topic => h("div", { class: "speak-topic" },
@@ -379,8 +379,7 @@ function speakingQuestions(data) {
         card.points?.length ? h("p", { text: "You should say:" }) : null,
         card.points?.length ? h("ul", {}, card.points.map(point => h("li", { text: point }))) : null,
         card.explain ? h("p", { text: card.explain }) : null)) : null,
-      h("div", {}, h("h3", { text: "Part 3" }), topics(parts.find(part => part.number === 3)?.topics))),
-    data.pages?.length ? h("details", { class: "table-toggle" }, h("summary", { text: "The book's Speaking page" }), pageStack(data.pages, { label: "Speaking" })) : null);
+      h("div", {}, h("h3", { text: "Part 3" }), topics(parts.find(part => part.number === 3)?.topics))));
 }
 
 export async function renderReview(id) {

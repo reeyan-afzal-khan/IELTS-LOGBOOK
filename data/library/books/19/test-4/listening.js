@@ -6,8 +6,6 @@
   "title": "Test 4",
   "timeLimit": 1800,
   "questionCount": 40,
-  "note": null,
-  "source": "website",
   "parts": [
     {
       "number": 1,
@@ -20,8 +18,8 @@
           "type": "note-completion",
           "input": "text",
           "options": null,
-          "limit": "ONE WORD AND/ OR A NUMBER ONLY",
-          "rubric": "Part 1: Questions 1-6 Complete the notes below. Write ONE WORD AND/ OR A NUMBER ONLY for each answer. First day at work Name of supervisor: Where to leave coat and bag: use in staffroom See Tiffany in HR: to give number to collect Location of HR office: on floor Supervisor’s mobile number:",
+          "limit": "ONE WORD AND/OR A NUMBER ONLY",
+          "rubric": "Complete the notes below. Write ONE WORD AND/OR A NUMBER ONLY for each answer.",
           "questions": [
             {
               "n": 1,
@@ -32,39 +30,39 @@
             },
             {
               "n": 2,
-              "key": "Locker(s)",
+              "key": "locker(s)",
               "accept": [
-                "Locker",
-                "Lockers"
+                "locker",
+                "lockers"
               ]
             },
             {
               "n": 3,
-              "key": "Passport",
+              "key": "passport",
               "accept": [
-                "Passport"
+                "passport"
               ]
             },
             {
               "n": 4,
-              "key": "Uniform",
+              "key": "uniform",
               "accept": [
-                "Uniform"
+                "uniform"
               ]
             },
             {
               "n": 5,
-              "key": "Third/3rd",
+              "key": "third / 3rd",
               "accept": [
-                "Third",
+                "third",
                 "3rd"
               ]
             },
             {
               "n": 6,
-              "key": "0412665903",
+              "key": "0412 665 903",
               "accept": [
-                "0412665903"
+                "0412 665 903"
               ]
             }
           ]
@@ -76,40 +74,40 @@
           "input": "text",
           "options": null,
           "limit": "ONE WORD ONLY",
-          "rubric": "Questions 7-10 Complete the table below. Write ONE WORD ONLY for each answer. Responsibilities Task 1 Task 2 Notes Bakery section Check sell-by dates Change price labels Use labels Sushi takeaway counter Re-stock with boxes if needed Wide preparation area and clean the sink Do not clean any knives Meat and fish counters Clean the serving area including the weighing scales Collect for the fish from",
+          "rubric": "Complete the table below. Write ONE WORD ONLY for each answer.",
           "questions": [
             {
               "n": 7,
-              "key": "Yellow",
+              "key": "yellow",
               "accept": [
-                "Yellow"
+                "yellow"
               ]
             },
             {
               "n": 8,
-              "key": "Plastic",
+              "key": "plastic",
               "accept": [
-                "Plastic"
+                "plastic"
               ]
             },
             {
               "n": 9,
-              "key": "Ice",
+              "key": "ice",
               "accept": [
-                "Ice"
+                "ice"
               ]
             },
             {
               "n": 10,
-              "key": "Gloves",
+              "key": "gloves",
               "accept": [
-                "Gloves"
+                "gloves"
               ]
             }
           ]
         }
       ],
-      "html": "<p><strong>Part 1: </strong><strong>Questions 1-6</strong><br/>Complete the notes below. Write <strong>ONE WORD AND/ OR A NUMBER ONLY</strong> for each answer.</p><p><strong>First day at work</strong></p><p>Name of supervisor: <span class=\"q-slot\" data-q=\"1\"></span><br/>Where to leave coat and bag: use <span class=\"q-slot\" data-q=\"2\"></span>in staffroom<br/>See Tiffany in HR: to give <span class=\"q-slot\" data-q=\"3\"></span> number<br/>to collect <span class=\"q-slot\" data-q=\"4\"></span><br/>Location of HR office: on <span class=\"q-slot\" data-q=\"5\"></span> floor<br/>Supervisor’s mobile number: <span class=\"q-slot\" data-q=\"6\"></span></p><p><strong>Questions 7-10</strong><br/>Complete the table below. Write <strong>ONE WORD ONLY</strong> for each answer.</p><table><tbody><tr><td class=\"center\" colspan=\"4\"><strong>Responsibilities </strong></td></tr><tr><td> </td><td class=\"center\"><strong>Task 1</strong></td><td class=\"center\"><strong>Task 2</strong></td><td class=\"center\"><strong>Notes </strong></td></tr><tr><td>Bakery section</td><td>Check sell-by dates</td><td>Change price labels</td><td>Use <span class=\"q-slot\" data-q=\"7\"></span> labels</td></tr><tr><td>Sushi takeaway counter</td><td>Re-stock with <span class=\"q-slot\" data-q=\"8\"></span> boxes if needed</td><td>Wide preparation area and clean the sink</td><td>Do not clean any knives</td></tr><tr><td>Meat and fish counters</td><td>Clean the serving area including the weighing scales</td><td>Collect <span class=\"q-slot\" data-q=\"9\"></span> for the fish from the cold room</td><td>Must wear special <span class=\"q-slot\" data-q=\"10\"></span></td></tr></tbody></table>",
+      "html": "<p><strong>Questions 1–6</strong></p><p>Complete the notes below. Write <strong>ONE WORD AND/OR A NUMBER ONLY</strong> for each answer.</p><p><strong>First day at work</strong></p><p>Name of supervisor: <span class=\"q-slot\" data-q=\"1\"></span><br/>Where to leave coat and bag: use <span class=\"q-slot\" data-q=\"2\"></span> in staffroom<br/>See Tiffany in HR: to give <span class=\"q-slot\" data-q=\"3\"></span> number<br/>to collect <span class=\"q-slot\" data-q=\"4\"></span><br/>Location of HR office: on <span class=\"q-slot\" data-q=\"5\"></span> floor<br/>Supervisor’s mobile number: <span class=\"q-slot\" data-q=\"6\"></span></p><p><strong>Questions 7–10</strong></p><p>Complete the table below. Write <strong>ONE WORD ONLY</strong> for each answer.</p><p class=\"center\"><strong>Responsibilities</strong></p><table><tr><td></td><td><strong>Task 1</strong></td><td><strong>Task 2</strong></td><td><strong>Notes</strong></td></tr><tr><td>Bakery section</td><td>Check sell-by dates</td><td>Change price labels</td><td>Use <span class=\"q-slot\" data-q=\"7\"></span> labels</td></tr><tr><td>Sushi takeaway counter</td><td>Re-stock with <span class=\"q-slot\" data-q=\"8\"></span> boxes if needed</td><td>Wipe preparation area and clean the sink</td><td>Do not clean any knives</td></tr><tr><td>Meat and fish counters</td><td>Clean the serving area including the weighing scales</td><td>Collect <span class=\"q-slot\" data-q=\"9\"></span> for the fish from the cold room</td><td>Must wear special <span class=\"q-slot\" data-q=\"10\"></span></td></tr></table>",
       "audio": {
         "src": "books/19/test-4/listening.webm",
         "duration": 405.207,
@@ -134,7 +132,7 @@
             "E"
           ],
           "limit": null,
-          "rubric": "Part 2: Questions 11 and 12 Choose TWO letters, A-E. Which TWO problems with some training programmes for new runners does Liz mention? There is a risk of serious injury. They are unsuitable for certain age groups. They are unsuitable for people with health issues. It is difficult to stay motivated. There is a lack of individual support.",
+          "rubric": "Choose TWO letters, A-E.",
           "questions": [
             {
               "n": 11,
@@ -175,7 +173,7 @@
             "E"
           ],
           "limit": null,
-          "rubric": "Questions 13 and 14 Choose TWO letters, A-E. Which TWO tips does Liz recommend for new runners? doing two runs a week running in the evening going on runs with a friend listening to music during runs running very slowly",
+          "rubric": "Choose TWO letters, A-E.",
           "questions": [
             {
               "n": 13,
@@ -206,7 +204,7 @@
         {
           "first": 15,
           "last": 18,
-          "type": "multiple-choice",
+          "type": "matching",
           "input": "choice",
           "options": [
             "A",
@@ -214,7 +212,7 @@
             "C"
           ],
           "limit": null,
-          "rubric": "Questions 15-18 What reason prevented each of the following members of the Compton Park Runners Club from joining until recently? Write the correct letter, A, B, or C next to Questions 15-18. Reasons A a lack of confidence B a dislike of running C a lack of time Club members 15. Ceri 16. James 17. Leo 18. Mark",
+          "rubric": "What reason prevented each of the following members of the Compton Park Runners Club from joining until recently? Write the correct letter, A, B, or C next to Questions 15-18.",
           "questions": [
             {
               "n": 15,
@@ -257,7 +255,7 @@
             "C"
           ],
           "limit": null,
-          "rubric": "Questions 19 and 20 Choose the correct letter, A, B or C.",
+          "rubric": "Choose the correct letter, A, B or C.",
           "questions": [
             {
               "n": 19,
@@ -276,7 +274,7 @@
           ]
         }
       ],
-      "html": "<p><strong>Part 2: Questions 11 and 12</strong><br/>Choose <strong>TWO</strong> letters, A-E.</p><p>Which <strong>TWO</strong> problems with some training programmes for new runners does Liz mention?</p><p><span class=\"q-opt\" data-q=\"11,12\" data-v=\"A\"></span> There is a risk of serious injury.<br/><span class=\"q-opt\" data-q=\"11,12\" data-v=\"B\"></span> They are unsuitable for certain age groups.<br/><span class=\"q-opt\" data-q=\"11,12\" data-v=\"C\"></span> They are unsuitable for people with health issues.<br/><span class=\"q-opt\" data-q=\"11,12\" data-v=\"D\"></span> It is difficult to stay motivated.<br/><span class=\"q-opt\" data-q=\"11,12\" data-v=\"E\"></span> There is a lack of individual support.</p><p><strong>Questions 13 and 14</strong><br/>Choose <strong>TWO</strong> letters, A-E.</p><p>Which <strong>TWO</strong> tips does Liz recommend for new runners?</p><p><span class=\"q-opt\" data-q=\"13,14\" data-v=\"A\"></span> doing two runs a week<br/><span class=\"q-opt\" data-q=\"13,14\" data-v=\"B\"></span> running in the evening<br/><span class=\"q-opt\" data-q=\"13,14\" data-v=\"C\"></span> going on runs with a friend<br/><span class=\"q-opt\" data-q=\"13,14\" data-v=\"D\"></span> listening to music during runs<br/><span class=\"q-opt\" data-q=\"13,14\" data-v=\"E\"></span> running very slowly</p><p><strong>Questions 15-18</strong><br/>What reason prevented each of the following members of the Compton Park Runners Club from joining until recently? Write the correct letter, A, B, or C next to Questions 15-18.</p><p><strong>Reasons</strong><br/><strong>A</strong> a lack of confidence<br/><strong>B</strong> a dislike of running<br/><strong>C</strong> a lack of time</p><p><strong>Club members</strong><br/>15. Ceri <span class=\"q-slot\" data-q=\"15\"></span><br/>16. James <span class=\"q-slot\" data-q=\"16\"></span><br/>17. Leo <span class=\"q-slot\" data-q=\"17\"></span><br/>18. Mark <span class=\"q-slot\" data-q=\"18\"></span></p><p><strong>Questions 19 and 20</strong><br/>Choose the correct letter, A, B or C.</p><p>19. What does Liz say about running her first marathon?<br/><span class=\"q-opt\" data-q=\"19\" data-v=\"A\"></span> It had always been her ambition.<br/><span class=\"q-opt\" data-q=\"19\" data-v=\"B\"></span> Her husband persuaded her to do it.<br/><span class=\"q-opt\" data-q=\"19\" data-v=\"C\"></span> She nearly gave up before the end.</p><p>20. Liz says new runners should sign up for a race<br/><span class=\"q-opt\" data-q=\"20\" data-v=\"A\"></span> every six months.<br/><span class=\"q-opt\" data-q=\"20\" data-v=\"B\"></span> within a few weeks of taking up running.<br/><span class=\"q-opt\" data-q=\"20\" data-v=\"C\"></span> after completing several practice runs.</p>",
+      "html": "<p><strong>Questions 11–12</strong></p><p>Choose <strong>TWO</strong> letters, A-E.</p><p>Which <strong>TWO</strong> problems with some training programmes for new runners does Liz mention?</p><p><span class=\"q-opt\" data-q=\"11,12\" data-v=\"A\"></span> There is a risk of serious injury.<br/><span class=\"q-opt\" data-q=\"11,12\" data-v=\"B\"></span> They are unsuitable for certain age groups.<br/><span class=\"q-opt\" data-q=\"11,12\" data-v=\"C\"></span> They are unsuitable for people with health issues.<br/><span class=\"q-opt\" data-q=\"11,12\" data-v=\"D\"></span> It is difficult to stay motivated.<br/><span class=\"q-opt\" data-q=\"11,12\" data-v=\"E\"></span> There is a lack of individual support.</p><p><strong>Questions 13–14</strong></p><p>Choose <strong>TWO</strong> letters, A-E.</p><p>Which <strong>TWO</strong> tips does Liz recommend for new runners?</p><p><span class=\"q-opt\" data-q=\"13,14\" data-v=\"A\"></span> doing two runs a week<br/><span class=\"q-opt\" data-q=\"13,14\" data-v=\"B\"></span> running in the evening<br/><span class=\"q-opt\" data-q=\"13,14\" data-v=\"C\"></span> going on runs with a friend<br/><span class=\"q-opt\" data-q=\"13,14\" data-v=\"D\"></span> listening to music during runs<br/><span class=\"q-opt\" data-q=\"13,14\" data-v=\"E\"></span> running very slowly</p><p><strong>Questions 15–18</strong></p><p>What reason prevented each of the following members of the Compton Park Runners Club from joining until recently? Write the correct letter, A, B, or C next to Questions 15-18.</p><p><strong>Reasons</strong><br/><strong>A</strong> a lack of confidence<br/><strong>B</strong> a dislike of running<br/><strong>C</strong> a lack of time</p><p><strong>Club members</strong><br/>15. Ceri <span class=\"q-slot\" data-q=\"15\"></span><br/>16. James <span class=\"q-slot\" data-q=\"16\"></span><br/>17. Leo <span class=\"q-slot\" data-q=\"17\"></span><br/>18. Mark <span class=\"q-slot\" data-q=\"18\"></span></p><p><strong>Questions 19–20</strong></p><p>Choose the correct letter, A, B or C.</p><p>19. What does Liz say about running her first marathon?<br/><span class=\"q-opt\" data-q=\"19\" data-v=\"A\"></span> It had always been her ambition.<br/><span class=\"q-opt\" data-q=\"19\" data-v=\"B\"></span> Her husband persuaded her to do it.<br/><span class=\"q-opt\" data-q=\"19\" data-v=\"C\"></span> She nearly gave up before the end.</p><p>20. Liz says new runners should sign up for a race<br/><span class=\"q-opt\" data-q=\"20\" data-v=\"A\"></span> every six months.<br/><span class=\"q-opt\" data-q=\"20\" data-v=\"B\"></span> within a few weeks of taking up running.<br/><span class=\"q-opt\" data-q=\"20\" data-v=\"C\"></span> after completing several practice runs.</p>",
       "audio": {
         "src": "books/19/test-4/listening.webm",
         "duration": 389.127,
@@ -299,7 +297,7 @@
             "C"
           ],
           "limit": null,
-          "rubric": "Questions 21-25 Choose the correct letter, A, B or C.",
+          "rubric": "Choose the correct letter, A, B or C.",
           "questions": [
             {
               "n": 21,
@@ -353,7 +351,7 @@
             "G"
           ],
           "limit": null,
-          "rubric": "Questions 26-30 Where does Jane’s grandfather keep each of the following types of books in his shop? Choose FIVE answers from the box and write the correct letter, A-G, next to Questions 26-30. Location of books A near the entrance B in the attic C at the back of the shop D on a high shelf E near the stairs F in a specially designed space G within the cafe Types of books 26. rare books 27. childre",
+          "rubric": "Where does Jane’s grandfather keep each of the following types of books in his shop?",
           "questions": [
             {
               "n": 26,
@@ -393,7 +391,7 @@
           ]
         }
       ],
-      "html": "<p><strong>Questions 21-25</strong><br/>Choose the correct letter, A, B or C.</p><p>21. Kieran thinks the packing advice given by Jane’s grandfather is<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"A\"></span> common sense.<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"B\"></span> hard to follow.<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"C\"></span> over-protective.</p><p>22. How does Jane feel about the books her grandfather has given her?<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"A\"></span> They are not worth keeping.<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"B\"></span> They should go to a collector.<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"C\"></span> They have sentimental value for her,</p><p>23. Jane and Kieran agree that hardback books should be<br/><span class=\"q-opt\" data-q=\"23\" data-v=\"A\"></span> put out on display.<br/><span class=\"q-opt\" data-q=\"23\" data-v=\"B\"></span> given as gifts to visitors.<br/><span class=\"q-opt\" data-q=\"23\" data-v=\"C\"></span> more attractively designed.</p><p>24. While talking about taking a book from a shelf, Jane<br/><span class=\"q-opt\" data-q=\"24\" data-v=\"A\"></span> describes the mistakes other people make doing it.<br/><span class=\"q-opt\" data-q=\"24\" data-v=\"B\"></span> reflects on a significant childhood experience.<br/><span class=\"q-opt\" data-q=\"24\" data-v=\"C\"></span> explains why some books are easier to remove than others.</p><p>25. What do Jane and Kieran suggest about new books?<br/><span class=\"q-opt\" data-q=\"25\" data-v=\"A\"></span> Their parents liked buying them as presents.<br/><span class=\"q-opt\" data-q=\"25\" data-v=\"B\"></span> They would like to buy more of them.<br/><span class=\"q-opt\" data-q=\"25\" data-v=\"C\"></span> Not everyone can afford them.</p><p><strong>Questions 26-30</strong><br/>Where does Jane’s grandfather keep each of the following types of books in his shop?</p><p>Choose <strong>FIVE</strong> answers from the box and write the correct letter, A-G, next to Questions 26-30.</p><p><strong>Location of books</strong><br/><strong>A</strong> near the entrance<br/><strong>B</strong> in the attic<br/><strong>C</strong> at the back of the shop<br/><strong>D</strong> on a high shelf<br/><strong>E</strong> near the stairs<br/><strong>F</strong> in a specially designed space<br/><strong>G</strong> within the cafe</p><p><strong>Types of books</strong><br/>26. rare books <span class=\"q-slot\" data-q=\"26\"></span><br/>27. children’s books <span class=\"q-slot\" data-q=\"27\"></span><br/>28. unwanted books <span class=\"q-slot\" data-q=\"28\"></span><br/>29. requested books <span class=\"q-slot\" data-q=\"29\"></span><br/>30. coursebooks <span class=\"q-slot\" data-q=\"30\"></span></p>",
+      "html": "<p><strong>Questions 21–25</strong></p><p>Choose the correct letter, A, B or C.</p><p>21. Kieran thinks the packing advice given by Jane’s grandfather is<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"A\"></span> common sense.<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"B\"></span> hard to follow.<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"C\"></span> over-protective.</p><p>22. How does Jane feel about the books her grandfather has given her?<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"A\"></span> They are not worth keeping.<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"B\"></span> They should go to a collector.<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"C\"></span> They have sentimental value for her,</p><p>23. Jane and Kieran agree that hardback books should be<br/><span class=\"q-opt\" data-q=\"23\" data-v=\"A\"></span> put out on display.<br/><span class=\"q-opt\" data-q=\"23\" data-v=\"B\"></span> given as gifts to visitors.<br/><span class=\"q-opt\" data-q=\"23\" data-v=\"C\"></span> more attractively designed.</p><p>24. While talking about taking a book from a shelf, Jane<br/><span class=\"q-opt\" data-q=\"24\" data-v=\"A\"></span> describes the mistakes other people make doing it.<br/><span class=\"q-opt\" data-q=\"24\" data-v=\"B\"></span> reflects on a significant childhood experience.<br/><span class=\"q-opt\" data-q=\"24\" data-v=\"C\"></span> explains why some books are easier to remove than others.</p><p>25. What do Jane and Kieran suggest about new books?<br/><span class=\"q-opt\" data-q=\"25\" data-v=\"A\"></span> Their parents liked buying them as presents.<br/><span class=\"q-opt\" data-q=\"25\" data-v=\"B\"></span> They would like to buy more of them.<br/><span class=\"q-opt\" data-q=\"25\" data-v=\"C\"></span> Not everyone can afford them.</p><p><strong>Questions 26–30</strong></p><p>Where does Jane’s grandfather keep each of the following types of books in his shop?</p><p>Choose <strong>FIVE</strong> answers from the box and write the correct letter, A-G, next to Questions 26-30.</p><p><strong>Location of books</strong><br/><strong>A</strong> near the entrance<br/><strong>B</strong> in the attic<br/><strong>C</strong> at the back of the shop<br/><strong>D</strong> on a high shelf<br/><strong>E</strong> near the stairs<br/><strong>F</strong> in a specially designed space<br/><strong>G</strong> within the cafe</p><p><strong>Types of books</strong><br/>26. rare books <span class=\"q-slot\" data-q=\"26\"></span><br/>27. children’s books <span class=\"q-slot\" data-q=\"27\"></span><br/>28. unwanted books <span class=\"q-slot\" data-q=\"28\"></span><br/>29. requested books <span class=\"q-slot\" data-q=\"29\"></span><br/>30. coursebooks <span class=\"q-slot\" data-q=\"30\"></span></p>",
       "audio": {
         "src": "books/19/test-4/listening.webm",
         "duration": 429.407,
@@ -412,82 +410,82 @@
           "input": "text",
           "options": null,
           "limit": "ONE WORD ONLY",
-          "rubric": "Questions 31-40 Complete the notes below. Write ONE WORD ONLY for each answer. Tree planting Reforestation projects should: • include a range of tree species • not include invasive species because of possible with native species • aim to capture carbon, protect the environment and provide sustainable sources of for local people • use tree seeds with a high genetic diversity to increase resistance ",
+          "rubric": "Complete the notes below. Write ONE WORD ONLY for each answer.",
           "questions": [
             {
               "n": 31,
-              "key": "Competition",
+              "key": "competition",
               "accept": [
-                "Competition"
+                "competition"
               ]
             },
             {
               "n": 32,
-              "key": "Food",
+              "key": "food",
               "accept": [
-                "Food"
+                "food"
               ]
             },
             {
               "n": 33,
-              "key": "Disease",
+              "key": "disease",
               "accept": [
-                "Disease"
+                "disease"
               ]
             },
             {
               "n": 34,
-              "key": "Agriculture",
+              "key": "agriculture",
               "accept": [
-                "Agriculture"
+                "agriculture"
               ]
             },
             {
               "n": 35,
-              "key": "Maps",
+              "key": "maps",
               "accept": [
-                "Maps"
+                "maps"
               ]
             },
             {
               "n": 36,
-              "key": "Cattle",
+              "key": "cattle",
               "accept": [
-                "Cattle"
+                "cattle"
               ]
             },
             {
               "n": 37,
-              "key": "Speed",
+              "key": "speed",
               "accept": [
-                "Speed"
+                "speed"
               ]
             },
             {
               "n": 38,
-              "key": "Monkeys",
+              "key": "monkeys",
               "accept": [
-                "Monkeys"
+                "monkeys"
               ]
             },
             {
               "n": 39,
-              "key": "Fishing",
+              "key": "fishing",
               "accept": [
-                "Fishing"
+                "fishing"
               ]
             },
             {
               "n": 40,
-              "key": "Flooding",
+              "key": "flooding",
               "accept": [
-                "Flooding"
+                "flooding"
               ]
             }
           ]
         }
       ],
-      "html": "<p><strong>Questions 31-40</strong><br/>Complete the notes below. Write <strong>ONE WORD ONLY</strong> for each answer.</p><p><strong>Tree planting</strong></p><p><strong>Reforestation projects should:</strong><br/>• include a range of tree species<br/>• not include invasive species because of possible <span class=\"q-slot\" data-q=\"31\"></span> with native species<br/>• aim to capture carbon, protect the environment and provide sustainable sources of <span class=\"q-slot\" data-q=\"32\"></span> for local people<br/>• use tree seeds with a high genetic diversity to increase resistance to <span class=\"q-slot\" data-q=\"33\"></span> and climate change<br/>• plant trees on previously forested land which is in a bad condition, not select land which is being used for <span class=\"q-slot\" data-q=\"34\"></span></p><p><strong>Large-scale reforestation projects</strong><br/>• Base planning decisions on information from accurate <span class=\"q-slot\" data-q=\"35\"></span><br/>• Drones are useful for identifying areas in Brazil which are endangered by keeping <span class=\"q-slot\" data-q=\"36\"></span> and illegal logging.</p><p><strong>Lampang Province, Northern Thailand</strong><br/>• A forest was restored in an area damaged by mining.<br/>• A variety of native fig trees were planted, which are important for<br/>o supporting many wildlife species<br/>o increasing the <span class=\"q-slot\" data-q=\"37\"></span> of recovery by attracting animals and birds, e.g., <span class=\"q-slot\" data-q=\"38\"></span> were soon attracted to the area.</p><p><strong>Involving local communities</strong><br/>• Destruction of mangrove forests in Madagascar made it difficult for people to make a living from <span class=\"q-slot\" data-q=\"39\"></span><br/>• The mangrove reforestation project:<br/>o provided employment for local people<br/>o restored a healthy ecosystem<br/>o protects against the higher risk of <span class=\"q-slot\" data-q=\"40\"></span></p>",
+      "html": "<p><strong>Questions 31–40</strong></p><p>Complete the notes below. Write <strong>ONE WORD ONLY</strong> for each answer.</p><p><strong>Tree planting</strong></p><p><strong>Reforestation projects should:</strong></p><ul><li>include a range of tree species</li><li>not include invasive species because of possible <span class=\"q-slot\" data-q=\"31\"></span> with native species</li><li>aim to capture carbon, protect the environment and provide sustainable sources of <span class=\"q-slot\" data-q=\"32\"></span> for local people</li><li>use tree seeds with a high genetic diversity to increase resistance to <span class=\"q-slot\" data-q=\"33\"></span> and climate change</li><li>plant trees on previously forested land which is in a bad condition, not select land which is being used for <span class=\"q-slot\" data-q=\"34\"></span></li></ul><p><strong>Large-scale reforestation projects</strong></p><ul><li>Base planning decisions on information from accurate <span class=\"q-slot\" data-q=\"35\"></span></li><li>Drones are useful for identifying areas in Brazil which are endangered by keeping <span class=\"q-slot\" data-q=\"36\"></span> and illegal logging.</li></ul><p><strong>Lampang Province, Northern Thailand</strong></p><ul><li>A forest was restored in an area damaged by mining.</li><li>A variety of native fig trees were planted, which are important for<ul><li>supporting many wildlife species</li><li>increasing the <span class=\"q-slot\" data-q=\"37\"></span> of recovery by attracting animals and birds, e.g., <span class=\"q-slot\" data-q=\"38\"></span> were soon attracted to the area.</li></ul></li></ul><p><strong>Involving local communities</strong></p><ul><li>Destruction of mangrove forests in Madagascar made it difficult for people to make a living from <span class=\"q-slot\" data-q=\"39\"></span></li><li>The mangrove reforestation project:<ul><li>provided employment for local people</li><li>restored a healthy ecosystem</li><li>protects against the higher risk of <span class=\"q-slot\" data-q=\"40\"></span></li></ul></li></ul>",
       "audio": {
         "src": "books/19/test-4/listening.webm",
         "duration": 518.907,
@@ -496,107 +494,546 @@
     }
   ],
   "audioComplete": true,
-  "transcript": {
-    "pages": [
-      {
-        "n": 115,
-        "src": "books/19/test-4/pages/listening-transcript-p115.webp",
-        "w": 1275,
-        "h": 1800,
-        "crop": [
-          0.0458,
-          0.0217,
-          0.9259,
-          0.9006
-        ],
-        "size": 168120
-      },
-      {
-        "n": 116,
-        "src": "books/19/test-4/pages/listening-transcript-p116.webp",
-        "w": 1275,
-        "h": 1800,
-        "crop": [
-          0.0536,
-          0.0194,
-          0.9338,
-          0.9494
-        ],
-        "size": 224760
-      },
-      {
-        "n": 117,
-        "src": "books/19/test-4/pages/listening-transcript-p117.webp",
-        "w": 1275,
-        "h": 1800,
-        "crop": [
-          0.0631,
-          0.0239,
-          0.9432,
-          0.9561
-        ],
-        "size": 231194
-      },
-      {
-        "n": 118,
-        "src": "books/19/test-4/pages/listening-transcript-p118.webp",
-        "w": 1275,
-        "h": 1800,
-        "crop": [
-          0.0489,
-          0.0217,
-          0.929,
-          0.9072
-        ],
-        "size": 199698
-      },
-      {
-        "n": 119,
-        "src": "books/19/test-4/pages/listening-transcript-p119.webp",
-        "w": 1275,
-        "h": 1800,
-        "crop": [
-          0.0521,
-          0.0261,
-          0.9322,
-          0.9183
-        ],
-        "size": 222062
-      },
-      {
-        "n": 120,
-        "src": "books/19/test-4/pages/listening-transcript-p120.webp",
-        "w": 1275,
-        "h": 1800,
-        "crop": [
-          0.0505,
-          0.0217,
-          0.9307,
-          0.8294
-        ],
-        "size": 272764
-      }
-    ],
-    "parts": {
-      "1": "KAEDEN:\nCHARLOTTE:\nKAEDEN:\nCHARLOTTE:\nKAEDEN:\nCHARLOTTE:\nKAEDEN:\nCHARLOTTE:\nKAEDEN:\nCHARLOTTE:\nKAEDEN:\nCHARLOTTE:\nKAEDEN:\nCHARLOTTE:\nKAEDEN:\nCHARLOTTE:\nKAEDEN:\nCHARLOTTE:\nKAEDEN:\nCHARLOTTE:\nKAEDEN:\nCHARLOTTE:\nKAEDEN:\nCHARLOTTE:\nKAEDEN:\nCHARLOTTE:\nKAEDEN:\nCHARLOTTE:\n1 14\nHi Aiden.\nIl's Kaeden.\nI'm so sorry.\nDon't worry. People often get my name wrong; they never know how to spell it.\nIt's K-A-E-D-E-N, in case you ever need to write it.\nI'll try and remember\nSo, there are a few practical things you need to sort out this morning. Then I'll\nshow you what you're going to do today.\nThe email I received said to go to the front desk, to show my letter of\nappointment and pick up my badge.\nYou'll need that for the staffroom and other areas of the supermarket where\nshoppers aren't allowed.\nSo, after you've finished at the front desk, I'll take you to the staffroom. Put your\ncoat and rucksack in one of the lockers there. Take whichever one is free.\nWill I have a key?\nYes. Try not to lose it. At the end of the day, leave it in the door for the next\nperson to use.\nWill do.\nYou also need to go to the HR department to see Tiffany. She's really helpful.\nI was told to bring my passport wilh me, HR need to take a note of the number in it.\nThat's right. Or you can show your ID card.\nI don't have one of those.\n0K. Tiffany will give you a uniform. They have lots in different sizes, so you just\ntell her what you need. I won't come with you to HR - I've got to go and sort\nsomething else out. Problem with a bread slicer.\nIs the HR office near the staffroom?\nThe staffroom's on the first floor, and HR are a couple of floors above that, on the\nthird floor. There's a staircase outside the staffroom.\n0K.\nWhen you've finished with HR, come and find me in the bakery section of the\nshop.\nI'm looking forward to getting started.\nI'll just give you my phone number, in case you can't find me. Have you got your\nphone there?\nYes ... 0K, ready.\nIt's oh-four-one-two nine-oh-three.\n0K, done.\nso, Charlotte, your tasks today are in the bakery section, on the sushi counter,\nand on the meat and fish counters. The first job is to check sell-by dates on the\nbread and cakes. If any of the dates are today's, pul a new price label on the\npackaging\nWhat if any of the labels are yesterday's dales, or older? Do I throw those\nitems away?\nQI\n03\nQ4\n05\n06\nYes, but that shouldn't happen -we check the stock every day. When something\nKAEDEN:\nneeds a new price label, put a yellow one on the package, next to the original\nprice.\n0K.\nCHARLOTTE:\nAfter that, you'll go to the sushi takeaway counter.\nKAEDEN:\nWill I be preparing boxes of food?\nCHARLOTTE:\nFor today, you'll just be helping the staff.\nKAEDEN:\nYes, of course.\nCHARLOTTE:\nYou'll see lots of flat cardboard boxes at one end of the counter Beneath those\nKAEDEN:\nis where we keep the plastic; boxes - we run out of those really quickly, so you\nshould bring more from the storeroom.\nIs that my only task on the sushi counter?\nCHARLOTTE:\nNo. You also need to clean the area where they prepare the dishes. There are\nKAEDEN:\ncloths and bottles of spray by the sink. Oh, and please make sure you clean\nthat too.\nSure. That's important, isn't it?\nCHARLOTTE:\nAbsolutely. But you mustn't wash up knives. You have to do some training before\nKAEDEN:\nyou're allowed to touch sharp objects.\nWhat should I do if there are any?\nCHARLOTTE:\nAsk someone to put them in the dishwasher.\nKAEDEN:\n0K, thanks. I don't want to get anything wrong.\nCHARLOTTE:\nDon't worry. You'll be fine. And I'll be around to help.\nKAEDEN:\nRight.\nCHARLOTTE:\nFinally, the meat and fish counters. You need to clean the area where staff serve\nKAEDEN:\ncustomers, including wiping the weighing scales.\n0K. Anything else?\nCHARLOTTE:\nThe fish is laid on jge, but when that starts to melt, you'll need to get more from\nKAEDEN:\nthe cold-room.\nI know the staff on the food counters wear a hat. Will that be the same for me?\nCHARLOTTE:\nYou won't be serving customers directly, so no, But make sure you put on\nKAEDEN:\nthermal gloves when you take anything out of the cold-room. The temperature's\nIow enough in there to get frostbite from touching things.\nUnderstood\nCHARLOTTE:",
-      "2": "My name's Liz Fuller and I'm a running coach with Compton Park Runners Club.\nWelcome to my podcast. If you're thinking about taking up running - I'm here to help.\nThere are many training programmes available online which aim to help people build up to\nrunning 5 kilometres. Some of them are great and thousands of people of all ages are taking\npart in 5-kilometre races across the country as a result. People like them because they're easy\nto follow and don't push them too hard. However,\nyou suffer from something like a heart condition or asthma, because they're aimed at people\nwith average fitness and running ability. Another thing is that everyone is different - and jf_you\nhave any specific questions related to your needs. there's no one to provide any answers.\nI have a couple of simple tips I always give to new runners. I expect you've been told to run\nvery slowly until your fitness increases - well, I find that can prevent progress. You should\nrun at a speed that feels comfortable, but time yourself and try to run a bit faster each time.\nve hel fu - •\nkes o r\nListenin o musi\ninto a rhythm. I'd say that is better than running with a friend especially as most people are\nTest 4\nQ8\nQ9\nQli/12\nQli/12\nQI 3/14\n115\nAudioscripts\ncompetitive and that's not what you want when you're just starting. I don't think the time of\nday is especially important - some people are better in the evening, while others are morning\npeople - but you need to be consistent, so aim to train regularly - twice a week is enough to\nbegin with.\nNew members often say to me that they've been put off running either because they lack\nconfidence, or they don't have time, or they think they dislike running. Ceri, for example, joined\nthe club two years ago at the age of 40. She'd always enjoyed running at school but wasn't\nsure if she'd be able to do it. She was worried about being left behind and being the slowest\nrunner. But she says she was made to feel so welcome she soon forgot all about that.\nJames had always hated the idea of running but a friend encouraged him to come along for a\ntaster session and he hasn't looked back. He never misses a training session despite having\na really demanding job.\nLeo was worried about having to commit himself to training sessions every week and wasn't\nsure he'd be able to fit training into his busy schedule. But after experiencing a lot of stress at\nwork he came along to us and gave it a go. Now he says he feels much more relaxed and he\nlooks forward to his weekly run.\nMark is quite typical of our new members. He's never considered himself to be a sporty\nperson and it was only when he retired that he decided to take up the challenge of trying\nto run 5 kilometres. It took him months to find the courage to contact us but felt reassured\nimmediately as there were other people his age who were only just taking up running for the\nfirst time.\nMy own journey hasn't been easy. I did my first marathon when I was 37, after having had\ntwo kids. My husband had been running marathons for years, but I never dreamed I'd be\ndoing one with him. I managed to complete it in four hours, but I felt like giving up halfway\nthrough - it was only the support of the spectators that kept me going.\nI do think signing up for a race of whatever length is motivating - whether it's 5K or\n25K - because it's good to have something to work towards and it gives you a sense of\nachievement. I did my first 10K after only six months, which was certainly very challenging\nand not something I'd necessarily recommend, But after you've been training for a few\nweeks, it's worth putting your name for a 5K - some people find they only need a few\npractice runs before taking part in a race, but I'd give yourself a couple of months at least.\nWell, I hope that's given",
-      "3": "KIERAN:\nJANE:\nKIERAN:\nJANE:\nKIERAN:\nJANE:\nKIERA N :\nJANE:\n116\nSo Jane - you'll be off to Denmark soon to do your work placement.\nYes, I'm really looking fomard to it and I've just started packing up all my books\nto put in storage.\nWell, I hope they don't get spoilt.\nIl's 0K - my grandfather works in a bookshop and he told me how to pack them.\nOh, that's helpful.\nHe says you have to support the spine otherwise the paper can come away from\nthe cover.\nYeah - that's obvious.\nHe also told me to pack them flat in the box not on their side - again because\nthey can bend and if you leave them like that for. say. a year. it's quite hard Io get\nthem back to their normal shape.\nQ13/14\nQI 5\n016\nQ18\n019\n020\n021\nKIERAN:\nJANE:\nKIERAN:\nJANE:\nKIERAN:\nJANE:\nKIERAN:\nJANE:\nKIERAN:\nJANE:\nKIERAN:\nJANE:\nKIERAN:\nJANE:\nKIERAN:\nJANE:\nKIERAN:\nJANE:\nKIERAN:\nJANE:\nKIERAN:\nJANE:\nKIERAN:\nJANE:\nKIERAN:\nJANE:\nKIERAN:\nJANE:\nKIERAN:\nJANE:\nKIERAN:\nJANE:\nKIERAN:\nWell. it's pretty clear that ruins them, but a lot of people just can't be bothered to\nprotect their books.\nHe always says it's such a shame that publishers don't use better-quality paper.\nIt's the acid in the paper that causes the problem, isn't it?\nYeah - that's why old books go yellow. You know some of the books my\ngrandfather's given me are like that already.\nOh\nI should dump them really if they're going to deteriorate further. but I'd feel bad.\nThey'll always remind me of him. He's quite a collector, you know.\nWell, if they're important to you .\nYeah - I'd regret just throwing them away.\nYou know, maybe it's because I was taught to treasure books ... but I hate\nseeing students force open the pages - of paperbacks. They press so hard they\nend up breaking the spine.\nI know, but unfortunately, paperbacks aren't designed to last a long time and\npeople know that. Hardbacks aren't quite as weak.\nYeah, they're different, I suppose. But I still don't think people value hardbacks\nlike they used to.\nWell, they aren't decorative, are they, like other objects. Plus, nowadays, people\ndon't keep them out on shelves as much as they used to.\nThat's such a pity. When I visit someone - if they have. say. a colourful book on\na table, it's the first thing I'm drawn to.\nI agree - and book covers can be a work of art in themselves. Some are really\neye-catching.\nI've always been taught to handle books carefully. If you watch someone take a\nbook off a shelf, well, they usually do it wrong.\nAh, my grandfather says, you should put your hand right over the top of the book .\nor if you can't do that, pull the other books on the shelf aside so that you can hold\nthe whole cover.\nWhen did you learn all this?\nHe watched me pull a heavy book off the shelf When I was small. and it fell on the\nfloor and broke apart.\nOh dear!\nI can still remember it!\nYou know what I really like?\nWhat?\nThe smell of new books.\nMe too.\nMy parents used to laugh at me when I was a kid because I loved putting books\nup to my nose. Almost as much as reading them!\nNewbooKs-arentcheapÄhough.arethey?\nI guess we're lucky we can buy them.\nMy grandfather stocks second-hand books as well as new ones and they don't\nsmell quite as good.\nI'd love to have a bookshop like your grandfather. What's it like?\nWell, it's quite big - it's got two floors and an attic, and he stocks all kinds of\nbooks really.\nI guess he treasures things like first editions and other rare books.\nYeah - you might think he'd keep those in the attic or somewhere.\nso they'd be hidden?\nTest 4\nQ22\n023\nQ24\nQ25\n117\nA udioscripts\nJANE:\nKIERAN:\nJANE:\nKIERAN:\nJANE:\nKIERAN:\nJANE:\nKIERAN:\nJANE:\nKIERAN:\nJANE:\nKIERAN:\nJANE:\nKIERAN:\nJANE:\nKIERAN:\nJANE:\nKIERAN:\nJANE:\nKIERAN:\nYeah. But he likes people to know that he has them. So, he puts them out in the\nshop but makes sure you need a ladder to get them.\nRight. That would prevent any thefts!\nUhuh.\nDoes he stock books for children?\nHe does. He particularly likes to encourage kids to read; he always says that he\nused to sit under the stairs as a child with a pile of books and read them all.\nIs that where he keeps them, then?\nNot exactly - he's got a dedicated area on the ground floor with cushions so\nthat parents can enter with their toddlers. go there and spend some time reading\nto them.\nOh cool.\nAnd then there's a place for pushchairs by the front door. And a café if anyone\nneeds refreshments.\nThat's good to know.\nAs I said, it's a big shop and there's a storage area out the back as well.\nOh, what does he keep there? Books he wants to throw away?\nHe hardly ever throws anything away - he just leaves unwanted books by the\nfront door for customers to take.\nWell, that's very nice.\nYeah - and books people or institutions have requested. they all go at the\nfar end.\nHe thinks it's best Io keep these out of the main shopping area as they're boxed\nand new.\nDid you get your coursebooks from him?\nNaturally. He stocks books for a lot of the colleges. He used to keep these books\non the first floor, but now there's a new university in my hometown, he's moved\nthem downstairs to attract the students. They're actually part of the coffee shop,\non low shelves all around it.\nPretty central then. You'll have to take me there some time!",
-      "4": "Tree planting now dominates political and popular agendas and is often presented as an easy\nanswer to the climate crisis, as well as a way for business corporations Io offset their carbon\nemissions. But unfortunately, tree planting isn't as straightforward as some people think.\nWhen the wrong trees are planted in the wrong place, it can do considerably more damage\nthan good, failing to help either people or the environment.\nReforestation projects are currently being undertaken on a huge scale in many countries and\nit's crucial that the right trees are selected, A mix of species should always be planted, typical\nof the local natural forest ecosystem and including rare and endangered species in order\nto create a rich ecosystem. It's important to avoid non-native species that could become\ninvasive, Invasive species are a significant contributor to the current global biodiversity crisis\nand are often in competition with native species and may threaten their long-term survival.\nRestoring biodiversity that will maximise carbon capture is key when reforesting an area, but\nideally any reforestation project should have several goals. These could include selecting\ntrees that can contribute to wildlife conservation, improve the availability of food for the\nlocal community and maintain the stability of soil systems. Meeting as many of these goals\nas possible, whilst doing no harm to local communities, native ecosystems and vulnerable\n118\nQ26\nQ27\nQ28\n029\nQ30\nQ31\nQ32\nspecies, is the sign of a highly successful tree-planting scheme. To ensure the survival and\nresilience of a planted forest, it's vital to use tree seeds with appropriate levels of genetic\ndiversity: the amount of genetic variation found within a species essential for their survival.\nUsing seeds with low genetic diversity generally lowers the resilience of restored forests.\nwhich can make them vulnerable to disease and unable to adapt to climate change.\nChoosing the right location for reforestation projects is as important as choosing the right\ntrees. Ultimately, the best area for planting trees would be in formerly forested areas that are\nin poor condition. It's better to avoid non-forested landscapes such as natural grasslands,\nsavannas or wetlands as these ecosystems already contribute greatly to capturing carbon.\nIt would also be advantageous to choose an area where trees could provide other benefits,\nsuch as recreational spaces. Reforesting areas which are currently exploited for agriculture\nshould be avoided as this often leads to other areas being deforested.\nLarge-scale reforestation projects require careful planning. Making the right decisions about\nwhere to plant trees depends on having the right information. Having detailed and up-to-date\nmaps identifying high-priority areas for intervention is essential. Drone technology is a useful\ntool in helping to prioritise and monitor areas of degraded forest for restoration. In Brazil, it's\nbeing used to identify and quantify how parts of the Amazon are being devastated by human\nactivities such as rearing cattle and illegal logging.\nA good example of where the right trees were picked to achieve a restored forest is in\nLampang Province in Northern Thailand. A previously forested site which had been degraded\nthrough mining was reforested by a cement company together with Chiang Mai University.\nAfter spreading 60 cm of topsoil, they planted 14 different native tree species which included\nseveral species of fig. Figs are a keystone species because of the critical role they play in\nmaintaining wildlife populations. They are central to tropical reforestation projects as they\naccelerate the speed of the recovery process by attracting animals and birds which act as\nnatural seed dispersers. This helps to promote diversity through the healthy regrowth of a\nwide range of plant species. Unlike the majority of fruit trees, figs bear fruit all year round,\nproviding a reliable food source for many species. At this site. for example. after only three\nnaturally dispersing seeds\nthrough defecation.\nReforestation projects should always aim to make sure that local communities are consulted\nand involved in the decision-making process.\nThe restoration of mangrove forests in Madagascar is an example of a project which has\nsucceeded in creating real benefits for the community. Destruction of the mangrove forests\nhad a terrible impact on plant and animal life. and also badly affected the fishing industry.\nwhich was a maior source of employment for local people living in coastal areas. The\nreforestation project involved hiring local people to plant and care for the new mangrove\ntrees. Millions of mangrove trees have now been planted which has resulted in the return of\na healthy aquatic ecosystem. The mangroves also act as a defence against the increased\nthreat of flooding caused by climate change. What's more, the local economy is more stable\nand thousands more Madagascans are now able to send their children to school.\nOne other important point to consider .\nTest 4\nQ33\nQ34\nQ35\nQ36\nQ37\n038\nQ39\nQ40\n119"
-    }
-  },
-  "answerPages": [
+  "transcript": [
     {
-      "n": 127,
-      "src": "books/19/test-4/pages/listening-answers-p127.webp",
-      "w": 1275,
-      "h": 1800,
-      "crop": [
-        0.0552,
-        0.0239,
-        0.9353,
-        0.9939
-      ],
-      "size": 106500
+      "number": 1,
+      "lines": [
+        {
+          "speaker": "KAEDEN",
+          "text": "Hello Charlotte. I'm Kaeden, one of the supervisors. Welcome to the team."
+        },
+        {
+          "speaker": "CHARLOTTE",
+          "text": "Hi Aiden."
+        },
+        {
+          "speaker": "KAEDEN",
+          "text": "It's Kaeden. [Q1]"
+        },
+        {
+          "speaker": "CHARLOTTE",
+          "text": "I'm so sorry."
+        },
+        {
+          "speaker": "KAEDEN",
+          "text": "Don't worry. People often get my name wrong; they never know how to spell it. It's K-A-E-D-E-N, in case you ever need to write it."
+        },
+        {
+          "speaker": "CHARLOTTE",
+          "text": "I'll try and remember."
+        },
+        {
+          "speaker": "KAEDEN",
+          "text": "So, there are a few practical things you need to sort out this morning. Then I'll show you what you're going to do today."
+        },
+        {
+          "speaker": "CHARLOTTE",
+          "text": "The email I received said to go to the front desk, to show my letter of appointment and pick up my badge."
+        },
+        {
+          "speaker": "KAEDEN",
+          "text": "You'll need that for the staffroom and other areas of the supermarket where shoppers aren't allowed. So, after you've finished at the front desk, I'll take you to the staffroom. Put your coat and rucksack in one of the lockers there. [Q2] Take whichever one is free."
+        },
+        {
+          "speaker": "CHARLOTTE",
+          "text": "Will I have a key?"
+        },
+        {
+          "speaker": "KAEDEN",
+          "text": "Yes. Try not to lose it. At the end of the day, leave it in the door for the next person to use."
+        },
+        {
+          "speaker": "CHARLOTTE",
+          "text": "Will do."
+        },
+        {
+          "speaker": "KAEDEN",
+          "text": "You also need to go to the HR department to see Tiffany. She's really helpful."
+        },
+        {
+          "speaker": "CHARLOTTE",
+          "text": "I was told to bring my passport with me, HR need to take a note of the number in it. [Q3]"
+        },
+        {
+          "speaker": "KAEDEN",
+          "text": "That's right. Or you can show your ID card."
+        },
+        {
+          "speaker": "CHARLOTTE",
+          "text": "I don't have one of those."
+        },
+        {
+          "speaker": "KAEDEN",
+          "text": "OK. Tiffany will give you a uniform. [Q4] They have lots in different sizes, so you just tell her what you need. I won't come with you to HR – I've got to go and sort something else out. Problem with a bread slicer."
+        },
+        {
+          "speaker": "CHARLOTTE",
+          "text": "Is the HR office near the staffroom?"
+        },
+        {
+          "speaker": "KAEDEN",
+          "text": "The staffroom's on the first floor, and HR are a couple of floors above that, on the third floor. [Q5] There's a staircase outside the staffroom."
+        },
+        {
+          "speaker": "CHARLOTTE",
+          "text": "OK."
+        },
+        {
+          "speaker": "KAEDEN",
+          "text": "When you've finished with HR, come and find me in the bakery section of the shop."
+        },
+        {
+          "speaker": "CHARLOTTE",
+          "text": "I'm looking forward to getting started."
+        },
+        {
+          "speaker": "KAEDEN",
+          "text": "I'll just give you my phone number, in case you can't find me. Have you got your phone there?"
+        },
+        {
+          "speaker": "CHARLOTTE",
+          "text": "Yes… OK, ready."
+        },
+        {
+          "speaker": "KAEDEN",
+          "text": "It's oh-four-one-two double-six-five nine-oh-three. [Q6]"
+        },
+        {
+          "speaker": "CHARLOTTE",
+          "text": "OK, done."
+        },
+        {
+          "speaker": "KAEDEN",
+          "text": "So, Charlotte, your tasks today are in the bakery section, on the sushi counter, and on the meat and fish counters. The first job is to check sell-by dates on the bread and cakes. If any of the dates are today's, put a new price label on the packaging."
+        },
+        {
+          "speaker": "CHARLOTTE",
+          "text": "What if any of the labels are yesterday's dates, or older? Do I throw those items away?"
+        },
+        {
+          "speaker": "KAEDEN",
+          "text": "Yes, but that shouldn't happen – we check the stock every day. When something needs a new price label, put a yellow one on the package, next to the original price. [Q7]"
+        },
+        {
+          "speaker": "CHARLOTTE",
+          "text": "OK."
+        },
+        {
+          "speaker": "KAEDEN",
+          "text": "After that, you'll go to the sushi takeaway counter."
+        },
+        {
+          "speaker": "CHARLOTTE",
+          "text": "Will I be preparing boxes of food?"
+        },
+        {
+          "speaker": "KAEDEN",
+          "text": "For today, you'll just be helping the staff."
+        },
+        {
+          "speaker": "CHARLOTTE",
+          "text": "Yes, of course."
+        },
+        {
+          "speaker": "KAEDEN",
+          "text": "You'll see lots of flat cardboard boxes at one end of the counter. Beneath those is where we keep the plastic boxes – we run out of those really quickly, so you should bring more from the storeroom. [Q8]"
+        },
+        {
+          "speaker": "CHARLOTTE",
+          "text": "Is that my only task on the sushi counter?"
+        },
+        {
+          "speaker": "KAEDEN",
+          "text": "No. You also need to clean the area where they prepare the dishes. There are cloths and bottles of spray by the sink. Oh, and please make sure you clean that too."
+        },
+        {
+          "speaker": "CHARLOTTE",
+          "text": "Sure. That's important, isn't it?"
+        },
+        {
+          "speaker": "KAEDEN",
+          "text": "Absolutely. But you mustn't wash up knives. You have to do some training before you're allowed to touch sharp objects."
+        },
+        {
+          "speaker": "CHARLOTTE",
+          "text": "What should I do if there are any?"
+        },
+        {
+          "speaker": "KAEDEN",
+          "text": "Ask someone to put them in the dishwasher."
+        },
+        {
+          "speaker": "CHARLOTTE",
+          "text": "OK, thanks. I don't want to get anything wrong."
+        },
+        {
+          "speaker": "KAEDEN",
+          "text": "Don't worry. You'll be fine. And I'll be around to help."
+        },
+        {
+          "speaker": "CHARLOTTE",
+          "text": "Right."
+        },
+        {
+          "speaker": "KAEDEN",
+          "text": "Finally, the meat and fish counters. You need to clean the area where staff serve customers, including wiping the weighing scales."
+        },
+        {
+          "speaker": "CHARLOTTE",
+          "text": "OK. Anything else?"
+        },
+        {
+          "speaker": "KAEDEN",
+          "text": "The fish is laid on ice, but when that starts to melt, you'll need to get more from the cold-room. [Q9]"
+        },
+        {
+          "speaker": "CHARLOTTE",
+          "text": "I know the staff on the food counters wear a hat. Will that be the same for me?"
+        },
+        {
+          "speaker": "KAEDEN",
+          "text": "You won't be serving customers directly, so no. But make sure you put on thermal gloves when you take anything out of the cold-room. [Q10] The temperature's low enough in there to get frostbite from touching things."
+        },
+        {
+          "speaker": "CHARLOTTE",
+          "text": "Understood…"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "lines": [
+        {
+          "speaker": "",
+          "text": "My name's Liz Fuller and I'm a running coach with Compton Park Runners Club. Welcome to my podcast. If you're thinking about taking up running – I'm here to help. There are many training programmes available online which aim to help people build up to running 5 kilometres. Some of them are great and thousands of people of all ages are taking part in 5-kilometre races across the country as a result. People like them because they're easy to follow and don't push them too hard. However, they don't work for everyone – especially if you suffer from something like a heart condition or asthma, [Q11] because they're aimed at people with average fitness and running ability. Another thing is that everyone is different – and if you have any specific questions related to your needs, there's no one to provide any answers. [Q12]"
+        },
+        {
+          "speaker": "",
+          "text": "I have a couple of simple tips I always give to new runners. I expect you've been told to run very slowly until your fitness increases – well, I find that can prevent progress. You should run at a speed that feels comfortable, but time yourself and try to run a bit faster each time."
+        },
+        {
+          "speaker": "",
+          "text": "Listening to music can be very helpful – it takes your mind off things and helps your body get into a rhythm. I'd say that is better than running with a friend especially as most people are competitive and that's not what you want when you're just starting. I don't think the time of day is especially important – some people are better in the evening, while others are morning people – but you need to be consistent, so aim to train regularly – twice a week is enough to begin with. [Q13] [Q14]"
+        },
+        {
+          "speaker": "",
+          "text": "New members often say to me that they've been put off running either because they lack confidence, or they don't have time, or they think they dislike running. Ceri, for example, joined the club two years ago at the age of 40. She'd always enjoyed running at school but wasn't sure if she'd be able to do it. [Q15] She was worried about being left behind and being the slowest runner. But she says she was made to feel so welcome she soon forgot all about that."
+        },
+        {
+          "speaker": "",
+          "text": "James had always hated the idea of running but a friend encouraged him to come along for a taster session and he hasn't looked back. [Q16] He never misses a training session despite having a really demanding job."
+        },
+        {
+          "speaker": "",
+          "text": "Leo was worried about having to commit himself to training sessions every week and wasn't sure he'd be able to fit training into his busy schedule. [Q17] But after experiencing a lot of stress at work he came along to us and gave it a go. Now he says he feels much more relaxed and he looks forward to his weekly run."
+        },
+        {
+          "speaker": "",
+          "text": "Mark is quite typical of our new members. He's never considered himself to be a sporty person and it was only when he retired that he decided to take up the challenge of trying to run 5 kilometres. It took him months to find the courage to contact us but felt reassured immediately as there were other people his age who were only just taking up running for the first time. [Q18]"
+        },
+        {
+          "speaker": "",
+          "text": "My own journey hasn't been easy. I did my first marathon when I was 37, after having had two kids. My husband had been running marathons for years, but I never dreamed I'd be doing one with him. I managed to complete it in four hours, but I felt like giving up halfway through – it was only the support of the spectators that kept me going. [Q19]"
+        },
+        {
+          "speaker": "",
+          "text": "I do think signing up for a race of whatever length is motivating – whether it's 5K or 25K – because it's good to have something to work towards and it gives you a sense of achievement. I did my first 10K after only six months, which was certainly very challenging and not something I'd necessarily recommend. But after you've been training for a few weeks, it's worth putting your name down for a 5K – some people find they only need a few practice runs before taking part in a race, but I'd give yourself a couple of months at least. [Q20]"
+        },
+        {
+          "speaker": "",
+          "text": "Well, I hope that's given…"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "lines": [
+        {
+          "speaker": "KIERAN",
+          "text": "So Jane – you'll be off to Denmark soon to do your work placement."
+        },
+        {
+          "speaker": "JANE",
+          "text": "Yes, I'm really looking forward to it and I've just started packing up all my books to put in storage."
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "Well, I hope they don't get spoilt."
+        },
+        {
+          "speaker": "JANE",
+          "text": "It's OK – my grandfather works in a bookshop and he told me how to pack them."
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "Oh, that's helpful."
+        },
+        {
+          "speaker": "JANE",
+          "text": "He says you have to support the spine otherwise the paper can come away from the cover. [Q21]"
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "Yeah – that's obvious."
+        },
+        {
+          "speaker": "JANE",
+          "text": "He also told me to pack them flat in the box not on their side – again because they can bend and if you leave them like that for, say, a year, it's quite hard to get them back to their normal shape."
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "Well, it's pretty clear that ruins them, but a lot of people just can't be bothered to protect their books."
+        },
+        {
+          "speaker": "JANE",
+          "text": "He always says it's such a shame that publishers don't use better-quality paper."
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "It's the acid in the paper that causes the problem, isn't it?"
+        },
+        {
+          "speaker": "JANE",
+          "text": "Yeah – that's why old books go yellow. You know some of the books my grandfather's given me are like that already."
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "Oh."
+        },
+        {
+          "speaker": "JANE",
+          "text": "I should dump them really if they're going to deteriorate further, but I'd feel bad. [Q22] They'll always remind me of him. He's quite a collector, you know."
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "Well, if they're important to you…"
+        },
+        {
+          "speaker": "JANE",
+          "text": "Yeah – I'd regret just throwing them away."
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "You know, maybe it's because I was taught to treasure books… but I hate seeing students force open the pages – of paperbacks. They press so hard they end up breaking the spine."
+        },
+        {
+          "speaker": "JANE",
+          "text": "I know, but unfortunately, paperbacks aren't designed to last a long time and people know that. Hardbacks aren't quite as weak."
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "Yeah, they're different, I suppose. But I still don't think people value hardbacks like they used to."
+        },
+        {
+          "speaker": "JANE",
+          "text": "Well, they aren't decorative, are they, like other objects. Plus, nowadays, people don't keep them out on shelves as much as they used to."
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "That's such a pity. When I visit someone – if they have, say, a colourful book on a table, it's the first thing I'm drawn to. [Q23]"
+        },
+        {
+          "speaker": "JANE",
+          "text": "I agree – and book covers can be a work of art in themselves. Some are really eye-catching."
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "I've always been taught to handle books carefully. If you watch someone take a book off a shelf, well, they usually do it wrong."
+        },
+        {
+          "speaker": "JANE",
+          "text": "Ah, my grandfather says, you should put your hand right over the top of the book, or if you can't do that, pull the other books on the shelf aside so that you can hold the whole cover."
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "When did you learn all this?"
+        },
+        {
+          "speaker": "JANE",
+          "text": "He watched me pull a heavy book off the shelf when I was small, and it fell on the floor and broke apart. [Q24]"
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "Oh dear!"
+        },
+        {
+          "speaker": "JANE",
+          "text": "I can still remember it!"
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "You know what I really like?"
+        },
+        {
+          "speaker": "JANE",
+          "text": "What?"
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "The smell of new books."
+        },
+        {
+          "speaker": "JANE",
+          "text": "Me too."
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "My parents used to laugh at me when I was a kid because I loved putting books up to my nose. Almost as much as reading them!"
+        },
+        {
+          "speaker": "JANE",
+          "text": "New books aren't cheap, though, are they? [Q25]"
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "I guess we're lucky we can buy them."
+        },
+        {
+          "speaker": "JANE",
+          "text": "My grandfather stocks second-hand books as well as new ones and they don't smell quite as good."
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "I'd love to have a bookshop like your grandfather. What's it like?"
+        },
+        {
+          "speaker": "JANE",
+          "text": "Well, it's quite big – it's got two floors and an attic, and he stocks all kinds of books really."
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "I guess he treasures things like first editions and other rare books."
+        },
+        {
+          "speaker": "JANE",
+          "text": "Yeah – you might think he'd keep those in the attic or somewhere."
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "…so they'd be hidden?"
+        },
+        {
+          "speaker": "JANE",
+          "text": "Yeah. But he likes people to know that he has them. So, he puts them out in the shop but makes sure you need a ladder to get them. [Q26]"
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "Right. That would prevent any thefts!"
+        },
+        {
+          "speaker": "JANE",
+          "text": "Uhuh."
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "Does he stock books for children?"
+        },
+        {
+          "speaker": "JANE",
+          "text": "He does. He particularly likes to encourage kids to read; he always says that he used to sit under the stairs as a child with a pile of books and read them all."
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "Is that where he keeps them, then?"
+        },
+        {
+          "speaker": "JANE",
+          "text": "Not exactly – he's got a dedicated area on the ground floor with cushions so that parents can enter with their toddlers, go there and spend some time reading to them. [Q27]"
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "Oh cool."
+        },
+        {
+          "speaker": "JANE",
+          "text": "And then there's a place for pushchairs by the front door. And a café if anyone needs refreshments."
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "That's good to know."
+        },
+        {
+          "speaker": "JANE",
+          "text": "As I said, it's a big shop and there's a storage area out the back as well."
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "Oh, what does he keep there? Books he wants to throw away?"
+        },
+        {
+          "speaker": "JANE",
+          "text": "He hardly ever throws anything away – he just leaves unwanted books by the front door for customers to take. [Q28]"
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "Well, that's very nice."
+        },
+        {
+          "speaker": "JANE",
+          "text": "Yeah – and books people or institutions have requested, they all go at the far end. [Q29]"
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "Oh."
+        },
+        {
+          "speaker": "JANE",
+          "text": "He thinks it's best to keep these out of the main shopping area as they're boxed and new."
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "Did you get your coursebooks from him?"
+        },
+        {
+          "speaker": "JANE",
+          "text": "Naturally. He stocks books for a lot of the colleges. He used to keep these books on the first floor, but now there's a new university in my hometown, he's moved them downstairs to attract the students. [Q30] They're actually part of the coffee shop, on low shelves all around it."
+        },
+        {
+          "speaker": "KIERAN",
+          "text": "Pretty central then. You'll have to take me there some time!"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "lines": [
+        {
+          "speaker": "",
+          "text": "Tree planting now dominates political and popular agendas and is often presented as an easy answer to the climate crisis, as well as a way for business corporations to offset their carbon emissions. But unfortunately, tree planting isn't as straightforward as some people think. When the wrong trees are planted in the wrong place, it can do considerably more damage than good, failing to help either people or the environment."
+        },
+        {
+          "speaker": "",
+          "text": "Reforestation projects are currently being undertaken on a huge scale in many countries and it's crucial that the right trees are selected. A mix of species should always be planted, typical of the local natural forest ecosystem and including rare and endangered species in order to create a rich ecosystem. It's important to avoid non-native species that could become invasive. Invasive species are a significant contributor to the current global biodiversity crisis and are often in competition with native species and may threaten their long-term survival. [Q31]"
+        },
+        {
+          "speaker": "",
+          "text": "Restoring biodiversity that will maximise carbon capture is key when reforesting an area, but ideally any reforestation project should have several goals. These could include selecting trees that can contribute to wildlife conservation, improve the availability of food for the local community and maintain the stability of soil systems. [Q32] Meeting as many of these goals as possible, whilst doing no harm to local communities, native ecosystems and vulnerable species, is the sign of a highly successful tree-planting scheme. To ensure the survival and resilience of a planted forest, it's vital to use tree seeds with appropriate levels of genetic diversity: the amount of genetic variation found within a species essential for their survival. Using seeds with low genetic diversity generally lowers the resilience of restored forests, which can make them vulnerable to disease and unable to adapt to climate change. [Q33]"
+        },
+        {
+          "speaker": "",
+          "text": "Choosing the right location for reforestation projects is as important as choosing the right trees. Ultimately, the best area for planting trees would be in formerly forested areas that are in poor condition. It's better to avoid non-forested landscapes such as natural grasslands, savannas or wetlands as these ecosystems already contribute greatly to capturing carbon. It would also be advantageous to choose an area where trees could provide other benefits, such as recreational spaces. Reforesting areas which are currently exploited for agriculture should be avoided as this often leads to other areas being deforested. [Q34]"
+        },
+        {
+          "speaker": "",
+          "text": "Large-scale reforestation projects require careful planning. Making the right decisions about where to plant trees depends on having the right information. Having detailed and up-to-date maps identifying high-priority areas for intervention is essential. [Q35] Drone technology is a useful tool in helping to prioritise and monitor areas of degraded forest for restoration. In Brazil, it's being used to identify and quantify how parts of the Amazon are being devastated by human activities such as rearing cattle and illegal logging. [Q36]"
+        },
+        {
+          "speaker": "",
+          "text": "A good example of where the right trees were picked to achieve a restored forest is in Lampang Province in Northern Thailand. A previously forested site which had been degraded through mining was reforested by a cement company together with Chiang Mai University. After spreading 60 cm of topsoil, they planted 14 different native tree species which included several species of fig. Figs are a keystone species because of the critical role they play in maintaining wildlife populations. They are central to tropical reforestation projects as they accelerate the speed of the recovery process by attracting animals and birds which act as natural seed dispersers. [Q37] This helps to promote diversity through the healthy regrowth of a wide range of plant species. Unlike the majority of fruit trees, figs bear fruit all year round, providing a reliable food source for many species. At this site, for example, after only three rainy seasons, monkeys started visiting to eat the fig fruits, [Q38] naturally dispersing seeds through defecation."
+        },
+        {
+          "speaker": "",
+          "text": "Reforestation projects should always aim to make sure that local communities are consulted and involved in the decision-making process."
+        },
+        {
+          "speaker": "",
+          "text": "The restoration of mangrove forests in Madagascar is an example of a project which has succeeded in creating real benefits for the community. Destruction of the mangrove forests had a terrible impact on plant and animal life, and also badly affected the fishing industry, which was a major source of employment for local people living in coastal areas. [Q39] The reforestation project involved hiring local people to plant and care for the new mangrove trees. Millions of mangrove trees have now been planted which has resulted in the return of a healthy aquatic ecosystem. The mangroves also act as a defence against the increased threat of flooding caused by climate change. [Q40] What's more, the local economy is more stable and thousands more Madagascans are now able to send their children to school."
+        },
+        {
+          "speaker": "",
+          "text": "One other important point to consider."
+        }
+      ]
     }
   ]
 };

@@ -182,6 +182,59 @@ a.module-row:hover > .icon { color: var(--skill); transform: translateX(2px); }
 .practice-resource small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
 .practice-resource span:nth-last-child(2) { color: var(--ink); text-align: right; }
 
+/* --- A test's study material: transcript, answer keys, example answers --------------------- */
+.material { container-type: inline-size; }
+.material .card + .card { margin-top: 18px; }
+.material-tabs { flex-wrap: wrap; border-radius: 18px; margin-bottom: 18px; }
+
+.transcript { display: grid; gap: 10px; max-width: 900px; font-size: 15px; line-height: 1.65; }
+.transcript p { margin: 0; }
+.transcript.is-talk { gap: 14px; max-width: 78ch; }
+.turn { display: grid; grid-template-columns: minmax(110px, 150px) minmax(0, 1fr); gap: 4px 18px; }
+.turn > b { padding-top: 3px; font-size: 12.5px; letter-spacing: .03em; color: var(--muted); overflow-wrap: anywhere; }
+.answer-mark {
+  display: inline-block;
+  min-width: 22px;
+  margin: 0 1px 0 3px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 19px;
+  text-align: center;
+  vertical-align: 1px;
+  color: var(--brand-ink);
+  background: var(--brand-soft);
+  cursor: help;
+}
+.answer-mark.is-right { color: var(--good); background: var(--good-soft); }
+.answer-mark.is-wrong { color: var(--bad); background: var(--bad-soft); }
+
+.key-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; align-items: start; }
+.material .key-grid .card { margin: 0; }
+.key-list { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+.key-list li { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px; padding: 8px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.key-list li:first-child { border-top: 0; }
+.key-list b { color: var(--muted); font-variant-numeric: tabular-nums; }
+.key-list small { display: block; color: var(--muted); }
+
+.writing-pair { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 24px; align-items: start; }
+.writing-pair .review-paper { position: sticky; top: 18px; max-height: calc(100vh - 60px); }
+.writing-answer-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.writing-answer-head h3 { margin: 0; font-size: 17px; }
+.writing-answer > .tile-note { margin: 6px 0 14px; }
+.writing-answer + .writing-answer { margin-top: 28px; }
+.essay-text { max-width: 72ch; font-size: 15.5px; line-height: 1.7; }
+.essay-text p { margin: 0 0 .9em; }
+.table-toggle .writing-answer { margin-top: 12px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; }
+@container (max-width: 900px) {
+  .writing-pair { grid-template-columns: minmax(0, 1fr); }
+  .writing-pair .review-paper { position: static; max-height: none; }
+}
+@container (max-width: 560px) {
+  .turn { grid-template-columns: minmax(0, 1fr); gap: 0; }
+}
+
 /* Two tests to a row, then one */
 @container (max-width: 1100px) {
   .test-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }

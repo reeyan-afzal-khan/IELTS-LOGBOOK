@@ -86,9 +86,6 @@ def media_refs(value):
                 yield item
             elif key.lower().endswith("html") and item:
                 yield from Paper(item).media
-            elif key in ("pages", "textPages", "questionPages", "answerPages", "samplePages"):
-                for page in item or []:
-                    yield page.get("src")
             else:
                 yield from media_refs(item)
 
@@ -110,16 +107,11 @@ def check_questions(section, skill):
 
     check_sequence(section, positions)
     if skill == "reading":
-        require(nonblank(section.get("textHtml")) or section.get("textPages"),
-                f"missing passage {section['number']}")
-        html, pages = section.get("questionsHtml"), section.get("questionPages")
-    else:
-        html, pages = section.get("html"), section.get("pages")
-    if nonblank(html):
-        mismatch = set(positions) ^ Paper(html).positions
-        require(not mismatch, f"answer controls disagree with questions {sorted(mismatch)}")
-    else:
-        require(pages, f"missing question paper in section {section['number']}")
+        require(nonblank(section.get("textHtml")), f"missing passage {section['number']}")
+    html = section.get("questionsHtml" if skill == "reading" else "html")
+    require(nonblank(html), f"missing question paper in section {section['number']}")
+    mismatch = set(positions) ^ Paper(html).positions
+    require(not mismatch, f"answer controls disagree with questions {sorted(mismatch)}")
     return positions, unkeyed
 
 
@@ -136,6 +128,14 @@ def check_recording(parts, summary):
         elapsed += audio["duration"]
     require(summary.get("audio") and math.isclose(summary["duration"], elapsed, abs_tol=0.1),
             "recording summary disagrees with the parts")
+
+
+def check_transcript(parts, count):
+    require([part["number"] for part in parts] == [1, 2, 3, 4], "expected transcript parts 1 to 4")
+    for part in parts:
+        require(part["lines"] and all(nonblank(line["text"]) for line in part["lines"]), f"empty transcript in part {part['number']}")
+        marked = [int(n) for line in part["lines"] for n in re.findall(r"\[Q(\d+)\]", line["text"])]
+        require(all(1 <= n <= count for n in marked), f"transcript part {part['number']} marks a question the test doesn't have")
 
 
 def check_speaking(parts):
@@ -190,13 +190,13 @@ class Audit:
                     f"question count disagrees with {count} positions")
             require(not missing, f"missing answer keys for questions {missing}")
             require(summary.get("keyed") == count, f"index should list {count} keyed questions")
-            if not data.get("answerPages"):
-                self.supplements[f"{skill} key scans"].append(folder)
             if skill == "listening":
                 require(data.get("audioComplete"), "recording marked incomplete")
                 check_recording(sections, summary)
                 self.counts["recordings"] += 1
-                if not (data.get("transcript") or {}).get("pages"):
+                if data.get("transcript"):
+                    check_transcript(data["transcript"], count)
+                else:
                     self.supplements["transcripts"].append(folder)
         else:
             require(summary.get(field) == expected, f"index should list {expected} {field}")
@@ -204,7 +204,7 @@ class Audit:
                 check_speaking(sections)
                 return
             for task in sections:
-                require(nonblank(task.get("html")) or task.get("pages"), f"missing task {task['number']}")
+                require(nonblank(task.get("html")), f"missing task {task['number']}")
                 require(task["minWords"] > 0 and task["minutes"] > 0, "invalid Writing limits")
             task = sections[0]
             missing = bool(task.get("chartMissing"))
@@ -212,8 +212,12 @@ class Audit:
             if missing:
                 self.incomplete.append(folder)
             else:
-                require(task.get("pages") or Paper(task["html"]).figure, "Task 1 has no visual")
-            if not data.get("samplePages"):
+                require(Paper(task["html"]).figure, "Task 1 has no visual")
+            for sample in data["samples"]:
+                require(sample["task"] in (1, 2) and sample["answer"] and all(map(nonblank, sample["answer"] + sample["comment"])),
+                        "empty model or sample answer")
+                require(sample["kind"] == "model" or sample["kind"] == "sample" and sample["band"], "sample answer without a band")
+            if not data["samples"]:
                 self.supplements["writing models"].append(folder)
 
     def check_samples(self, counts):

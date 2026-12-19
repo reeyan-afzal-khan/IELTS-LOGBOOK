@@ -1,6 +1,6 @@
 (window.IELTS_LIBRARY = window.IELTS_LIBRARY || { tests: {} }).index = {
   "schema": 4,
-  "generated": "2026-12-15T05:30:27+00:00",
+  "generated": "2026-12-19T02:50:23+00:00",
   "questionTypes": {
     "form-completion": "Form completion",
     "note-completion": "Note completion",
@@ -39,8 +39,8 @@
           "track": "academic",
           "folder": "books/01/test-1",
           "listening": {
-            "questions": 40,
-            "keyed": 40,
+            "questions": 41,
+            "keyed": 41,
             "audio": true,
             "duration": 1573.2
           },
@@ -62,14 +62,14 @@
           "track": "academic",
           "folder": "books/01/test-2",
           "listening": {
-            "questions": 39,
-            "keyed": 39,
+            "questions": 41,
+            "keyed": 41,
             "audio": true,
             "duration": 1494.5
           },
           "reading": {
-            "questions": 40,
-            "keyed": 40
+            "questions": 41,
+            "keyed": 41
           },
           "writing": {
             "tasks": 2,
@@ -108,8 +108,8 @@
           "track": "academic",
           "folder": "books/01/test-4",
           "listening": {
-            "questions": 40,
-            "keyed": 40,
+            "questions": 42,
+            "keyed": 42,
             "audio": true,
             "duration": 1685.7
           },

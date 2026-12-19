@@ -6,9 +6,8 @@
 import { h, icon, clock, words, SKILL_NAMES, readJson, writeJson, toast, download } from "../util.js";
 import { getSettings, saveSettings, saveAttempt, saveWarning } from "../api.js";
 import { questionsOf, markAnswers, bandFor, isKeyed } from "../marking.js";
-import { groupControls, answered } from "./controls.js";
-import { pageStack } from "./pages.js";
-import { renderPaper, annotate, contextMenu } from "./paper.js";
+import { answered } from "./controls.js";
+import { renderPaper, annotate } from "./paper.js";
 import { ListeningAudio, soundCheck } from "./audio.js";
 
 const STATE_PREFIX = "ielts.exam.v2";
@@ -52,7 +51,6 @@ export class Exam {
     this.questions = skill === "listening" || skill === "reading" ? questionsOf(test, skill) : [];
     this.view = "test";
     this.notesOpen = false;
-    this.drawing = false;
     this.preciseTimer = false;
     this.notices = [];
     this.warned = new Set();
@@ -165,7 +163,6 @@ export class Exam {
     window.removeEventListener("beforeunload", this.unloadHandler);
     document.body.classList.remove("exam-open");
     this.root.hidden = true;
-    this.root.classList.remove("x-drawing");
     this.root.replaceChildren();
   }
 
@@ -571,58 +568,6 @@ export class Exam {
     };
   }
 
-  /** Book pages: right-click one to highlight an area of it. */
-  pages(pages, label) {
-    const stack = pageStack(pages, {
-      highlights: this.state.highlights,
-      isHighlighting: () => this.drawing,
-      onChange: () => {
-        this.drawing = false;
-        this.root.classList.remove("x-drawing");
-        this.saveSoon();
-      },
-      label,
-    });
-    stack.addEventListener("contextmenu", event => {
-      const page = event.target.closest?.(".paper");
-      if (!page) return;
-      event.preventDefault();
-      const marks = this.state.highlights[page.dataset.page] ?? [];
-      const items = [{ label: "Highlight an area", icon: "highlight", run: () => {
-        this.drawing = true;
-        this.root.classList.add("x-drawing");
-        toast("Drag over the page to highlight part of it.", "info", 3000);
-      } }];
-      if (marks.length) items.push({ label: "Clear all", icon: "trash", run: () => {
-        marks.length = 0;
-        page.querySelectorAll(".hl").forEach(node => node.remove());
-        this.saveSoon();
-      } });
-      contextMenu(event.clientX, event.clientY, items);
-    });
-    return stack;
-  }
-
-  pagesWithGroups(pages, groups) {
-    const container = h("div", { class: "x-pages" });
-    const placed = new Set();
-    for (const page of pages) {
-      container.append(...this.pages([page], "Question page").children);
-      const here = groups.filter(group => group.page === page.n && !placed.has(group));
-      if (here.length) {
-        const block = h("div", { class: "x-groups" });
-        for (const group of here) {
-          block.append(groupControls(group, this.state, this.hooks()));
-          placed.add(group);
-        }
-        container.append(block);
-      }
-    }
-    const rest = groups.filter(group => !placed.has(group));
-    if (rest.length) container.append(h("div", { class: "x-groups" }, rest.map(group => groupControls(group, this.state, this.hooks()))));
-    return container;
-  }
-
   /** A question paper or passage drawn from text, with its answer places, highlights and notes. */
   textPaper(html, section, key) {
     const node = renderPaper(html, section, this.state, this.hooks());
@@ -645,41 +590,19 @@ export class Exam {
     } else if (!section.audio) {
       notices.push(h("div", { class: "x-audio-note" }, icon("alert"), h("span", { text: `Part ${section.number} has no recording in your library.` })));
     }
-    if (section.html) {
-      const sheet = h("div", { class: "x-scroll x-sheet", tabindex: "0", "aria-label": "Questions" },
-        ...notices, this.textPaper(section.html, section, `listening-${section.number}`));
-      this.setBody(sheet);
-      this.paperPane = sheet;
-      this.questionPane = sheet;
-      this.scrollToCurrent();
-      return;
-    }
-    // A question paper from the book: its pages beside the answer boxes.
-    const paper = h("div", { class: "x-scroll", tabindex: "0", "aria-label": "Question paper" }, ...notices, this.pages(section.pages, "Question page"));
-    const answers = h("div", { class: "x-scroll", "aria-label": "Answers" },
-      h("div", { class: "x-groups" }, section.groups.map(group => groupControls(group, this.state, this.hooks()))));
-    this.setBody(this.split(paper, answers, 58, "Resize the question paper and answers"));
-    this.paperPane = paper;
-    this.questionPane = answers;
+    const sheet = h("div", { class: "x-scroll x-sheet", tabindex: "0", "aria-label": "Questions" },
+      ...notices, this.textPaper(section.html, section, `listening-${section.number}`));
+    this.setBody(sheet);
+    this.questionPane = sheet;
     this.scrollToCurrent();
   }
 
-  /** Bring the book page that holds question n into view (Listening from the book). */
-  showPaperFor(n) {
-    const group = this.sections[this.state.section]?.groups?.find(item => n >= item.first && n <= item.last);
-    const page = group?.page && this.paperPane?.querySelector(`#page-${group.page}`);
-    if (page && this.paperPane !== this.questionPane) scrollWithin(this.paperPane, page);
-  }
-
   renderReading(section) {
-    const asText = typeof section.textHtml === "string";
     const left = h("div", { class: "x-scroll x-passage", tabindex: "0", "aria-label": "Reading passage" },
-      asText ? this.textPaper(section.textHtml, section, `reading-${section.number}-text`) : this.pages(section.textPages, "Passage"));
+      this.textPaper(section.textHtml, section, `reading-${section.number}-text`));
     const right = h("div", { class: "x-scroll", "aria-label": "Questions" },
-      asText ? this.textPaper(section.questionsHtml, section, `reading-${section.number}-questions`)
-        : this.pagesWithGroups(section.questionPages, section.groups));
+      this.textPaper(section.questionsHtml, section, `reading-${section.number}-questions`));
     this.setBody(this.split(left, right, 50, "Resize the passage and questions"));
-    this.paperPane = left;
     this.questionPane = right;
     this.scrollToCurrent();
   }
@@ -727,13 +650,10 @@ export class Exam {
   }
 
   renderWriting(section) {
-    // A task typed in or from the website is text; one from the book is its page.
-    const left = section.html
-      ? h("div", { class: "x-scroll x-task" },
-        this.textPaper(section.html, section, `writing-${section.number}`),
-        section.chartMissing ? h("div", { class: "x-audio-note" }, icon("info"),
-          h("span", { text: "The chart for this task isn't in your library yet, so only the question is shown. Describe it from the book if you have it." })) : null)
-      : h("div", { class: "x-scroll x-task" }, this.pages(section.pages, `Writing Task ${section.number}`));
+    const left = h("div", { class: "x-scroll x-task" },
+      this.textPaper(section.html, section, `writing-${section.number}`),
+      section.chartMissing ? h("div", { class: "x-audio-note" }, icon("info"),
+        h("span", { text: "The chart for this task isn't in your library yet, so only the question is shown. Describe it from the book if you have it." })) : null);
     const textarea = h("textarea", { spellcheck: "false", autocomplete: "off", autocorrect: "off", autocapitalize: "off", "aria-label": `Your answer to Task ${section.number}` });
     textarea.value = this.state.essays[section.number] ?? "";
     const count = h("span", { class: "x-words" });
@@ -919,7 +839,6 @@ export class Exam {
     if (scroll && holder) {
       // The panes move on their own, so each is scrolled directly: a smooth scrollIntoView is
       // cancelled as soon as another scroll starts.
-      this.showPaperFor(n);
       scrollWithin(this.questionPane, holder, { centre: true });
     }
     if (focus && holder) {

@@ -1,6 +1,21 @@
-# Academic Writing figures
+# Academic Writing files
 
-Books 6 and 10 use [typed prompts](../writing.json). Seven Task 1 figures are local practice reconstructions. The tables and drawings use the data and relationships in the references below. Their layout and artwork differ from the printed pages.
+Each test has one text file, such as [21/test-1.md](21/test-1.md), with its Task 1 figure beside it. Edit the file, then run `python tools/build_library.py` from the project root.
+
+| Line | Meaning |
+| --- | --- |
+| `# Task 1`, `# Task 2` | The question, as printed |
+| `![Task 1 figure](test-1-task-1.webp)` | Where the figure goes. It can name an image or an HTML table or drawing. |
+| `> The Task 1 figure has been redrawn for practice.` | A note about the task |
+| `# Model answer: Task 1` | An examiner's answer |
+| `# Sample answer: Task 2, Band 6` | A candidate's answer and its band |
+| `## Examiner's comment` | The comment on the answer above it |
+
+Leave a blank line between paragraphs. `~~word~~` is crossed out and `**word**` is bold. Candidates' mistakes are kept as printed.
+
+## Redrawn figures
+
+Books 6 and 10 have typed prompts. Seven of their Task 1 figures are local practice reconstructions. The tables and drawings use the data and relationships in the references below. Their layout and artwork differ from the printed pages.
 
 | Book | Test | Local figure | Reference |
 | --- | --- | --- | --- |
@@ -15,6 +30,6 @@ Books 6 and 10 use [typed prompts](../writing.json). Seven Task 1 figures are lo
 
 ## Replace a figure
 
-For a source image you own, put a PNG, JPEG or WebP file beside the corresponding fragment. For example, `06/test-4-task-1.png` takes priority over `06/test-4-task-1.html`. The builder next looks for a self-contained HTML table or SVG. Each redrawn figure is labelled in the test details and the pre-test instructions.
+Put a PNG, JPEG or WebP file beside the test's text file and change the name in its `![Task 1 figure](…)` line. If the new figure is the book's own, delete the line that says it was redrawn.
 
 Run `python tools/build_library.py` and `python tools/library_status.py` from the project root. Open Task 1 and check that axes, units and category labels are legible at normal display size.

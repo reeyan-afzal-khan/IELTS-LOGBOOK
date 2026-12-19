@@ -7,7 +7,6 @@
   "timeLimit": 840,
   "note": null,
   "source": "typed",
-  "pages": [],
   "parts": [
     {
       "number": 1,

@@ -6,8 +6,6 @@
   "title": "Test 1",
   "timeLimit": 1800,
   "questionCount": 40,
-  "note": null,
-  "source": "website",
   "parts": [
     {
       "number": 1,
@@ -21,7 +19,7 @@
           "input": "text",
           "options": null,
           "limit": "ONE WORD ONLY",
-          "rubric": "Part 1: Questions 1-6 Complete the notes below. Write ONE WORD ONLY. SELF-DRIVE TOURS IN THE USA Name: Andrea Brown Address: 24, Road Postcode: BH5 2OP Phone: 07786643091 Heard about company from: Possible self drive tours: Trip one: • Los Angeles: customer wants to visit some parks with their children • Yosemite Park: customer wants to stay in a lodge, not a Trip two: • Customer wants to see the ",
+          "rubric": "Complete the notes below. Write ONE WORD ONLY for each answer.",
           "questions": [
             {
               "n": 1,
@@ -73,8 +71,8 @@
           "type": "table-completion",
           "input": "text",
           "options": null,
-          "limit": "ONE WORD OR A NUMBER",
-          "rubric": "Questions 7-10 Complete the table below. Write ONE WORD OR A NUMBER. Number of days Total distance Price per person Includes Trip one 12 days (7)………… km £ 525 – accommodation – car – one (8)……….. Trip two 9 days 980 km (9) £…………. – accommodation – car – one (10)………………",
+          "limit": "ONE WORD AND/OR A NUMBER",
+          "rubric": "Complete the table below. Write ONE WORD AND/OR A NUMBER for each answer.",
           "questions": [
             {
               "n": 7,
@@ -107,7 +105,7 @@
           ]
         }
       ],
-      "html": "<p><strong>Part 1: </strong><strong>Questions 1-6</strong><br/>Complete the notes below. Write <strong>ONE WORD ONLY.</strong></p><p><strong>SELF-DRIVE TOURS IN THE USA</strong><br/>Name: Andrea Brown<br/>Address: 24,  <span class=\"q-slot\" data-q=\"1\"></span> Road<br/>Postcode: BH5 2OP<br/>Phone: 07786643091<br/>Heard about company from:  <span class=\"q-slot\" data-q=\"2\"></span><br/>Possible self drive tours:<br/>Trip one:<br/>• Los Angeles: customer wants to visit some <span class=\"q-slot\" data-q=\"3\"></span> parks with their children<br/>• Yosemite Park: customer wants to stay in a lodge, not a  <span class=\"q-slot\" data-q=\"4\"></span><br/>Trip two:<br/>• Customer wants to see the  <span class=\"q-slot\" data-q=\"5\"></span> on the way to Cambria<br/>• At Santa Monica: not interested in shopping<br/>• At San Diego: wants to spend time on the  <span class=\"q-slot\" data-q=\"6\"></span></p><p><strong>Questions 7-10</strong><br/>Complete the table below. Write <strong>ONE WORD OR A NUMBER.</strong></p><table><thead><tr><th> </th><th>Number of days</th><th>Total distance</th><th>Price per person</th><th>Includes</th></tr></thead><tbody><tr><td>Trip one</td><td>12 days</td><td><span class=\"q-slot\" data-q=\"7\"></span>km</td><td>£ 525</td><td>– accommodation<br/>– car<br/>– one <span class=\"q-slot\" data-q=\"8\"></span></td></tr><tr><td>Trip two</td><td>9 days</td><td>980 km</td><td>£ <span class=\"q-slot\" data-q=\"9\"></span></td><td>– accommodation<br/>– car <br/>– one <span class=\"q-slot\" data-q=\"10\"></span></td></tr></tbody></table>",
+      "html": "<p><strong>Questions 1–6</strong></p><p>Complete the notes below. Write <strong>ONE WORD ONLY</strong> for each answer.</p><p><strong>SELF-DRIVE TOURS IN THE USA</strong><br/>Name: Andrea Brown<br/>Address: 24, <span class=\"q-slot\" data-q=\"1\"></span> Road<br/>Postcode: BH5 2OP<br/>Phone: 07786643091<br/>Heard about company from: <span class=\"q-slot\" data-q=\"2\"></span><br/>Possible self-drive tours:<br/>Trip one:</p><ul><li>Los Angeles: customer wants to visit some <span class=\"q-slot\" data-q=\"3\"></span> parks with their children</li><li>Yosemite Park: customer wants to stay in a lodge, not a <span class=\"q-slot\" data-q=\"4\"></span></li></ul><p>Trip two:</p><ul><li>Customer wants to see the <span class=\"q-slot\" data-q=\"5\"></span> on the way to Cambria</li><li>At Santa Monica: not interested in shopping</li><li>At San Diego: wants to spend time on the <span class=\"q-slot\" data-q=\"6\"></span></li></ul><p><strong>Questions 7–10</strong></p><p>Complete the table below. Write <strong>ONE WORD AND/OR A NUMBER</strong> for each answer.</p><table><tr><th></th><th>Number of days</th><th>Total distance</th><th>Price per person</th><th>Includes</th></tr><tr><td>Trip one</td><td>12 days</td><td><span class=\"q-slot\" data-q=\"7\"></span> km</td><td>£525</td><td>– accommodation<br/>– car<br/>– one <span class=\"q-slot\" data-q=\"8\"></span></td></tr><tr><td>Trip two</td><td>9 days</td><td>980 km</td><td>£ <span class=\"q-slot\" data-q=\"9\"></span></td><td>– accommodation<br/>– car<br/>– one <span class=\"q-slot\" data-q=\"10\"></span></td></tr></table>",
       "audio": {
         "src": "books/10/test-1/listening.webm",
         "duration": 389.507,
@@ -132,7 +130,7 @@
             "E"
           ],
           "limit": null,
-          "rubric": "Part 2: Questions 11 and 12 Choose TWO letters A-E. Which TWO facilities at the leisure club have recently been improved? the gym the tracks the indoor pool the outdoor pool the sports training for children",
+          "rubric": "Choose TWO letters, A-E.",
           "questions": [
             {
               "n": 11,
@@ -167,7 +165,7 @@
           "input": "text",
           "options": null,
           "limit": "NO MORE THAN TWO WORDS",
-          "rubric": "Questions 13-20 Complete the notes below. Write NO MORE THAN TWO WORDS for each answer. Joining the leisure club Personal Assessment • New members should describe any • The will be explained to you before you use the equipment. • You will be given a six-week Types of membership • There is a compulsory £90 fee for members. • Gold members are given to all the LP clubs. • Premier members are given pr",
+          "rubric": "Complete the notes below. Write NO MORE THAN TWO WORDS for each answer.",
           "questions": [
             {
               "n": 13,
@@ -228,7 +226,7 @@
           ]
         }
       ],
-      "html": "<p><strong>Part 2: Questions 11 and 12</strong><br/>Choose <strong>TWO</strong> letters A-E.</p><p>Which <strong>TWO</strong> facilities at the leisure club have recently been improved?<br/><span class=\"q-opt\" data-q=\"11,12\" data-v=\"A\"></span> the gym<br/><span class=\"q-opt\" data-q=\"11,12\" data-v=\"B\"></span> the tracks<br/><span class=\"q-opt\" data-q=\"11,12\" data-v=\"C\"></span> the indoor pool<br/><span class=\"q-opt\" data-q=\"11,12\" data-v=\"D\"></span> the outdoor pool<br/><span class=\"q-opt\" data-q=\"11,12\" data-v=\"E\"></span> the sports training for children</p><p><strong>Questions 13-20</strong><br/>Complete the notes below. Write <strong>NO MORE THAN TWO WORDS</strong> for each answer.</p><p>Joining the leisure club<br/>Personal Assessment<br/>• New members should describe any  <span class=\"q-slot\" data-q=\"13\"></span><br/>• The  <span class=\"q-slot\" data-q=\"14\"></span> will be explained to you before you use the equipment.<br/>• You will be given a six-week  <span class=\"q-slot\" data-q=\"15\"></span></p><p>Types of membership<br/>• There is a compulsory £90  <span class=\"q-slot\" data-q=\"16\"></span> fee for members.<br/>• Gold members are given  <span class=\"q-slot\" data-q=\"17\"></span> to all the LP clubs.<br/>• Premier members are given priority during  <span class=\"q-slot\" data-q=\"18\"></span> hours.<br/>• Premier members can bring some  <span class=\"q-slot\" data-q=\"19\"></span> every month.<br/>• Members should always take their  <span class=\"q-slot\" data-q=\"20\"></span> with them.</p>",
+      "html": "<p><strong>Questions 11–12</strong></p><p>Choose <strong>TWO</strong> letters, A-E.</p><p>Which <strong>TWO</strong> facilities at the leisure club have recently been improved?<br/><span class=\"q-opt\" data-q=\"11,12\" data-v=\"A\"></span> the gym<br/><span class=\"q-opt\" data-q=\"11,12\" data-v=\"B\"></span> the tracks<br/><span class=\"q-opt\" data-q=\"11,12\" data-v=\"C\"></span> the indoor pool<br/><span class=\"q-opt\" data-q=\"11,12\" data-v=\"D\"></span> the outdoor pool<br/><span class=\"q-opt\" data-q=\"11,12\" data-v=\"E\"></span> the sports training for children</p><p><strong>Questions 13–20</strong></p><p>Complete the notes below. Write <strong>NO MORE THAN TWO WORDS</strong> for each answer.</p><p><strong>Joining the leisure club</strong></p><p><strong>Personal Assessment</strong></p><ul><li>New members should describe any <span class=\"q-slot\" data-q=\"13\"></span></li><li>The <span class=\"q-slot\" data-q=\"14\"></span> will be explained to you before you use the equipment.</li><li>You will be given a six-week <span class=\"q-slot\" data-q=\"15\"></span></li></ul><p><strong>Types of membership</strong></p><ul><li>There is a compulsory £90 <span class=\"q-slot\" data-q=\"16\"></span> fee for members.</li><li>Gold members are given <span class=\"q-slot\" data-q=\"17\"></span> to all the LP clubs.</li><li>Premier members are given priority during <span class=\"q-slot\" data-q=\"18\"></span> hours.</li><li>Premier members can bring some <span class=\"q-slot\" data-q=\"19\"></span> every month.</li><li>Members should always take their <span class=\"q-slot\" data-q=\"20\"></span> with them.</li></ul>",
       "audio": {
         "src": "books/10/test-1/listening.webm",
         "duration": 380.207,
@@ -251,7 +249,7 @@
             "C"
           ],
           "limit": null,
-          "rubric": "Part 3: Questions 21-25 Choose the correct letter, A, B or C. Global Design Competition",
+          "rubric": "Choose the correct letter, A, B or C.",
           "questions": [
             {
               "n": 21,
@@ -297,7 +295,7 @@
           "input": "text",
           "options": null,
           "limit": "ONE WORD ONLY",
-          "rubric": "Questions 26-30 Complete the notes below. Write ONE WORD ONLY for each answer. • John needs help preparing for his • The professor advises John to make a of his design. • John’s main problem is getting good quality • The professor suggests John apply for a • The professor will check the information in John’s written report.",
+          "rubric": "Complete the notes below. Write ONE WORD ONLY for each answer.",
           "questions": [
             {
               "n": 26,
@@ -337,7 +335,7 @@
           ]
         }
       ],
-      "html": "<p><strong>Part 3: Questions 21-25</strong><br/>Choose the correct letter, A, B or C.</p><p><strong>Global Design Competition</strong></p><p>21. Students entering the design competition have to<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"A\"></span> produce an energy-efficient design<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"B\"></span> adapt an existing energy-saving appliance<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"C\"></span> develop a new use for current technology.</p><p>22. John chose a dishwasher because he wanted to make dishwashers<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"A\"></span> more appealing<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"B\"></span> more common<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"C\"></span> more economical</p><p>23. The stone in John’s ‘Rockpool’ design is used<br/><span class=\"q-opt\" data-q=\"23\" data-v=\"A\"></span> for decoration<br/><span class=\"q-opt\" data-q=\"23\" data-v=\"B\"></span> to switch it on<br/><span class=\"q-opt\" data-q=\"23\" data-v=\"C\"></span> to stop water escaping</p><p>24. In the holding chamber, the carbon dioxide<br/><span class=\"q-opt\" data-q=\"24\" data-v=\"A\"></span> changes back to a gas<br/><span class=\"q-opt\" data-q=\"24\" data-v=\"B\"></span> dries the dishes<br/><span class=\"q-opt\" data-q=\"24\" data-v=\"C\"></span> is allowed to cool</p><p>25. At the end of the cleaning process, the carbon dioxide<br/><span class=\"q-opt\" data-q=\"25\" data-v=\"A\"></span> is released into the air<br/><span class=\"q-opt\" data-q=\"25\" data-v=\"B\"></span> is disposed of with the waste<br/><span class=\"q-opt\" data-q=\"25\" data-v=\"C\"></span> is collected ready to be re-used</p><p><strong>Questions 26-30</strong><br/>Complete the notes below. Write <strong>ONE WORD ONLY</strong> for each answer.</p><p>• John needs help preparing for his  <span class=\"q-slot\" data-q=\"26\"></span><br/>• The professor advises John to make a  <span class=\"q-slot\" data-q=\"27\"></span> of his design.<br/>• John’s main problem is getting good quality  <span class=\"q-slot\" data-q=\"28\"></span><br/>• The professor suggests John apply for a  <span class=\"q-slot\" data-q=\"29\"></span><br/>• The professor will check the  <span class=\"q-slot\" data-q=\"30\"></span> information in John’s written report.</p>",
+      "html": "<p><strong>Questions 21–25</strong></p><p>Choose the correct letter, A, B or C.</p><p><strong>Global Design Competition</strong></p><p>21. Students entering the design competition have to<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"A\"></span> produce an energy-efficient design<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"B\"></span> adapt an existing energy-saving appliance<br/><span class=\"q-opt\" data-q=\"21\" data-v=\"C\"></span> develop a new use for current technology</p><p>22. John chose a dishwasher because he wanted to make dishwashers<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"A\"></span> more appealing<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"B\"></span> more common<br/><span class=\"q-opt\" data-q=\"22\" data-v=\"C\"></span> more economical</p><p>23. The stone in John’s ‘Rockpool’ design is used<br/><span class=\"q-opt\" data-q=\"23\" data-v=\"A\"></span> for decoration<br/><span class=\"q-opt\" data-q=\"23\" data-v=\"B\"></span> to switch it on<br/><span class=\"q-opt\" data-q=\"23\" data-v=\"C\"></span> to stop water escaping</p><p>24. In the holding chamber, the carbon dioxide<br/><span class=\"q-opt\" data-q=\"24\" data-v=\"A\"></span> changes back to a gas<br/><span class=\"q-opt\" data-q=\"24\" data-v=\"B\"></span> dries the dishes<br/><span class=\"q-opt\" data-q=\"24\" data-v=\"C\"></span> is allowed to cool</p><p>25. At the end of the cleaning process, the carbon dioxide<br/><span class=\"q-opt\" data-q=\"25\" data-v=\"A\"></span> is released into the air<br/><span class=\"q-opt\" data-q=\"25\" data-v=\"B\"></span> is disposed of with the waste<br/><span class=\"q-opt\" data-q=\"25\" data-v=\"C\"></span> is collected ready to be re-used</p><p><strong>Questions 26–30</strong></p><p>Complete the notes below. Write <strong>ONE WORD ONLY</strong> for each answer.</p><ul><li>John needs help preparing for his <span class=\"q-slot\" data-q=\"26\"></span></li><li>The professor advises John to make a <span class=\"q-slot\" data-q=\"27\"></span> of his design.</li><li>John’s main problem is getting good quality <span class=\"q-slot\" data-q=\"28\"></span></li><li>The professor suggests John apply for a <span class=\"q-slot\" data-q=\"29\"></span></li><li>The professor will check the <span class=\"q-slot\" data-q=\"30\"></span> information in John’s written report.</li></ul>",
       "audio": {
         "src": "books/10/test-1/listening.webm",
         "duration": 390.607,
@@ -356,7 +354,7 @@
           "input": "text",
           "options": null,
           "limit": "ONE WORD ONLY",
-          "rubric": "Part 4: Questions 31-40 Complete the notes below. Write ONE WORD ONLY . THE SPIRIT BEAR General facts • It is a white bear belonging to the black bear family. • Its colour comes from an uncommon • Local people believe that it has unusual • They protect the bear from Habitat • The bear’s relationship with the forest is complex. • Tree roots stop along salmon streams. • The bears’ feeding habits pro",
+          "rubric": "Complete the notes below. Write ONE WORD ONLY for each answer.",
           "questions": [
             {
               "n": 31,
@@ -431,7 +429,7 @@
           ]
         }
       ],
-      "html": "<p><strong>Part 4: Questions 31-40</strong><br/>Complete the notes below. Write <strong>ONE WORD ONLY</strong>.</p><p><strong>THE SPIRIT BEAR</strong><br/><strong>General facts</strong><br/>• It is a white bear belonging to the black bear family.<br/>• Its colour comes from an uncommon  <span class=\"q-slot\" data-q=\"31\"></span><br/>• Local people believe that it has unusual  <span class=\"q-slot\" data-q=\"32\"></span><br/>• They protect the bear from  <span class=\"q-slot\" data-q=\"33\"></span></p><p><strong>Habitat</strong><br/>• The bear’s relationship with the forest is complex.<br/>• Tree roots stop  <span class=\"q-slot\" data-q=\"34\"></span> along salmon streams.<br/>• The bears’ feeding habits provide nutrients for forest vegetation.<br/>• It is currently found on a small number of  <span class=\"q-slot\" data-q=\"35\"></span></p><p><strong>Threats</strong><br/>• Habitat is being lost due to deforestation and construction of  <span class=\"q-slot\" data-q=\"36\"></span> by logging companies.<br/>• Unrestricted  <span class=\"q-slot\" data-q=\"37\"></span> is affecting the salmon supply.<br/>• The bears’ existence is also threatened by their low rate of  <span class=\"q-slot\" data-q=\"38\"></span></p><p><strong>Going forward</strong><br/>• Interested parties are working together.<br/>• Logging companies must improve their  <span class=\"q-slot\" data-q=\"39\"></span> of logging.<br/>• Maintenance and  <span class=\"q-slot\" data-q=\"40\"></span> of the spirit bears’ territory is needed.<br/><br/> <br/></p>",
+      "html": "<p><strong>Questions 31–40</strong></p><p>Complete the notes below. Write <strong>ONE WORD ONLY</strong> for each answer.</p><p><strong>THE SPIRIT BEAR</strong><br/><strong>General facts</strong></p><ul><li>It is a white bear belonging to the black bear family.</li><li>Its colour comes from an uncommon <span class=\"q-slot\" data-q=\"31\"></span></li><li>Local people believe that it has unusual <span class=\"q-slot\" data-q=\"32\"></span></li><li>They protect the bear from <span class=\"q-slot\" data-q=\"33\"></span></li></ul><p><strong>Habitat</strong></p><ul><li>The bear’s relationship with the forest is complex.</li><li>Tree roots stop <span class=\"q-slot\" data-q=\"34\"></span> along salmon streams.</li><li>The bears’ feeding habits provide nutrients for forest vegetation.</li><li>It is currently found on a small number of <span class=\"q-slot\" data-q=\"35\"></span></li></ul><p><strong>Threats</strong></p><ul><li>Habitat is being lost due to deforestation and construction of <span class=\"q-slot\" data-q=\"36\"></span> by logging companies.</li><li>Unrestricted <span class=\"q-slot\" data-q=\"37\"></span> is affecting the salmon supply.</li><li>The bears’ existence is also threatened by their low rate of <span class=\"q-slot\" data-q=\"38\"></span></li></ul><p><strong>Going forward</strong></p><ul><li>Interested parties are working together.</li><li>Logging companies must improve their <span class=\"q-slot\" data-q=\"39\"></span> of logging.</li><li>Maintenance and <span class=\"q-slot\" data-q=\"40\"></span> of the spirit bears’ territory is needed.</li></ul>",
       "audio": {
         "src": "books/10/test-1/listening.webm",
         "duration": 407.407,
@@ -440,6 +438,5 @@
     }
   ],
   "audioComplete": true,
-  "transcript": null,
-  "answerPages": []
+  "transcript": null
 };

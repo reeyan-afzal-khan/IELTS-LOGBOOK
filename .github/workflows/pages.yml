@@ -45,9 +45,14 @@ jobs:
       - name: Build the site
         run: python3 tools/build_site.py
 
+      # Named after the attempt: with one fixed name, "Re-run jobs" would add a second upload to the
+      # run, and deploy-pages stops when it finds two.
       - uses: actions/upload-pages-artifact@v5
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: tmp/site
 
       - id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: github-pages-${{ github.run_attempt }}

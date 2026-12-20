@@ -1,7 +1,7 @@
 // Dashboard: where you stand, how you're trending, where marks slip and what to practise next.
 // The time filter scopes scores and activity.
 import { h, icon, bandText, minutes, formatDate, percent, localDay, SKILLS, SKILL_NAMES } from "../util.js";
-import { listAttempts, loadIndex, getSettings, librarySource } from "../api.js";
+import { listAttempts, loadIndex, getSettings, canAddFolder } from "../api.js";
 import { testInfo } from "./library.js";
 import { retryCard } from "./retry.js";
 import { practiceFocus, choosePaper, selfAssessmentFocus } from "../coach.js";
@@ -504,7 +504,7 @@ function firstPractice(items, index, settings, hasHistory, resume) {
     h("div", { class: "start-foot" },
       resume ? link("#/practice?status=active", "View unfinished tests") : link("#/logbook", "Open logbook"),
       index.samples?.writing ? link("#/study", "Writing samples")
-        : librarySource() === "site" ? link("#/connect", "Open your library folder") : null));
+        : canAddFolder() ? link("#/connect", "Open your library folder") : null));
 }
 
 export async function renderDashboard(practice = false) {

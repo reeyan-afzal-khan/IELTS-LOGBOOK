@@ -86,7 +86,7 @@ code { font-size: .88em; background: var(--surface-3); padding: 1px 6px; border-
 .sitefoot p { margin: 0; }
 
 @media (max-width: 960px) {
-  .app { grid-template-columns: 1fr; }
+  .app { grid-template: auto 1fr / 1fr; }
   .sidebar { position: sticky; height: auto; flex-direction: row; align-items: center; gap: 10px; padding: 10px 14px; }
   .brand-sub, .sidebar-note { display: none; }
   .mainnav { display: flex; gap: 2px; margin-left: auto; }

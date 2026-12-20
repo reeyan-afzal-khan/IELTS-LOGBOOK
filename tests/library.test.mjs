@@ -171,6 +171,31 @@ test("a site with tests of its own opens them without a folder and asks for your
   assert.match(api.libraryUrl((await api.loadTest("21", "test-1")).listening.parts[0].audio.src), /^blob:/);
 });
 
+test("only a computer is asked for your library folder", async t => {
+  const agent = system => `Mozilla/5.0 (${system}) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36`;
+  for (const [device, system, touch, asked] of [
+    ["a Windows computer", "Windows NT 10.0; Win64; x64", false, true],
+    ["a Windows tablet", "Windows NT 10.0; Win64; x64", true, true],
+    ["a Mac", "Macintosh; Intel Mac OS X 10_15_7", false, true],
+    ["an iPad, which claims to be a Mac", "Macintosh; Intel Mac OS X 10_15_7", true, false],
+    ["an iPhone", "iPhone; CPU iPhone OS 18_7 like Mac OS X", true, false],
+    ["an Android phone", "Linux; Android 10; K", true, false],
+    ["an Android tablet with a mouse", "Linux; Android 10; K", false, false],
+    ["an Android tablet in desktop mode", "X11; Linux x86_64", true, false],
+  ]) await t.test(device, async t => {
+    const api = await browser(t, "https:", undefined, site([]));
+    window.matchMedia = query => ({ matches: query === "(pointer: coarse)" && touch });
+    const original = Object.getOwnPropertyDescriptor(globalThis, "navigator");
+    Object.defineProperty(globalThis, "navigator", { value: { userAgent: agent(system) }, configurable: true });
+    t.after(() => Object.defineProperty(globalThis, "navigator", original));
+    await api.loadIndex();
+    assert.equal(api.canAddFolder(), asked);
+    // Once a folder is open there is nothing left to add.
+    await api.connectFolder({ handle: directory(currentFiles(), []) });
+    assert.equal(api.canAddFolder(), false);
+  });
+});
+
 test("a dropped connection is not mistaken for a site without tests", async t => {
   let offline = true;
   const serve = site([]);

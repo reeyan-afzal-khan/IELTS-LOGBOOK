@@ -258,6 +258,16 @@ export async function libraryReady() {
  */
 export const librarySource = () => (folder ? "folder" : indexSource);
 
+/** A phone or tablet. Some tablets claim to be computers (iPads, and Android in desktop mode), but touch gives them away. */
+const handheld = () => /Android|iPhone|iPad/.test(navigator.userAgent)
+  || (window.matchMedia("(pointer: coarse)").matches && !/Windows/.test(navigator.userAgent));
+
+/**
+ * The site shows only its own tests, and your library folder could add the rest. That folder is on a
+ * computer, so phones and tablets aren't asked for it.
+ */
+export const canAddFolder = () => librarySource() === "site" && !handheld();
+
 /** The static site comes with tests of its own. */
 export async function siteHasTests() {
   return MODE === "folder" && Boolean(await siteIndex().catch(() => null));

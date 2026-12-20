@@ -1,6 +1,6 @@
 // Practice tests and the overview shared by individual modules and full mocks.
 import { h, icon, bandText, minutes, formatDate, SKILLS, SKILL_NAMES } from "../util.js";
-import { loadIndex, loadTest, listAttempts, getSettings, librarySource } from "../api.js";
+import { loadIndex, loadTest, listAttempts, getSettings, canAddFolder } from "../api.js";
 import { attemptBand } from "../marking.js";
 import { savedExamState } from "../exam/runner.js";
 import { studyMaterial } from "./material.js";
@@ -204,7 +204,7 @@ export async function renderLibrary(params) {
       books.length > 1 ? h("div", { class: "book-picker" }, h("span", { class: "book-picker-label", text: "Book" }), bookChips) : null),
     h("div", { class: "practice-count" }, total, reset),
     list,
-    librarySource() === "site" ? h("div", { class: "notice practice-more" }, icon("practice"),
+    canAddFolder() ? h("div", { class: "notice practice-more" }, icon("practice"),
       h("p", {}, h("b", { text: "Have the full library on this computer?" }),
         " Open its folder to add the Cambridge tests and Writing samples. Nothing is uploaded."),
       h("a", { class: "btn btn-small btn-secondary", href: "#/connect", text: "Open your library folder" })) : null);

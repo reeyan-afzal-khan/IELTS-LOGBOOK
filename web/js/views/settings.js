@@ -1,6 +1,6 @@
 // Settings: candidate details, target band, appearance and exam display.
 import { h, icon, toast } from "../util.js";
-import { getSettings, saveSettings, MODE, BROWSER_PROGRESS, libraryFolder, librarySource } from "../api.js";
+import { getSettings, saveSettings, MODE, BROWSER_PROGRESS, libraryFolder, librarySource, canAddFolder } from "../api.js";
 
 const BANDS = [5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9];
 
@@ -41,9 +41,10 @@ function themeChoice() {
   return group;
 }
 
-// On a static site: which tests are in use, and the way to your own library folder.
+// On a static site: which tests are in use, and the way to your own library folder, if this device has one.
 function librarySection() {
   const siteOnly = librarySource() === "site";
+  if (siteOnly && !canAddFolder()) return null;
   const [name, note, action] = libraryFolder() ? [libraryFolder(), "Open in this browser", "Choose another folder"]
     : siteOnly ? ["Logbook Originals", "The mock tests that come with this site", "Open your library folder"]
       : ["Not open on this visit", "The dashboard uses the copy of its index saved on your last visit.", "Open the folder"];

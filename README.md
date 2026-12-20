@@ -20,7 +20,7 @@ The dashboard suggests a practice paper from your recent results. **Retry mistak
 | Library | 86 Academic tests with recordings, answer keys and transcripts: 84 from Cambridge IELTS 1–21 and two independent Logbook Originals. |
 | Writing samples | 54 Task 1 reports and 124 Task 2 essays. Write your own answer against the clock, then compare it with the sample. |
 
-The site opens with the two Logbook Originals, ready to sit. The Cambridge tests and the Writing samples are not published there: select **Open your library folder** in the app and choose your copy of `data/library`. The browser reads it from your computer and uploads nothing.
+The site opens with the two Logbook Originals, ready to sit. The Cambridge tests and the Writing samples are not published there: on a computer, select **Open your library folder** in the app and choose your copy of `data/library`. The browser reads it from your computer and uploads nothing. Phones and tablets use the Originals.
 
 ## The test experience
 

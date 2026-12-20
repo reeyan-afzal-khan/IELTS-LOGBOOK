@@ -23,7 +23,7 @@ Each has its own history, so keep to one, in the same browser. **Logbook → JSO
 
 ### On the site
 
-The site opens with the Logbook Originals. To add the Cambridge tests and the Writing samples, select **Open your library folder** in **Practice tests** or **Settings**, then choose `data/library` or the `IELTS-LOGBOOK` folder that contains it. The browser reads the files on your computer and uploads nothing.
+The site opens with the Logbook Originals. Phones and tablets use only those. On a computer you can add the Cambridge tests and the Writing samples: select **Open your library folder** in **Practice tests** or **Settings**, then choose `data/library` or the `IELTS-LOGBOOK` folder that contains it. The browser reads the files on your computer and uploads nothing.
 
 Edge and Chrome remember the folder. When they next ask to let the site view it, choose **Allow on every visit** and it opens by itself from then on. Other browsers ask for the folder on each visit.
 

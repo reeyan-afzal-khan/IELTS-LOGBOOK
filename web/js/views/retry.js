@@ -1,5 +1,5 @@
 import { h, icon, formatDate, SKILL_NAMES } from "../util.js";
-import { listAttempts, loadIndex, loadTest, saveAttempt, saveWarning } from "../api.js";
+import { listAttempts, loadIndex, loadTest, saveAttempt, saveWarning, librarySource } from "../api.js";
 import { renderPaper } from "../exam/paper.js";
 import { answered } from "../exam/controls.js";
 import { partPlayer, transcriptParts, transcriptText, answerExplanation } from "./material.js";
@@ -123,7 +123,9 @@ export async function renderRetry(id, first) {
     player || (!reading ? h("p", { class: "notice", text: "This recording is unavailable. Reopen your library to play it." }) : null),
     toolbar, warning, resultBox, work,
     h("p", { class: "tile-note", text: "Correct answers come back after 1, 3 and 7 days. A fourth correct review completes the question. Misses return tomorrow." }));
-  if (player) player.addEventListener("error", () => { warning.textContent = "Audio could not load. Check your connection or library folder."; });
+  if (player) player.addEventListener("error", () => {
+    warning.textContent = `Audio could not load. Check your connection${librarySource() === "site" ? "" : " or library folder"}.`;
+  });
   // Scroll only the question pane, leaving the heading and audio in view.
   requestAnimationFrame(() => {
     const input = controls.values().next().value;

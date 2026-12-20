@@ -2,10 +2,23 @@
 // this computer. The site comes with the Logbook Originals at most; everything else is read from your
 // own copy of data/library, in this browser, and never uploaded.
 import { h, icon } from "../util.js";
-import { canPickFolder, connectFolder, rememberedFolder, siteHasTests } from "../api.js";
+import { canAddFolder, canPickFolder, connectFolder, librarySource, loadIndex, rememberedFolder, siteHasTests } from "../api.js";
+
+/** On a phone or tablet: what the site holds, instead of asking for a folder that is on a computer. */
+function siteTests(index) {
+  return h("section", { class: "card connect" },
+    h("p", { class: "eyebrow", text: "Study material" }),
+    h("h1", { text: "Logbook Originals" }),
+    h("p", { text: "This site comes with the Logbook Originals mock tests. Open one for its transcript, answer keys and model Writing answers." }),
+    h("div", { class: "btn-row" }, index.books.flatMap(book => book.tests.map(test =>
+      h("a", { class: "btn btn-primary", href: `#/test/${book.id}/${test.id}`, text: `Open ${test.title}` })))),
+    h("p", { class: "tile-note", text: "The Cambridge tests and the Writing samples aren't published here." }));
+}
 
 /** The "open your library" screen. Calls onConnected once a library folder is open. */
 export async function renderConnect(onConnected) {
+  const index = await loadIndex().catch(() => null);
+  if (index && librarySource() === "site" && !canAddFolder()) return siteTests(index);
   const [remembered, hasTests] = await Promise.all([rememberedFolder(), siteHasTests()]);
   const status = h("p", { class: "connect-status", role: "status" });
   const input = h("input", { type: "file", webkitdirectory: true, multiple: true, hidden: true, "aria-label": "Your library folder" });

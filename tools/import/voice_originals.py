@@ -1,6 +1,6 @@
 """Recreate Logbook Originals with Kokoro ONNX v1.0 and FFmpeg. See data/README.md.
 
-Run python tools/voice_originals.py [test-1 ...], then build_library.py.
+Run python tools/import/voice_originals.py [test-1 ...], then build_library.py.
 Narrator paragraphs introduce the question preview pauses. One speaker per turn.
 """
 
@@ -16,7 +16,7 @@ import numpy as np
 import onnxruntime as ort
 from kokoro_onnx import Kokoro
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SOURCES = ROOT / "data" / "sources"
 RATE = 24000
 VOICES = {

@@ -4,7 +4,6 @@ node_modules/
 __pycache__/
 .DS_Store
 ._*
-/tools/.local-node-path
 /data/progress/
 /data/sources/audio/
 /data/sources/books/

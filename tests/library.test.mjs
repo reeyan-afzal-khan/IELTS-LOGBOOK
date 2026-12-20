@@ -2,12 +2,15 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { File, resolveObjectURL } from "node:buffer";
 import { readFileSync, readdirSync } from "node:fs";
+import { runInThisContext } from "node:vm";
 
 // Each test gets independent module caches, as if the app opened in a new tab. Unless a test serves
-// something, every request is a 404, as on a static copy of the app without tests of its own.
-async function browser(t, protocol = "https:", document, fetch = async () => new Response("", { status: 404 })) {
+// something, every request is a 404, as on a static copy of the app without tests of its own. A test
+// gives the page's whole address, or just its protocol when the rest doesn't matter.
+async function browser(t, address = "https:", document, fetch = async () => new Response("", { status: 404 })) {
   const globals = {
-    location: { protocol }, window: { showDirectoryPicker() {} }, document, fetch,
+    location: URL.canParse(address) ? new URL(address) : { protocol: address },
+    window: { showDirectoryPicker() {} }, document, fetch,
     indexedDB: undefined, localStorage: { getItem: () => null },
   };
   for (const [name, value] of Object.entries(globals)) {
@@ -192,7 +195,21 @@ test("a missing test can be retried after the library is repaired", async t => {
   assert.equal((await api.loadTest("21", "test-1")).reading.questionCount, 40);
 });
 
-test("opening index.html from disk loads the real script slots via relative paths", async t => {
+test("a web server on this computer uses the library beside web/, and a public copy never does", async t => {
+  for (const [address, mode] of [
+    ["http://127.0.0.1:5500/web/index.html", "disk"],
+    ["http://localhost:8000/IELTS-LOGBOOK/web/", "disk"],
+    ["http://[::1]:8000/web/", "disk"],
+    // The built site or web/ alone, previewed here: there is no library beside either.
+    ["http://127.0.0.1:5182/", "folder"],
+    ["https://example.github.io/IELTS-LOGBOOK/", "folder"],
+    ["https://example.github.io/IELTS-LOGBOOK/web/", "folder"],
+    ["http://localhost.example.com/web/index.html", "folder"],
+  ]) await t.test(address, async t => assert.equal((await browser(t, address)).MODE, mode));
+});
+
+const beside = { "opening index.html from disk": "file:", "a local web server": "http://127.0.0.1:5500/web/index.html" };
+for (const [how, address] of Object.entries(beside)) test(`${how} loads the real script slots via relative paths`, async t => {
   const removed = [];
   const document = {
     createElement(tag) {
@@ -201,13 +218,19 @@ test("opening index.html from disk loads the real script slots via relative path
     },
     head: {
       append(script) {
-        const url = new URL("../web/" + script.src, import.meta.url);
-        import(url.href).then(() => script.dispatchEvent(new Event("load")),
-          () => script.dispatchEvent(new Event("error")));
+        queueMicrotask(() => {
+          let result = "load";
+          try {
+            runInThisContext(readFileSync(new URL("../web/" + script.src, import.meta.url), "utf8"));
+          } catch {
+            result = "error";
+          }
+          script.dispatchEvent(new Event(result));
+        });
       },
     },
   };
-  const api = await browser(t, "file:", document);
+  const api = await browser(t, address, document);
   assert.equal(api.MODE, "disk");
   const data = await api.loadTest("21", "test-1");
   assert.equal(data.reading.questionCount, 40);

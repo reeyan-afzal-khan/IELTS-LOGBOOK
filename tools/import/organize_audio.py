@@ -6,7 +6,7 @@ Complete tests become data/library/books/NN/test-N/listening.webm. The four star
 times and durations go in data/sources/audio.json. Absent and incomplete tests keep
 their previous recordings and entries. Rebuild the library to use updated timings.
 
-Usage: python tools/organize_audio.py [--workers 4] [--force] [--dry-run]
+Usage: python tools/import/organize_audio.py [--workers 4] [--force] [--dry-run]
 """
 
 import argparse
@@ -22,7 +22,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "data" / "sources" / "audio"
 CATALOG = ROOT / "data" / "sources" / "catalog.json"
 OUTPUT = ROOT / "data" / "library"

@@ -3,8 +3,10 @@
 // The app runs in one of three modes:
 //   server  Served by tools/serve.mjs, which marks the page with a Server-Timing entry. The library
 //           comes over HTTP (/library) and progress is saved as files in data/progress (/api).
-//   disk    web/index.html opened straight from disk (file://). Browsers refuse fetch() for local
-//           files, so the library's data files are run as <script> tags (each is a script holding JSON).
+//   disk    web/index.html opened from the project folder, with the library beside it in data/library:
+//           straight from disk (file://) or through any web server on this computer, such as VS Code's
+//           Live Server. Browsers refuse fetch() for files on disk, so the library's data files are run
+//           as <script> tags (each is a script holding JSON).
 //   folder  A static copy of the app, such as the GitHub Pages site. tools/build_site.py gives the site
 //           a small library of its own (./library/, the Logbook Originals), so it opens ready to
 //           practise. The full library stays on your computer: you pick its folder (data/library) once,
@@ -25,7 +27,15 @@ function servedByLogbook() {
   }
 }
 
-export const MODE = location.protocol === "file:" ? "disk" : servedByLogbook() ? "server" : "folder";
+/**
+ * A page from this computer whose folder is the project's web/, so data/library is beside it. Only this
+ * computer's own addresses count: a public copy never goes looking for more than the tests it comes with.
+ */
+function besideLibrary() {
+  return /^(localhost|127(\.\d+){3}|\[::1\])$/.test(location.hostname) && /\/web\/(index\.html)?$/.test(location.pathname);
+}
+
+export const MODE = location.protocol === "file:" ? "disk" : servedByLogbook() ? "server" : besideLibrary() ? "disk" : "folder";
 /** Progress is kept in this browser rather than as files in data/progress. */
 export const BROWSER_PROGRESS = MODE !== "server";
 

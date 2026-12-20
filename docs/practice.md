@@ -14,7 +14,9 @@ The coach helps a learner choose a question type to revisit and a paper on which
 | Study material | 54 Task 1 and 124 Task 2 examples | The answer and comparison panels opened with sample input. |
 | Score persistence | Writing and Speaking | A partial rating stayed unscored. Completing the criteria in separate saves produced the expected result after reload. |
 
-The browser playtest uses the exam classes directly, advances sections and triggers time-expiry submission. It silences the examiner and simulates microphone denial. The separate recording check uses a Web Audio oscillator. Writing input is a word-count fixture. This checks app behaviour and key acceptance. It cannot verify every recording, prompt, illustration, transcription or answer against the source publication. The [existing library report](data/sources/check-report.md) notes gaps in printed keys and machine transcripts.
+The [practice report](practice-report.xlsx) is an Excel workbook with every simulated sitting, the suggested practice, the model’s errors and the playtest results.
+
+The browser playtest uses the exam classes directly, advances sections and triggers time-expiry submission. It silences the examiner and simulates microphone denial. The separate recording check uses a Web Audio oscillator. Writing input is a word-count fixture. This checks app behaviour and key acceptance. It cannot verify every recording, prompt, illustration, transcription or answer against the source publication. The [existing library report](check-report.md) notes gaps in printed keys and machine transcripts.
 
 ## From a mistake to a fresh test
 
@@ -65,9 +67,9 @@ The `--extended` option also writes `tmp/replications.json` containing sitting r
 
 The optional browser checks need Playwright with Chromium available to Node. For an installed Edge browser set `$env:IELTS_BROWSER = "msedge"` in PowerShell. All three scripts open fresh profiles and leave `data/progress/` alone.
 
-- `node tools/playtest.mjs` starts its own loopback server with a new progress directory under `tmp/` and prints the location of `coverage.json`. It also saves a mix of correct and incorrect retries, verifies the original score and reloads to check the next batch.
-- `node tools/playtest-retries.mjs` opens the local bundle offline at 320, 390, 768 and 1,440 pixels and writes `tmp/retry-coverage.json`. It tests both themes, opens available transcripts and checks the page width before and after submission. This produced 5,872 batches and 27,548 marked responses across four runs of the same questions.
-- `node tools/playtest-schedule.mjs` moves the browser clock from 31 December through January. The question reappeared on 1, 4 and 11 January and stayed complete on day 30. The notebook also showed all 441 historical mistakes on request, including entries beyond the old limit of 400.
+- `node tests/playtests/mocks.mjs` starts its own loopback server with a new progress directory under `tmp/` and prints the location of `coverage.json`. It also saves a mix of correct and incorrect retries, verifies the original score and reloads to check the next batch.
+- `node tests/playtests/retries.mjs` opens the local bundle offline at 320, 390, 768 and 1,440 pixels and writes `tmp/retry-coverage.json`. It tests both themes, opens available transcripts and checks the page width before and after submission. This produced 5,872 batches and 27,548 marked responses across four runs of the same questions.
+- `node tests/playtests/schedule.mjs` moves the browser clock from 31 December through January. The question reappeared on 1, 4 and 11 January and stayed complete on day 30. The notebook also showed all 441 historical mistakes on request, including entries beyond the old limit of 400.
 
 ## Before a wider release
 

@@ -1,21 +1,21 @@
 // Exercise the actual offline bundle in a disposable profile. No microphone, network or server.
 import { createRequire } from "node:module";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { questionsOf } from "../web/js/marking.js";
+import { questionsOf } from "../../web/js/marking.js";
 import assert from "node:assert/strict";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
 const load = path => {
-  const script = readFileSync(new URL(`../data/library/${path}.js`, import.meta.url), "utf8");
+  const script = readFileSync(new URL(`../../data/library/${path}.js`, import.meta.url), "utf8");
   return JSON.parse(script.slice(script.indexOf(" = ", script.indexOf("})")) + 3, script.lastIndexOf(";")));
 };
 const browser = await chromium.launch({ channel: process.env.IELTS_BROWSER || undefined });
-const output = new URL("../tmp/", import.meta.url);
+const output = new URL("../../tmp/", import.meta.url);
 const errors = [], coverage = [];
 try {
   const page = await browser.newPage({ offline: true });
   page.on("pageerror", e => errors.push(e.message));
-  await page.goto(new URL("../web/index.html", import.meta.url).href);
+  await page.goto(new URL("../../web/index.html", import.meta.url).href);
   await page.waitForSelector(".start-mock");
   const widths = [320, 390, 768, 1440];
   for (const width of widths) {

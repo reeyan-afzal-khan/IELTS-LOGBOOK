@@ -84,10 +84,11 @@ def ordered_modules():
 
 
 def source_digest():
+    """A checksum of the modules. Git may check them out with Windows line endings, which don't count."""
     digest = hashlib.sha256()
     for path in sorted(WEB.rglob("*.js")):
         if path != BUNDLE:
-            digest.update(name_of(path).encode() + b"\0" + path.read_bytes() + b"\0")
+            digest.update(name_of(path).encode() + b"\0" + path.read_bytes().replace(b"\r\n", b"\n") + b"\0")
     return digest.hexdigest()[:16]
 
 

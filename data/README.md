@@ -32,7 +32,7 @@ data/
 ## Notes on the tests
 
 - Every paper is text with its answer boxes in place. For maps and diagrams, the boxes are under the picture.
-- All 172 Listening and Reading papers have keys. They were checked in December 2026 against the printed keys, which this copy has for all but Book 4 Reading and Books 6 and 10. Where a printed question or key was plainly wrong, the paper follows the passage or recording. The [check report](sources/check-report.md) lists what changed. In the Originals, **Why?** explains each Reading answer.
+- All 172 Listening and Reading papers have keys. They were checked in December 2026 against the printed keys, which this copy has for all but Book 4 Reading and Books 6 and 10. Where a printed question or key was plainly wrong, the paper follows the passage or recording. The [check report](../docs/check-report.md) lists what changed. In the Originals, **Why?** explains each Reading answer.
 - Every test has a transcript. Those of Books 4, 6 and 10 were made by machine from the recordings: select a timestamp to listen, and check names, numbers and uncertain words against the audio. The recordings also supplied the missing passages in Book 20 Test 2 Part 3 and Test 3 Part 1.
 - The practice answers added to 15 Cambridge tests and both Originals are independent and ungraded. Each says that it is not from the book.
 - Select a drawing to enlarge it, then **Zoom in** for detail. **View source scan** or **View source figure** opens the retained image. Maps and process diagrams are schematic, and some unlabelled chart values are approximate: see the [figure notes](sources/writing/README.md).
@@ -86,17 +86,17 @@ node --test tests/*.test.mjs
 python tools/bundle_web.py --check
 ```
 
-The first command checks the Listening and Reading papers; add a book number, such as `13`, to check one book. The second builds the library and the app bundle, and writes the [build report](sources/build-report.txt). The third lists unavailable study extras separately from broken references; `--json audit.json` saves its findings per test. The tests check, among other things, that every stored answer can be given on screen and scores its mark.
+The first command checks the Listening and Reading papers; add a book number, such as `13`, to check one book. The second builds the library and the app bundle, and lists any gaps in `tmp/build-report.txt`. The third lists unavailable study extras separately from broken references; `--json audit.json` saves its findings per test. The tests check, among other things, that every stored answer can be given on screen and scores its mark.
 
 The builder needs Python 3 with Pillow (`python -m pip install Pillow`).
 
-Audio imports require NumPy, FFmpeg and ffprobe. Place `Part 1.mp3` through `Part 4.mp3` in `data/sources/audio/IELTS NN/Test N/`. Preview with `python tools/organize_audio.py --dry-run`. Run it again without `--dry-run` to update recordings and [part timings](sources/audio.json), then rebuild.
+Audio imports require NumPy, FFmpeg and ffprobe. Place `Part 1.mp3` through `Part 4.mp3` in `data/sources/audio/IELTS NN/Test N/`. Preview with `python tools/import/organize_audio.py --dry-run`. Run it again without `--dry-run` to update recordings and [part timings](sources/audio.json), then rebuild.
 
 ### Regenerate the Originals audio
 
 Playback and routine library builds use the included recordings. Only regenerate audio after changing an Originals script or its voices. Install FFmpeg and run `python -m pip install kokoro-onnx==0.4.7` in a separate Python environment. Put `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the [Kokoro ONNX model release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) in `tmp/kokoro/`.
 
-Close any open players. Run `python tools/voice_originals.py` to regenerate both mocks, or add `test-1` or `test-2` to limit the run. This replaces the selected Originals recordings and their part timings in `sources/audio.json`. Run the build and checks above afterwards.
+Close any open players. Run `python tools/import/voice_originals.py` to regenerate both mocks, or add `test-1` or `test-2` to limit the run. This replaces the selected Originals recordings and their part timings in `sources/audio.json`. Run the build and checks above afterwards.
 
 ## Backups
 

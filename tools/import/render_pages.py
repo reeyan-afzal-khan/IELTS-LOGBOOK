@@ -12,7 +12,7 @@ import sys
 import tempfile
 
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / "data" / "sources" / "books"
 CATALOG = ROOT / "data" / "sources" / "catalog.json"
 OUTPUT = ROOT / "data" / "sources" / "book-pages"

@@ -4,7 +4,7 @@ Writes data/sources/book-pages/<book>/<page>.webp (page renders) and <book>.text
 text: the PDF's own text layer, or Windows OCR for scans), as laid out in data/sources/catalog.json. Only the
 PDFs you have are imported; pages already rendered and read are reused.
 
-Usage: python tools/import-cambridge.py [--workers 4]
+Usage: python tools/import/import_books.py [--workers 4]
 """
 
 import argparse
@@ -28,9 +28,9 @@ except ImportError as error:
 
 
 TOOLS = Path(__file__).resolve().parent
-ROOT = TOOLS.parent
+ROOT = TOOLS.parents[1]
 WORK = ROOT / "data" / "sources" / "book-pages"
-RENDERER = run_path(str(TOOLS / "build-materials.py"))
+RENDERER = run_path(str(TOOLS / "render_pages.py"))
 SECTION_NAMES = {"pages": "Test pages", "answers": "Answer key", "transcript": "Transcript", "examples": "Sample responses"}
 HEX_GLYPHS = re.compile(r"(?:/G[0-9a-fA-F]{2}){2,}")
 

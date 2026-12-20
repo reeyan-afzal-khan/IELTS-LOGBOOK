@@ -23,7 +23,7 @@ Outputs (data/library)
                                   listening.webm is supplied separately and never overwritten
                                   figures/ holds maps, diagrams and charts
   samples/writing.js              the Writing samples, with SVG drawings and WebP references
-The build report (gaps and checks worth reviewing) goes to data/sources/build-report.txt.
+The build report (gaps and checks worth reviewing) goes to tmp/build-report.txt.
 
 Each data file is a small script holding JSON, `(window.IELTS_LIBRARY ...)<slot> = {...};`: opened
 from disk the app runs it (browsers refuse fetch() for local files), and served or read from a
@@ -59,7 +59,7 @@ WRITING = SOURCES / "writing"
 CHARTS = json.loads((WRITING / "figures.json").read_text(encoding="utf-8"))
 AUDIO_MANIFEST = SOURCES / "audio.json"
 WRITING_SAMPLES = SOURCES / "writing-samples"
-REPORT = SOURCES / "build-report.txt"
+REPORT = ROOT / "tmp" / "build-report.txt"
 LIBRARY = ROOT / "data" / "library"
 SKILLS = ("listening", "reading", "writing", "speaking")
 SCHEMA_VERSION = 4
@@ -409,6 +409,7 @@ def main():
              f"Answer keys complete for {complete} of {len(keyed)} Listening/Reading sections", ""]
     lines += [f"{b} {t} listening: no recording in books/{b}/{t}/listening.webm" for b, t in unheard]
     lines += issues
+    REPORT.parent.mkdir(exist_ok=True)
     REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines[:4]))
     print(f"Report: {REPORT.relative_to(ROOT)} ({len(issues)} notes)")

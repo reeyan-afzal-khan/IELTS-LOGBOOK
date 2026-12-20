@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const browser = await chromium.launch({ channel: process.env.IELTS_BROWSER || undefined });
 try {
-  const url = new URL("../web/index.html", import.meta.url).href;
+  const url = new URL("../../web/index.html", import.meta.url).href;
   const page = await browser.newPage({ offline: true, timezoneId: "Asia/Karachi" });
   page.setDefaultTimeout(6000);
   const errors = [];

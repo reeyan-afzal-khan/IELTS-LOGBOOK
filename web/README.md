@@ -16,6 +16,7 @@ How to practise with IELTS Logbook, where it keeps your progress and how it scor
 | --- | --- | --- |
 | The site | The Logbook Originals, or your own library folder | This browser, for the site |
 | `web/index.html` on disk | `data/library` beside it | This browser, for this file location |
+| Another web server on your computer | `data/library` beside it | This browser, for that address |
 | The local server | `data/library`, served from `/library/` | Files in `data/progress/` |
 
 Each has its own history, so keep to one, in the same browser. **Logbook → JSON** exports attempts and journal entries, without audio, drafts or settings. Browser storage also holds your Speaking recordings. Clearing site data can erase them all.
@@ -31,6 +32,8 @@ After the first visit the site also opens without a connection, apart from the r
 ### From disk
 
 Double-click `web/index.html` in File Explorer and open it in Chrome or Edge. It uses the library beside it. There is nothing to install.
+
+The page also finds the library when another web server on your computer, such as VS Code's Live Server, serves the whole project folder. Python's `http.server` can't jump ahead in a recording: a Listening test plays through, but Parts 2 to 4 won't replay on their own.
 
 ### With the local server
 

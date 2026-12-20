@@ -6,9 +6,9 @@ Timed IELTS Academic mock tests on screens modelled on the computer-delivered ex
 
 **[Open the app →](https://reeyan-afzal-khan.github.io/IELTS-LOGBOOK/)**
 
-The dashboard suggests a practice paper from your recent results. **Retry mistakes** lets you answer missed questions before seeing the key, then revisit them on later days. [How the recommendations work and how to test them](PRACTICE.md)
+The dashboard suggests a practice paper from your recent results. **Retry mistakes** lets you answer missed questions before seeing the key, then revisit them on later days. [How the recommendations work and how to test them](docs/practice.md)
 
-[App guide](web/README.md) · [Library guide](data/README.md) · [Paper format](data/sources/papers.md) · [Writing figures](data/sources/writing/README.md) · [Check report](data/sources/check-report.md)
+[App guide](web/README.md) · [Library guide](data/README.md) · [Paper format](data/sources/papers.md) · [Writing figures](data/sources/writing/README.md) · [Check report](docs/check-report.md)
 
 <br clear="left" />
 
@@ -40,8 +40,11 @@ The [app guide](web/README.md) covers each of these, the dashboard and how score
 | `data/library/` | What the app reads, one folder per test. Generated: edit the sources instead |
 | `data/sources/` | Question papers, answer keys, transcripts, Writing tasks and figures as editable files |
 | `data/progress/` | Attempts saved by the local server (not in Git) |
-| `tools/` | The library builder and its checks, the local server and the site builder |
+| `docs/` | How the practice suggestions work and were tested, and the answer-key check |
+| `tools/` | The local server, the library builder and its checks, the site builder and the practice simulator |
+| `tools/import/` | Scripts that bring in book pages and recordings, rarely needed |
 | `tests/` | Automated checks of the library, marking and saving |
+| `tests/playtests/` | Browser playtests of every mock, the retries and the review dates |
 | `.github/` | Publishes the site with GitHub Pages after each push to `main` |
 
 ## Getting started
@@ -55,7 +58,7 @@ node tools/serve.mjs                  # http://127.0.0.1:5178/, progress in data
 | Opened from | Tests | Progress |
 | --- | --- | --- |
 | [The site](https://reeyan-afzal-khan.github.io/IELTS-LOGBOOK/) | The Originals, or your own library folder | This browser |
-| `web/index.html` on disk | The whole library | This browser |
+| `web/index.html` on disk, or through another web server on your computer | The whole library | This browser |
 | The local server | The whole library | Files in `data/progress/` |
 
 Each keeps its own history, so settle on one. **Logbook → JSON** exports your attempts.
@@ -95,6 +98,6 @@ In the repository's **Settings → Pages**, the source must be **GitHub Actions*
 
 **Privacy.** The site sets no cookies and makes no third-party requests. Answers, recordings and settings stay in your browser. Voices labelled online may send the examiner's questions to your browser's voice service.
 
-**No warranty.** Scores are practice estimates, not official results. Keys, transcripts and redrawn figures may contain errors; the [check report](data/sources/check-report.md) lists what has been verified. Everything is provided "as is", without warranty of any kind.
+**No warranty.** Scores are practice estimates, not official results. Keys, transcripts and redrawn figures may contain errors; the [check report](docs/check-report.md) lists what has been verified. Everything is provided "as is", without warranty of any kind.
 
 **Requests and removal.** Rights holders can [open an issue](https://github.com/reeyan-afzal-khan/IELTS-LOGBOOK/issues) to request a correction or removal.

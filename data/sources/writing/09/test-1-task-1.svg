@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 730" font-family="Arial, sans-serif" role="img" aria-label="The island before and after development" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="730" fill="white"/>
+<g transform="translate(0 55)">
+<rect x="15" y="0" width="730" height="320" rx="9" fill="#d5edf7" stroke="none" stroke-width="2"/>
+<text x="90" y="34.5" font-size="22" font-weight="700" fill="#173650">Before</text>
+<text x="456" y="278.1" font-size="18" font-weight="400" fill="#173650">Sea</text>
+<path d="M129 154L57 143 83 187 133 199Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M128 156Q234 134 278 96Q375 76 480 88Q712 -53 713 112Q672 173 610 211L543 185Q416 174 283 219Q204 222 126 197Z" fill="#f7f5db" stroke="#284766" stroke-width="2"/>
+<path d="M233 166q5-21-8-28" fill="none" stroke="#956632" stroke-width="4"/>
+<path d="M225 138q-15-15-20 3q10-3 20-3q-14 1-11 14q5-6 11-14q12-16 20 1q-11-6-20-1q15-2 12 12Z" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<path d="M254 173q5-21-8-28" fill="none" stroke="#956632" stroke-width="4"/>
+<path d="M246 145q-15-15-20 3q10-3 20-3q-14 1-11 14q5-6 11-14q12-16 20 1q-11-6-20-1q15-2 12 12Z" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<path d="M497 74q5-21-8-28" fill="none" stroke="#956632" stroke-width="4"/>
+<path d="M489 46q-15-15-20 3q10-3 20-3q-14 1-11 14q5-6 11-14q12-16 20 1q-11-6-20-1q15-2 12 12Z" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<path d="M524 79q5-21-8-28" fill="none" stroke="#956632" stroke-width="4"/>
+<path d="M516 51q-15-15-20 3q10-3 20-3q-14 1-11 14q5-6 11-14q12-16 20 1q-11-6-20-1q15-2 12 12Z" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<path d="M565 78q5-21-8-28" fill="none" stroke="#956632" stroke-width="4"/>
+<path d="M557 50q-15-15-20 3q10-3 20-3q-14 1-11 14q5-6 11-14q12-16 20 1q-11-6-20-1q15-2 12 12Z" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<path d="M578 145q5-21-8-28" fill="none" stroke="#956632" stroke-width="4"/>
+<path d="M570 117q-15-15-20 3q10-3 20-3q-14 1-11 14q5-6 11-14q12-16 20 1q-11-6-20-1q15-2 12 12Z" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<path d="M612 163q5-21-8-28" fill="none" stroke="#956632" stroke-width="4"/>
+<path d="M604 135q-15-15-20 3q10-3 20-3q-14 1-11 14q5-6 11-14q12-16 20 1q-11-6-20-1q15-2 12 12Z" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<text x="95" y="175.1" font-size="15" font-weight="700" fill="#173650">Beach</text>
+<path d="M128 278h250" fill="none" stroke="#173650" stroke-width="7"/>
+<path d="M128 278h250" fill="none" stroke="white" stroke-width="4" stroke-dasharray="25 25"/>
+<text x="253" y="305.4" font-size="16" font-weight="400" fill="#173650">100 metres</text>
+</g>
+<g transform="translate(0 398)">
+<rect x="15" y="0" width="730" height="320" rx="9" fill="#d5edf7" stroke="none" stroke-width="2"/>
+<text x="90" y="34.5" font-size="22" font-weight="700" fill="#173650">After</text>
+<text x="456" y="278.1" font-size="18" font-weight="400" fill="#173650">Sea</text>
+<path d="M129 154L57 143 83 187 133 199Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M128 156Q234 134 278 96Q375 76 480 88Q712 -53 713 112Q672 173 610 211L543 185Q416 174 283 219Q204 222 126 197Z" fill="#f7f5db" stroke="#284766" stroke-width="2"/>
+<path d="M233 166q5-21-8-28" fill="none" stroke="#956632" stroke-width="4"/>
+<path d="M225 138q-15-15-20 3q10-3 20-3q-14 1-11 14q5-6 11-14q12-16 20 1q-11-6-20-1q15-2 12 12Z" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<path d="M254 173q5-21-8-28" fill="none" stroke="#956632" stroke-width="4"/>
+<path d="M246 145q-15-15-20 3q10-3 20-3q-14 1-11 14q5-6 11-14q12-16 20 1q-11-6-20-1q15-2 12 12Z" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<path d="M497 74q5-21-8-28" fill="none" stroke="#956632" stroke-width="4"/>
+<path d="M489 46q-15-15-20 3q10-3 20-3q-14 1-11 14q5-6 11-14q12-16 20 1q-11-6-20-1q15-2 12 12Z" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<path d="M524 79q5-21-8-28" fill="none" stroke="#956632" stroke-width="4"/>
+<path d="M516 51q-15-15-20 3q10-3 20-3q-14 1-11 14q5-6 11-14q12-16 20 1q-11-6-20-1q15-2 12 12Z" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<path d="M565 78q5-21-8-28" fill="none" stroke="#956632" stroke-width="4"/>
+<path d="M557 50q-15-15-20 3q10-3 20-3q-14 1-11 14q5-6 11-14q12-16 20 1q-11-6-20-1q15-2 12 12Z" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<path d="M578 145q5-21-8-28" fill="none" stroke="#956632" stroke-width="4"/>
+<path d="M570 117q-15-15-20 3q10-3 20-3q-14 1-11 14q5-6 11-14q12-16 20 1q-11-6-20-1q15-2 12 12Z" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<path d="M612 163q5-21-8-28" fill="none" stroke="#956632" stroke-width="4"/>
+<path d="M604 135q-15-15-20 3q10-3 20-3q-14 1-11 14q5-6 11-14q12-16 20 1q-11-6-20-1q15-2 12 12Z" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<text x="95" y="175.1" font-size="15" font-weight="700" fill="#173650">Beach</text>
+<path d="M130 173H194 C162 117 285 95 285 166 C310 217 172 211 194 173 M285 166H409 C415 94 529 94 529 145 C534 182 416 193 409 166" fill="none" stroke="#173650" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M344 112V134M311 156Q309 127 347 134Q380 131 379 159Q380 187 345 178Q311 188 311 156M346 178L380 230" fill="none" stroke="#99631f" stroke-width="5" stroke-dasharray="8 3"/>
+<path d="M185 152l-10 0v-12h-3l13-9 13 9h-3v12Z" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<path d="M214 134l-10 0v-12h-3l13-9 13 9h-3v12Z" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<path d="M267 135l-10 0v-12h-3l13-9 13 9h-3v12Z" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<path d="M190 190l-10 0v-12h-3l13-9 13 9h-3v12Z" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<path d="M229 204l-10 0v-12h-3l13-9 13 9h-3v12Z" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<path d="M274 195l-10 0v-12h-3l13-9 13 9h-3v12Z" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<path d="M405 140l-10 0v-12h-3l13-9 13 9h-3v12Z" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<path d="M421 112l-10 0v-12h-3l13-9 13 9h-3v12Z" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<path d="M455 105l-10 0v-12h-3l13-9 13 9h-3v12Z" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<path d="M490 107l-10 0v-12h-3l13-9 13 9h-3v12Z" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<path d="M529 119l-10 0v-12h-3l13-9 13 9h-3v12Z" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<path d="M536 149l-10 0v-12h-3l13-9 13 9h-3v12Z" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<path d="M502 171l-10 0v-12h-3l13-9 13 9h-3v12Z" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<path d="M461 176l-10 0v-12h-3l13-9 13 9h-3v12Z" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<path d="M424 173l-10 0v-12h-3l13-9 13 9h-3v12Z" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<text x="345" y="119.1" font-size="15" font-weight="700" fill="#173650">Restaurant</text>
+<text x="345" y="160.8" font-size="14" font-weight="700" fill="#173650">Reception</text>
+<text x="236" y="248.4" font-size="16" font-weight="700" fill="#173650">Accommodation</text>
+<path d="M240 230L234.0 218.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M229 208l11.6 9.8 -10.7 5.4Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="86" y="122.8" font-size="17" font-weight="700" fill="#173650">Swimming</text>
+<path d="M89 127L72.9 135.7" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M63 141l9.5 -11.9 5.7 10.6Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M345 246l78-29" fill="none" stroke="#926040" stroke-width="8"/>
+<text x="388" y="258.4" font-size="16" font-weight="700" fill="#173650">Pier</text>
+<path d="M79 289h55" fill="none" stroke="#173650" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="180" y="294.4" font-size="16" font-weight="400" fill="#173650">Footpath</text>
+<path d="M313 289h55" fill="none" stroke="#99631f" stroke-width="5" stroke-dasharray="8 3"/>
+<text x="435" y="294.4" font-size="16" font-weight="400" fill="#173650">Vehicle track</text>
+<path d="M313 239h42l-8 9h-26Zm21-5v-37l-17 37Z" fill="white" stroke="#284766" stroke-width="2"/>
+<path d="M453 239h42l-8 9h-26Zm21-5v-37l-17 37Z" fill="white" stroke="#284766" stroke-width="2"/>
+</g>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">The island before and after development</text>
+</svg>

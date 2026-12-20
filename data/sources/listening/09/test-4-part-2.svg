@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 592" font-family="Arial, sans-serif" role="img" aria-label="Water heater" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="592" fill="white"/>
+<path d="M260 177L381 138L483 165V461L333 480L260 446Z" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<path d="M260 177L333 206V480L260 446Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<path d="M333 206L483 165 M333 397L483 372" fill="none" stroke="#284766" stroke-width="2"/>
+<rect x="338" y="70" width="53" height="92" rx="0" fill="#284766" stroke="#284766" stroke-width="2"/>
+<rect x="324" y="143" width="81" height="32" rx="0" fill="#173650" stroke="#284766" stroke-width="2"/>
+<path d="M360 455v67" fill="none" stroke="#2b78a9" stroke-width="11"/>
+<path d="M389 455v67" fill="none" stroke="#2b78a9" stroke-width="11"/>
+<path d="M429 455v67" fill="none" stroke="#2b78a9" stroke-width="11"/>
+<path d="M429 508h35v42" fill="none" stroke="#2b78a9" stroke-width="11"/>
+<circle cx="389" cy="410" r="9" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M186 237L380.5 402.7" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M389 410l-14.5 -4.5 7.8 -9.1Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="108" y="233.1" font-size="17" font-weight="700" fill="#173650">Central heating</text>
+<text x="108" y="252.5" font-size="17" font-weight="700" fill="#173650">radiators</text>
+<circle cx="433" cy="400" r="9" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M552 254L440.1 391.3" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M433 400l4.2 -14.6 9.3 7.6Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="618" y="259.8" font-size="17" font-weight="700" fill="#173650">Hot water</text>
+<circle cx="359" cy="421" r="9" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M164 368L348.2 418.1" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M359 421l-15.1 2.1 3.1 -11.6Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="86" y="373.8" font-size="17" font-weight="700" fill="#173650">11  ............</text>
+<circle cx="389" cy="447" r="9" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M214 526L378.8 451.6" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M389 447l-10.3 11.2 -4.9 -10.9Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="136" y="531.8" font-size="17" font-weight="700" fill="#173650">12  ............</text>
+<circle cx="433" cy="439" r="9" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M551 503L442.8 444.3" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M433 439l15.2 1.4 -5.7 10.5Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="617" y="508.8" font-size="17" font-weight="700" fill="#173650">13  ............</text>
+<rect x="522" y="54" width="217" height="143" rx="0" fill="white" stroke="#284766" stroke-width="2"/>
+<text x="630.5" y="94.5" font-size="16" font-weight="700" fill="#173650">A  Electricity indicator</text>
+<text x="630.5" y="112.7" font-size="16" font-weight="700" fill="#173650">B  On/off switch</text>
+<text x="630.5" y="130.9" font-size="16" font-weight="700" fill="#173650">C  Reset button</text>
+<text x="630.5" y="149.2" font-size="16" font-weight="700" fill="#173650">D  Time control</text>
+<text x="630.5" y="167.4" font-size="16" font-weight="700" fill="#173650">E  Warning indicator</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Water heater</text>
+</svg>

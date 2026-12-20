@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 841" font-family="Arial, sans-serif" role="img" aria-label="Eiffel Tower · Paris and proposed underground levels" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="841" fill="white"/>
+<rect x="18" y="60" width="373" height="279" rx="6" fill="#fff4df" stroke="#284766" stroke-width="2"/>
+<path d="M20 172Q77 99 206 136T388 201" fill="none" stroke="#2b78a9" stroke-width="24"/>
+<path d="M20 172Q77 99 206 136T388 201" fill="none" stroke="#d5edf7" stroke-width="21"/>
+<text x="156" y="128.8" font-size="17" font-weight="700" fill="#173650">Seine</text>
+<text x="86" y="203.4" font-size="16" font-weight="700" fill="#173650">Eiffel Tower</text>
+<circle cx="79" cy="173" r="6" fill="#284766" stroke="#284766" stroke-width="2"/>
+<text x="147" y="260.1" font-size="15" font-weight="700" fill="#173650">École Militaire</text>
+<text x="262" y="95.1" font-size="15" font-weight="700" fill="#173650">Place de la Concorde</text>
+<text x="294" y="182.1" font-size="15" font-weight="700" fill="#173650">Musée d’Orsay</text>
+<text x="255" y="217.1" font-size="15" font-weight="700" fill="#173650">Hôtel des Invalides</text>
+<text x="342" y="133.1" font-size="15" font-weight="700" fill="#173650">Louvre</text>
+<text x="261" y="308.4" font-size="16" font-weight="700" fill="#173650">Jardin du Luxembourg</text>
+<path d="M421 520Q544 401 553 90H566Q573 403 699 520H648Q562 377 474 520Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<rect x="508" y="370" width="106" height="12" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<rect x="480" y="433" width="161" height="12" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="346" y="397.1" font-size="17" font-weight="700" fill="#173650">Viewing platforms</text>
+<text x="346" y="416.5" font-size="17" font-weight="700" fill="#173650">1,665 steps</text>
+<path d="M427 390L489.0 377.3" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M500 375l-12.5 8.7 -2.4 -11.8Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M429 414L467.9 432.2" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M478 437l-15.2 -0.5 5.1 -10.9Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="180" y="488.3" font-size="18" font-weight="700" fill="#173650">Height · 324 m</text>
+<text x="180" y="508.9" font-size="18" font-weight="700" fill="#173650">Metal structure · 10,100 tonnes</text>
+<text x="180" y="529.4" font-size="18" font-weight="700" fill="#173650">First platform · 57 m</text>
+<text x="180" y="549.9" font-size="18" font-weight="700" fill="#173650">Second platform · 115 m</text>
+<text x="550" y="502.1" font-size="15" font-weight="700" fill="#173650">Foundations</text>
+<rect x="420" y="524" width="281" height="36" rx="0" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<text x="560.5" y="548.1" font-size="18" font-weight="700" fill="#173650">Glass ceiling</text>
+<rect x="421" y="560" width="278" height="49" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="560" y="590.6" font-size="18" font-weight="700" fill="#173650">Level 1</text>
+<text x="211" y="589.8" font-size="17" font-weight="700" fill="#173650">Ticket office and tower access</text>
+<path d="M361 584L400.8 584.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M412 584l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="421" y="609" width="278" height="49" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<text x="560" y="639.6" font-size="18" font-weight="700" fill="#173650">Level 2</text>
+<text x="211" y="638.8" font-size="17" font-weight="700" fill="#173650">Shops and restaurants</text>
+<path d="M361 633L400.8 633.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M412 633l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="421" y="658" width="278" height="49" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="560" y="688.6" font-size="18" font-weight="700" fill="#173650">Level 3</text>
+<text x="211" y="687.8" font-size="17" font-weight="700" fill="#173650">Cinema and museum</text>
+<path d="M361 682L400.8 682.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M412 682l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="421" y="707" width="278" height="49" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<text x="560" y="737.6" font-size="18" font-weight="700" fill="#173650">Level 4</text>
+<text x="211" y="736.8" font-size="17" font-weight="700" fill="#173650">Parking</text>
+<path d="M361 731L400.8 731.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M412 731l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="421" y="756" width="278" height="49" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="560" y="786.6" font-size="18" font-weight="700" fill="#173650">Level 5</text>
+<text x="211" y="785.8" font-size="17" font-weight="700" fill="#173650">Parking</text>
+<path d="M361 780L400.8 780.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M412 780l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="459" y="562" width="28" height="241" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<text x="473" y="670.4" font-size="16" font-weight="700" fill="#173650" transform="rotate(-90 473 665)">Lift</text>
+<rect x="645" y="562" width="28" height="241" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<text x="659" y="670.4" font-size="16" font-weight="700" fill="#173650" transform="rotate(-90 659 665)">Lift</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Eiffel Tower · Paris and proposed underground levels</text>
+</svg>

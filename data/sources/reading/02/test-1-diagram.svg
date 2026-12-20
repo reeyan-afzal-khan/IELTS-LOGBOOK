@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 393" font-family="Arial, sans-serif" role="img" aria-label="Cross-section of the original area of the island" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="393" fill="white"/>
+<rect x="23" y="219" width="714" height="136" rx="0" fill="#d5edf7" stroke="#2b78a9" stroke-width="2"/>
+<path d="M41 355L98 191H672L722 355Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M155 219L208 317L479 316L527 219Z" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<g transform="translate(196 235) scale(1)">
+<path d="M-28-9L5-15L28-6L26 8L-2 15L-31 5Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+</g>
+<g transform="translate(255 235) scale(1)">
+<path d="M-28-9L5-15L28-6L26 8L-2 15L-31 5Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+</g>
+<g transform="translate(314 235) scale(1)">
+<path d="M-28-9L5-15L28-6L26 8L-2 15L-31 5Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+</g>
+<g transform="translate(373 235) scale(1)">
+<path d="M-28-9L5-15L28-6L26 8L-2 15L-31 5Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+</g>
+<g transform="translate(432 235) scale(1)">
+<path d="M-28-9L5-15L28-6L26 8L-2 15L-31 5Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+</g>
+<g transform="translate(491 235) scale(1)">
+<path d="M-28-9L5-15L28-6L26 8L-2 15L-31 5Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+</g>
+<g transform="translate(224 266) scale(1)">
+<path d="M-28-9L5-15L28-6L26 8L-2 15L-31 5Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+</g>
+<g transform="translate(283 266) scale(1)">
+<path d="M-28-9L5-15L28-6L26 8L-2 15L-31 5Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+</g>
+<g transform="translate(342 266) scale(1)">
+<path d="M-28-9L5-15L28-6L26 8L-2 15L-31 5Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+</g>
+<g transform="translate(401 266) scale(1)">
+<path d="M-28-9L5-15L28-6L26 8L-2 15L-31 5Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+</g>
+<g transform="translate(460 266) scale(1)">
+<path d="M-28-9L5-15L28-6L26 8L-2 15L-31 5Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+</g>
+<g transform="translate(252 297) scale(1)">
+<path d="M-28-9L5-15L28-6L26 8L-2 15L-31 5Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+</g>
+<g transform="translate(311 297) scale(1)">
+<path d="M-28-9L5-15L28-6L26 8L-2 15L-31 5Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+</g>
+<g transform="translate(370 297) scale(1)">
+<path d="M-28-9L5-15L28-6L26 8L-2 15L-31 5Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+</g>
+<g transform="translate(429 297) scale(1)">
+<path d="M-28-9L5-15L28-6L26 8L-2 15L-31 5Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+</g>
+<rect x="96" y="181" width="576" height="35" rx="0" fill="#f4dfad" stroke="#284766" stroke-width="2"/>
+<path d="M193 131L450.8 131.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M462 131l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M462 131L204.2 131.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M193 131l14.0 -6.0 0.0 12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<circle cx="327.5" cy="96" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="327.5" y="101.8" font-size="17" font-weight="700" fill="#173650">6</text>
+<path d="M546 131L646.8 131.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M658 131l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M658 131L557.2 131.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M546 131l14.0 -6.0 0.0 12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<circle cx="602" cy="96" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="602" y="101.8" font-size="17" font-weight="700" fill="#173650">7</text>
+<text x="58" y="203.8" font-size="17" font-weight="700" fill="#173650">Water</text>
+<circle cx="383" cy="196" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="383" y="201.8" font-size="17" font-weight="700" fill="#173650">8</text>
+<circle cx="351" cy="338" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="351" y="343.8" font-size="17" font-weight="700" fill="#173650">9</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Cross-section of the original area of the island</text>
+</svg>

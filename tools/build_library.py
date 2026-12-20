@@ -1,7 +1,7 @@
-"""Build the practice library the app reads (data/library): the Academic tests of Cambridge IELTS 1-21.
+"""Build the Academic practice library for Cambridge IELTS 1-21 and Logbook Originals.
 
 Inputs (data/sources)
-  catalog.json                    every book and test
+  catalog.json, originals.json    imported books and independent mock tests
   listening/<book>/<test>.md      each Listening paper and its answers, with any maps and diagrams beside it
   reading/<book>/<test>.md        each Reading paper: passages, questions and answers (see papers.md)
   transcripts/<book>/<test>.md    each Listening test's transcript: "## Part 1" to "## Part 4", then a
@@ -22,7 +22,7 @@ Outputs (data/library)
                                   answer keys, transcript and model answers as text
                                   listening.webm is supplied separately and never overwritten
                                   figures/ holds maps, diagrams and charts
-  samples/writing.js              the Writing samples, with samples/task-1/NN.webp figures
+  samples/writing.js              the Writing samples, with SVG drawings and WebP references
 The build report (gaps and checks worth reviewing) goes to data/sources/build-report.txt.
 
 Each data file is a small script holding JSON, `(window.IELTS_LIBRARY ...)<slot> = {...};`: opened
@@ -47,6 +47,7 @@ import sys
 from PIL import Image
 
 from bundle_web import build as bundle_app
+from figures import draw, stack
 from papers import TYPE_LABELS, read_paper
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -55,6 +56,7 @@ CATALOG = SOURCES / "catalog.json"
 SPEAKING = SOURCES / "speaking.json"
 TRANSCRIPTS = SOURCES / "transcripts"
 WRITING = SOURCES / "writing"
+CHARTS = json.loads((WRITING / "figures.json").read_text(encoding="utf-8"))
 AUDIO_MANIFEST = SOURCES / "audio.json"
 WRITING_SAMPLES = SOURCES / "writing-samples"
 REPORT = SOURCES / "build-report.txt"
@@ -85,7 +87,12 @@ class Figures:
         place_image(source, LIBRARY / target)
         with Image.open(source) as image:
             width, height = image.size
-        return f'<img alt="{escape(description)}" src="{target}" width="{width}" height="{height}"/>'
+        scan = f'<img alt="{escape(description)}" src="{target}" width="{width}" height="{height}"/>'
+        drawing = source.with_suffix(".svg")
+        if self.skill != "writing" and drawing.is_file():
+            return (f'<span class="task-figure paper-drawing">{redrawn_figure(drawing)}'
+                    f'<span class="paper-scan" hidden>{scan}</span></span>')
+        return scan
 
 
 def place_image(source, target):
@@ -157,6 +164,7 @@ def text_sections(path):
 
 SPEAKER = re.compile(r"^([A-Z][A-Z0-9 .'&-]{0,40}): +")
 QUESTION_MARK = re.compile(r"\[Q(\d+)\]")
+TIME_MARK = re.compile(r"^\[(\d+):([0-5]\d(?:\.\d+)?)\] +")
 
 
 def transcript(book, test, count, issues):
@@ -169,16 +177,27 @@ def transcript(book, test, count, issues):
     if not path.is_file():
         return None
     parts = []
-    for heading, paragraphs in text_sections(path):
+    sections = text_sections(path)
+    automatic = bool(sections and sections[0] == ("# Machine transcript", []))
+    for heading, paragraphs in sections[int(automatic):]:
         match = re.fullmatch(r"## Part ([1-4])", heading)
         if not match:
             raise ValueError(f"{path.relative_to(ROOT)}: expected '## Part 1' to '## Part 4', found {heading!r}")
         lines = []
         for paragraph in paragraphs:
             paragraph = re.sub(r"\s+", " ", paragraph)
+            if automatic:
+                stamp = TIME_MARK.match(paragraph)
+                if not stamp:
+                    raise ValueError(f"{path}: missing timestamp in {paragraph[:50]}")
+                lines.append({"start": 60 * int(stamp[1]) + float(stamp[2]), "speaker": "",
+                              "text": paragraph[stamp.end():]})
+                continue
             speaker = SPEAKER.match(paragraph)
             lines.append({"speaker": speaker[1] if speaker else "", "text": paragraph[speaker.end():] if speaker else paragraph})
         parts.append({"number": int(match[1]), "lines": lines})
+        if automatic:
+            parts[-1]["source"] = "machine"
     if [part["number"] for part in parts] != [1, 2, 3, 4]:
         issues.append(f"{book} {test['id']} transcript: found parts {[part['number'] for part in parts]}")
     beyond = sorted({int(n) for part in parts for line in part["lines"] for n in QUESTION_MARK.findall(line["text"]) if not 1 <= int(n) <= count})
@@ -188,7 +207,7 @@ def transcript(book, test, count, issues):
 
 
 FIGURE_LINE = re.compile(r"!\[([^\]]*)\]\(([^()\s]+)\)")
-WRITING_HEADING = re.compile(r"# (?:Task ([12])|(Model) answer: Task ([12])|(Sample) answer: Task ([12]), Band (\d(?:\.\d)?))")
+WRITING_HEADING = re.compile(r"# (?:Task ([12])|(Model|Practice) answer: Task ([12])|(Sample) answer: Task ([12]), Band (\d(?:\.\d)?))")
 
 
 def writing(book, test, folder, issues):
@@ -214,6 +233,8 @@ def writing(book, test, folder, issues):
         else:
             samples.append({"task": int(match[3] or match[5]), "kind": "model" if match[2] else "sample",
                             "band": match[6], "answer": paragraphs, "comment": []})
+            if match[2] == "Practice":
+                samples[-1]["source"] = "logbook"
     if [task["number"] for task in tasks] != [1, 2]:
         issues.append(f"{where}: found tasks {[task['number'] for task in tasks]}")
     return {"timeLimit": TIME_LIMITS["writing"], "note": " ".join(notes) or None, "tasks": tasks, "samples": samples}
@@ -230,9 +251,22 @@ def writing_task(path, number, paragraphs, figures):
             figure = True
             if picture[2].endswith(".html"):
                 html.append(f'<div class="task-figure">{redrawn_figure(path.parent / picture[2])}</div>')
-                redrawn = True
+                redrawn = path.parent.name != "originals"
             else:
-                html.append(f"<p>{figures(picture[2], picture[1])}</p>")
+                scan = figures(picture[2], picture[1])
+                key = path.parent.name + path.stem.removeprefix("test-")
+                plan = (path.parent / picture[2]).with_suffix(".svg")
+                if key in CHARTS or plan.is_file():
+                    redrawn = True
+                    drawing = redrawn_figure(plan) if plan.is_file() else "".join(draw(spec) for spec in CHARTS[key])
+                    approximate = any(spec[0] in ("line", "bar", "horizontal") and spec[-1] is not True
+                                      for spec in CHARTS.get(key, []))
+                    caption = "Redrawn for practice." + (" Unlabelled values are approximate." if approximate else "")
+                    html.append(f'<div class="task-figure">{drawing}</div>'
+                                f'<small class="drawing-note">{caption}</small>'
+                                f'<details class="source-figure"><summary>View source scan</summary>{scan}</details>')
+                else:
+                    html.append(f"<p>{scan}</p>")
         elif paragraph.startswith(">"):
             notes.append(re.sub(r"\s*\n>\s*", " ", paragraph.lstrip("> ")))
         # The exam screen prints the time and length above the task, as the real test does.
@@ -321,6 +355,7 @@ def main():
     argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
+    catalog["books"].append(json.loads((SOURCES / "originals.json").read_text(encoding="utf-8")))
     typed_speaking = json.loads(SPEAKING.read_text(encoding="utf-8"))
     audio = load_audio()
     issues = []
@@ -378,7 +413,7 @@ def writing_samples():
     source = WRITING_SAMPLES / "samples.json"
     if not source.is_file():
         return None
-    from PIL import Image
+    specs = json.loads((WRITING_SAMPLES / "figures.json").read_text(encoding="utf-8"))
     data = json.loads(source.read_text(encoding="utf-8"))
     for sample in data["task1"]:
         figure = WRITING_SAMPLES / sample["figure"]
@@ -386,6 +421,19 @@ def writing_samples():
         link_file(figure, LIBRARY / target)
         with Image.open(figure) as image:
             sample["figure"] = {"src": target, "w": image.width, "h": image.height}
+        spec = specs.get(f"{sample['id']:02d}")
+        plan = figure.with_suffix(".svg")
+        if isinstance(spec, str):
+            # Some study reports use exactly the same visual as a full paper.
+            plan = WRITING / spec[:2] / f"test-{spec[2]}-task-1.svg"
+            spec = CHARTS.get(spec)
+        if spec or plan.is_file():
+            markup, width, height = stack([draw(chart) for chart in spec] if spec else [redrawn_figure(plan)])
+            drawing = target.replace(".webp", ".svg")
+            output = LIBRARY / drawing
+            if not output.exists() or output.read_text(encoding="utf-8") != markup:
+                output.write_text(markup, encoding="utf-8")
+            sample["figure"] = {"src": drawing, "w": width, "h": height, "original": sample["figure"]}
     write_data(LIBRARY / "samples" / "writing.js", {"schema": SCHEMA_VERSION, **data}, '.tests["samples/writing"]')
     return {"writing": {"task1": len(data["task1"]), "task2": len(data["task2"])}}
 

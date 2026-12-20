@@ -142,7 +142,7 @@ Complete the sentences below. Write **NO MORE THAN TWO WORDS AND/OR A NUMBER** f
 3. 15
 4. 25
 5. 10 minutes
-6. Conference Park
+6. conference pack
 7. south
 8. library
 9. 5

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 585" font-family="Arial, sans-serif" role="img" aria-label="Cross-section of a Roman qanat shaft" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="585" fill="white"/>
+<rect x="147" y="160" width="130" height="284" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<rect x="486" y="160" width="130" height="284" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<rect x="254" y="138" width="247" height="22" rx="10" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<path d="M366 137Q377 109 391 137M277 209H486M380 209V363" fill="none" stroke="#284766" stroke-width="3"/>
+<circle cx="380" cy="370" r="8" fill="#173650" stroke="#284766" stroke-width="2"/>
+<rect x="277" y="248" width="17" height="14" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<rect x="469" y="248" width="17" height="14" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<rect x="277" y="300" width="17" height="14" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<rect x="469" y="300" width="17" height="14" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<rect x="277" y="352" width="17" height="14" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<rect x="469" y="352" width="17" height="14" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<text x="458" y="91.1" font-size="18" font-weight="700" fill="#173650">4  ......................... made of wood or stone</text>
+<path d="M461 101L451.1 126.6" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M447 137l-0.5 -15.2 11.2 4.3Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="408" y="253.8" font-size="17" font-weight="700" fill="#173650">Rod</text>
+<path d="M411 234L411.0 223.2" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M411 212l6.0 14.0 -12.0 -0.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="525" y="493.8" font-size="17" font-weight="700" fill="#173650">5  ................. attached to the plumb line</text>
+<path d="M447 470L396.6 382.7" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M391 373l12.2 9.1 -10.4 6.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="250" y="552.1" font-size="18" font-weight="700" fill="#173650">Handholds and footholds used for 6  .................</text>
+<path d="M179 519L272.2 366.6" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M278 357l-2.2 15.1 -10.2 -6.3Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Cross-section of a Roman qanat shaft</text>
+</svg>

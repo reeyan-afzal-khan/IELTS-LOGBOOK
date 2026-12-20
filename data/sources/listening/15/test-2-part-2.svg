@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 642" font-family="Arial, sans-serif" role="img" aria-label="Minster Park" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="642" fill="white"/>
+<rect x="86" y="102" width="581" height="477" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<text x="661" y="60.8" font-size="17" font-weight="700" fill="#173650">N</text>
+<path d="M661 69l-11 30 11-7 11 7Z" fill="#284766" stroke="#284766" stroke-width="2"/>
+<path d="M661 87v24" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M68 102Q280 83 410 124T676 137" fill="none" stroke="#2b78a9" stroke-width="51"/>
+<path d="M68 102Q280 83 410 124T676 137" fill="none" stroke="#d5edf7" stroke-width="48"/>
+<text x="370" y="123.5" font-size="19" font-weight="700" fill="#173650" transform="rotate(10 370 117)">River</text>
+<path d="M89 348Q157 345 186 225Q219 239 300 204Q391 179 526 218Q574 224 580 274T662 344 M186 225L170 171 M186 225L143 491Q136 539 189 535Q313 511 346 550L372 577M349 553Q375 520 493 527Q579 537 579 477L583 341M191 348L634 340 M352 207V570 M84 356L173 396" fill="none" stroke="#284766" stroke-width="23"/>
+<path d="M89 348Q157 345 186 225Q219 239 300 204Q391 179 526 218Q574 224 580 274T662 344 M186 225L170 171 M186 225L143 491Q136 539 189 535Q313 511 346 550L372 577M349 553Q375 520 493 527Q579 537 579 477L583 341M191 348L634 340 M352 207V570 M84 356L173 396" fill="none" stroke="#ffffff" stroke-width="20"/>
+<circle cx="352" cy="364" r="55" fill="white" stroke="#284766" stroke-width="2"/>
+<circle cx="352" cy="364" r="42" fill="#d5edf7" stroke="#2b78a9" stroke-width="2"/>
+<text x="352" y="360.1" font-size="17" font-weight="700" fill="#173650">Lily</text>
+<text x="352" y="379.5" font-size="17" font-weight="700" fill="#173650">pond</text>
+<text x="48" y="344.3" font-size="16" font-weight="700" fill="#173650">West</text>
+<text x="48" y="362.6" font-size="16" font-weight="700" fill="#173650">gate</text>
+<text x="708" y="331.3" font-size="16" font-weight="700" fill="#173650">East</text>
+<text x="708" y="349.6" font-size="16" font-weight="700" fill="#173650">gate</text>
+<text x="366" y="618.1" font-size="18" font-weight="700" fill="#173650">South gate</text>
+<circle cx="149" cy="181" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="149" y="186.8" font-size="17" font-weight="700" fill="#173650">A</text>
+<circle cx="352" cy="172" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="352" y="177.8" font-size="17" font-weight="700" fill="#173650">B</text>
+<circle cx="605" cy="208" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="605" y="213.8" font-size="17" font-weight="700" fill="#173650">C</text>
+<circle cx="267" cy="386" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="267" y="391.8" font-size="17" font-weight="700" fill="#173650">D</text>
+<circle cx="352" cy="295" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="352" y="300.8" font-size="17" font-weight="700" fill="#173650">E</text>
+<circle cx="611" cy="381" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="611" y="386.8" font-size="17" font-weight="700" fill="#173650">F</text>
+<circle cx="109" cy="522" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="109" y="527.8" font-size="17" font-weight="700" fill="#173650">G</text>
+<circle cx="316" cy="493" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="316" y="498.8" font-size="17" font-weight="700" fill="#173650">H</text>
+<circle cx="548" cy="469" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="548" y="474.8" font-size="17" font-weight="700" fill="#173650">I</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Minster Park</text>
+</svg>

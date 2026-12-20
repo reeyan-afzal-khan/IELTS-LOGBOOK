@@ -1,6 +1,12 @@
 # Test check, December 2026
 
-A record of the check of all 84 tests: what was wrong, what was fixed and what is still open. Nothing reads this file, so you can delete it.
+This report records the original check of 84 Cambridge tests. The sections beginning with **How it was checked** describe the library at that time.
+
+## Follow-up after reviewing the recordings
+
+Books 4, 6 and 10 now include timestamped machine transcripts. These can contain errors. Audio also supplied the missing passages in Book 20 Test 2 Part 3 and Test 3 Part 1. Fifteen tests received independent practice answers for both Writing tasks. The two Logbook Originals are separate from the historical check.
+
+Eight Listening keys changed for practice. Book 4 Test 4 Q8 now accepts “music” as well as the printed “tapes”. Book 6 Test 4 Q6 uses “conference pack”. In Book 10 both singular and plural forms are accepted for Test 1 Q32 and Q39, Test 3 Q31 and Q40, and Test 4 Q4. Test 4 Q19 uses “guided tour” after the printed article “a”. These are local grading decisions. Books 6 and 10 still lack printed keys in this collection.
 
 ## How it was checked
 

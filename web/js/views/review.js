@@ -1,10 +1,10 @@
 // Reviewing a finished attempt: marks, mistakes, reflections and self-assessment.
 import { h, icon, bandText, minutes, clock, formatDate, formatTime, percent, words, debounce, toast, confirmDialog, SKILL_NAMES, TRACK_NAMES } from "../util.js";
-import { listAttempts, getAttempt, saveAttempt, deleteAttempt, loadTest, loadIndex, libraryUrl, recordingSource, saveWarning, TRASH_NOTE } from "../api.js";
-import { ERROR_TAGS, WRITING_CRITERIA, SPEAKING_CRITERIA, BAND_GUIDE, criteriaBand, writingBand, attemptBand, overallBand } from "../marking.js";
+import { listAttempts, getAttempt, saveAttempt, deleteAttempt, loadTest, loadIndex, recordingSource, saveWarning, TRASH_NOTE } from "../api.js";
+import { ERROR_TAGS, WRITING_CRITERIA, SPEAKING_CRITERIA, BAND_GUIDE, criteriaBand, writingBand, attemptBand, overallBand, questionsOf } from "../marking.js";
 import { accuracyBars } from "../charts.js";
 import { renderPaper } from "../exam/paper.js";
-import { taskPaper, transcriptParts, transcriptText, writingAnswer } from "./material.js";
+import { taskPaper, transcriptParts, transcriptText, partPlayer, writingAnswer, answerExplanation } from "./material.js";
 
 function scoreTile(label, value, note) {
   return h("div", { class: "tile" }, h("span", { class: "tile-label", text: label }), h("span", { class: "tile-value", text: value }), note ? h("span", { class: "tile-note", text: note }) : null);
@@ -92,7 +92,8 @@ function persistFor(attempt) {
 
 // --- Listening and Reading ------------------------------------------------------------------------------
 
-function answersTable(attempt, index, persist) {
+function answersTable(attempt, index, persist, test) {
+  const key = new Map(questionsOf(test, attempt.skill).map(q => [q.n, q]));
   const filter = { mode: "all" };
   const chips = h("div", { class: "chips", role: "group", "aria-label": "Show" });
   const body = h("tbody");
@@ -111,6 +112,7 @@ function answersTable(attempt, index, persist) {
   function draw() {
     const rows = attempt.questions.filter(q => filter.mode === "all" || (filter.mode === "wrong" ? q.keyed && !q.correct : q.flagged));
     body.replaceChildren(...rows.map(q => {
+      const question = key.get(q.n);
       const mark = !q.keyed ? h("span", { class: "badge badge-muted", text: "No key" })
         : q.correct ? h("span", { class: "mark-ok" }, icon("check", "Correct")) : h("span", { class: "mark-bad" }, icon("x", "Wrong"));
       const tags = h("div", { class: "tags" });
@@ -141,7 +143,7 @@ function answersTable(attempt, index, persist) {
       return h("tr", {},
         h("td", { class: "num" }, h("b", { text: q.n }), q.flagged ? h("span", { class: "x-flag-mark", title: "Flagged for review" }, " ", icon("flag")) : null),
         h("td", { class: q.value ? (q.keyed && !q.correct ? "yours-bad" : "") : "empty", text: q.value || "no answer" }),
-        h("td", { text: q.key || "–" }),
+        h("td", {}, q.key || "–", question && question.key === q.key ? answerExplanation(question.explanation) : null),
         h("td", { class: "mark" }, mark),
         h("td", { text: index.questionTypes[q.type] ?? q.type ?? "" }),
         h("td", {}, tags));
@@ -155,32 +157,6 @@ function answersTable(attempt, index, persist) {
     h("div", { class: "table-wrap" }, h("table", { class: "data answer-table" },
       h("thead", {}, h("tr", {}, ["#", "Your answer", "Correct answer", "", "Question type", "Why it went wrong"].map(text => h("th", { text })))),
       body)));
-}
-
-function partPlayer(recording) {
-  const source = libraryUrl(recording.src);
-  const start = recording.start;
-  const end = start + recording.duration;
-  const clipped = source && Number.isFinite(start) && Number.isFinite(end);
-  const audio = h("audio", {
-    controls: true, preload: "none", src: clipped ? `${source}#t=${start},${end}` : source,
-    style: { width: "100%", margin: "6px 0 12px" },
-  });
-  if (clipped) {
-    audio.addEventListener("play", () => {
-      if (audio.currentTime < start || audio.currentTime >= end) audio.currentTime = start;
-    });
-    audio.addEventListener("seeking", () => {
-      if (audio.currentTime < start || audio.currentTime > end) audio.currentTime = start;
-    });
-    audio.addEventListener("timeupdate", () => {
-      if (audio.currentTime >= end) {
-        audio.pause();
-        audio.currentTime = start;
-      }
-    });
-  }
-  return audio;
 }
 
 function listenAgain(test, attempt) {
@@ -197,10 +173,13 @@ function listenAgain(test, attempt) {
         h("span", {}, h("b", { text: `Part ${part.number}` }), h("span", { class: "book-meta", text: `Questions ${part.first}–${part.last}${wrong.length ? ` · wrong: ${wrong.join(", ")}` : " · all correct"}` })),
         part.audio ? h("span", { class: "badge", text: clock(part.audio.duration ?? 0) }) : h("span", { class: "badge badge-warn", text: "No audio" })));
     const inner = h("div", { style: { padding: "0 18px 18px" } });
-    if (part.audio) inner.append(partPlayer(part.audio));
+    const player = partPlayer(part.audio);
+    if (player) inner.append(player);
     if (part.html) inner.append(h("p", { class: "paper-label", text: "Your answers on the question paper" }), markedPaper(part.html, part, attempt));
     const spoken = script.find(item => item.number === part.number);
-    if (spoken) inner.append(h("p", { class: "paper-label", text: "Transcript. Each number marks the words that answer that question." }), transcriptText(spoken, marks));
+    if (spoken) inner.append(h("p", { class: "paper-label", text: spoken.source === "machine"
+      ? "Transcript" : "Transcript. Each number marks the words that answer that question." }),
+      transcriptText(spoken, marks, player, part.audio?.start));
     details.append(inner);
     container.append(details);
   }
@@ -245,7 +224,7 @@ async function objectiveReview(attempt) {
         accuracyBars(Object.entries(sections).map(([number, value]) => ({ label: `${sectionLabel} ${number}`, ...value })), { weakBelow: 0.6 })),
       h("section", { class: "card" }, h("div", { class: "card-head" }, h("h2", { text: "By question type" })),
         accuracyBars(Object.entries(types).map(([type, value]) => ({ label: index.questionTypes[type] ?? type, ...value })).sort((a, b) => a.correct / a.total - b.correct / b.total), { weakBelow: 0.6 }))),
-    answersTable(attempt, index, persist),
+    answersTable(attempt, index, persist, test),
     reflectionCard(attempt, persist),
     attempt.skill === "listening" ? listenAgain(test, attempt) : null,
     attempt.skill === "reading" ? h("section", { class: "card" },

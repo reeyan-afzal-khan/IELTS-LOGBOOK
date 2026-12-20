@@ -1,0 +1,9 @@
+{
+  "id": "originals",
+  "title": "Logbook Originals",
+  "note": "Independent practice with synthetic Listening voices, Reading explanations and model Writing answers. Scores are practice estimates.",
+  "tests": [
+    { "id": "test-1", "title": "Test 1", "track": "academic" },
+    { "id": "test-2", "title": "Test 2", "track": "academic" }
+  ]
+}

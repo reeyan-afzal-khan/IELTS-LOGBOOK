@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 327" font-family="Arial, sans-serif" role="img" aria-label="First hat" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="327" fill="white"/>
+<circle cx="197" cy="167" r="97" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<path d="M115 220L197 167" fill="none" stroke="#284766" stroke-width="3" stroke-dasharray="7 6"/>
+<path d="M197 167L246 251" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="197" y="304.5" font-size="22" font-weight="700" fill="#173650">A</text>
+<path d="M451 232L558 74L665 232Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M451 232C451 200 665 200 665 232C665 262 451 262 451 232Z" fill="white" stroke="#284766" stroke-width="2"/>
+<text x="558" y="304.1" font-size="21" font-weight="700" fill="#173650">B    Conical hat</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">First hat</text>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 972" font-family="Arial, sans-serif" role="img" aria-label="Manufacturing consumer goods" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="972" fill="white"/>
+<text x="185" y="82.8" font-size="17" font-weight="700" fill="#173650">Manufacturing process</text>
+<path d="M294 78L332.8 78.0" fill="none" stroke="#284766" stroke-width="3"/>
+<path d="M344 78l-14.0 6.0 0.0 -12.0Z" fill="#284766" stroke="#284766" stroke-width="1"/>
+<text x="523" y="82.8" font-size="17" font-weight="700" fill="#173650">Information feedback</text>
+<path d="M632 78L674.8 78.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M686 78l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="37" y="124" width="208" height="62" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<text x="141" y="161.1" font-size="18" font-weight="700" fill="#173650">Raw materials</text>
+<rect x="283" y="124" width="211" height="62" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<text x="388.5" y="150.9" font-size="18" font-weight="700" fill="#173650">Manufactured</text>
+<text x="388.5" y="171.4" font-size="18" font-weight="700" fill="#173650">components</text>
+<path d="M144 188L207.5 228.0" fill="none" stroke="#284766" stroke-width="3"/>
+<path d="M217 234l-15.0 -2.4 6.4 -10.2Z" fill="#284766" stroke="#284766" stroke-width="1"/>
+<path d="M369 188L319.8 227.0" fill="none" stroke="#284766" stroke-width="3"/>
+<path d="M311 234l7.2 -13.4 7.5 9.4Z" fill="#284766" stroke="#284766" stroke-width="1"/>
+<rect x="142" y="238" width="226" height="54" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<text x="255" y="271.1" font-size="18" font-weight="700" fill="#173650">Storage</text>
+<path d="M255 294L255.0 316.8" fill="none" stroke="#284766" stroke-width="3"/>
+<path d="M255 328l-6.0 -14.0 12.0 -0.0Z" fill="#284766" stroke="#284766" stroke-width="1"/>
+<rect x="142" y="330" width="226" height="54" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<text x="255" y="363.1" font-size="18" font-weight="700" fill="#173650">Production planning</text>
+<path d="M255 386L255.0 408.8" fill="none" stroke="#284766" stroke-width="3"/>
+<path d="M255 420l-6.0 -14.0 12.0 -0.0Z" fill="#284766" stroke="#284766" stroke-width="1"/>
+<rect x="142" y="422" width="226" height="54" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<text x="255" y="455.1" font-size="18" font-weight="700" fill="#173650">Assembly</text>
+<path d="M255 478L255.0 500.8" fill="none" stroke="#284766" stroke-width="3"/>
+<path d="M255 512l-6.0 -14.0 12.0 -0.0Z" fill="#284766" stroke="#284766" stroke-width="1"/>
+<rect x="142" y="514" width="226" height="54" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<text x="255" y="547.1" font-size="18" font-weight="700" fill="#173650">Inspection</text>
+<path d="M255 570L255.0 592.8" fill="none" stroke="#284766" stroke-width="3"/>
+<path d="M255 604l-6.0 -14.0 12.0 -0.0Z" fill="#284766" stroke="#284766" stroke-width="1"/>
+<rect x="142" y="606" width="226" height="54" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<text x="255" y="639.1" font-size="18" font-weight="700" fill="#173650">Testing</text>
+<path d="M255 662L255.0 684.8" fill="none" stroke="#284766" stroke-width="3"/>
+<path d="M255 696l-6.0 -14.0 12.0 -0.0Z" fill="#284766" stroke="#284766" stroke-width="1"/>
+<rect x="142" y="698" width="226" height="54" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<text x="255" y="731.1" font-size="18" font-weight="700" fill="#173650">Packaging</text>
+<path d="M255 754L255.0 776.8" fill="none" stroke="#284766" stroke-width="3"/>
+<path d="M255 788l-6.0 -14.0 12.0 -0.0Z" fill="#284766" stroke="#284766" stroke-width="1"/>
+<rect x="142" y="790" width="226" height="54" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<text x="255" y="823.1" font-size="18" font-weight="700" fill="#173650">Despatch</text>
+<path d="M255 846L255.0 868.8" fill="none" stroke="#284766" stroke-width="3"/>
+<path d="M255 880l-6.0 -14.0 12.0 -0.0Z" fill="#284766" stroke="#284766" stroke-width="1"/>
+<rect x="142" y="882" width="226" height="54" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<text x="255" y="915.1" font-size="18" font-weight="700" fill="#173650">Sales</text>
+<rect x="538" y="206" width="195" height="58" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="635.5" y="241.1" font-size="18" font-weight="700" fill="#173650">Product research</text>
+<rect x="538" y="328" width="195" height="58" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="635.5" y="363.1" font-size="18" font-weight="700" fill="#173650">Design</text>
+<path d="M636 269L636.0 313.8" fill="none" stroke="#284766" stroke-width="3"/>
+<path d="M636 325l-6.0 -14.0 12.0 -0.0Z" fill="#284766" stroke="#284766" stroke-width="1"/>
+<path d="M535 357L382.2 357.0" fill="none" stroke="#284766" stroke-width="3"/>
+<path d="M371 357l14.0 -6.0 0.0 12.0Z" fill="#284766" stroke="#284766" stroke-width="1"/>
+<rect x="538" y="585" width="195" height="73" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<text x="635.5" y="627.6" font-size="18" font-weight="700" fill="#173650">Market research</text>
+<rect x="515" y="709" width="162" height="54" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<text x="596" y="742.1" font-size="18" font-weight="700" fill="#173650">Advertising</text>
+<path d="M142 358H98V262H132 M142 908H50V380H133 M370 635H448V474H574V398 M370 910H712V672 M683 585V398 M538 627H489V665H414V726H375" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M98 262L128.8 262.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M140 262l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M82 380L128.8 380.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M140 380l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M574 472L574.0 400.2" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M574 389l6.0 14.0 -12.0 -0.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M712 713L712.0 672.2" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M712 661l6.0 14.0 -12.0 -0.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M683 467L683.0 401.2" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M683 390l6.0 14.0 -12.0 -0.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M411 726L382.2 726.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M371 726l14.0 -6.0 0.0 12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M594 659L594.0 694.8" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M594 706l-6.0 -14.0 12.0 -0.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Manufacturing consumer goods</text>
+</svg>

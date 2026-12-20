@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 559" font-family="Arial, sans-serif" role="img" aria-label="The Persian qanat method" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="559" fill="white"/>
+<path d="M63 172Q198 233 338 241T552 273L661 318L703 321V453H63Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M63 175Q138 197 142 297T291 449H63Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<path d="M140 274L609 329L721 335" fill="none" stroke="#d5edf7" stroke-width="14"/>
+<rect x="201" y="213" width="17" height="71" rx="0" fill="white" stroke="white" stroke-width="2"/>
+<path d="M201 213v-31m24 31v-31" fill="none" stroke="#284766" stroke-width="4"/>
+<rect x="287" y="236" width="17" height="58" rx="0" fill="white" stroke="white" stroke-width="2"/>
+<path d="M287 236v-31m24 31v-31" fill="none" stroke="#284766" stroke-width="4"/>
+<rect x="373" y="239" width="17" height="65" rx="0" fill="white" stroke="white" stroke-width="2"/>
+<path d="M373 239v-31m24 31v-31" fill="none" stroke="#284766" stroke-width="4"/>
+<rect x="459" y="251" width="17" height="63" rx="0" fill="white" stroke="white" stroke-width="2"/>
+<path d="M459 251v-31m24 31v-31" fill="none" stroke="#284766" stroke-width="4"/>
+<rect x="545" y="272" width="17" height="52" rx="0" fill="white" stroke="white" stroke-width="2"/>
+<path d="M545 272v-31m24 31v-31" fill="none" stroke="#284766" stroke-width="4"/>
+<path d="M140 262L533 423" fill="none" stroke="#284766" stroke-width="3" stroke-dasharray="7 6"/>
+<text x="347" y="375.1" font-size="18" font-weight="700" fill="#173650" transform="rotate(21 347 369)">Water table</text>
+<text x="194" y="99.9" font-size="18" font-weight="700" fill="#173650">1  ......................... to direct</text>
+<text x="194" y="120.4" font-size="18" font-weight="700" fill="#173650">the tunnelling</text>
+<path d="M218 139L206.8 170.5" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M203 181l-0.9 -15.2 11.3 4.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M240 139L279.7 196.8" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M286 206l-12.9 -8.1 9.9 -6.8Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="577" y="99.9" font-size="18" font-weight="700" fill="#173650">Water runs into a 2  .................</text>
+<text x="577" y="120.4" font-size="18" font-weight="700" fill="#173650">used by local people</text>
+<path d="M627 136L643.9 306.9" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M645 318l-7.3 -13.3 11.9 -1.2Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="395" y="524.1" font-size="18" font-weight="700" fill="#173650">Vertical shafts to remove earth and for 3  .................</text>
+<path d="M493 493L470.3 292.1" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M469 281l7.5 13.2 -11.9 1.3Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M500 493L549.2 299.9" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M552 289l2.4 15.0 -11.6 -3.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">The Persian qanat method</text>
+</svg>

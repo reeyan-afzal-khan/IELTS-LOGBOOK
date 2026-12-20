@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 469" font-family="Arial, sans-serif" role="img" aria-label="Red Hill Improvement Plan" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="469" fill="white"/>
+<path d="M27 214L433 64L724 172V445H328L27 292Z" fill="#edf2f4" stroke="none" stroke-width="2"/>
+<path d="M40 246L226 163 302 229 111 314Z M250 144L407 85 480 125 321 190Z M174 302L318 239 432 320 282 386Z M359 382L525 314 636 408 457 439Z M447 217L561 151 695 208 587 271Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M147 321L527 150 M278 377L483 304 M312 247L717 374" fill="none" stroke="#284766" stroke-width="28"/>
+<path d="M147 321L527 150 M278 377L483 304 M312 247L717 374" fill="none" stroke="#ffffff" stroke-width="25"/>
+<text x="592" y="119.8" font-size="17" font-weight="700" fill="#173650" transform="rotate(21 592 114)">Evelyn Street</text>
+<g stroke="#284766" stroke-width="2">
+<path d="M503 177l62-30 83 31v41l-60 31-85-33Z" fill="#d5edf7"/>
+<path d="M503 177l62-30 83 31-60 31Z" fill="#537492"/>
+<path d="M588 209v41l60-31v-41Z" fill="#aec9db"/>
+<path d="M515 193l13 5v14l-13-5Z M537 216v-15l13 5v15Z M560 239v-29l18 7v29Z" fill="white"/>
+</g>
+<text x="412" y="178.4" font-size="16" font-weight="700" fill="#173650" transform="rotate(-24 412 173)">Hill Street</text>
+<text x="238" y="284.4" font-size="16" font-weight="700" fill="#173650" transform="rotate(-25 238 279)">Hill Street</text>
+<text x="568" y="315.4" font-size="16" font-weight="700" fill="#173650" transform="rotate(17 568 310)">Days Road</text>
+<text x="387" y="361.1" font-size="15" font-weight="700" fill="#173650" transform="rotate(-24 387 356)">Thomas Street</text>
+<text x="212" y="404.8" font-size="17" font-weight="700" fill="#173650" transform="rotate(25 212 399)">Carberry Street</text>
+<circle cx="379" cy="143" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="379" y="148.8" font-size="17" font-weight="700" fill="#173650">A</text>
+<circle cx="509" cy="128" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="509" y="133.8" font-size="17" font-weight="700" fill="#173650">B</text>
+<circle cx="688" cy="274" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="688" y="279.8" font-size="17" font-weight="700" fill="#173650">C</text>
+<circle cx="277" cy="371" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="277" y="376.8" font-size="17" font-weight="700" fill="#173650">D</text>
+<circle cx="122" cy="277" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="122" y="282.8" font-size="17" font-weight="700" fill="#173650">E</text>
+<circle cx="305" cy="238" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="305" y="243.8" font-size="17" font-weight="700" fill="#173650">F</text>
+<circle cx="481" cy="311" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="481" y="316.8" font-size="17" font-weight="700" fill="#173650">G</text>
+<circle cx="354" cy="294" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="354" y="299.8" font-size="17" font-weight="700" fill="#173650">H</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Red Hill Improvement Plan</text>
+</svg>

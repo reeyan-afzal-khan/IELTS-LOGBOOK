@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 666" font-family="Arial, sans-serif" role="img" aria-label="Raising the hull of the Mary Rose · stage 2" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="666" fill="white"/>
+<rect x="21" y="176" width="718" height="253" rx="0" fill="#d5edf7" stroke="none" stroke-width="2"/>
+<rect x="213" y="128" width="13" height="193" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<rect x="198" y="309" width="43" height="18" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<rect x="503" y="128" width="13" height="193" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<rect x="488" y="309" width="43" height="18" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<rect x="209" y="197" width="312" height="17" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<path d="M262 255Q360 404 464 255L468 275Q368 425 252 272Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M257 262L304 215L361 340L416 215L464 264M295 315L344 215L415 316" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="117" y="242.1" font-size="18" font-weight="700" fill="#173650">Legs</text>
+<path d="M151 233L198.8 233.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M210 233l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="609" y="315.1" font-size="18" font-weight="700" fill="#173650">Hull of ship</text>
+<path d="M551 306L456.2 306.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M445 306l14.0 -6.0 0.0 12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M366 51V105L238 195M366 105L488 195" fill="none" stroke="#284766" stroke-width="4"/>
+<circle cx="366" cy="106" r="9" fill="#284766" stroke="#284766" stroke-width="2"/>
+<text x="515" y="84.8" font-size="17" font-weight="700" fill="#173650">Crane</text>
+<path d="M471 77L386.2 72.6" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M375 72l14.3 -5.3 -0.6 12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="517" y="123.8" font-size="17" font-weight="700" fill="#173650">Hook</text>
+<path d="M478 115L391.2 108.8" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M380 108l14.4 -5.0 -0.9 12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M60 496H694V551H60Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M220 457Q350 545 508 457M220 457v42M508 457v42" fill="none" stroke="#284766" stroke-width="8"/>
+<circle cx="261" cy="467" r="17" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<circle cx="447" cy="467" r="17" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<path d="M201 492v-57h24v57Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<path d="M522 492v-57h24v57Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<path d="M311 369L254.1 423.3" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M246 431l6.0 -14.0 8.3 8.7Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M470 369L424.3 421.5" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M417 430l4.7 -14.5 9.1 7.9Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="636" y="395.1" font-size="17" font-weight="700" fill="#173650">Legs placed into</text>
+<text x="636" y="414.5" font-size="17" font-weight="700" fill="#173650">11  .................</text>
+<path d="M588 430L549.5 444.1" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M539 448l11.1 -10.5 4.1 11.3Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="145" y="609.1" font-size="17" font-weight="700" fill="#173650">Hull lowered into</text>
+<text x="145" y="628.5" font-size="17" font-weight="700" fill="#173650">12  .................</text>
+<path d="M154 576L225.9 488.6" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M233 480l-4.3 14.6 -9.3 -7.6Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="514" y="606.1" font-size="17" font-weight="700" fill="#173650">13  .................. used as extra</text>
+<text x="514" y="625.5" font-size="17" font-weight="700" fill="#173650">protection for the hull</text>
+<path d="M416 576L272.3 480.2" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M263 474l15.0 2.8 -6.7 10.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M473 575L452.5 485.9" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M450 475l9.0 12.3 -11.7 2.7Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Raising the hull of the Mary Rose · stage 2</text>
+</svg>

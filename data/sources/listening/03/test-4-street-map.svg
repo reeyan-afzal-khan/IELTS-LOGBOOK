@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 447" font-family="Arial, sans-serif" role="img" aria-label="Chesterfield Road" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="447" fill="white"/>
+<path d="M15 230H745 M382 245V425" fill="none" stroke="#284766" stroke-width="57"/>
+<path d="M15 230H745 M382 245V425" fill="none" stroke="#ffffff" stroke-width="54"/>
+<text x="363" y="236.5" font-size="22" font-weight="700" fill="#173650">Chesterfield Road</text>
+<rect x="174" y="127" width="145" height="74" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="246.5" y="159.9" font-size="18" font-weight="700" fill="#173650">John’s</text>
+<text x="246.5" y="180.4" font-size="18" font-weight="700" fill="#173650">house</text>
+<rect x="319" y="59" width="204" height="142" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<text x="421" y="136.1" font-size="18" font-weight="700" fill="#173650">3  ................</text>
+<rect x="132" y="259" width="222" height="104" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<text x="243" y="317.1" font-size="18" font-weight="700" fill="#173650">4  ...............</text>
+<rect x="410" y="259" width="186" height="104" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<text x="503" y="317.1" font-size="18" font-weight="700" fill="#173650">5  ..............</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Chesterfield Road</text>
+</svg>

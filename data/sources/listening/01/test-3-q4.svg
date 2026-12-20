@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 753" font-family="Arial, sans-serif" role="img" aria-label="Campus plans" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="753" fill="white"/>
+<g transform="translate(21 55) scale(1)">
+<rect x="0" y="0" width="344" height="319" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<circle cx="24" cy="24" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="24" y="29.8" font-size="17" font-weight="700" fill="#173650">A</text>
+<path d="M170 1V317M166 157H343" fill="none" stroke="#284766" stroke-width="37"/>
+<path d="M170 1V317M166 157H343" fill="none" stroke="#ffffff" stroke-width="34"/>
+<text x="170" y="81.1" font-size="15" font-weight="700" fill="#173650" transform="rotate(-90 170 76)">Library Road</text>
+<path d="M170 289V253l-6 9m6-9 6 9" fill="none" stroke="#173650" stroke-width="3"/>
+<rect x="12" y="55" width="135" height="78" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<text x="79.5" y="99.4" font-size="16" font-weight="700" fill="#173650">Administration</text>
+<rect x="196" y="55" width="135" height="78" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="263.5" y="99.4" font-size="16" font-weight="700" fill="#173650">Car park</text>
+<rect x="12" y="205" width="135" height="78" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<text x="79.5" y="249.4" font-size="16" font-weight="700" fill="#173650">Tennis</text>
+<rect x="196" y="205" width="135" height="78" rx="0" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<text x="263.5" y="249.4" font-size="16" font-weight="700" fill="#173650">Pool</text>
+</g>
+<g transform="translate(393 55) scale(1)">
+<rect x="0" y="0" width="344" height="319" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<circle cx="24" cy="24" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="24" y="29.8" font-size="17" font-weight="700" fill="#173650">B</text>
+<path d="M170 1V317M166 157H343" fill="none" stroke="#284766" stroke-width="37"/>
+<path d="M170 1V317M166 157H343" fill="none" stroke="#ffffff" stroke-width="34"/>
+<text x="170" y="81.1" font-size="15" font-weight="700" fill="#173650" transform="rotate(-90 170 76)">Library Road</text>
+<path d="M170 289V253l-6 9m6-9 6 9" fill="none" stroke="#173650" stroke-width="3"/>
+<rect x="12" y="55" width="135" height="78" rx="0" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<text x="79.5" y="99.4" font-size="16" font-weight="700" fill="#173650">Pool</text>
+<rect x="196" y="55" width="135" height="78" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="263.5" y="99.4" font-size="16" font-weight="700" fill="#173650">Car park</text>
+<rect x="12" y="205" width="135" height="78" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<text x="79.5" y="249.4" font-size="16" font-weight="700" fill="#173650">Tennis</text>
+<rect x="196" y="205" width="135" height="78" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<text x="263.5" y="249.4" font-size="16" font-weight="700" fill="#173650">Administration</text>
+</g>
+<g transform="translate(21 402) scale(1)">
+<rect x="0" y="0" width="344" height="319" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<circle cx="24" cy="24" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="24" y="29.8" font-size="17" font-weight="700" fill="#173650">C</text>
+<path d="M65 0L179 220V319M179 220L344 135" fill="none" stroke="#284766" stroke-width="33"/>
+<path d="M65 0L179 220V319M179 220L344 135" fill="none" stroke="#ffffff" stroke-width="30"/>
+<text x="116" y="132.4" font-size="16" font-weight="700" fill="#173650" transform="rotate(64 116 127)">Library Road</text>
+<path d="M170 289V253l-6 9m6-9 6 9" fill="none" stroke="#173650" stroke-width="3"/>
+
+<rect x="15" y="139" width="76" height="96" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<text x="53" y="192.4" font-size="16" font-weight="700" fill="#173650">Admin</text>
+<rect x="151" y="46" width="78" height="61" rx="0" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<text x="190" y="82.6" font-size="18" font-weight="700" fill="#173650">Pool</text>
+<rect x="246" y="27" width="85" height="76" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="288.5" y="70.4" font-size="16" font-weight="700" fill="#173650">Car park</text>
+<rect x="229" y="231" width="103" height="64" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<text x="280.5" y="269.1" font-size="18" font-weight="700" fill="#173650">Tennis</text>
+</g>
+<g transform="translate(393 402) scale(1)">
+<rect x="0" y="0" width="344" height="319" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<circle cx="24" cy="24" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="24" y="29.8" font-size="17" font-weight="700" fill="#173650">D</text>
+<path d="M170 1V317M166 157H343" fill="none" stroke="#284766" stroke-width="37"/>
+<path d="M170 1V317M166 157H343" fill="none" stroke="#ffffff" stroke-width="34"/>
+<text x="170" y="81.1" font-size="15" font-weight="700" fill="#173650" transform="rotate(-90 170 76)">Library Road</text>
+<path d="M170 289V253l-6 9m6-9 6 9" fill="none" stroke="#173650" stroke-width="3"/>
+<rect x="12" y="55" width="135" height="78" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="79.5" y="99.4" font-size="16" font-weight="700" fill="#173650">Car park</text>
+<rect x="196" y="55" width="135" height="78" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<text x="263.5" y="99.4" font-size="16" font-weight="700" fill="#173650">Tennis</text>
+<rect x="12" y="205" width="135" height="78" rx="0" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<text x="79.5" y="249.4" font-size="16" font-weight="700" fill="#173650">Pool</text>
+<rect x="196" y="205" width="135" height="78" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<text x="263.5" y="249.4" font-size="16" font-weight="700" fill="#173650">Administration</text>
+</g>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Campus plans</text>
+</svg>

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 702" font-family="Arial, sans-serif" role="img" aria-label="Domestic central heating" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="702" fill="white"/>
+<path d="M65 255L370 72L678 255V660H65Z" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<path d="M68 255H676M68 446H678" fill="none" stroke="#284766" stroke-width="3"/>
+<rect x="298" y="159" width="166" height="66" rx="0" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<text x="381" y="198.1" font-size="18" font-weight="700" fill="#173650">Water tank</text>
+<text x="522" y="73.8" font-size="17" font-weight="700" fill="#173650">Cold water into the house</text>
+<path d="M592 85L445.2 153.3" fill="none" stroke="#2b78a9" stroke-width="3"/>
+<path d="M435 158l10.2 -11.3 5.1 10.9Z" fill="#2b78a9" stroke="#2b78a9" stroke-width="1"/>
+<text x="628" y="202.8" font-size="17" font-weight="700" fill="#173650">Overflow pipe</text>
+<path d="M465 187H549L576 239" fill="none" stroke="#2b78a9" stroke-width="4"/>
+<rect x="448" y="301" width="165" height="94" rx="0" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<text x="530.5" y="354.1" font-size="18" font-weight="700" fill="#173650">Storage tank</text>
+<path d="M396 226L476.4 292.8" fill="none" stroke="#2b78a9" stroke-width="3"/>
+<path d="M485 300l-14.6 -4.3 7.7 -9.2Z" fill="#2b78a9" stroke="#2b78a9" stroke-width="1"/>
+<rect x="416" y="512" width="168" height="91" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="500" y="553.4" font-size="18" font-weight="700" fill="#173650">Boiler</text>
+<text x="500" y="573.9" font-size="18" font-weight="700" fill="#173650">Gas or oil</text>
+<circle cx="374" cy="575" r="23" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<text x="372" y="630.8" font-size="17" font-weight="700" fill="#173650">Pump</text>
+<rect x="109" y="334" width="161" height="56" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<path d="M118 340v44" fill="none" stroke="#284766" stroke-width="6"/>
+<path d="M136 340v44" fill="none" stroke="#284766" stroke-width="6"/>
+<path d="M154 340v44" fill="none" stroke="#284766" stroke-width="6"/>
+<path d="M172 340v44" fill="none" stroke="#284766" stroke-width="6"/>
+<path d="M190 340v44" fill="none" stroke="#284766" stroke-width="6"/>
+<path d="M208 340v44" fill="none" stroke="#284766" stroke-width="6"/>
+<path d="M226 340v44" fill="none" stroke="#284766" stroke-width="6"/>
+<path d="M244 340v44" fill="none" stroke="#284766" stroke-width="6"/>
+<path d="M262 340v44" fill="none" stroke="#284766" stroke-width="6"/>
+<rect x="109" y="530" width="161" height="56" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<path d="M118 536v44" fill="none" stroke="#284766" stroke-width="6"/>
+<path d="M136 536v44" fill="none" stroke="#284766" stroke-width="6"/>
+<path d="M154 536v44" fill="none" stroke="#284766" stroke-width="6"/>
+<path d="M172 536v44" fill="none" stroke="#284766" stroke-width="6"/>
+<path d="M190 536v44" fill="none" stroke="#284766" stroke-width="6"/>
+<path d="M208 536v44" fill="none" stroke="#284766" stroke-width="6"/>
+<path d="M226 536v44" fill="none" stroke="#284766" stroke-width="6"/>
+<path d="M244 536v44" fill="none" stroke="#284766" stroke-width="6"/>
+<path d="M262 536v44" fill="none" stroke="#284766" stroke-width="6"/>
+<path d="M415 537H308V361H269M308 552H268M109 364H88V632H317V575H349M109 551H88M399 576H414M525 511V400H653V580" fill="none" stroke="#16726b" stroke-width="5"/>
+<text x="196" y="315.1" font-size="18" font-weight="700" fill="#173650">Hot water radiators</text>
+<text x="174" y="612.4" font-size="16" font-weight="700" fill="#173650">Cold water</text>
+<text x="355" y="419.4" font-size="16" font-weight="700" fill="#173650">Small tubes</text>
+<text x="661" y="609.3" font-size="16" font-weight="700" fill="#173650">Hot water</text>
+<text x="661" y="627.6" font-size="16" font-weight="700" fill="#173650">to taps</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Domestic central heating</text>
+</svg>

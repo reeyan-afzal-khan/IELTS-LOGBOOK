@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 640" font-family="Arial, sans-serif" role="img" aria-label="Agricultural Park" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="640" fill="white"/>
+<text x="675" y="88.8" font-size="17" font-weight="700" fill="#173650">N</text>
+<path d="M675 97l-11 30 11-7 11 7Z" fill="#284766" stroke="#284766" stroke-width="2"/>
+<path d="M675 115v24" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M123 117Q191 50 334 91Q411 109 514 80Q627 45 603 292L621 581Q619 635 396 590Q139 650 130 504Z" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<path d="M258 75V194 M423 91L413 299M412 379Q509 331 602 364M418 479Q506 506 610 483M345 526V594" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M129 433Q189 429 228 487Q284 542 377 492Q462 465 407 249Q385 163 241 192Q165 214 182 345" fill="none" stroke="#284766" stroke-width="29"/>
+<path d="M129 433Q189 429 228 487Q284 542 377 492Q462 465 407 249Q385 163 241 192Q165 214 182 345" fill="none" stroke="#ffffff" stroke-width="26"/>
+<rect x="124" y="327" width="124" height="77" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="186" y="361.4" font-size="18" font-weight="700" fill="#173650">Reception</text>
+<text x="186" y="381.9" font-size="18" font-weight="700" fill="#173650">block</text>
+<text x="63" y="333.1" font-size="17" font-weight="700" fill="#173650">You are</text>
+<text x="63" y="352.5" font-size="17" font-weight="700" fill="#173650">here</text>
+<path d="M55 375L134.8 375.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M146 375l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="188" y="144.3" font-size="16" font-weight="700" fill="#173650">Rare breeds</text>
+<text x="188" y="162.6" font-size="16" font-weight="700" fill="#173650">section</text>
+<text x="334" y="133.1" font-size="17" font-weight="700" fill="#173650">Grazing</text>
+<text x="334" y="152.5" font-size="17" font-weight="700" fill="#173650">area</text>
+<text x="511" y="169.9" font-size="18" font-weight="700" fill="#173650">12  .................</text>
+<text x="511" y="190.4" font-size="18" font-weight="700" fill="#173650">Area</text>
+<text x="303" y="279.3" font-size="16" font-weight="700" fill="#173650">Experimental</text>
+<text x="303" y="297.6" font-size="16" font-weight="700" fill="#173650">crops area</text>
+<circle cx="321" cy="403" r="60" fill="#d5edf7" stroke="#2b78a9" stroke-width="2"/>
+<text x="321" y="387.8" font-size="17" font-weight="700" fill="#173650">Lake</text>
+<rect x="314" y="405" width="48" height="10" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<rect x="306" y="419" width="41" height="10" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<text x="222" y="457.4" font-size="16" font-weight="700" fill="#173650">The 13  ..........</text>
+<path d="M285 442L303.9 428.5" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M313 422l-7.9 13.0 -7.0 -9.8Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="518" y="424.5" font-size="19" font-weight="700" fill="#173650">Marsh</text>
+<text x="504" y="545.1" font-size="17" font-weight="700" fill="#173650">14  .................</text>
+<text x="504" y="564.5" font-size="17" font-weight="700" fill="#173650">Area</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Agricultural Park</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 748" font-family="Arial, sans-serif" role="img" aria-label="Farm plan" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="748" fill="white"/>
+<rect x="68" y="66" width="620" height="660" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<path d="M68 119H688 M535 122L437 343V725 M437 387H590V590H435 M437 640H323" fill="none" stroke="#284766" stroke-width="28"/>
+<path d="M68 119H688 M535 122L437 343V725 M437 387H590V590H435 M437 640H323" fill="none" stroke="#ffffff" stroke-width="25"/>
+<path d="M280 133L350 285L423 310L504 133" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M134 133L326 300L425 343" fill="none" stroke="#284766" stroke-width="3" stroke-dasharray="7 6"/>
+<path d="M344 358Q403 329 445 352Q543 317 569 359Q572 387 512 368L392 378Q316 376 344 358Z" fill="#d5edf7" stroke="#2b78a9" stroke-width="2"/>
+<text x="390" y="365.4" font-size="16" font-weight="700" fill="#173650">Fish</text>
+<text x="507" y="357.4" font-size="16" font-weight="700" fill="#173650">Pool</text>
+<rect x="425" y="342" width="26" height="38" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="246" y="125.1" font-size="18" font-weight="700" fill="#173650">Road</text>
+<text x="246" y="227.4" font-size="16" font-weight="700" fill="#173650" transform="rotate(41 246 222)">Footpath</text>
+<text x="380" y="183.8" font-size="17" font-weight="700" fill="#173650">Farm yard</text>
+<path d="M353 247l46 20 22-53 25 11-33 76-71-29Z" fill="#395773" stroke="#284766" stroke-width="2"/>
+<text x="489" y="227.4" font-size="16" font-weight="700" fill="#173650" transform="rotate(-66 489 222)">Main path</text>
+<text x="437" y="478.4" font-size="16" font-weight="700" fill="#173650" transform="rotate(-90 437 473)">Main path</text>
+<text x="590" y="496.4" font-size="16" font-weight="700" fill="#173650" transform="rotate(-90 590 491)">Side path</text>
+<rect x="235" y="526" width="186" height="103" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<text x="328" y="583.6" font-size="18" font-weight="700" fill="#173650">Car park</text>
+<rect x="459" y="612" width="120" height="39" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="519" y="636.9" font-size="16" font-weight="700" fill="#173650">New barn</text>
+<text x="578" y="680.8" font-size="17" font-weight="700" fill="#173650">You are here</text>
+<path d="M511 674Q450 675 440 616" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M438 602l9 15-13 2Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="437" y="695.1" font-size="15" font-weight="700" fill="#173650" transform="rotate(-90 437 690)">Road</text>
+<circle cx="116" cy="86" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="116" y="91.8" font-size="17" font-weight="700" fill="#173650">A</text>
+<circle cx="454" cy="196" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="454" y="201.8" font-size="17" font-weight="700" fill="#173650">B</text>
+<circle cx="511" cy="313" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="511" y="318.8" font-size="17" font-weight="700" fill="#173650">C</text>
+<circle cx="630" cy="427" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="630" y="432.8" font-size="17" font-weight="700" fill="#173650">D</text>
+<circle cx="630" cy="489" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="630" y="494.8" font-size="17" font-weight="700" fill="#173650">E</text>
+<circle cx="394" cy="551" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="394" y="556.8" font-size="17" font-weight="700" fill="#173650">F</text>
+<circle cx="542" cy="560" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="542" y="565.8" font-size="17" font-weight="700" fill="#173650">G</text>
+<circle cx="629" cy="562" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="629" y="567.8" font-size="17" font-weight="700" fill="#173650">H</text>
+<circle cx="360" cy="610" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="360" y="615.8" font-size="17" font-weight="700" fill="#173650">I</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Farm plan</text>
+</svg>

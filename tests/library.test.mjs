@@ -159,4 +159,75 @@ test("opening index.html from disk loads the real script slots via relative path
   assert.equal(removed[0], "../data/library/index.js");
   assert.deepEqual(removed.slice(1).sort(), ["listening", "reading", "speaking", "writing"]
     .map(skill => `../data/library/books/21/test-1/${skill}.js`));
+  const original = await api.loadTest("originals", "test-2");
+  assert.equal(original.book, "originals");
+  assert.equal(original.listening.questionCount, 40);
+  assert.equal(api.libraryUrl(original.listening.parts[0].audio.src), "../data/library/books/originals/test-2/listening.webm");
+});
+
+test("a chosen library folder loads both versions of every Task 1 study figure", async t => {
+  const api = await browser(t);
+  const root = new URL("../data/library/", import.meta.url);
+  const paths = ["index.js", "samples/writing.js", ...readdirSync(new URL("samples/task-1/", root))
+    .map(name => "samples/task-1/" + name)];
+  const files = paths.map(path => file("project/data/library/" + path, readFileSync(new URL(path, root))));
+  await api.connectFolder({ handle: directory(files, []) });
+  const { task1 } = await api.loadSamples();
+  assert.ok(task1.length >= 54);
+  for (const { figure } of task1) {
+    assert.ok(figure.w > 0 && figure.h > 0);
+    assert.match(figure.src, /\.svg$/);
+    assert.match(figure.original.src, /\.webp$/);
+    const svg = await resolveObjectURL(api.libraryUrl(figure.src)).text();
+    assert.match(svg, /^<svg /);
+    assert.doesNotMatch(svg, /NaN|Infinity|<script|<foreignObject/);
+    assert.ok(resolveObjectURL(api.libraryUrl(figure.original.src)).size);
+  }
+});
+
+test("transcript replay seeks from the part offset on first and subsequent clicks", async t => {
+  class Element extends EventTarget {
+    children = [];
+    style = {};
+    constructor(tag) { super(); this.tag = tag; }
+    setAttribute(key, value) { this[key] = value; }
+    append(child) { this.children.push(child); }
+    find(tag) { return this.tag === tag ? this : this.children.map(child => child.find(tag)).find(Boolean); }
+  }
+  const original = globalThis.Node;
+  globalThis.Node = Element;
+  t.after(() => { if (original) globalThis.Node = original; else delete globalThis.Node; });
+  await browser(t, "file:", {
+    createElement: tag => new Element(tag), createElementNS: (_, tag) => new Element(tag),
+    createTextNode: text => Object.assign(new Element("#text"), { textContent: text }), querySelectorAll: () => [],
+  });
+  const { partPlayer, transcriptText } = await import("../web/js/views/material.js");
+  const player = partPlayer({ src: "listening.webm", start: 310, duration: 180 });
+  let plays = 0;
+  player.readyState = 0;
+  player.play = () => { plays++; player.dispatchEvent(new Event("play")); };
+  const part = { source: "machine", lines: [{ text: "Welcome", start: 20.5 }] };
+  const replay = transcriptText(part, {}, player, 310).find("button");
+  replay.dispatchEvent(new Event("click"));
+  player.readyState = 1;
+  player.currentTime = 310;
+  player.dispatchEvent(new Event("loadedmetadata"));
+  assert.equal(player.currentTime, 330.5);
+  player.currentTime = 360;
+  replay.dispatchEvent(new Event("click"));
+  assert.equal(player.currentTime, 330.5);
+  assert.equal(plays, 2);
+});
+
+test("the examiner prioritises natural English voices and honours the user's selection", async t => {
+  await browser(t);
+  const { SpeakingSession } = await import("../web/js/exam/speaking.js");
+  const british = { name: "Standard", lang: "en-GB", voiceURI: "first" };
+  const premium = { name: "Enhanced", lang: "en-US", voiceURI: "second" };
+  window.speechSynthesis = { getVoices: () => [british, { name: "Neural", lang: "de-DE" }, premium] };
+  const session = Object.create(SpeakingSession.prototype);
+  assert.deepEqual(session.englishVoices(), [premium, british]);
+  assert.equal(session.pickVoice(), premium);
+  session.chosenVoice = british.voiceURI;
+  assert.equal(session.pickVoice(), british);
 });

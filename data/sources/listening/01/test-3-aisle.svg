@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 614" font-family="Arial, sans-serif" role="img" aria-label="Supermarket layout" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="614" fill="white"/>
+<rect x="30" y="69" width="700" height="520" rx="0" fill="white" stroke="#284766" stroke-width="2"/>
+<rect x="260" y="69" width="240" height="520" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<text x="138" y="113.8" font-size="20" font-weight="700" fill="#173650">Entrance</text>
+<text x="137" y="159.6" font-size="18" font-weight="400" fill="#173650">First shelves</text>
+<text x="137" y="180.1" font-size="18" font-weight="400" fill="#173650">Customers usually</text>
+<text x="137" y="200.6" font-size="18" font-weight="400" fill="#173650">38  .............. these.</text>
+<text x="612" y="113.8" font-size="20" font-weight="700" fill="#173650">Exit</text>
+<text x="614" y="156.6" font-size="18" font-weight="400" fill="#173650">Checkout often</text>
+<text x="614" y="177.1" font-size="18" font-weight="400" fill="#173650">used to sell</text>
+<text x="614" y="197.6" font-size="18" font-weight="400" fill="#173650">42  ................</text>
+<text x="380" y="193.1" font-size="21" font-weight="700" fill="#173650">Aisle</text>
+<text x="380" y="248.3" font-size="18" font-weight="400" fill="#173650">Products placed</text>
+<text x="380" y="268.9" font-size="18" font-weight="400" fill="#173650">here sell particularly</text>
+<text x="380" y="289.4" font-size="18" font-weight="400" fill="#173650">if they are placed</text>
+<text x="380" y="309.9" font-size="18" font-weight="400" fill="#173650">39  ................</text>
+<text x="380" y="399.6" font-size="18" font-weight="400" fill="#173650">These areas are</text>
+<text x="380" y="420.1" font-size="18" font-weight="400" fill="#173650">known as</text>
+<text x="380" y="440.6" font-size="18" font-weight="400" fill="#173650">40  ................</text>
+<path d="M240 292L156.2 292.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M145 292l14.0 -6.0 0.0 12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M520 292L603.8 292.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M615 292l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M240 391L156.2 391.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M145 391l14.0 -6.0 0.0 12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M520 391L603.8 391.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M615 391l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="143" y="489.7" font-size="17" font-weight="700" fill="#173650">Gondola end</text>
+<text x="143" y="509.1" font-size="17" font-weight="700" fill="#173650">Prime position used</text>
+<text x="143" y="528.5" font-size="17" font-weight="700" fill="#173650">to launch brands</text>
+<text x="143" y="547.9" font-size="17" font-weight="700" fill="#173650">and new products</text>
+<text x="616" y="491.7" font-size="17" font-weight="700" fill="#173650">Gondola end</text>
+<text x="616" y="511.1" font-size="17" font-weight="700" fill="#173650">Often find</text>
+<text x="616" y="530.5" font-size="17" font-weight="700" fill="#173650">41  ................</text>
+<text x="616" y="549.9" font-size="17" font-weight="700" fill="#173650">displayed here</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Supermarket layout</text>
+</svg>

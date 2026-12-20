@@ -28,7 +28,7 @@ export const MODE = location.protocol === "file:" ? "disk" : servedByLogbook() ?
 export const BROWSER_PROGRESS = MODE !== "server";
 
 const LIBRARY = MODE === "disk" ? "../data/library/" : "/library/";
-const LIBRARY_FILES = /\.(js|json|webp|webm|mp3|ogg|m4a)$/i;
+const LIBRARY_FILES = /\.(js|json|webp|svg|webm|mp3|ogg|m4a)$/i;
 const NOT_A_LIBRARY = "That folder doesn't hold an IELTS Logbook library. Choose data/library, or the IELTS-LOGBOOK folder that contains it.";
 const OFFLINE_KEY = "ielts.offline-attempts.v1";
 const LOCAL_ATTEMPTS = "ielts.attempts.v1";
@@ -197,7 +197,7 @@ export function loadIndex() {
     return index;
   })().then(index => ({
     ...index,
-    books: index.books.filter(book => /^\d{2}$/.test(book.id))
+    books: index.books.filter(book => /^\d{2}$/.test(book.id) || book.id === "originals")
       .map(book => ({ ...book, tests: book.tests.filter(test => test.track === "academic") }))
       .filter(book => book.tests.length),
   })).catch(error => {
@@ -268,7 +268,7 @@ let samplesPromise;
 /** The Writing samples: { task1: [...], task2: [...] }, or null when the library has none. */
 export function loadSamples() {
   samplesPromise ??= libraryData("samples/writing", "samples/writing").then(async ({ schema, ...data }) => {
-    await prepareFiles(data.task1.map(sample => sample.figure?.src).filter(Boolean));
+    await prepareFiles(data.task1.flatMap(({ figure }) => [figure?.src, figure?.original?.src]).filter(Boolean));
     return data;
   }).catch(error => {
     samplesPromise = undefined;

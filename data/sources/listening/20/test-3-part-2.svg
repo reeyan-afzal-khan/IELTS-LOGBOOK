@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 717" font-family="Arial, sans-serif" role="img" aria-label="Bidcaster archaeological dig" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="717" fill="white"/>
+<rect x="27" y="52" width="706" height="641" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<path d="M120 69Q231 137 366 107C661 59 708 291 688 503" fill="none" stroke="#2b78a9" stroke-width="37"/>
+<path d="M120 69Q231 137 366 107C661 59 708 291 688 503" fill="none" stroke="#d5edf7" stroke-width="34"/>
+<text x="273" y="117.8" font-size="17" font-weight="700" fill="#173650">River</text>
+<text x="620" y="222.8" font-size="17" font-weight="700" fill="#173650" transform="rotate(46 620 217)">River</text>
+<path d="M77 138v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="77" cy="138" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M102 111v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="102" cy="111" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M399 168v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="399" cy="168" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M439 198v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="439" cy="198" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M439 288v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="439" cy="288" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M472 332v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="472" cy="332" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M433 367v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="433" cy="367" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M536 227v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="536" cy="227" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M580 236v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="580" cy="236" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M612 267v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="612" cy="267" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M553 362v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="553" cy="362" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M603 356v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="603" cy="356" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M390 577V284Q388 209 310 209H226Q144 209 144 296V379Q144 486 255 486H424Q502 486 502 372V223Q502 182 474 165M161 245Q161 179 222 179H337Q378 179 378 238" fill="none" stroke="#284766" stroke-width="20"/>
+<path d="M390 577V284Q388 209 310 209H226Q144 209 144 296V379Q144 486 255 486H424Q502 486 502 372V223Q502 182 474 165M161 245Q161 179 222 179H337Q378 179 378 238" fill="none" stroke="#ffffff" stroke-width="17"/>
+<path d="M35 222L115 299V408L35 491" fill="none" stroke="#284766" stroke-width="5"/>
+<text x="70" y="348.9" font-size="18" font-weight="700" fill="#173650">Castle</text>
+<text x="70" y="369.4" font-size="18" font-weight="700" fill="#173650">walls</text>
+<rect x="212" y="318" width="64" height="30" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<rect x="328" y="286" width="45" height="58" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="350.5" y="321.1" font-size="18" font-weight="700" fill="#173650">D</text>
+<rect x="195" y="377" width="83" height="80" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="236.5" y="423.1" font-size="18" font-weight="700" fill="#173650">G</text>
+<rect x="291" y="377" width="82" height="80" rx="0" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<text x="332" y="404.2" font-size="16" font-weight="700" fill="#173650">Site of</text>
+<text x="332" y="422.4" font-size="16" font-weight="700" fill="#173650">current</text>
+<text x="332" y="440.7" font-size="16" font-weight="700" fill="#173650">dig</text>
+<rect x="414" y="419" width="29" height="29" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<rect x="102" y="224" width="32" height="20" rx="0" fill="white" stroke="#284766" stroke-width="2"/>
+<path d="M102 224l32 20m0-20l-32 20" fill="none" stroke="#284766" stroke-width="2"/>
+<rect x="165" y="279" width="32" height="20" rx="0" fill="white" stroke="#284766" stroke-width="2"/>
+<path d="M165 279l32 20m0-20l-32 20" fill="none" stroke="#284766" stroke-width="2"/>
+<rect x="337" y="249" width="32" height="20" rx="0" fill="white" stroke="#284766" stroke-width="2"/>
+<path d="M337 249l32 20m0-20l-32 20" fill="none" stroke="#284766" stroke-width="2"/>
+<rect x="415" y="511" width="32" height="20" rx="0" fill="white" stroke="#284766" stroke-width="2"/>
+<path d="M415 511l32 20m0-20l-32 20" fill="none" stroke="#284766" stroke-width="2"/>
+<rect x="51" y="604" width="32" height="20" rx="0" fill="white" stroke="#284766" stroke-width="2"/>
+<path d="M51 604l32 20m0-20l-32 20" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="178" y="619.8" font-size="17" font-weight="700" fill="#173650">Information boards</text>
+<text x="391" y="664.5" font-size="19" font-weight="700" fill="#173650">You are here</text>
+<path d="M391 636L391.0 592.2" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M391 581l6.0 14.0 -12.0 -0.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="591" y="579.8" font-size="17" font-weight="700" fill="#173650">N</text>
+<path d="M591 588l-11 30 11-7 11 7Z" fill="#284766" stroke="#284766" stroke-width="2"/>
+<path d="M591 606v24" fill="none" stroke="#284766" stroke-width="2"/>
+<circle cx="131" cy="187" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="131" y="192.8" font-size="17" font-weight="700" fill="#173650">A</text>
+<circle cx="274" cy="149" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="274" y="154.8" font-size="17" font-weight="700" fill="#173650">B</text>
+<circle cx="479" cy="156" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="479" y="161.8" font-size="17" font-weight="700" fill="#173650">C</text>
+<circle cx="542" cy="291" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="542" y="296.8" font-size="17" font-weight="700" fill="#173650">E</text>
+<circle cx="120" cy="479" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="120" y="484.8" font-size="17" font-weight="700" fill="#173650">F</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Bidcaster archaeological dig</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 421" font-family="Arial, sans-serif" role="img" aria-label="People with back pain in the UK · daily figures" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="421" fill="white"/>
+<path d="M150 394h568" fill="none" stroke="#e3eaf3" stroke-width="2"/>
+<text x="84" y="400.8" font-size="20" font-weight="400" fill="#173650">0</text>
+<path d="M150 314h568" fill="none" stroke="#e3eaf3" stroke-width="2"/>
+<text x="84" y="320.8" font-size="20" font-weight="400" fill="#173650">250,000</text>
+<path d="M150 234h568" fill="none" stroke="#e3eaf3" stroke-width="2"/>
+<text x="84" y="240.8" font-size="20" font-weight="400" fill="#173650">500,000</text>
+<path d="M150 154h568" fill="none" stroke="#e3eaf3" stroke-width="2"/>
+<text x="84" y="160.8" font-size="20" font-weight="400" fill="#173650">750,000</text>
+<path d="M150 74h568" fill="none" stroke="#e3eaf3" stroke-width="2"/>
+<text x="84" y="80.8" font-size="20" font-weight="400" fill="#173650">1,000,000</text>
+<rect x="191" y="314" width="112" height="80" rx="0" fill="#2b78a9" stroke="#284766" stroke-width="2"/>
+<text x="247" y="372.8" font-size="23" font-weight="700" fill="white">A</text>
+<rect x="375" y="234" width="112" height="160" rx="0" fill="#2b78a9" stroke="#284766" stroke-width="2"/>
+<text x="431" y="372.8" font-size="23" font-weight="700" fill="white">B</text>
+<rect x="559" y="74" width="112" height="320" rx="0" fill="#2b78a9" stroke="#284766" stroke-width="2"/>
+<text x="615" y="372.8" font-size="23" font-weight="700" fill="white">C</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">People with back pain in the UK · daily figures</text>
+</svg>

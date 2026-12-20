@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 567" font-family="Arial, sans-serif" role="img" aria-label="Community hall and surrounding land" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="567" fill="white"/>
+<rect x="157" y="92" width="465" height="408" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<path d="M121 97Q186 110 288 93T431 96T667 100" fill="none" stroke="#2b78a9" stroke-width="30"/>
+<path d="M121 97Q186 110 288 93T431 96T667 100" fill="none" stroke="#d5edf7" stroke-width="27"/>
+<text x="388" y="100.4" font-size="16" font-weight="700" fill="#173650">River</text>
+<text x="688" y="146.8" font-size="17" font-weight="700" fill="#173650">N</text>
+<path d="M688 155l-11 30 11-7 11 7Z" fill="#284766" stroke="#284766" stroke-width="2"/>
+<path d="M688 173v24" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="95" y="326.5" font-size="19" font-weight="700" fill="#173650">Field</text>
+<rect x="157" y="111" width="165" height="89" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="239.5" y="161.6" font-size="18" font-weight="700" fill="#173650">A</text>
+<rect x="157" y="200" width="65" height="33" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<text x="189.5" y="221.9" font-size="16" font-weight="700" fill="#173650">B</text>
+<rect x="404" y="130" width="53" height="53" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="430.5" y="162.6" font-size="18" font-weight="700" fill="#173650">E</text>
+<rect x="220" y="314" width="92" height="144" rx="0" fill="white" stroke="#284766" stroke-width="2"/>
+<text x="266" y="382.6" font-size="15" font-weight="700" fill="#173650">Community</text>
+<text x="266" y="399.7" font-size="15" font-weight="700" fill="#173650">hall</text>
+<rect x="444" y="433" width="107" height="43" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="497.5" y="460.6" font-size="18" font-weight="700" fill="#173650">I</text>
+<path d="M337 111V211H228V310M351 111V226H244V310" fill="none" stroke="#284766" stroke-width="3" stroke-dasharray="7 6"/>
+<path d="M508 138v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="508" cy="138" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M508 202v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="508" cy="202" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M508 266v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="508" cy="266" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M508 330v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="508" cy="330" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M508 394v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="508" cy="394" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M370 455v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="370" cy="455" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M422 455v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="422" cy="455" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<circle cx="184" cy="391" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="184" y="396.8" font-size="17" font-weight="700" fill="#173650">C</text>
+<circle cx="295" cy="263" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="295" y="268.8" font-size="17" font-weight="700" fill="#173650">D</text>
+<circle cx="552" cy="261" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="552" y="266.8" font-size="17" font-weight="700" fill="#173650">F</text>
+<circle cx="358" cy="352" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="358" y="357.8" font-size="17" font-weight="700" fill="#173650">G</text>
+<circle cx="337" cy="471" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="337" y="476.8" font-size="17" font-weight="700" fill="#173650">H</text>
+<path d="M139 520H662" fill="none" stroke="#284766" stroke-width="36"/>
+<path d="M139 520H662" fill="none" stroke="#ffffff" stroke-width="33"/>
+<text x="388" y="525.1" font-size="18" font-weight="700" fill="#173650">Road</text>
+<path d="M31 482H128M31 497H128" fill="none" stroke="#284766" stroke-width="3" stroke-dasharray="7 6"/>
+<text x="79" y="527.4" font-size="16" font-weight="700" fill="#173650">Footpath</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Community hall and surrounding land</text>
+</svg>

@@ -48,13 +48,11 @@ OWNER: For the house.
 
 SHELLEY: Oh, I see. I probably won't need that.
 
-[Some lines introducing Larch Furniture are missing from this transcript. The recording has them.]
-
-OWNER: It's quite new and it has the lowest prices in town. That's for both furniture and also electronic equipment.
+OWNER: There's another company called Larch Furniture. It's quite new and it has the lowest prices in town. That's for both furniture and also electronic equipment.
 
 SHELLEY: Well, that would be good. I'm not bringing much with me, and I won't have much time to go shopping after I start my job.
 
-OWNER: There are two things you need to know about large furniture. First of all, you have to take out insurance on the furniture, and you need to organize that yourself.
+OWNER: There are two things you need to know about Larch Furniture. First of all, you have to take out insurance on the furniture, and you need to organize that yourself.
 
 SHELLEY: That wouldn't be too hard.
 

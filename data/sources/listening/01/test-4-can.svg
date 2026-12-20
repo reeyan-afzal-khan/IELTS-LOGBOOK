@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 568" font-family="Arial, sans-serif" role="img" aria-label="An aluminium drink can" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="568" fill="white"/>
+<rect x="272" y="136" width="225" height="342" rx="33" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<path d="M272 166Q388 202 497 166M276 452Q385 419 493 452M284 459Q385 442 485 459M275 209H496M275 390H496" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M272 148C272 95 497 95 497 148C497 193 272 193 272 148Z" fill="white" stroke="#284766" stroke-width="2"/>
+<circle cx="351" cy="143" r="19" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<rect x="347" y="135" width="73" height="16" rx="8" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<circle cx="384" cy="296" r="57" fill="white" stroke="#284766" stroke-width="2"/>
+<text x="119" y="110.8" font-size="17" font-weight="700" fill="#173650">31  ................</text>
+<path d="M204 105L327.2 139.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M338 142l-15.1 2.1 3.2 -11.6Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="354" y="75.8" font-size="17" font-weight="700" fill="#173650">Tab</text>
+<path d="M439 70L400.2 127.7" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M394 137l2.8 -15.0 10.0 6.7Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="474" y="90.8" font-size="17" font-weight="700" fill="#173650">Rim</text>
+<path d="M391 85L450.1 116.7" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M460 122l-15.2 -1.3 5.7 -10.6Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="620" y="148.1" font-size="17" font-weight="700" fill="#173650">Lid · 30  .......... of</text>
+<text x="620" y="167.5" font-size="17" font-weight="700" fill="#173650">total weight</text>
+<path d="M537 152L494.1 146.4" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M483 145l14.7 -4.2 -1.5 11.9Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="629" y="264.8" font-size="17" font-weight="700" fill="#173650">29  .................</text>
+<path d="M546 259L495.7 191.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M489 182l13.2 7.7 -9.6 7.1Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="625" y="382.8" font-size="17" font-weight="700" fill="#173650">Body · 26  ..........</text>
+<path d="M542 377L494.5 359.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M484 355l15.2 -0.6 -4.3 11.2Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="609" y="491.4" font-size="17" font-weight="700" fill="#173650">Base shaped like</text>
+<text x="609" y="510.8" font-size="17" font-weight="700" fill="#173650">28  ...............</text>
+<text x="609" y="530.2" font-size="17" font-weight="700" fill="#173650">to withstand pressure</text>
+<path d="M526 505L438.9 458.3" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M429 453l15.2 1.3 -5.7 10.6Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="129" y="265.7" font-size="17" font-weight="700" fill="#173650">27  .................</text>
+<text x="129" y="285.1" font-size="17" font-weight="700" fill="#173650">Reflective surface of</text>
+<text x="129" y="304.5" font-size="17" font-weight="700" fill="#173650">aluminium can easily</text>
+<text x="129" y="323.8" font-size="17" font-weight="700" fill="#173650">be decorated</text>
+<path d="M214 289L280.9 296.7" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M292 298l-14.6 4.4 1.4 -11.9Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">An aluminium drink can</text>
+</svg>

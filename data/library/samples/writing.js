@@ -5,9 +5,14 @@
       "id": 1,
       "prompt": "The charts below show the main reasons for study among students of different age groups and the amount of support they received from employers.",
       "figure": {
-        "src": "samples/task-1/01.webp",
-        "w": 772,
-        "h": 969
+        "src": "samples/task-1/01.svg",
+        "w": 760,
+        "h": 915,
+        "original": {
+          "src": "samples/task-1/01.webp",
+          "w": 772,
+          "h": 969
+        }
       },
       "kinds": [
         "Bar chart"
@@ -31,9 +36,14 @@
       "id": 2,
       "prompt": "The graph and table below give information about water use worldwide and water consumption in two different countries.",
       "figure": {
-        "src": "samples/task-1/02.webp",
-        "w": 910,
-        "h": 734
+        "src": "samples/task-1/02.svg",
+        "w": 760,
+        "h": 711,
+        "original": {
+          "src": "samples/task-1/02.webp",
+          "w": 910,
+          "h": 734
+        }
       },
       "kinds": [
         "Line graph",
@@ -53,9 +63,14 @@
       "id": 3,
       "prompt": "The diagram below shows how a central heating system in a house works.",
       "figure": {
-        "src": "samples/task-1/03.webp",
-        "w": 544,
-        "h": 491
+        "src": "samples/task-1/03.svg",
+        "w": 760,
+        "h": 702,
+        "original": {
+          "src": "samples/task-1/03.webp",
+          "w": 544,
+          "h": 491
+        }
       },
       "kinds": [
         "Process or diagram"
@@ -84,9 +99,14 @@
       "id": 4,
       "prompt": "The graph below gives information about the preferred leisure activities of Australian children. Write a report for a university lecturer describing the information shown.",
       "figure": {
-        "src": "samples/task-1/04.webp",
-        "w": 928,
-        "h": 539
+        "src": "samples/task-1/04.svg",
+        "w": 760,
+        "h": 516,
+        "original": {
+          "src": "samples/task-1/04.webp",
+          "w": 928,
+          "h": 539
+        }
       },
       "kinds": [
         "Bar chart"
@@ -104,9 +124,14 @@
       "id": 5,
       "prompt": "The table below provide information on rental charges and salaries in three areas of London. Write a report for a university lecturer describing the information shown below.",
       "figure": {
-        "src": "samples/task-1/05.webp",
-        "w": 818,
-        "h": 232
+        "src": "samples/task-1/05.svg",
+        "w": 760,
+        "h": 472,
+        "original": {
+          "src": "samples/task-1/05.webp",
+          "w": 818,
+          "h": 232
+        }
       },
       "kinds": [
         "Table"
@@ -124,9 +149,14 @@
       "id": 6,
       "prompt": "The diagrams below give information about the Eiffel Tower in Paris and an outline project to extend it underground. Write a report for a university lecturer describing the information shown.",
       "figure": {
-        "src": "samples/task-1/06.webp",
-        "w": 807,
-        "h": 988
+        "src": "samples/task-1/06.svg",
+        "w": 760,
+        "h": 841,
+        "original": {
+          "src": "samples/task-1/06.webp",
+          "w": 807,
+          "h": 988
+        }
       },
       "kinds": [
         "Map",
@@ -146,9 +176,14 @@
       "id": 7,
       "prompt": "The diagram below gives the information about the Hawaiian island chain in the centre of the Pacific Ocean. Write a report for a university lecturer describing the information shown.",
       "figure": {
-        "src": "samples/task-1/07.webp",
-        "w": 804,
-        "h": 395
+        "src": "samples/task-1/07.svg",
+        "w": 760,
+        "h": 728,
+        "original": {
+          "src": "samples/task-1/07.webp",
+          "w": 804,
+          "h": 395
+        }
       },
       "kinds": [
         "Process or diagram"
@@ -167,9 +202,14 @@
       "id": 8,
       "prompt": "The bar chart below shows the results of a survey conducted by a personnel department at a major company. The survey was carried out on two groups of workers: those aged from 18-30 and those aged 45-60, and shows factors affecting their work performance. Write a report for a university lecturer describing the information shown below.",
       "figure": {
-        "src": "samples/task-1/08.webp",
-        "w": 703,
-        "h": 608
+        "src": "samples/task-1/08.svg",
+        "w": 760,
+        "h": 844,
+        "original": {
+          "src": "samples/task-1/08.webp",
+          "w": 703,
+          "h": 608
+        }
       },
       "kinds": [
         "Bar chart"
@@ -191,9 +231,14 @@
       "id": 9,
       "prompt": "The graph below compares the number of visits to two new music sites on the web. Write a report for a university lecturer describing the information shown below.",
       "figure": {
-        "src": "samples/task-1/09.webp",
-        "w": 841,
-        "h": 486
+        "src": "samples/task-1/09.svg",
+        "w": 760,
+        "h": 474,
+        "original": {
+          "src": "samples/task-1/09.webp",
+          "w": 841,
+          "h": 486
+        }
       },
       "kinds": [
         "Line graph"
@@ -217,9 +262,14 @@
       "id": 10,
       "prompt": "The table below shows the proportion of different categories of families living in poverty in Australia in 1999.",
       "figure": {
-        "src": "samples/task-1/10.webp",
-        "w": 791,
-        "h": 535
+        "src": "samples/task-1/10.svg",
+        "w": 760,
+        "h": 408,
+        "original": {
+          "src": "samples/task-1/10.webp",
+          "w": 791,
+          "h": 535
+        }
       },
       "kinds": [
         "Table"
@@ -236,9 +286,14 @@
       "id": 11,
       "prompt": "The table below gives information about the underground railway systems in six cities.",
       "figure": {
-        "src": "samples/task-1/11.webp",
-        "w": 903,
-        "h": 426
+        "src": "samples/task-1/11.svg",
+        "w": 760,
+        "h": 387,
+        "original": {
+          "src": "samples/task-1/11.webp",
+          "w": 903,
+          "h": 426
+        }
       },
       "kinds": [
         "Table"
@@ -260,9 +315,14 @@
       "id": 12,
       "prompt": "The charts below show the percentage of their food budget the average family spent on restaurant meals in different years. The graph shows the number of meals eaten in fast food restaurants and sit-down restaurants.",
       "figure": {
-        "src": "samples/task-1/12.webp",
-        "w": 749,
-        "h": 853
+        "src": "samples/task-1/12.svg",
+        "w": 760,
+        "h": 1619,
+        "original": {
+          "src": "samples/task-1/12.webp",
+          "w": 749,
+          "h": 853
+        }
       },
       "kinds": [
         "Pie chart",
@@ -281,9 +341,14 @@
       "id": 13,
       "prompt": "The map below is of the town of Garlsdon. A new supermarket (S) is planned for the town. The map shows two possible sites for the supermarket.",
       "figure": {
-        "src": "samples/task-1/13.webp",
-        "w": 780,
-        "h": 768
+        "src": "samples/task-1/13.svg",
+        "w": 760,
+        "h": 675,
+        "original": {
+          "src": "samples/task-1/13.webp",
+          "w": 780,
+          "h": 768
+        }
       },
       "kinds": [
         "Map"
@@ -302,9 +367,14 @@
       "id": 14,
       "prompt": "The table below shows CO2 emissions for different forms of transport in the European Union. The Pie Chart shows the percentage of European Union funds being spent on different forms of transport.",
       "figure": {
-        "src": "samples/task-1/14.webp",
-        "w": 596,
-        "h": 739
+        "src": "samples/task-1/14.svg",
+        "w": 760,
+        "h": 793,
+        "original": {
+          "src": "samples/task-1/14.webp",
+          "w": 596,
+          "h": 739
+        }
       },
       "kinds": [
         "Bar chart",
@@ -325,9 +395,14 @@
       "id": 15,
       "prompt": "The flow chart below shows how university students fulfil the work experience requirement of their course.",
       "figure": {
-        "src": "samples/task-1/15.webp",
-        "w": 480,
-        "h": 723
+        "src": "samples/task-1/15.svg",
+        "w": 760,
+        "h": 857,
+        "original": {
+          "src": "samples/task-1/15.webp",
+          "w": 480,
+          "h": 723
+        }
       },
       "kinds": [
         "Process or diagram"
@@ -347,9 +422,14 @@
       "id": 16,
       "prompt": "The table below shows the sales at a small restaurant in a downtown business district.",
       "figure": {
-        "src": "samples/task-1/16.webp",
-        "w": 872,
-        "h": 187
+        "src": "samples/task-1/16.svg",
+        "w": 760,
+        "h": 193,
+        "original": {
+          "src": "samples/task-1/16.webp",
+          "w": 872,
+          "h": 187
+        }
       },
       "kinds": [
         "Table"
@@ -370,9 +450,14 @@
       "id": 17,
       "prompt": "In June 1996, an experimental flu vaccine was trialled in a large country town on females only.",
       "figure": {
-        "src": "samples/task-1/17.webp",
-        "w": 1013,
-        "h": 594
+        "src": "samples/task-1/17.svg",
+        "w": 760,
+        "h": 1241,
+        "original": {
+          "src": "samples/task-1/17.webp",
+          "w": 1013,
+          "h": 594
+        }
       },
       "kinds": [
         "Bar chart",
@@ -394,9 +479,14 @@
       "id": 18,
       "prompt": "The chart below shows estimated world literacy rates by region and by gender for the year 2000. Write a report for a university lecturer describing the information below.",
       "figure": {
-        "src": "samples/task-1/18.webp",
-        "w": 640,
-        "h": 384
+        "src": "samples/task-1/18.svg",
+        "w": 760,
+        "h": 516,
+        "original": {
+          "src": "samples/task-1/18.webp",
+          "w": 640,
+          "h": 384
+        }
       },
       "kinds": [
         "Bar chart"
@@ -416,9 +506,14 @@
       "id": 19,
       "prompt": "The chart shows the number of mobile phones and landlines per 100 people in selected countries. Write a report for a university lecturer describing the information given.",
       "figure": {
-        "src": "samples/task-1/19.webp",
-        "w": 803,
-        "h": 493
+        "src": "samples/task-1/19.svg",
+        "w": 760,
+        "h": 474,
+        "original": {
+          "src": "samples/task-1/19.webp",
+          "w": 803,
+          "h": 493
+        }
       },
       "kinds": [
         "Bar chart"
@@ -438,9 +533,14 @@
       "id": 20,
       "prompt": "The graphs show enrolment in different colleges in the Higher Colleges of Technology in 1999. Write a total of 150 - 200 words about the information in the three graphs. Write a report for a university lecturer describing the information given.",
       "figure": {
-        "src": "samples/task-1/20.webp",
-        "w": 1133,
-        "h": 654
+        "src": "samples/task-1/20.svg",
+        "w": 760,
+        "h": 1250,
+        "original": {
+          "src": "samples/task-1/20.webp",
+          "w": 1133,
+          "h": 654
+        }
       },
       "kinds": [
         "Bar chart",
@@ -462,9 +562,14 @@
       "id": 21,
       "prompt": "The line graph below shows the number of annual visits to Australia by overseas residents. The table below gives information on the country of origin where the visitors came from. Write a report for a university lecturer describing the information given.",
       "figure": {
-        "src": "samples/task-1/21.webp",
-        "w": 786,
-        "h": 925
+        "src": "samples/task-1/21.svg",
+        "w": 760,
+        "h": 849,
+        "original": {
+          "src": "samples/task-1/21.webp",
+          "w": 786,
+          "h": 925
+        }
       },
       "kinds": [
         "Line graph",
@@ -483,9 +588,14 @@
       "id": 22,
       "prompt": "The table below shows the consumer durables (telephone, refrigerator, etc.) owned in Britain from 1972 to 1983. Write a report for a university lecturer describing the information shown below.",
       "figure": {
-        "src": "samples/task-1/22.webp",
-        "w": 740,
-        "h": 602
+        "src": "samples/task-1/22.svg",
+        "w": 760,
+        "h": 451,
+        "original": {
+          "src": "samples/task-1/22.webp",
+          "w": 740,
+          "h": 602
+        }
       },
       "kinds": [
         "Table"
@@ -503,9 +613,14 @@
       "id": 23,
       "prompt": "The table below shows the figures for imprisonment in five countries between 1930 and 1980. Write a report for a university, lecturer describing the information shown below.",
       "figure": {
-        "src": "samples/task-1/23.webp",
-        "w": 782,
-        "h": 464
+        "src": "samples/task-1/23.svg",
+        "w": 760,
+        "h": 504,
+        "original": {
+          "src": "samples/task-1/23.webp",
+          "w": 782,
+          "h": 464
+        }
       },
       "kinds": [
         "Bar chart"
@@ -523,9 +638,14 @@
       "id": 24,
       "prompt": "The graph above show information of employment rates across 6 countries in 1995 and 2005. Summarize the information by choosing and describe the main idea, and make comparisons where appropriate.",
       "figure": {
-        "src": "samples/task-1/24.webp",
-        "w": 790,
-        "h": 482
+        "src": "samples/task-1/24.svg",
+        "w": 760,
+        "h": 495,
+        "original": {
+          "src": "samples/task-1/24.webp",
+          "w": 790,
+          "h": 482
+        }
       },
       "kinds": [
         "Bar chart"
@@ -546,9 +666,14 @@
       "id": 25,
       "prompt": "The line graph below gives information on cinema attendance in the UK. Write a report for a university lecturer describing the information given.",
       "figure": {
-        "src": "samples/task-1/25.webp",
-        "w": 777,
-        "h": 477
+        "src": "samples/task-1/25.svg",
+        "w": 760,
+        "h": 474,
+        "original": {
+          "src": "samples/task-1/25.webp",
+          "w": 777,
+          "h": 477
+        }
       },
       "kinds": [
         "Line graph"
@@ -567,9 +692,14 @@
       "id": 26,
       "prompt": "The graph shows Underground Station Passenger Numbers in London.",
       "figure": {
-        "src": "samples/task-1/26.webp",
-        "w": 766,
-        "h": 461
+        "src": "samples/task-1/26.svg",
+        "w": 760,
+        "h": 441,
+        "original": {
+          "src": "samples/task-1/26.webp",
+          "w": 766,
+          "h": 461
+        }
       },
       "kinds": [
         "Line graph"
@@ -589,9 +719,14 @@
       "id": 27,
       "prompt": "The graph shows Internet Usage in Taiwan by Age Group, 1998-2000.",
       "figure": {
-        "src": "samples/task-1/27.webp",
-        "w": 800,
-        "h": 409
+        "src": "samples/task-1/27.svg",
+        "w": 760,
+        "h": 474,
+        "original": {
+          "src": "samples/task-1/27.webp",
+          "w": 800,
+          "h": 409
+        }
       },
       "kinds": [
         "Bar chart"
@@ -612,9 +747,14 @@
       "id": 28,
       "prompt": "Write a report for a university lecturer describing the information below.",
       "figure": {
-        "src": "samples/task-1/28.webp",
-        "w": 801,
-        "h": 422
+        "src": "samples/task-1/28.svg",
+        "w": 760,
+        "h": 483,
+        "original": {
+          "src": "samples/task-1/28.webp",
+          "w": 801,
+          "h": 422
+        }
       },
       "kinds": [
         "Bar chart"
@@ -634,9 +774,14 @@
       "id": 29,
       "prompt": "The graph shows estimated oil production capacity for several Gulf countries between 1990 and 2010.",
       "figure": {
-        "src": "samples/task-1/29.webp",
-        "w": 752,
-        "h": 453
+        "src": "samples/task-1/29.svg",
+        "w": 760,
+        "h": 495,
+        "original": {
+          "src": "samples/task-1/29.webp",
+          "w": 752,
+          "h": 453
+        }
       },
       "kinds": [
         "Bar chart"
@@ -656,9 +801,14 @@
       "id": 30,
       "prompt": "The chart below shows information about Heart Attacks by Age and Gender in USA.",
       "figure": {
-        "src": "samples/task-1/30.webp",
-        "w": 796,
-        "h": 431
+        "src": "samples/task-1/30.svg",
+        "w": 760,
+        "h": 474,
+        "original": {
+          "src": "samples/task-1/30.webp",
+          "w": 796,
+          "h": 431
+        }
       },
       "kinds": [
         "Bar chart"
@@ -679,9 +829,14 @@
       "id": 31,
       "prompt": "The chart below shows the amount spent on six consumer goods in four European countries. Write a report for a university lecturer describing the information shown below.",
       "figure": {
-        "src": "samples/task-1/31.webp",
-        "w": 789,
-        "h": 718
+        "src": "samples/task-1/31.svg",
+        "w": 760,
+        "h": 876,
+        "original": {
+          "src": "samples/task-1/31.webp",
+          "w": 789,
+          "h": 718
+        }
       },
       "kinds": [
         "Bar chart"
@@ -701,9 +856,14 @@
       "id": 32,
       "prompt": "The chart below shows the amount of money per week spent on fast foods in Britain. The graph shows the trends in consumption of fast foods. Write a report for a university lecturer describing the information shown below.",
       "figure": {
-        "src": "samples/task-1/32.webp",
-        "w": 705,
-        "h": 818
+        "src": "samples/task-1/32.svg",
+        "w": 760,
+        "h": 948,
+        "original": {
+          "src": "samples/task-1/32.webp",
+          "w": 705,
+          "h": 818
+        }
       },
       "kinds": [
         "Bar chart",
@@ -722,9 +882,14 @@
       "id": 33,
       "prompt": "Write a report describing the information in the graph below.",
       "figure": {
-        "src": "samples/task-1/33.webp",
-        "w": 775,
-        "h": 435
+        "src": "samples/task-1/33.svg",
+        "w": 760,
+        "h": 441,
+        "original": {
+          "src": "samples/task-1/33.webp",
+          "w": 775,
+          "h": 435
+        }
       },
       "kinds": [
         "Line graph"
@@ -745,9 +910,14 @@
       "id": 34,
       "prompt": "Write a report describing the information in the graph below.",
       "figure": {
-        "src": "samples/task-1/34.webp",
-        "w": 715,
-        "h": 414
+        "src": "samples/task-1/34.svg",
+        "w": 760,
+        "h": 495,
+        "original": {
+          "src": "samples/task-1/34.webp",
+          "w": 715,
+          "h": 414
+        }
       },
       "kinds": [
         "Bar chart"
@@ -768,9 +938,14 @@
       "id": 35,
       "prompt": "Write a report for a university lecturer describing the information below.",
       "figure": {
-        "src": "samples/task-1/35.webp",
-        "w": 686,
-        "h": 402
+        "src": "samples/task-1/35.svg",
+        "w": 760,
+        "h": 474,
+        "original": {
+          "src": "samples/task-1/35.webp",
+          "w": 686,
+          "h": 402
+        }
       },
       "kinds": [
         "Line graph"
@@ -794,9 +969,14 @@
       "id": 36,
       "prompt": "Write a report for a university lecturer describing the information below.",
       "figure": {
-        "src": "samples/task-1/36.webp",
-        "w": 682,
-        "h": 847
+        "src": "samples/task-1/36.svg",
+        "w": 760,
+        "h": 611,
+        "original": {
+          "src": "samples/task-1/36.webp",
+          "w": 682,
+          "h": 847
+        }
       },
       "kinds": [
         "Pie chart"
@@ -817,9 +997,14 @@
       "id": 37,
       "prompt": "Write a report for a university lecturer describing the information below.",
       "figure": {
-        "src": "samples/task-1/37.webp",
-        "w": 796,
-        "h": 447
+        "src": "samples/task-1/37.svg",
+        "w": 760,
+        "h": 474,
+        "original": {
+          "src": "samples/task-1/37.webp",
+          "w": 796,
+          "h": 447
+        }
       },
       "kinds": [
         "Bar chart"
@@ -838,9 +1023,14 @@
       "id": 38,
       "prompt": "Write a report for a university lecturer describing the information below.",
       "figure": {
-        "src": "samples/task-1/38.webp",
-        "w": 700,
-        "h": 885
+        "src": "samples/task-1/38.svg",
+        "w": 760,
+        "h": 948,
+        "original": {
+          "src": "samples/task-1/38.webp",
+          "w": 700,
+          "h": 885
+        }
       },
       "kinds": [
         "Bar chart",
@@ -861,9 +1051,14 @@
       "id": 39,
       "prompt": "The graph below shows the different modes of transport used to travel to and from work in one European city in 1960, 1980 and 2000. Write a report for a university lecturer describing the information below.",
       "figure": {
-        "src": "samples/task-1/39.webp",
-        "w": 732,
-        "h": 452
+        "src": "samples/task-1/39.svg",
+        "w": 760,
+        "h": 474,
+        "original": {
+          "src": "samples/task-1/39.webp",
+          "w": 732,
+          "h": 452
+        }
       },
       "kinds": [
         "Bar chart"
@@ -883,9 +1078,14 @@
       "id": 40,
       "prompt": "Write a report describing the information in the graph below.",
       "figure": {
-        "src": "samples/task-1/40.webp",
-        "w": 775,
-        "h": 472
+        "src": "samples/task-1/40.svg",
+        "w": 760,
+        "h": 495,
+        "original": {
+          "src": "samples/task-1/40.webp",
+          "w": 775,
+          "h": 472
+        }
       },
       "kinds": [
         "Bar chart"
@@ -906,9 +1106,14 @@
       "id": 41,
       "prompt": "Write a report for a university lecturer describing the information in the table below.",
       "figure": {
-        "src": "samples/task-1/41.webp",
-        "w": 635,
-        "h": 453
+        "src": "samples/task-1/41.svg",
+        "w": 760,
+        "h": 409,
+        "original": {
+          "src": "samples/task-1/41.webp",
+          "w": 635,
+          "h": 453
+        }
       },
       "kinds": [
         "Table"
@@ -928,9 +1133,14 @@
       "id": 42,
       "prompt": "Write a report for a university lecturer describing the information in the two graphs below.",
       "figure": {
-        "src": "samples/task-1/42.webp",
-        "w": 705,
-        "h": 890
+        "src": "samples/task-1/42.svg",
+        "w": 760,
+        "h": 611,
+        "original": {
+          "src": "samples/task-1/42.webp",
+          "w": 705,
+          "h": 890
+        }
       },
       "kinds": [
         "Pie chart"
@@ -949,9 +1159,14 @@
       "id": 43,
       "prompt": "Write a report for a university lecturer describing the information in the graphs below.",
       "figure": {
-        "src": "samples/task-1/43.webp",
-        "w": 681,
-        "h": 849
+        "src": "samples/task-1/43.svg",
+        "w": 760,
+        "h": 810,
+        "original": {
+          "src": "samples/task-1/43.webp",
+          "w": 681,
+          "h": 849
+        }
       },
       "kinds": [
         "Bar chart"
@@ -970,9 +1185,14 @@
       "id": 44,
       "prompt": "Write a report for a university lecturer describing the information in the graph below.",
       "figure": {
-        "src": "samples/task-1/44.webp",
-        "w": 792,
-        "h": 470
+        "src": "samples/task-1/44.svg",
+        "w": 760,
+        "h": 474,
+        "original": {
+          "src": "samples/task-1/44.webp",
+          "w": 792,
+          "h": 470
+        }
       },
       "kinds": [
         "Line graph"
@@ -991,9 +1211,14 @@
       "id": 45,
       "prompt": "The chart below shows the amount of leisure time enjoyed by men and women of different employment status. Write a report for a university lecturer describing the information shown below.",
       "figure": {
-        "src": "samples/task-1/45.webp",
-        "w": 823,
-        "h": 483
+        "src": "samples/task-1/45.svg",
+        "w": 760,
+        "h": 495,
+        "original": {
+          "src": "samples/task-1/45.webp",
+          "w": 823,
+          "h": 483
+        }
       },
       "kinds": [
         "Bar chart"
@@ -1010,9 +1235,14 @@
       "id": 46,
       "prompt": "The chart below shows the sleep patterns of people in five different occupations according to a Canadian study. Write a report for a university lecturer, describing the information below. Give possible reasons for the differences.",
       "figure": {
-        "src": "samples/task-1/46.webp",
-        "w": 514,
-        "h": 682
+        "src": "samples/task-1/46.svg",
+        "w": 760,
+        "h": 956,
+        "original": {
+          "src": "samples/task-1/46.webp",
+          "w": 514,
+          "h": 682
+        }
       },
       "kinds": [
         "Table"
@@ -1032,9 +1262,14 @@
       "id": 47,
       "prompt": "The diagram below shows the average hours of unpaid work per week done by people in different categories. (Unpaid work refers to such activities as childcare in the home, housework and gardening.) Describe the information presented below, comparing results for men and women in the categories shown. Suggest reasons for what you see.",
       "figure": {
-        "src": "samples/task-1/47.webp",
-        "w": 665,
-        "h": 495
+        "src": "samples/task-1/47.svg",
+        "w": 760,
+        "h": 495,
+        "original": {
+          "src": "samples/task-1/47.webp",
+          "w": 665,
+          "h": 495
+        }
       },
       "kinds": [
         "Bar chart"
@@ -1055,9 +1290,14 @@
       "id": 48,
       "prompt": "The table below shows social and economic indicators for four countries in 1994, according to United Nations statistics. Describe the information shown below in your own words. What implications do the indicators have for the countries?",
       "figure": {
-        "src": "samples/task-1/48.webp",
-        "w": 754,
-        "h": 210
+        "src": "samples/task-1/48.svg",
+        "w": 760,
+        "h": 279,
+        "original": {
+          "src": "samples/task-1/48.webp",
+          "w": 754,
+          "h": 210
+        }
       },
       "kinds": [
         "Table"
@@ -1079,9 +1319,14 @@
       "id": 49,
       "prompt": "The diagram below shows the typical stages of consumer goods manufacturing, including the process by which information is fed back to earlier stages to enable adjustment. Write a report for a university lecturer describing the process shown.",
       "figure": {
-        "src": "samples/task-1/49.webp",
-        "w": 484,
-        "h": 662
+        "src": "samples/task-1/49.svg",
+        "w": 760,
+        "h": 972,
+        "original": {
+          "src": "samples/task-1/49.webp",
+          "w": 484,
+          "h": 662
+        }
       },
       "kinds": [
         "Process or diagram"
@@ -1098,9 +1343,14 @@
       "id": 50,
       "prompt": "Eating sweet foods produces acid in the mouth, which can cause tooth decay. (High acid levels are measured by low pH values) Describe the information below and discuss the implications for dental health.",
       "figure": {
-        "src": "samples/task-1/50.webp",
-        "w": 700,
-        "h": 403
+        "src": "samples/task-1/50.svg",
+        "w": 760,
+        "h": 504,
+        "original": {
+          "src": "samples/task-1/50.webp",
+          "w": 700,
+          "h": 403
+        }
       },
       "kinds": [
         "Line graph"
@@ -1120,9 +1370,14 @@
       "id": 51,
       "prompt": "The graphs below show the numbers of male and female workers in 1975 and 1995 in several employment sectors of the republic of Freedonia. Write a report for a university teacher describing the information shown.",
       "figure": {
-        "src": "samples/task-1/51.webp",
-        "w": 641,
-        "h": 793
+        "src": "samples/task-1/51.svg",
+        "w": 760,
+        "h": 1128,
+        "original": {
+          "src": "samples/task-1/51.webp",
+          "w": 641,
+          "h": 793
+        }
       },
       "kinds": [
         "Bar chart"
@@ -1139,9 +1394,14 @@
       "id": 52,
       "prompt": "The graphs below show the types of music albums purchased by people in Britain according to sex and age. Write a report for a university lecturer describing the information shown below.",
       "figure": {
-        "src": "samples/task-1/52.webp",
-        "w": 1047,
-        "h": 696
+        "src": "samples/task-1/52.svg",
+        "w": 760,
+        "h": 1323,
+        "original": {
+          "src": "samples/task-1/52.webp",
+          "w": 1047,
+          "h": 696
+        }
       },
       "kinds": [
         "Bar chart"
@@ -1160,9 +1420,14 @@
       "id": 53,
       "prompt": "The chart below gives information about global sales of games software, CDs and DVD or video. Write a report for a university lecturer describing the information.",
       "figure": {
-        "src": "samples/task-1/53.webp",
-        "w": 617,
-        "h": 421
+        "src": "samples/task-1/53.svg",
+        "w": 760,
+        "h": 474,
+        "original": {
+          "src": "samples/task-1/53.webp",
+          "w": 617,
+          "h": 421
+        }
       },
       "kinds": [
         "Bar chart"
@@ -1181,9 +1446,14 @@
       "id": 54,
       "prompt": "The chart and graph below give information about sales and share prices for Coca-Cola. Write a report for a university lecturer describing the information shown below.",
       "figure": {
-        "src": "samples/task-1/54.webp",
-        "w": 821,
-        "h": 346
+        "src": "samples/task-1/54.svg",
+        "w": 760,
+        "h": 734,
+        "original": {
+          "src": "samples/task-1/54.webp",
+          "w": 821,
+          "h": 346
+        }
       },
       "kinds": [
         "Pie chart",

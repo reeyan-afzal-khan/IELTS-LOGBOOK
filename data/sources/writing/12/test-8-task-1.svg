@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 665" font-family="Arial, sans-serif" role="img" aria-label="Geothermal power plant" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="665" fill="white"/>
+<rect x="15" y="277" width="730" height="365" rx="0" fill="#fae5dc" stroke="none" stroke-width="2"/>
+<rect x="26" y="171" width="119" height="104" rx="0" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<text x="85" y="199.4" font-size="20" font-weight="700" fill="#173650">1  Cold</text>
+<text x="85" y="222.2" font-size="20" font-weight="700" fill="#173650">water</text>
+<path d="M87 245V544H655V249" fill="none" stroke="#284766" stroke-width="32"/>
+<path d="M87 245V544H655V249" fill="none" stroke="white" stroke-width="27"/>
+<path d="M87 256L87.0 486.2" fill="none" stroke="#2b78a9" stroke-width="5"/>
+<path d="M87 499l-6.0 -16.0 12.0 -0.0Z" fill="#2b78a9" stroke="#2b78a9" stroke-width="1"/>
+<path d="M655 529L655.0 278.8" fill="none" stroke="#bc552b" stroke-width="5"/>
+<path d="M655 266l6.0 16.0 -12.0 -0.0Z" fill="#bc552b" stroke="#bc552b" stroke-width="1"/>
+<path d="M146 544L220.0 544.0" fill="none" stroke="#bc552b" stroke-width="4"/>
+<path d="M232 544l-15.0 6.0 0.0 -12.0Z" fill="#bc552b" stroke="#bc552b" stroke-width="1"/>
+<path d="M263 544L337.0 544.0" fill="none" stroke="#bc552b" stroke-width="4"/>
+<path d="M349 544l-15.0 6.0 0.0 -12.0Z" fill="#bc552b" stroke="#bc552b" stroke-width="1"/>
+<path d="M380 544L454.0 544.0" fill="none" stroke="#bc552b" stroke-width="4"/>
+<path d="M466 544l-15.0 6.0 0.0 -12.0Z" fill="#bc552b" stroke="#bc552b" stroke-width="1"/>
+<path d="M497 544L571.0 544.0" fill="none" stroke="#bc552b" stroke-width="4"/>
+<path d="M583 544l-15.0 6.0 0.0 -12.0Z" fill="#bc552b" stroke="#bc552b" stroke-width="1"/>
+<text x="199" y="354.6" font-size="19" font-weight="700" fill="#173650">Cold water</text>
+<text x="199" y="376.3" font-size="19" font-weight="700" fill="#173650">pumped down</text>
+<text x="553" y="354.6" font-size="19" font-weight="700" fill="#173650">Hot water</text>
+<text x="553" y="376.3" font-size="19" font-weight="700" fill="#173650">pumped up</text>
+<text x="378" y="470.4" font-size="20" font-weight="700" fill="#173650">Geothermal zone</text>
+<text x="378" y="493.2" font-size="20" font-weight="700" fill="#173650">Hot rocks</text>
+<path d="M37 280L37.0 512.8" fill="none" stroke="#284766" stroke-width="3"/>
+<path d="M37 524l-6.0 -14.0 12.0 -0.0Z" fill="#284766" stroke="#284766" stroke-width="1"/>
+<text x="24" y="411.4" font-size="16" font-weight="700" fill="#173650" transform="rotate(-90 24 406)">4.5 km</text>
+<text x="124" y="602.1" font-size="18" font-weight="700" fill="#173650">2  Injection well</text>
+<text x="629" y="602.1" font-size="18" font-weight="700" fill="#173650">3  Production well</text>
+<rect x="572" y="115" width="165" height="136" rx="0" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<text x="654.5" y="189.5" font-size="19" font-weight="700" fill="#173650">4  Condenser</text>
+<rect x="345" y="115" width="144" height="136" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<text x="417" y="167.8" font-size="19" font-weight="700" fill="#173650">5  Turbine</text>
+<text x="417" y="189.5" font-size="19" font-weight="700" fill="#173650">powered by</text>
+<text x="417" y="211.1" font-size="19" font-weight="700" fill="#173650">steam</text>
+<rect x="154" y="115" width="149" height="136" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="228.5" y="168.6" font-size="18" font-weight="700" fill="#173650">Generator</text>
+<text x="228.5" y="189.1" font-size="18" font-weight="700" fill="#173650">driven by</text>
+<text x="228.5" y="209.6" font-size="18" font-weight="700" fill="#173650">the turbine</text>
+<path d="M570 179L503.2 179.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M492 179l14.0 -6.0 0.0 12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="530" y="156.1" font-size="15" font-weight="700" fill="#173650">Steam</text>
+<path d="M343 179L317.2 179.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M306 179l14.0 -6.0 0.0 12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M227 115V78H99" fill="none" stroke="#284766" stroke-width="3"/>
+<text x="325" y="83.1" font-size="18" font-weight="700" fill="#173650">Electricity</text>
+<path d="M69 151L95 65L120 151 M77 127H114L83 95H106L77 127M64 90H125 M59 111H130" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Geothermal power plant</text>
+</svg>

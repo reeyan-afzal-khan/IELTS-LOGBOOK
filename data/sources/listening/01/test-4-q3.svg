@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 235" font-family="Arial, sans-serif" role="img" aria-label="Lunch" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="235" fill="white"/>
+<g transform="translate(97 60) scale(1)">
+<g transform="translate(0 59) scale(1)">
+<rect x="-68" y="-49" width="136" height="100" rx="0" fill="white" stroke="#284766" stroke-width="2"/>
+<circle cx="0" cy="0" r="48" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<circle cx="29" cy="0" r="7" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<circle cx="15.668766870176054" cy="24.402658559429" r="7" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<circle cx="-12.06825825986713" cy="26.369625377944768" r="7" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<circle cx="-28.709782401412916" cy="4.092480233736149" r="7" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<circle cx="-18.955665005044747" cy="-21.94727236392992" r="7" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<circle cx="8.226203378433562" cy="-27.808803965231014" r="7" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<circle cx="27.844938312860613" cy="-8.10304944776885" r="7" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+</g>
+<text x="0" y="151.8" font-size="23" font-weight="700" fill="#173650">A</text>
+</g>
+<g transform="translate(286 60) scale(1)">
+<g transform="translate(0 59) scale(1)">
+<path d="M-48-25H48L-25 33H-48Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M-46-11L-21 43L44-12M-46 0L-21 52L44-1" fill="none" stroke="#ae5135" stroke-width="6"/>
+<path d="M-46-20L-25 33L46-24Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+</g>
+<text x="0" y="151.8" font-size="23" font-weight="700" fill="#173650">B</text>
+</g>
+<g transform="translate(475 60) scale(1)">
+<g transform="translate(0 59) scale(1)">
+<rect x="-67" y="-23" width="134" height="46" rx="23" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<rect x="-62" y="-8" width="124" height="16" rx="8" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<path d="M-47 0l10-5 10 10 10-10 10 10 10-10 10 10 10-10 10 10 10-10" fill="none" stroke="#284766" stroke-width="2"/>
+</g>
+<text x="0" y="151.8" font-size="23" font-weight="700" fill="#173650">C</text>
+</g>
+<g transform="translate(664 60) scale(1)">
+<g transform="translate(0 59) scale(1)">
+<path d="M-64-4H64Q48 52 0 44Q-48 52-64-4Z" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<path d="M-43 -5l-4-32h11l5 32Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M-24 -5l-4-32h11l5 32Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M-5 -5l-4-32h11l5 32Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M14 -5l-4-32h11l5 32Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M33 -5l-4-32h11l5 32Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+</g>
+<text x="0" y="151.8" font-size="23" font-weight="700" fill="#173650">D</text>
+</g>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Lunch</text>
+</svg>

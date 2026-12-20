@@ -181,7 +181,7 @@ Complete the notes below. Write **ONE WORD ONLY** for each answer.
 1. Pargetter
 2. east
 3. library
-4. mornings
+4. morning / mornings
 5. postbox
 6. prices
 7. glass
@@ -196,7 +196,7 @@ Complete the notes below. Write **ONE WORD ONLY** for each answer.
 16. trains
 17. dark
 18. games
-19. guided tours
+19. guided tour
 20. ladders
 21-22 in any order:
 21. A

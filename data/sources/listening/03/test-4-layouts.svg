@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 448" font-family="Arial, sans-serif" role="img" aria-label="House layouts" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="448" fill="white"/>
+<path d="M14 94H746" fill="none" stroke="#284766" stroke-width="50"/>
+<path d="M14 94H746" fill="none" stroke="#ffffff" stroke-width="47"/>
+<path d="M14 94H746" fill="none" stroke="#284766" stroke-width="2" stroke-dasharray="13 9"/>
+<text x="380" y="67.5" font-size="19" font-weight="700" fill="#173650">Highway</text>
+<g transform="translate(97 60) scale(1)">
+<rect x="-74" y="138" width="148" height="112" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<text x="0" y="189.9" font-size="18" font-weight="700" fill="#173650">Living</text>
+<text x="0" y="210.4" font-size="18" font-weight="700" fill="#173650">rooms</text>
+<rect x="-74" y="250" width="148" height="112" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="0" y="312.1" font-size="18" font-weight="700" fill="#173650">Bedrooms</text>
+<text x="0" y="104.8" font-size="23" font-weight="700" fill="#173650">A</text>
+</g>
+<g transform="translate(286 60) scale(1)">
+<rect x="-74" y="138" width="148" height="112" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<text x="0" y="200.1" font-size="18" font-weight="700" fill="#173650">Bedrooms</text>
+<rect x="-74" y="250" width="148" height="112" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="0" y="312.1" font-size="18" font-weight="700" fill="#173650">Kitchen</text>
+<text x="0" y="104.8" font-size="23" font-weight="700" fill="#173650">B</text>
+</g>
+<g transform="translate(475 60) scale(1)">
+<rect x="-74" y="138" width="148" height="112" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<text x="0" y="200.1" font-size="18" font-weight="700" fill="#173650">Kitchen</text>
+<rect x="-74" y="250" width="148" height="112" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="0" y="301.9" font-size="18" font-weight="700" fill="#173650">Living</text>
+<text x="0" y="322.4" font-size="18" font-weight="700" fill="#173650">rooms</text>
+<text x="0" y="104.8" font-size="23" font-weight="700" fill="#173650">C</text>
+</g>
+<g transform="translate(664 60) scale(1)">
+<rect x="-74" y="138" width="148" height="112" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<text x="0" y="189.9" font-size="18" font-weight="700" fill="#173650">Dining</text>
+<text x="0" y="210.4" font-size="18" font-weight="700" fill="#173650">room</text>
+<rect x="-74" y="250" width="148" height="112" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="0" y="312.1" font-size="18" font-weight="700" fill="#173650">Garage</text>
+<text x="0" y="104.8" font-size="23" font-weight="700" fill="#173650">D</text>
+</g>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">House layouts</text>
+</svg>

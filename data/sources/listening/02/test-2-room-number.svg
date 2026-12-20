@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 286" font-family="Arial, sans-serif" role="img" aria-label="Room number" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="286" fill="white"/>
+<rect x="246" y="65" width="268" height="71" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<text x="294" y="108.2" font-size="27" font-weight="700" fill="#173650">N</text>
+<path d="M294 140L145.3 201.7" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M135 206l10.6 -10.9 4.6 11.1Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="380" y="108.2" font-size="27" font-weight="700" fill="#173650">2</text>
+<path d="M380 140L380.0 194.8" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M380 206l-6.0 -14.0 12.0 -0.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="466" y="108.2" font-size="27" font-weight="700" fill="#173650">34</text>
+<path d="M466 140L614.7 201.7" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M625 206l-15.2 0.2 4.6 -11.1Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="135" y="250.8" font-size="20" font-weight="700" fill="#173650">12  ............ wing</text>
+<text x="380" y="250.8" font-size="20" font-weight="700" fill="#173650">13  ............</text>
+<text x="625" y="250.8" font-size="20" font-weight="700" fill="#173650">Personal 14  ..........</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Room number</text>
+</svg>

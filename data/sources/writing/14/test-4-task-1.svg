@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 908" font-family="Arial, sans-serif" role="img" aria-label="Grange Park" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="908" fill="white"/>
+<g transform="translate(0 50)">
+<text x="91" y="31.5" font-size="22" font-weight="700" fill="#173650">1920</text>
+<text x="380" y="30.5" font-size="19" font-weight="700" fill="#173650">Arnold Avenue</text>
+<rect x="29" y="51" width="702" height="289" rx="0" fill="#edf6ed" stroke="#284766" stroke-width="2"/>
+<text x="380" y="381.5" font-size="19" font-weight="700" fill="#173650">Eldon Street</text>
+<path d="M322 51h116" fill="none" stroke="white" stroke-width="6"/>
+<text x="380" y="77.4" font-size="16" font-weight="700" fill="#173650">Entrance</text>
+<path d="M322 340h116" fill="none" stroke="white" stroke-width="6"/>
+<text x="380" y="325.4" font-size="16" font-weight="700" fill="#173650">Entrance</text>
+<rect x="82" y="51" width="137" height="53" rx="0" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<text x="150.5" y="82.9" font-size="16" font-weight="700" fill="#173650">Rose garden</text>
+<rect x="484" y="51" width="137" height="53" rx="0" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<text x="552.5" y="82.9" font-size="16" font-weight="700" fill="#173650">Rose garden</text>
+<rect x="82" y="287" width="137" height="53" rx="0" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<text x="150.5" y="318.9" font-size="16" font-weight="700" fill="#173650">Rose garden</text>
+<rect x="228" y="62" width="74" height="28" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="265" y="81.1" font-size="15" font-weight="700" fill="#173650">Seats</text>
+<rect x="228" y="301" width="74" height="28" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="265" y="320.1" font-size="15" font-weight="700" fill="#173650">Seats</text>
+<rect x="43" y="65" width="24" height="74" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="55" y="107.1" font-size="15" font-weight="700" fill="#173650" transform="rotate(-90 55 102)">Seats</text>
+<rect x="43" y="239" width="24" height="74" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="55" y="281.1" font-size="15" font-weight="700" fill="#173650" transform="rotate(-90 55 276)">Seats</text>
+<rect x="690" y="189" width="24" height="74" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="702" y="231.1" font-size="15" font-weight="700" fill="#173650" transform="rotate(-90 702 226)">Seats</text>
+<path d="M588 130Q667 40 701 95T686 164Q545 181 588 130Z" fill="#d5edf7" stroke="#2b78a9" stroke-width="2"/>
+<text x="650" y="127.5" font-size="15" font-weight="700" fill="#173650">Pond for</text>
+<text x="650" y="144.7" font-size="15" font-weight="700" fill="#173650">water plants</text>
+<circle cx="380" cy="184" r="30" fill="#d5edf7" stroke="#2b78a9" stroke-width="2"/>
+<circle cx="380" cy="184" r="13" fill="white" stroke="#2b78a9" stroke-width="2"/>
+<text x="380" y="245.8" font-size="17" font-weight="700" fill="#173650">Fountain</text>
+<path d="M137 192V156L180 126L223 156V192Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="180" y="226.1" font-size="17" font-weight="700" fill="#173650">Stage for</text>
+<text x="180" y="245.5" font-size="17" font-weight="700" fill="#173650">musicians</text>
+<rect x="480" y="285" width="191" height="47" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<text x="575.5" y="314.6" font-size="18" font-weight="700" fill="#173650">Glasshouse</text>
+</g>
+<g transform="translate(0 480)">
+<text x="91" y="31.5" font-size="22" font-weight="700" fill="#173650">Today</text>
+<text x="380" y="30.5" font-size="19" font-weight="700" fill="#173650">Arnold Avenue</text>
+<rect x="29" y="51" width="702" height="289" rx="0" fill="#edf6ed" stroke="#284766" stroke-width="2"/>
+<text x="380" y="381.5" font-size="19" font-weight="700" fill="#173650">Eldon Street</text>
+<path d="M322 51h116" fill="none" stroke="white" stroke-width="6"/>
+<text x="380" y="77.4" font-size="16" font-weight="700" fill="#173650">Entrance</text>
+<path d="M322 340h116" fill="none" stroke="white" stroke-width="6"/>
+<text x="380" y="325.4" font-size="16" font-weight="700" fill="#173650">Entrance</text>
+<rect x="82" y="51" width="137" height="53" rx="0" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<text x="150.5" y="82.9" font-size="16" font-weight="700" fill="#173650">Rose garden</text>
+<path d="M135 156a40 40 0 0 0 0 80" fill="none" stroke="#284766" stroke-width="6"/>
+<path d="M135 141a55 55 0 0 0 0 110" fill="none" stroke="#284766" stroke-width="6"/>
+<path d="M135 126a70 70 0 0 0 0 140" fill="none" stroke="#284766" stroke-width="6"/>
+<path d="M135 111a85 85 0 0 0 0 170" fill="none" stroke="#284766" stroke-width="6"/>
+<text x="194" y="195.3" font-size="16" font-weight="700" fill="#173650">Amphitheatre</text>
+<text x="194" y="213.6" font-size="16" font-weight="700" fill="#173650">for concerts</text>
+<rect x="323" y="145" width="112" height="101" rx="0" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<text x="379" y="191.4" font-size="18" font-weight="700" fill="#173650">Rose</text>
+<text x="379" y="211.9" font-size="18" font-weight="700" fill="#173650">garden</text>
+<rect x="339" y="99" width="80" height="30" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="379" y="119.1" font-size="15" font-weight="700" fill="#173650">Seats</text>
+<rect x="339" y="261" width="80" height="30" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="379" y="281.1" font-size="15" font-weight="700" fill="#173650">Seats</text>
+<rect x="281" y="157" width="24" height="76" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="293" y="200.1" font-size="15" font-weight="700" fill="#173650" transform="rotate(-90 293 195)">Seats</text>
+<rect x="453" y="157" width="24" height="76" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="465" y="200.1" font-size="15" font-weight="700" fill="#173650" transform="rotate(-90 465 195)">Seats</text>
+<rect x="468" y="51" width="94" height="53" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="515" y="83.6" font-size="18" font-weight="700" fill="#173650">Café</text>
+<rect x="578" y="51" width="134" height="114" rx="0" fill="#e9e3f7" stroke="#284766" stroke-width="2"/>
+<text x="645" y="103.9" font-size="18" font-weight="700" fill="#173650">Children’s</text>
+<text x="645" y="124.4" font-size="18" font-weight="700" fill="#173650">play area</text>
+<path d="M523 253Q565 224 608 229Q665 190 698 221Q700 296 540 284Z" fill="#d5edf7" stroke="#2b78a9" stroke-width="2"/>
+<text x="612" y="315.4" font-size="16" font-weight="700" fill="#173650">Water feature</text>
+<path d="M734 354L734.0 291.2" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M734 280l6.0 14.0 -12.0 -0.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="606" y="381.3" font-size="16" font-weight="700" fill="#173650">Underground car park</text>
+<text x="606" y="399.6" font-size="16" font-weight="700" fill="#173650">entrance</text>
+</g>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Grange Park</text>
+</svg>

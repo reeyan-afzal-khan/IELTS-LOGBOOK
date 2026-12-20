@@ -13,7 +13,9 @@ The app reads [library](library/). Open [Book 21, Test 1](library/books/21/test-
 | `listening.webm` | One continuous recording for all four parts |
 | [figures](library/books/21/test-1/figures/) | Photos, maps, diagrams and charts |
 
-The **Study material** page reads [samples](library/samples/): `writing.js` holds 54 Task 1 reports and 124 Task 2 essays, and `task-1/` holds one chart per report.
+The two independent mocks live in [originals](library/books/originals/). Edit their titles and IDs in [originals.json](sources/originals.json). Each skill uses the same source format as the numbered books.
+
+The **Study material** page reads [samples](library/samples/). Its `writing.js` holds 54 Task 1 reports and 124 Task 2 essays. The `task-1/` folder holds a scalable drawing and a reference image per report.
 
 ```text
 data/
@@ -42,6 +44,10 @@ The original [book pages](sources/book-pages/) stay in the sources to check a wo
 
 Rebuilding replaces generated scripts and figures. Some library figures share a file with the source through a hard link. Make changes in [sources](sources/).
 
+### Drawings
+
+Keep each Listening or Reading scan and put its replacement SVG beside it with the same base name. The builder embeds the drawing and keeps the scan for comparison. For Writing, see the [figure guide](sources/writing/README.md). The [study figures](sources/writing-samples/figures.json) use a two-digit report ID and either a list of chart specifications or a matching mock chart ID. Standalone diagrams use a matching `.svg` file.
+
 ### Transcript files
 
 ```text
@@ -54,6 +60,8 @@ CUSTOMER: Oh, right.
 
 Each part starts with `## Part 1` to `## Part 4`. Leave a blank line between paragraphs. A speaker's name in capitals and a colon starts a new turn; a paragraph without one continues the same speaker. `[Q1]` follows the words that answer question 1.
 
+Files starting with `# Machine transcript` use timed paragraphs such as `[0:14.7] Welcome to the course.` The time is relative to the start of each part. The player adds the part offset to seek in the full recording. Books 4, 6 and 10 were transcribed locally with [faster-whisper](https://github.com/SYSTRAN/faster-whisper) and the [large-v3-turbo model](https://huggingface.co/dropbox-dash/faster-whisper-large-v3-turbo). Check uncertain text against the recording.
+
 ## Rebuild and check
 
 Run from the project root.
@@ -62,11 +70,19 @@ Run from the project root.
 python tools/papers.py
 python tools/build_library.py
 python tools/library_status.py
+node --test tests/*.test.mjs
+python tools/bundle_web.py --check
 ```
 
 The first command checks the Listening and Reading papers. The second builds the library and writes the [build report](sources/build-report.txt).
 
 Audio imports require NumPy, FFmpeg and ffprobe. Place `Part 1.mp3` through `Part 4.mp3` in `data/sources/audio/IELTS NN/Test N/`. Preview with `python tools/organize_audio.py --dry-run`. Run it again without `--dry-run` to update recordings and [part timings](sources/audio.json), then rebuild.
+
+### Regenerate the Originals audio
+
+Playback and routine library builds use the included recordings. Only regenerate audio after changing an Originals script or its voices. Install FFmpeg and run `python -m pip install kokoro-onnx==0.4.7` in a separate Python environment. Put `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the [Kokoro ONNX model release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) in `tmp/kokoro/`.
+
+Close any open players. Run `python tools/voice_originals.py` to regenerate both mocks, or add `test-1` or `test-2` to limit the run. This replaces the selected Originals recordings and their part timings in `sources/audio.json`. Run the build and checks above afterwards.
 
 ## Backups
 

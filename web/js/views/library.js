@@ -98,7 +98,7 @@ function bookSection(book, tests, skills) {
   const hasAudio = tests.every(item => item.test.listening?.audio);
   return h("section", { class: "book-panel", "aria-label": book.title },
     h("header", { class: "book-head" },
-      h("span", { class: "practice-cover", "aria-hidden": "true", text: book.id.replace(/^0/, "") }),
+      h("span", { class: "practice-cover", "aria-hidden": "true" }, book.id === "originals" ? icon("study") : Number(book.id)),
       h("div", {}, h("h2", { text: book.title }),
         h("small", { text: `${tests.length} test${tests.length === 1 ? "" : "s"}${hasAudio ? " · Audio included" : ""}` })),
       h("span", { class: "practice-progress" }, `${attempted} of ${tests.length} attempted`,
@@ -109,7 +109,8 @@ function bookSection(book, tests, skills) {
 
 export async function renderLibrary(params) {
   const [index, attempts] = await Promise.all([loadIndex(), listAttempts()]);
-  const books = [...index.books].sort((a, b) => Number(b.id) - Number(a.id));
+  // The Originals collection precedes the two-digit book IDs, newest first.
+  const books = [...index.books].sort((a, b) => b.id.localeCompare(a.id, "en"));
   const collection = books.map(book => ({ book, tests: book.tests.map(test => testInfo(book, test, attempts)) }));
   const state = { skill: SKILLS.includes(params.get("skill")) ? params.get("skill") : "all" };
   const chips = h("div", { class: "chips", role: "group", "aria-label": "Skill" },
@@ -127,11 +128,11 @@ export async function renderLibrary(params) {
   state.book = books.some(book => book.id === params.get("book")) ? params.get("book") : "all";
   const started = new Set(collection.filter(({ tests }) => tests.some(item => item.mine.length || item.resume || item.modules.some(m => m.saved))).map(({ book }) => book.id));
   const bookChips = h("div", { class: "book-chips", role: "group", "aria-label": "Book" },
-    [["all", "All books"], ...books.map(book => [book.id, String(Number(book.id))])].map(([value, text]) =>
-      h("button", { type: "button", value, text, class: started.has(value) ? "has-progress" : undefined,
-        title: value === "all" ? "Every book" : `Cambridge IELTS ${text}${started.has(value) ? " (started)" : ""}`,
-        "aria-label": value === "all" ? "All books" : `Cambridge IELTS ${text}`,
-        onclick: () => { state.book = value; draw(); } })));
+    [{ id: "all", title: "All books" }, ...books].map(({ id, title }) =>
+      h("button", { type: "button", value: id, text: id === "all" ? title : id === "originals" ? "Originals" : Number(id),
+        class: started.has(id) ? "has-progress" : undefined,
+        title: title + (started.has(id) ? " (started)" : ""), "aria-label": title,
+        onclick: () => { state.book = id; draw(); } })));
   const testOptions = new Map(books.flatMap(book => book.tests.map(test => [test.id, test.title])));
   const testSelect = filter("test", "Test", [["all", "All tests"], ...[...testOptions].sort(([a], [b]) => a.localeCompare(b, "en", { numeric: true }))]);
   const status = filter("status", "Status", STATUS);
@@ -192,7 +193,7 @@ export async function renderLibrary(params) {
   const attempted = all.filter(item => item.mine.length).length;
   return h("div", { class: "practice" },
     h("div", { class: "page-head" },
-      h("div", {}, h("div", { class: "eyebrow", text: "Practice tests" }), h("h1", { text: "Cambridge IELTS Academic" }),
+      h("div", {}, h("div", { class: "eyebrow", text: "Practice tests" }), h("h1", { text: "IELTS Academic" }),
         h("p", { text: "Start one skill or a full mock. Open a test for its transcripts, answer keys and your past attempts." })),
       h("div", { class: "practice-summary" },
         h("span", {}, h("b", { text: `${attempted}/${all.length}` }), "tests attempted"),

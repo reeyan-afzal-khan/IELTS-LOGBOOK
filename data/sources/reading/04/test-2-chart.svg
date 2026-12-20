@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 546" font-family="Arial, sans-serif" role="img" aria-label="Medical complaints of patients visiting therapists" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="546" fill="white"/>
+<path d="M211 65v427" fill="none" stroke="#e3eaf3" stroke-width="2"/>
+<text x="211" y="525.8" font-size="17" font-weight="700" fill="#173650">0%</text>
+<path d="M297 65v427" fill="none" stroke="#e3eaf3" stroke-width="2"/>
+<text x="297" y="525.8" font-size="17" font-weight="700" fill="#173650">5%</text>
+<path d="M383 65v427" fill="none" stroke="#e3eaf3" stroke-width="2"/>
+<text x="383" y="525.8" font-size="17" font-weight="700" fill="#173650">10%</text>
+<path d="M469 65v427" fill="none" stroke="#e3eaf3" stroke-width="2"/>
+<text x="469" y="525.8" font-size="17" font-weight="700" fill="#173650">15%</text>
+<path d="M555 65v427" fill="none" stroke="#e3eaf3" stroke-width="2"/>
+<text x="555" y="525.8" font-size="17" font-weight="700" fill="#173650">20%</text>
+<path d="M641 65v427" fill="none" stroke="#e3eaf3" stroke-width="2"/>
+<text x="641" y="525.8" font-size="17" font-weight="700" fill="#173650">25%</text>
+<path d="M727 65v427" fill="none" stroke="#e3eaf3" stroke-width="2"/>
+<text x="727" y="525.8" font-size="17" font-weight="700" fill="#173650">30%</text>
+<text x="110" y="91.8" font-size="17" font-weight="700" fill="#173650">Other</text>
+<rect x="211" y="75" width="516" height="21" rx="0" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<text x="110" y="138.8" font-size="17" font-weight="700" fill="#173650">Musculo-skeletal</text>
+<rect x="211" y="122" width="326.8" height="21" rx="0" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<text x="110" y="185.8" font-size="17" font-weight="700" fill="#173650">Digestive</text>
+<rect x="211" y="169" width="215" height="21" rx="0" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<text x="110" y="232.8" font-size="17" font-weight="700" fill="#173650">24  ............</text>
+<rect x="211" y="216" width="197.79999999999998" height="21" rx="0" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<text x="110" y="279.8" font-size="17" font-weight="700" fill="#173650">Respiratory</text>
+<rect x="211" y="263" width="129" height="21" rx="0" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<text x="110" y="326.8" font-size="17" font-weight="700" fill="#173650">Candida</text>
+<rect x="211" y="310" width="129" height="21" rx="0" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<text x="110" y="373.8" font-size="17" font-weight="700" fill="#173650">25  ............</text>
+<rect x="211" y="357" width="103.19999999999999" height="21" rx="0" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<text x="110" y="420.8" font-size="17" font-weight="700" fill="#173650">26  ............</text>
+<rect x="211" y="404" width="86" height="21" rx="0" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<text x="110" y="458.1" font-size="17" font-weight="700" fill="#173650">General health</text>
+<text x="110" y="477.5" font-size="17" font-weight="700" fill="#173650">maintenance</text>
+<rect x="211" y="451" width="77.39999999999999" height="21" rx="0" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Medical complaints of patients visiting therapists</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" font-family="Arial, sans-serif" role="img" aria-label="Second hat" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="280" fill="white"/>
+<circle cx="111" cy="141" r="69" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<text x="111" y="256.8" font-size="23" font-weight="700" fill="#173650">A</text>
+<path d="M223 173V125H256V144H287V125H329V144H361V125H403V144H435V125H477V144H506V125H537V173Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<path d="M223 145H537" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="380" y="256.8" font-size="23" font-weight="700" fill="#173650">B</text>
+<path d="M565 144C565 106 732 106 732 144V169C732 201 565 201 565 169Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<path d="M565 144C565 180 732 180 732 144Z" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<text x="649" y="256.8" font-size="23" font-weight="700" fill="#173650">C</text>
+<text x="647" y="81.5" font-size="19" font-weight="700" fill="#173650">Pillbox</text>
+<path d="M647 89L647.0 105.8" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M647 117l-6.0 -14.0 12.0 -0.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Second hat</text>
+</svg>

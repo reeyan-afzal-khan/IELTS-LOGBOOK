@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 277" font-family="Arial, sans-serif" role="img" aria-label="Meals" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="277" fill="white"/>
+<g transform="translate(97 60) scale(1)">
+<g transform="translate(-32 42) scale(0.86)">
+<circle cx="0" cy="0" r="21" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<path d="M0-16l-5-16m5 12q17-22 19-5Z" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+</g>
+<g transform="translate(42 46) scale(0.88)">
+<path d="M19-10Q54-23 35 9L23 12M-28-17H28L18 26H-18Z" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<path d="M-36 31H36M-11-23q-8-9 0-16M8-23q-8-9 0-16" fill="none" stroke="#284766" stroke-width="2"/>
+</g>
+<g transform="translate(-18 113) scale(0.95)">
+<path d="M-48-25H48L-25 33H-48Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M-46-11L-21 43L44-12M-46 0L-21 52L44-1" fill="none" stroke="#ae5135" stroke-width="6"/>
+<path d="M-46-20L-25 33L46-24Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+</g>
+<text x="0" y="199.8" font-size="23" font-weight="700" fill="#173650">A</text>
+</g>
+<g transform="translate(286 60) scale(1)">
+<g transform="translate(-32 42) scale(0.86)">
+<circle cx="0" cy="0" r="21" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<path d="M0-16l-5-16m5 12q17-22 19-5Z" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+</g>
+<g transform="translate(42 46) scale(0.88)">
+<path d="M-9-48H9V-29L19-10V38H-19V-10L-9-29Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<rect x="-19" y="-3" width="38" height="27" rx="0" fill="white" stroke="#284766" stroke-width="2"/>
+<circle cx="0" cy="10" r="10" fill="#f39932" stroke="#284766" stroke-width="2"/>
+<rect x="-10" y="-52" width="20" height="9" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+</g>
+<g transform="translate(-18 113) scale(0.95)">
+<path d="M-48-25H48L-25 33H-48Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M-46-11L-21 43L44-12M-46 0L-21 52L44-1" fill="none" stroke="#ae5135" stroke-width="6"/>
+<path d="M-46-20L-25 33L46-24Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+</g>
+<text x="0" y="199.8" font-size="23" font-weight="700" fill="#173650">B</text>
+</g>
+<g transform="translate(475 60) scale(1)">
+<g transform="translate(-32 42) scale(0.86)">
+<circle cx="0" cy="0" r="21" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<path d="M0-16l-5-16m5 12q17-22 19-5Z" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+</g>
+<g transform="translate(42 46) scale(0.88)">
+<path d="M-9-48H9V-29L19-10V38H-19V-10L-9-29Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<rect x="-19" y="-3" width="38" height="27" rx="0" fill="white" stroke="#284766" stroke-width="2"/>
+<circle cx="0" cy="10" r="10" fill="#f39932" stroke="#284766" stroke-width="2"/>
+<rect x="-10" y="-52" width="20" height="9" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+</g>
+<g transform="translate(-18 113) scale(0.95)">
+<path d="M-46-25L52-28L-2 42Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M-46-25H52" fill="none" stroke="#b36c32" stroke-width="10"/>
+<circle cx="-19" cy="-7" r="8" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<circle cx="17" cy="-7" r="8" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<circle cx="0" cy="17" r="8" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+</g>
+<text x="0" y="199.8" font-size="23" font-weight="700" fill="#173650">C</text>
+</g>
+<g transform="translate(664 60) scale(1)">
+<g transform="translate(-32 42) scale(0.86)">
+<circle cx="0" cy="0" r="21" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<path d="M0-16l-5-16m5 12q17-22 19-5Z" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+</g>
+<g transform="translate(42 46) scale(0.88)">
+<path d="M19-10Q54-23 35 9L23 12M-28-17H28L18 26H-18Z" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<path d="M-36 31H36M-11-23q-8-9 0-16M8-23q-8-9 0-16" fill="none" stroke="#284766" stroke-width="2"/>
+</g>
+<g transform="translate(-18 113) scale(0.95)">
+<path d="M-46-25L52-28L-2 42Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M-46-25H52" fill="none" stroke="#b36c32" stroke-width="10"/>
+<circle cx="-19" cy="-7" r="8" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<circle cx="17" cy="-7" r="8" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<circle cx="0" cy="17" r="8" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+</g>
+<text x="0" y="199.8" font-size="23" font-weight="700" fill="#173650">D</text>
+</g>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Meals</text>
+</svg>

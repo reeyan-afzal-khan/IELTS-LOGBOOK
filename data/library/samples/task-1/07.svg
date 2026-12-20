@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="728" viewBox="0 0 760 728"><svg width="760" height="728" y="0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 728" font-family="Arial, sans-serif" role="img" aria-label="Hawaiian island chain" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="728" fill="white"/>
+<rect x="34" y="60" width="690" height="249" rx="0" fill="#d5edf7" stroke="#2b78a9" stroke-width="2"/>
+<circle cx="82" cy="133" r="9" fill="#d9efe2" stroke="#16726b" stroke-width="2"/>
+<text x="82" y="114.4" font-size="16" font-weight="700" fill="#173650">Niihau</text>
+<circle cx="147" cy="114" r="9" fill="#d9efe2" stroke="#16726b" stroke-width="2"/>
+<text x="147" y="95.4" font-size="16" font-weight="700" fill="#173650">Kauai</text>
+<circle cx="264" cy="147" r="9" fill="#d9efe2" stroke="#16726b" stroke-width="2"/>
+<text x="264" y="128.4" font-size="16" font-weight="700" fill="#173650">Oahu</text>
+<circle cx="381" cy="154" r="9" fill="#d9efe2" stroke="#16726b" stroke-width="2"/>
+<text x="381" y="135.4" font-size="16" font-weight="700" fill="#173650">Molokai</text>
+<circle cx="382" cy="209" r="9" fill="#d9efe2" stroke="#16726b" stroke-width="2"/>
+<text x="382" y="241.4" font-size="16" font-weight="700" fill="#173650">Lanai</text>
+<circle cx="480" cy="182" r="14" fill="#d9efe2" stroke="#16726b" stroke-width="2"/>
+<text x="480" y="158.4" font-size="16" font-weight="700" fill="#173650">Maui</text>
+<circle cx="444" cy="225" r="9" fill="#d9efe2" stroke="#16726b" stroke-width="2"/>
+<text x="444" y="271.4" font-size="16" font-weight="700" fill="#173650">Kahoolawe</text>
+<circle cx="575" cy="246" r="34" fill="#d9efe2" stroke="#16726b" stroke-width="2"/>
+<text x="575" y="202.4" font-size="16" font-weight="700" fill="#173650">Hawaii</text>
+<text x="671" y="108.8" font-size="17" font-weight="700" fill="#173650">N</text>
+<path d="M671 117l-11 30 11-7 11 7Z" fill="#284766" stroke="#284766" stroke-width="2"/>
+<path d="M671 135v24" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="145" y="265.5" font-size="19" font-weight="700" fill="#173650">Pacific Ocean</text>
+<path d="M60 281h105" fill="none" stroke="#173650" stroke-width="4"/>
+<text x="211" y="287.4" font-size="16" font-weight="400" fill="#173650">100 km</text>
+<rect x="34" y="445" width="690" height="216" rx="0" fill="#f9e7d5" stroke="#284766" stroke-width="2"/>
+<rect x="34" y="444" width="690" height="64" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<path d="M49 445l42-35h27l42 35Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M205 445l42-44h27l42 44Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M361 445l42-53h27l42 53Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M517 445l42-62h27l42 62Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M514 661Q544 613 556 526L570 394L588 539Q608 627 640 661Z" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<text x="162" y="364.9" font-size="18" font-weight="700" fill="#173650">Oldest volcano dates</text>
+<text x="162" y="385.4" font-size="18" font-weight="700" fill="#173650">back 80 million years</text>
+<path d="M143 397L117.6 405.5" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M107 409l11.4 -10.1 3.8 11.4Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="548" y="346.9" font-size="18" font-weight="700" fill="#173650">Youngest volcano develops</text>
+<text x="548" y="367.4" font-size="18" font-weight="700" fill="#173650">through numerous eruptions</text>
+<text x="375" y="480.5" font-size="19" font-weight="700" fill="#173650">Pacific plate</text>
+<path d="M276 474L93.2 474.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M82 474l14.0 -6.0 0.0 12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="262" y="559.1" font-size="18" font-weight="700" fill="#173650">Plate movement · 7–9 cm per year</text>
+<text x="255" y="618.1" font-size="18" font-weight="700" fill="#173650">Solid dense rock</text>
+<text x="658" y="544.3" font-size="16" font-weight="700" fill="#173650">Magma</text>
+<text x="658" y="562.6" font-size="16" font-weight="700" fill="#173650">spume</text>
+<path d="M613 547L591.9 541.7" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M581 539l15.0 -2.4 -2.9 11.6Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="411" y="698.1" font-size="18" font-weight="700" fill="#173650">Static hot spot · eruptions begin 2,883 km below</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Hawaiian island chain</text>
+</svg></svg>

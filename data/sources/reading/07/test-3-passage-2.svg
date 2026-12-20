@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 738" font-family="Arial, sans-serif" role="img" aria-label="Early migration routes · schematic map" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="738" fill="white"/>
+<rect x="20" y="55" width="720" height="658" rx="0" fill="#d5edf7" stroke="none" stroke-width="2"/>
+<path d="M20 183L129 231L155 289L97 321L20 390Z M179 299L175 216L248 201L273 240L320 220L390 138L485 177L478 233L555 217L582 271L534 322L505 351L470 393L417 385L405 416L361 414L403 457L453 480L446 498L392 471L302 414L286 348L257 297Z M440 482L543 492L611 547L530 653L478 696L491 612L438 562Z M491 116L627 73L694 131L621 234L560 206Z" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<text x="61" y="291.4" font-size="16" font-weight="700" fill="#173650">Asia</text>
+<text x="615" y="166.8" font-size="17" font-weight="700" fill="#173650">Greenland</text>
+<text x="224" y="239.4" font-size="16" font-weight="700" fill="#173650">Alaska</text>
+<text x="132" y="158.3" font-size="16" font-weight="700" fill="#173650">Bering</text>
+<text x="132" y="176.6" font-size="16" font-weight="700" fill="#173650">Strait</text>
+<path d="M154 183L162.4 239.9" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M164 251l-8.0 -13.0 11.9 -1.7Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="354" y="315.4" font-size="16" font-weight="700" fill="#173650">Canada</text>
+<text x="429" y="369.8" font-size="17" font-weight="700" fill="#173650">USA</text>
+<text x="533" y="449.4" font-size="16" font-weight="700" fill="#173650">Central America</text>
+<text x="556" y="555.3" font-size="16" font-weight="700" fill="#173650">South</text>
+<text x="556" y="573.6" font-size="16" font-weight="700" fill="#173650">America</text>
+<path d="M59 228Q327 4 534 140" fill="none" stroke="#284766" stroke-width="3"/>
+<path d="M512 126L536.1 138.8" fill="none" stroke="#284766" stroke-width="3"/>
+<path d="M546 144l-15.2 -1.2 5.6 -10.6Z" fill="#284766" stroke="#284766" stroke-width="1"/>
+<path d="M77 244L492 256" fill="none" stroke="#284766" stroke-width="3" stroke-dasharray="7 6"/>
+<path d="M465 255L495.8 257.2" fill="none" stroke="#284766" stroke-width="3"/>
+<path d="M507 258l-14.4 5.0 0.9 -12.0Z" fill="#284766" stroke="#284766" stroke-width="1"/>
+<path d="M107 273L391.8 273.0" fill="none" stroke="#284766" stroke-width="3"/>
+<path d="M403 273l-14.0 6.0 0.0 -12.0Z" fill="#284766" stroke="#284766" stroke-width="1"/>
+<path d="M394 303L412.9 340.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M418 350l-11.7 -9.7 10.7 -5.5Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M392 289L465.3 331.4" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M475 337l-15.1 -1.8 6.0 -10.4Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M116 305Q252 264 319 340L372 442L452 497Q469 535 512 564" fill="none" stroke="#a24b2d" stroke-width="3"/>
+<path d="M151 298L220.8 297.1" fill="none" stroke="#a24b2d" stroke-width="3"/>
+<path d="M232 297l-13.9 6.2 -0.1 -12.0Z" fill="#a24b2d" stroke="#a24b2d" stroke-width="1"/>
+<path d="M361 418L376.1 442.5" fill="none" stroke="#a24b2d" stroke-width="3"/>
+<path d="M382 452l-12.5 -8.8 10.2 -6.3Z" fill="#a24b2d" stroke="#a24b2d" stroke-width="1"/>
+<path d="M501 553L513.5 590.4" fill="none" stroke="#a24b2d" stroke-width="3"/>
+<path d="M517 601l-10.1 -11.4 11.4 -3.8Z" fill="#a24b2d" stroke="#a24b2d" stroke-width="1"/>
+<path d="M75 331Q74 426 253 446Q386 449 439 585" fill="none" stroke="#284766" stroke-width="3"/>
+<path d="M405 527L435.4 580.3" fill="none" stroke="#284766" stroke-width="3"/>
+<path d="M441 590l-12.2 -9.2 10.4 -6.0Z" fill="#284766" stroke="#284766" stroke-width="1"/>
+<circle cx="47" cy="225" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="47" y="230.8" font-size="17" font-weight="700" fill="#173650">A</text>
+<circle cx="95" cy="222" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="95" y="227.8" font-size="17" font-weight="700" fill="#173650">B</text>
+<circle cx="122" cy="270" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="122" y="275.8" font-size="17" font-weight="700" fill="#173650">C</text>
+<circle cx="427" cy="299" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="427" y="304.8" font-size="17" font-weight="700" fill="#173650">D</text>
+<circle cx="127" cy="321" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="127" y="326.8" font-size="17" font-weight="700" fill="#173650">E</text>
+<circle cx="63" cy="342" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="63" y="347.8" font-size="17" font-weight="700" fill="#173650">F</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Early migration routes · schematic map</text>
+</svg>

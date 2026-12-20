@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 368" font-family="Arial, sans-serif" role="img" aria-label="Pilkington’s float process" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="368" fill="white"/>
+<path d="M95 125V268H593V229H116V125Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<path d="M82 90Q112 93 111 186Q111 220 206 217H688V231H113Q102 229 101 191Q97 110 78 104Z" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<circle cx="646" cy="200" r="16" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<circle cx="646" cy="249" r="16" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M646 200l-8-7M646 249l-8 6" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M126 96L136.8 149.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M139 160l-8.7 -12.5 11.8 -2.4Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M352 89V212" fill="none" stroke="#284766" stroke-width="3" stroke-dasharray="7 6"/>
+<text x="243" y="170.1" font-size="18" font-weight="700" fill="#173650">Melting zone</text>
+<text x="468" y="170.1" font-size="18" font-weight="700" fill="#173650">Cooling zone</text>
+<circle cx="40" cy="237" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="40" y="242.8" font-size="17" font-weight="700" fill="#173650">6</text>
+<path d="M60 232L102.3 219.2" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M113 216l-11.7 9.8 -3.5 -11.5Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<circle cx="265" cy="326" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="265" y="331.8" font-size="17" font-weight="700" fill="#173650">7</text>
+<path d="M266 300L278.6 260.7" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M282 250l1.4 15.2 -11.4 -3.7Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<circle cx="681" cy="100" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="681" y="105.8" font-size="17" font-weight="700" fill="#173650">8</text>
+<path d="M660 119L648.4 173.1" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M646 184l-2.9 -14.9 11.7 2.5Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M700 116L683.1 207.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M681 218l-3.3 -14.9 11.8 2.2Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Pilkington’s float process</text>
+</svg>

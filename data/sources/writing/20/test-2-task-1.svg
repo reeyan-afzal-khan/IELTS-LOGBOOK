@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 603" font-family="Arial, sans-serif" role="img" aria-label="Beechwood Farm · 1950" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="603" fill="white"/>
+<rect x="20" y="59" width="720" height="526" rx="0" fill="#f8f6e9" stroke="#284766" stroke-width="2"/>
+<path d="M23 163L245 421Q385 609 599 543Q692 520 736 409" fill="none" stroke="#2b78a9" stroke-width="21"/>
+<text x="219" y="397.4" font-size="16" font-weight="700" fill="white" transform="rotate(49 219 392)">River</text>
+<text x="531" y="565.1" font-size="15" font-weight="700" fill="white" transform="rotate(-9 531 560)">River</text>
+<path d="M21 240Q183 174 384 62" fill="none" stroke="#284766" stroke-width="32"/>
+<path d="M21 240Q183 174 384 62" fill="none" stroke="white" stroke-width="3" stroke-dasharray="16 13"/>
+<path d="M181 340L327 211M255 418L399 296 M333 493L460 374" fill="none" stroke="#748775" stroke-width="2"/>
+<text x="172" y="262.9" font-size="18" font-weight="700" fill="#173650">Fruit</text>
+<text x="172" y="283.4" font-size="18" font-weight="700" fill="#173650">trees</text>
+<text x="293" y="326.9" font-size="18" font-weight="700" fill="#173650">Soft</text>
+<text x="293" y="347.4" font-size="18" font-weight="700" fill="#173650">fruits</text>
+<text x="356" y="409.8" font-size="17" font-weight="700" fill="#173650">Vegetables</text>
+<text x="103" y="142.4" font-size="16" font-weight="700" fill="#173650">Bridge</text>
+<path d="M86 150L75.5 196.1" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M73 207l-2.7 -15.0 11.7 2.7Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M253 144L436 319L486 420L560 307 M436 319L739 292" fill="none" stroke="#284766" stroke-width="21"/>
+<path d="M253 144L436 319L486 420L560 307 M436 319L739 292" fill="none" stroke="#ffffff" stroke-width="18"/>
+<path d="M253 144L436 319L486 420L560 307 M436 319L739 292" fill="none" stroke="#284766" stroke-width="2" stroke-dasharray="13 9"/>
+<text x="345" y="235.8" font-size="14" font-weight="700" fill="#173650" transform="rotate(44 345 231)">Track</text>
+<text x="630" y="307.1" font-size="15" font-weight="700" fill="#173650" transform="rotate(-5 630 302)">Track</text>
+<text x="529" y="359.8" font-size="14" font-weight="700" fill="#173650" transform="rotate(-57 529 355)">Track</text>
+<rect x="525" y="403" width="164" height="48" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="607" y="433.1" font-size="18" font-weight="700" fill="#173650">Farmhouse</text>
+<path d="M525 467h99v56h-99Z" fill="#d9efe2" stroke="#284766" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="574" y="501.4" font-size="16" font-weight="700" fill="#173650">Chickens</text>
+<text x="533" y="177.5" font-size="22" font-weight="700" fill="#173650">Sheep</text>
+<rect x="566" y="331" width="161" height="50" rx="0" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<text x="646.5" y="362.1" font-size="18" font-weight="700" fill="#173650">Barn</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Beechwood Farm · 1950</text>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="675" viewBox="0 0 760 675"><svg width="760" height="675" y="0" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 675" font-family="Arial, sans-serif" role="img" aria-label="Garlsdon · population 65,000" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="675" fill="white"/>
+<path d="M68 160 Q100 91 292 105Q482 65 636 180Q767 449 642 499Q476 529 201 514Q27 529 48 406Z" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<path d="M166 245L249 171 412 145 516 156 601 239 587 386 500 467 278 464 211 415 224 384 153 378Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M298 311L361 295 436 310 457 390 313 420Z" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<path d="M314 159L455 147 476 178 426 230 358 215Z M246 450L458 429 506 445 470 502 357 487 309 498Z" fill="#284766" stroke="#284766" stroke-width="2"/>
+<path d="M343 309L99 86M311 369Q85 355 44 526M445 353Q613 350 653 525" fill="none" stroke="#284766" stroke-width="11"/>
+<path d="M343 309L99 86M311 369Q85 355 44 526M445 353Q613 350 653 525" fill="none" stroke="#ffffff" stroke-width="8"/>
+<path d="M35 161Q162 336 334 349T709 521" fill="none" stroke="#173650" stroke-width="3" stroke-dasharray="12 7"/>
+<text x="676" y="59.8" font-size="17" font-weight="700" fill="#173650">N</text>
+<path d="M676 68l-11 30 11-7 11 7Z" fill="#284766" stroke="#284766" stroke-width="2"/>
+<path d="M676 86v24" fill="none" stroke="#284766" stroke-width="2"/>
+<circle cx="147" cy="217" r="23" fill="white" stroke="#284766" stroke-width="2"/>
+<text x="147" y="223.5" font-size="19" font-weight="700" fill="#173650">S1</text>
+<circle cx="396" cy="381" r="23" fill="white" stroke="#284766" stroke-width="2"/>
+<text x="396" y="387.5" font-size="19" font-weight="700" fill="#173650">S2</text>
+<text x="161" y="69.8" font-size="17" font-weight="700" fill="#173650">12 km to Hindon · 10,000</text>
+<text x="166" y="557.8" font-size="17" font-weight="700" fill="#173650">16 km to Bransdon · 15,000</text>
+<text x="576" y="557.8" font-size="17" font-weight="700" fill="#173650">25 km to Cransdon · 29,000</text>
+<rect x="23" y="591" width="26" height="20" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<text x="111" y="607.8" font-size="17" font-weight="400" fill="#173650">Countryside</text>
+<rect x="191" y="591" width="26" height="20" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<text x="331" y="607.8" font-size="17" font-weight="400" fill="#173650">Town centre (no traffic)</text>
+<rect x="455" y="591" width="26" height="20" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="535" y="607.8" font-size="17" font-weight="400" fill="#173650">Housing</text>
+<rect x="609" y="591" width="26" height="20" rx="0" fill="#284766" stroke="#284766" stroke-width="2"/>
+<text x="684" y="607.8" font-size="17" font-weight="400" fill="#173650">Industry</text>
+<path d="M125 645h58" fill="none" stroke="#284766" stroke-width="11"/>
+<path d="M125 645h58" fill="none" stroke="#ffffff" stroke-width="8"/>
+<text x="249" y="650.8" font-size="17" font-weight="400" fill="#173650">Main road</text>
+<path d="M435 645h63" fill="none" stroke="#173650" stroke-width="3" stroke-dasharray="12 7"/>
+<text x="550" y="650.8" font-size="17" font-weight="400" fill="#173650">Railway</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Garlsdon · population 65,000</text>
+</svg></svg>

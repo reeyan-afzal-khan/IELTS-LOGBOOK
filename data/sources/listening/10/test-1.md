@@ -175,12 +175,12 @@ Complete the notes below. Write **ONE WORD ONLY** for each answer.
 29. grant
 30. technical
 31. gene
-32. powers
+32. powers / power
 33. strangers
 34. erosion
 35. islands
 36. roads
 37. fishing
 38. reproduction
-39. methods
+39. methods / method
 40. expansion

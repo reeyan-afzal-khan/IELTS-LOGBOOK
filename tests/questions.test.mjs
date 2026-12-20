@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 import { answered, bindCheckboxes, screenInstructions } from "../web/js/exam/controls.js";
 import { markAnswers, questionsOf } from "../web/js/marking.js";
+import { words } from "../web/js/util.js";
 
 function choices(members, limit, answers = {}, review) {
   const boxes = [..."ABCDE"].map(value => Object.assign(new EventTarget(), { value }));
@@ -130,7 +131,7 @@ test("letter sets score in either order and matching questions stay ordered", ()
 test("every keyed Listening and Reading question offers and accepts its answer", () => {
   const books = new URL("../data/library/books/", import.meta.url);
   let modules = 0;
-  for (const book of readdirSync(books).filter(name => /^\d+$/.test(name))) {
+  for (const book of readdirSync(books).filter(name => /^\d+$/.test(name) || name === "originals")) {
     for (const id of readdirSync(new URL(`${book}/`, books)).filter(name => /^test-\d+$/.test(name))) {
       for (const skill of ["listening", "reading"]) {
         const path = `${book}/${id}/${skill}`;
@@ -163,4 +164,106 @@ test("every keyed Listening and Reading question offers and accepts its answer",
     }
   }
   assert.ok(modules > 0);
+});
+
+test("both Originals have four complete skills, aligned Listening markers and Reading explanations", () => {
+  for (const id of ["test-1", "test-2"]) {
+    const load = skill => moduleData(`originals/${id}/${skill}`);
+    const listening = load("listening"), reading = load("reading");
+    assert.equal(listening.parts.length, 4);
+    assert.equal(listening.transcript.length, 4);
+    for (const [index, part] of listening.transcript.entries()) {
+      const refs = part.lines.flatMap(line => [...line.text.matchAll(/\[Q(\d+)\]/g)].map(m => +m[1]));
+      assert.deepEqual(refs, Array.from({ length: 10 }, (_, i) => 10 * index + i + 1));
+    }
+    assert.equal(reading.passages.length, 3);
+    assert.equal(load("speaking").parts.length, 3);
+    for (const skill of ["listening", "reading"]) {
+      const questions = questionsOf({ listening, reading }, skill);
+      assert.equal(questions.length, 40);
+      assert.ok(Object.values(markAnswers(questions, {})).every(mark => !mark.correct));
+      if (skill === "reading") for (const q of questions) {
+        assert.ok(q.explanation?.length > 20, `${id} Q${q.n}`);
+        assert.ok(!reading.passages[q.section-1].questionsHtml.includes(q.explanation));
+      }
+    }
+  }
+});
+
+test("machine transcripts cover every part with ordered, playable offsets", () => {
+  for (const book of ["04", "06", "10"]) for (const id of [1, 2, 3, 4]) {
+    const { parts, transcript } = moduleData(`${book}/test-${id}/listening`);
+    assert.equal(transcript.length, 4);
+    for (const [i, part] of transcript.entries()) {
+      assert.equal(part.source, "machine");
+      assert.ok(part.lines.length >= 8);
+      let previous = -1;
+      for (const line of part.lines) {
+        assert.ok(line.text.trim() && line.start > previous && line.start < parts[i].audio.duration);
+        previous = line.start;
+      }
+    }
+  }
+});
+
+test("independent Writing models are attributed, ungraded and meet both word counts", () => {
+  for (const book of ["01", "04", "06", "10", "originals"]) {
+    const ids = book === "01" ? [1, 2, 4] : book === "originals" ? [1, 2] : [1, 2, 3, 4];
+    for (const id of ids) {
+      const { tasks, samples } = moduleData(`${book}/test-${id}/writing`);
+      assert.deepEqual(samples.map(s => s.task), [1, 2]);
+      for (const sample of samples) {
+        assert.equal(sample.source, "logbook");
+        assert.equal(sample.band, null);
+        const length = words(sample.answer.join(" "));
+        assert.ok(length >= tasks[sample.task-1].minWords, `${book}/${id} Task ${sample.task}: ${length} words`);
+      }
+    }
+  }
+  assert.ok(moduleData("21/test-1/writing").samples.every(sample => !sample.source));
+});
+
+test("each scanned mock Writing figure has a scalable redraw and retains the scan", () => {
+  const books = new URL("../data/library/books/", import.meta.url);
+  for (const book of readdirSync(books).filter(name => /^\d+$/.test(name))) {
+    for (const id of readdirSync(new URL(`${book}/`, books)).filter(name => /^test-\d+$/.test(name))) {
+      const task = moduleData(`${book}/${id}/writing`).tasks[0];
+      assert.ok(task.redrawn, book + id);
+      assert.match(task.html, /<(?:svg|table)\b/);
+      const scans = task.html.match(/<img /g)?.length ?? 0;
+      assert.equal(task.html.match(/View source scan/g)?.length ?? 0, scans);
+      assert.doesNotMatch(task.html, /NaN|Infinity|<script|<foreignObject/);
+    }
+  }
+});
+
+test("every Listening and Reading scan has a drawing and a retained original", () => {
+  const books = new URL("../data/library/books/", import.meta.url);
+  const counts = { listening: 0, reading: 0 };
+  for (const book of readdirSync(books)) {
+    for (const id of readdirSync(new URL(book + "/", books)).filter(name => /^test-\d+$/.test(name))) {
+      for (const skill of Object.keys(counts)) {
+        const data = moduleData([book, id, skill].join("/"));
+        for (const section of data.parts ?? data.passages) {
+          const html = [section.html, section.textHtml, section.questionsHtml].join("");
+          const scans = html.match(/<img /g)?.length ?? 0;
+          assert.equal(html.match(/class="paper-scan" hidden><img /g)?.length ?? 0, scans);
+          assert.equal(html.match(/class="task-figure paper-drawing"><svg /g)?.length ?? 0, scans);
+          assert.doesNotMatch(html, /<script|<foreignObject|NaN|Infinity/);
+          counts[skill] += scans;
+        }
+      }
+    }
+  }
+  assert.ok(counts.listening >= 46 && counts.reading >= 22, JSON.stringify(counts));
+});
+
+test("Listening accepts words heard on the recording and the corrected conference document", () => {
+  for (const [paper, n, value] of [["04/test-4", 8, "music"], ["04/test-4", 8, "tapes"],
+    ["06/test-4", 6, "conference pack"], ["10/test-1", 32, "power"], ["10/test-1", 39, "method"],
+    ["10/test-3", 31, "achievement"], ["10/test-3", 40, "innovation"], ["10/test-4", 4, "morning"],
+    ["10/test-4", 19, "guided tour"]]) {
+    const key = questionsOf({ listening: moduleData(paper + "/listening") }, "listening");
+    assert.ok(markAnswers(key, { [n]: value })[n].correct, value);
+  }
 });

@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 755" font-family="Arial, sans-serif" role="img" aria-label="Making bamboo fabric" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="755" fill="white"/>
+<rect x="36" y="63" width="202" height="186" rx="12" fill="#edf2f4" stroke="#c8d9de" stroke-width="2"/>
+<circle cx="58" cy="85" r="15" fill="#284766" stroke="#284766" stroke-width="2"/>
+<text x="58" y="90.1" font-size="15" font-weight="700" fill="white">1</text>
+<g transform="translate(137 118)" stroke-linecap="round">
+<path d="M-22 27v-61" fill="none" stroke="#16726b" stroke-width="5"/>
+<path d="M-22 -10q-20-1-18-18q17 4 18 18q22-1 19-19q-18 5-19 19Z" fill="#d9efe2" stroke="#16726b" stroke-width="2"/>
+<path d="M-22 8q-20-1-18-18q17 4 18 18q22-1 19-19q-18 5-19 19Z" fill="#d9efe2" stroke="#16726b" stroke-width="2"/>
+<path d="M0 27v-61" fill="none" stroke="#16726b" stroke-width="5"/>
+<path d="M0 -10q-20-1-18-18q17 4 18 18q22-1 19-19q-18 5-19 19Z" fill="#d9efe2" stroke="#16726b" stroke-width="2"/>
+<path d="M0 8q-20-1-18-18q17 4 18 18q22-1 19-19q-18 5-19 19Z" fill="#d9efe2" stroke="#16726b" stroke-width="2"/>
+<path d="M22 27v-61" fill="none" stroke="#16726b" stroke-width="5"/>
+<path d="M22 -10q-20-1-18-18q17 4 18 18q22-1 19-19q-18 5-19 19Z" fill="#d9efe2" stroke="#16726b" stroke-width="2"/>
+<path d="M22 8q-20-1-18-18q17 4 18 18q22-1 19-19q-18 5-19 19Z" fill="#d9efe2" stroke="#16726b" stroke-width="2"/>
+<path d="M-42 28h84" fill="none" stroke="#905421" stroke-width="5"/>
+</g>
+<text x="137" y="196.1" font-size="17" font-weight="700" fill="#173650">Plant bamboo</text>
+<text x="137" y="215.5" font-size="17" font-weight="700" fill="#173650">Spring</text>
+<path d="M243 154L263.8 154.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M275 154l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="279" y="63" width="202" height="186" rx="12" fill="#eef7f3" stroke="#c8d9de" stroke-width="2"/>
+<circle cx="301" cy="85" r="15" fill="#284766" stroke="#284766" stroke-width="2"/>
+<text x="301" y="90.1" font-size="15" font-weight="700" fill="white">2</text>
+<g transform="translate(380 118)" stroke-linecap="round">
+<path d="M-22 27v-61" fill="none" stroke="#16726b" stroke-width="5"/>
+<path d="M-22 -10q-20-1-18-18q17 4 18 18q22-1 19-19q-18 5-19 19Z" fill="#d9efe2" stroke="#16726b" stroke-width="2"/>
+<path d="M-22 8q-20-1-18-18q17 4 18 18q22-1 19-19q-18 5-19 19Z" fill="#d9efe2" stroke="#16726b" stroke-width="2"/>
+<path d="M0 27v-61" fill="none" stroke="#16726b" stroke-width="5"/>
+<path d="M0 -10q-20-1-18-18q17 4 18 18q22-1 19-19q-18 5-19 19Z" fill="#d9efe2" stroke="#16726b" stroke-width="2"/>
+<path d="M0 8q-20-1-18-18q17 4 18 18q22-1 19-19q-18 5-19 19Z" fill="#d9efe2" stroke="#16726b" stroke-width="2"/>
+<path d="M22 27v-61" fill="none" stroke="#16726b" stroke-width="5"/>
+<path d="M22 -10q-20-1-18-18q17 4 18 18q22-1 19-19q-18 5-19 19Z" fill="#d9efe2" stroke="#16726b" stroke-width="2"/>
+<path d="M22 8q-20-1-18-18q17 4 18 18q22-1 19-19q-18 5-19 19Z" fill="#d9efe2" stroke="#16726b" stroke-width="2"/>
+<path d="M-42 28h84" fill="none" stroke="#905421" stroke-width="5"/>
+</g>
+<text x="380" y="196.1" font-size="17" font-weight="700" fill="#173650">Harvest</text>
+<text x="380" y="215.5" font-size="17" font-weight="700" fill="#173650">Autumn</text>
+<path d="M486 154L506.8 154.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M518 154l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="522" y="63" width="202" height="186" rx="12" fill="#fff7e9" stroke="#c8d9de" stroke-width="2"/>
+<circle cx="544" cy="85" r="15" fill="#284766" stroke="#284766" stroke-width="2"/>
+<text x="544" y="90.1" font-size="15" font-weight="700" fill="white">3</text>
+<g transform="translate(623 118)" stroke-linecap="round">
+<circle cx="-21" cy="-4" r="19" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<circle cx="-21" cy="-4" r="7" fill="white" stroke="#284766" stroke-width="2"/>
+<circle cx="21" cy="-4" r="19" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<circle cx="21" cy="-4" r="7" fill="white" stroke="#284766" stroke-width="2"/>
+<path d="M-37 28h74M-37 20h74" fill="none" stroke="#16726b" stroke-width="4"/>
+</g>
+<text x="623" y="205.8" font-size="17" font-weight="700" fill="#173650">Cut into strips</text>
+<path d="M623 253L623.0 271.8" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M623 283l-6.0 -14.0 12.0 -0.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="522" y="288" width="202" height="186" rx="12" fill="#edf2f4" stroke="#c8d9de" stroke-width="2"/>
+<circle cx="544" cy="310" r="15" fill="#284766" stroke="#284766" stroke-width="2"/>
+<text x="544" y="315.1" font-size="15" font-weight="700" fill="white">4</text>
+<g transform="translate(623 343)" stroke-linecap="round">
+<circle cx="-21" cy="-4" r="19" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<circle cx="-21" cy="-4" r="7" fill="white" stroke="#284766" stroke-width="2"/>
+<circle cx="21" cy="-4" r="19" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<circle cx="21" cy="-4" r="7" fill="white" stroke="#284766" stroke-width="2"/>
+<path d="M-37 28h74M-37 20h74" fill="none" stroke="#16726b" stroke-width="4"/>
+</g>
+<text x="623" y="421.1" font-size="17" font-weight="700" fill="#173650">Crush the strips</text>
+<text x="623" y="440.5" font-size="17" font-weight="700" fill="#173650">to make liquid pulp</text>
+<path d="M517 379L496.2 379.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M485 379l14.0 -6.0 0.0 12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="279" y="288" width="202" height="186" rx="12" fill="#eef7f3" stroke="#c8d9de" stroke-width="2"/>
+<circle cx="301" cy="310" r="15" fill="#284766" stroke="#284766" stroke-width="2"/>
+<text x="301" y="315.1" font-size="15" font-weight="700" fill="white">5</text>
+<g transform="translate(380 343)" stroke-linecap="round">
+<path d="M-45-30H45L7 4V17H-7V4Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M0 22q-12 15 0 15q10 0 0-15Z" fill="#2b78a9" stroke="#2b78a9" stroke-width="2"/>
+</g>
+<text x="380" y="421.1" font-size="17" font-weight="700" fill="#173650">Filter to separate long</text>
+<text x="380" y="440.5" font-size="17" font-weight="700" fill="#173650">fibres from liquid</text>
+<path d="M274 379L253.2 379.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M242 379l14.0 -6.0 0.0 12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="36" y="288" width="202" height="186" rx="12" fill="#fff7e9" stroke="#c8d9de" stroke-width="2"/>
+<circle cx="58" cy="310" r="15" fill="#284766" stroke="#284766" stroke-width="2"/>
+<text x="58" y="315.1" font-size="15" font-weight="700" fill="white">6</text>
+<g transform="translate(137 343)" stroke-linecap="round">
+<path d="M0-34Q-47 28 0 32Q47 28 0-34Z" fill="#d5edf7" stroke="#2b78a9" stroke-width="2"/>
+<path d="M-11 4q0 12 10 14" fill="none" stroke="#2b78a9" stroke-width="4"/>
+</g>
+<text x="137" y="421.1" font-size="17" font-weight="700" fill="#173650">Soften fibres with</text>
+<text x="137" y="440.5" font-size="17" font-weight="700" fill="#173650">water and amine oxide</text>
+<path d="M137 478L137.0 496.8" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M137 508l-6.0 -14.0 12.0 -0.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="36" y="513" width="202" height="186" rx="12" fill="#edf2f4" stroke="#c8d9de" stroke-width="2"/>
+<circle cx="58" cy="535" r="15" fill="#284766" stroke="#284766" stroke-width="2"/>
+<text x="58" y="540.1" font-size="15" font-weight="700" fill="white">7</text>
+<g transform="translate(137 568)" stroke-linecap="round">
+<circle cx="0" cy="0" r="32" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M-25-17L21 21M-18-24L26 14M-30-9L13 27M-6-6L12-28M6 3L25-18M-10 8L-19 23M0 17L-8 29M8 31Q41 49 59 12" fill="none" stroke="#284766" stroke-width="2"/>
+</g>
+<text x="137" y="655.8" font-size="17" font-weight="700" fill="#173650">Spin into yarn</text>
+<path d="M243 604L263.8 604.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M275 604l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="279" y="513" width="202" height="186" rx="12" fill="#eef7f3" stroke="#c8d9de" stroke-width="2"/>
+<circle cx="301" cy="535" r="15" fill="#284766" stroke="#284766" stroke-width="2"/>
+<text x="301" y="540.1" font-size="15" font-weight="700" fill="white">8</text>
+<g transform="translate(380 568)" stroke-linecap="round">
+<rect x="-35" y="-26" width="70" height="52" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M-27-26v52M-35 -21h70" fill="none" stroke="#16726b" stroke-width="1"/>
+<path d="M-18-26v52M-35 -14h70" fill="none" stroke="#16726b" stroke-width="1"/>
+<path d="M-9-26v52M-35 -7h70" fill="none" stroke="#16726b" stroke-width="1"/>
+<path d="M0-26v52M-35 0h70" fill="none" stroke="#16726b" stroke-width="1"/>
+<path d="M9-26v52M-35 7h70" fill="none" stroke="#16726b" stroke-width="1"/>
+<path d="M18-26v52M-35 14h70" fill="none" stroke="#16726b" stroke-width="1"/>
+<path d="M27-26v52M-35 21h70" fill="none" stroke="#16726b" stroke-width="1"/>
+</g>
+<text x="380" y="655.8" font-size="17" font-weight="700" fill="#173650">Weave into fabric</text>
+<path d="M486 604L506.8 604.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M518 604l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="522" y="513" width="202" height="186" rx="12" fill="#fff7e9" stroke="#c8d9de" stroke-width="2"/>
+<circle cx="544" cy="535" r="15" fill="#284766" stroke="#284766" stroke-width="2"/>
+<text x="544" y="540.1" font-size="15" font-weight="700" fill="white">9</text>
+<g transform="translate(623 568)" stroke-linecap="round">
+<path d="M-44-20L-13-31Q0-9 13-31L44-20L34 0L23-6V31H-23V-6L-34 0Z" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<path d="M-13 11h26M-13 18h26" fill="none" stroke="#16726b" stroke-width="3"/>
+</g>
+<text x="623" y="646.1" font-size="17" font-weight="700" fill="#173650">Clothes such as</text>
+<text x="623" y="665.5" font-size="17" font-weight="700" fill="#173650">T-shirts and socks</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Making bamboo fabric</text>
+</svg>

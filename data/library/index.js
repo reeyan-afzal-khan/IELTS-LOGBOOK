@@ -1,6 +1,6 @@
 (window.IELTS_LIBRARY = window.IELTS_LIBRARY || { tests: {} }).index = {
   "schema": 4,
-  "generated": "2026-12-19T02:50:23+00:00",
+  "generated": "2026-12-20T04:06:09+00:00",
   "questionTypes": {
     "form-completion": "Form completion",
     "note-completion": "Note completion",
@@ -328,7 +328,7 @@
     {
       "id": "04",
       "title": "Cambridge IELTS 4",
-      "note": "This copy has no Listening transcripts or Writing model answers.",
+      "note": "Listening transcripts were generated from the recordings. The practice Writing answers are not from the original book.",
       "tests": [
         {
           "id": "test-1",
@@ -526,7 +526,7 @@
     {
       "id": "06",
       "title": "Cambridge IELTS 6",
-      "note": "All four skills are available. This book has no separate transcripts or model answers.",
+      "note": "Listening transcripts were generated from the recordings. The practice Writing answers are not from the original book.",
       "tests": [
         {
           "id": "test-1",
@@ -922,7 +922,7 @@
     {
       "id": "10",
       "title": "Cambridge IELTS 10",
-      "note": "All four skills are available. This book has no separate transcripts or model answers.",
+      "note": "Listening transcripts were generated from the recordings. The practice Writing answers are not from the original book.",
       "tests": [
         {
           "id": "test-1",
@@ -2092,6 +2092,59 @@
             "keyed": 40,
             "audio": true,
             "duration": 1580.1
+          },
+          "reading": {
+            "questions": 40,
+            "keyed": 40
+          },
+          "writing": {
+            "tasks": 2,
+            "chartMissing": false
+          },
+          "speaking": {
+            "parts": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "originals",
+      "title": "Logbook Originals",
+      "note": "Independent practice with synthetic Listening voices, Reading explanations and model Writing answers. Scores are practice estimates.",
+      "tests": [
+        {
+          "id": "test-1",
+          "title": "Test 1",
+          "track": "academic",
+          "folder": "books/originals/test-1",
+          "listening": {
+            "questions": 40,
+            "keyed": 40,
+            "audio": true,
+            "duration": 1585.5
+          },
+          "reading": {
+            "questions": 40,
+            "keyed": 40
+          },
+          "writing": {
+            "tasks": 2,
+            "chartMissing": false
+          },
+          "speaking": {
+            "parts": 3
+          }
+        },
+        {
+          "id": "test-2",
+          "title": "Test 2",
+          "track": "academic",
+          "folder": "books/originals/test-2",
+          "listening": {
+            "questions": 40,
+            "keyed": 40,
+            "audio": true,
+            "duration": 1505.3
           },
           "reading": {
             "questions": 40,

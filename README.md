@@ -1,6 +1,6 @@
 # IELTS Logbook
 
-Independent IELTS Academic practice for Cambridge IELTS 1–21. Choose from 84 tests, take a timed mock or practise one skill. The test content stays on your computer.
+Practise IELTS Academic with 86 complete tests, including 84 from Cambridge IELTS 1–21 and two independent Logbook Originals. Take a timed mock or practise one skill. The library stays on your computer.
 
 **[Open the app](web/index.html)** · [Find and edit test files](data/README.md) · [Writing figure sources](data/sources/writing/README.md)
 
@@ -9,7 +9,7 @@ Independent IELTS Academic practice for Cambridge IELTS 1–21. Choose from 84 t
 Double-click `web/index.html` in File Explorer and open it in Chrome or Edge. The app works from disk with the included [library](data/library/). No installation is needed for this mode.
 
 1. Set your target band and optional candidate details in **Settings**. Choose Light, Dark or Auto in the sidebar. Auto follows the system theme.
-2. Choose a Cambridge book from the dashboard and select a test. **Start mock test** runs Listening, Reading and Writing in sequence, followed by a Speaking simulation. The individual skill cards open one module.
+2. Choose a Cambridge book or **Practice tests → Originals** and select a test. **Start mock test** runs Listening, Reading and Writing in sequence, followed by a Speaking simulation. The individual skill cards open one module.
 3. Use **Practice tests** to filter by book, test number, skill and status. Each book is a panel with its tests side by side, each listing its four skills and a full mock; open a test number for its transcript, answer keys, example Writing answers and previous attempts where available.
 4. Use **Study material** to practise single Writing tasks: 54 Task 1 reports and 124 Task 2 essays. Write against the clock with a live word count, then compare with the sample answer, its highlighted linking language and a self-check list. Drafts save in this browser; **Save to logbook** records the session.
 5. Return to unfinished work with **Resume**. Listening, Reading and Writing drafts use this browser. Mock drafts and single-skill drafts are separate. Finish Speaking in one sitting.
@@ -106,9 +106,9 @@ The [Pages workflow](.github/workflows/pages.yml) publishes only `web/`, rebuild
 
 - Every paper is text with its answer boxes in place. For maps and diagrams, the boxes are under the picture.
 - The answer keys were checked in December 2026 against the printed keys, which this copy has for all but Book 4 Reading and Books 6 and 10. Where a printed question or key was plainly wrong, the paper follows the passage or recording. The [check report](data/sources/check-report.md) lists what changed.
-- The Listening keys of Books 6 and 10 could not be fully checked: there is no printed key or transcript to compare them with.
-- Papers, transcripts and Writing answers were read from scans and checked, so an odd word may remain. Correct it in the text file and rebuild.
-- Two Book 20 transcripts have gaps, marked in the text: Test 2 Part 3 and Test 3 Part 1.
-- Books 6 and 10 have typed Writing prompts. One chart comes from the Writing samples and seven figures were redrawn. [Book 6 Test 4 uses approximate bar heights](data/sources/writing/README.md).
-- Books 4, 6 and 10 have no transcripts, and 15 tests have no example Writing answers. All 168 scored Listening and Reading sections have keys.
+- All 172 Listening and Reading papers have keys. Open **Why?** in an Originals Reading review or answer key for an explanation.
+- Every mock includes a transcript. Books 4, 6 and 10 have machine transcripts made from the recordings. Select a timestamp to hear the corresponding passage. Check names, numbers and uncertain words against the audio. The recordings also supplied the missing passages in Book 20 Test 2 Part 3 and Test 3 Part 1.
+- The Writing examples added to 15 Cambridge tests and both Originals are independent, ungraded practice answers. Each carries a notice that it is not from the original book.
+- Select a drawing to enlarge it, then **Zoom in** for detail. **View source scan** or **View source figure** opens the retained image. Maps and process diagrams are schematic. Some unlabelled chart values are approximate. See the [figure notes](data/sources/writing/README.md).
+- The Originals use locally generated synthetic Listening voices. Cambridge recordings are unchanged. At the Speaking sound check, select an available English voice and choose **Hear the examiner**. Voices labelled online may send the examiner's prompt to the browser's voice service.
 - Books 1 and 2 use adapted three-part Speaking practice in place of their earlier role-play format.

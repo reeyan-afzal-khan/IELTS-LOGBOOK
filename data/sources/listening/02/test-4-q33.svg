@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 355" font-family="Arial, sans-serif" role="img" aria-label="Three possible distributions" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="355" fill="white"/>
+<circle cx="127" cy="187" r="103" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<path d="M127 187v-103A103 103 0 1 1 93 284Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="79" y="171.8" font-size="17" font-weight="700" fill="#173650">Men</text>
+<text x="171" y="166.4" font-size="16" font-weight="700" fill="#173650">Women</text>
+<text x="127" y="331.5" font-size="22" font-weight="700" fill="#173650">A</text>
+<circle cx="380" cy="187" r="103" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<path d="M380 187v-103A103 103 0 0 1 455 258Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="332" y="171.8" font-size="17" font-weight="700" fill="#173650">Men</text>
+<text x="424" y="166.4" font-size="16" font-weight="700" fill="#173650">Women</text>
+<text x="380" y="331.5" font-size="22" font-weight="700" fill="#173650">B</text>
+<circle cx="633" cy="187" r="103" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<path d="M633 187v-103A103 103 0 1 1 558 258Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="585" y="171.8" font-size="17" font-weight="700" fill="#173650">Men</text>
+<text x="677" y="166.4" font-size="16" font-weight="700" fill="#173650">Women</text>
+<text x="633" y="331.5" font-size="22" font-weight="700" fill="#173650">C</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Three possible distributions</text>
+</svg>

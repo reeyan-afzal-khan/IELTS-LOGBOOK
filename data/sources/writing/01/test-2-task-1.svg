@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 662" font-family="Arial, sans-serif" role="img" aria-label="Australian Bureau of Meteorology · weather forecasts" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="662" fill="white"/>
+<text x="114" y="84.1" font-size="18" font-weight="700" fill="#173650">Incoming information</text>
+<text x="358" y="84.1" font-size="18" font-weight="700" fill="#173650">Analysis and forecasting</text>
+<text x="628" y="84.1" font-size="18" font-weight="700" fill="#173650">Preparing the broadcast</text>
+<rect x="24" y="110" width="180" height="76" rx="0" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<text x="114" y="154.1" font-size="18" font-weight="700" fill="#173650">Satellite</text>
+<rect x="279" y="110" width="174" height="76" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<text x="366" y="154.1" font-size="18" font-weight="700" fill="#173650">Satellite photo</text>
+<path d="M205 148L265.8 148.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M277 148l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M455 148L535.0 272.6" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M541 282l-12.6 -8.5 10.1 -6.5Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="24" y="244" width="180" height="76" rx="0" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<text x="114" y="288.1" font-size="18" font-weight="700" fill="#173650">Radar</text>
+<rect x="279" y="244" width="174" height="76" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<text x="366" y="288.1" font-size="18" font-weight="700" fill="#173650">Radar screen</text>
+<path d="M205 282L265.8 282.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M277 282l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M455 282L529.8 282.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M541 282l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="24" y="378" width="180" height="76" rx="0" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<text x="114" y="422.1" font-size="18" font-weight="700" fill="#173650">Drifting buoy</text>
+<rect x="279" y="378" width="174" height="76" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<text x="366" y="422.1" font-size="18" font-weight="700" fill="#173650">Synoptic chart</text>
+<path d="M205 416L265.8 416.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M277 416l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M455 416L535.0 291.4" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M541 282l-2.5 15.0 -10.1 -6.5Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M205 263L271.2 154.6" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M277 145l-2.2 15.1 -10.2 -6.3Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M205 296L270.5 388.8" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M277 398l-13.0 -8.0 9.8 -6.9Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M90 187V212H12V358H222" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M222 358L269.0 404.2" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M277 412l-14.2 -5.5 8.4 -8.6Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="544" y="204" width="174" height="135" rx="6" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<rect x="574" y="220" width="116" height="66" rx="0" fill="white" stroke="#284766" stroke-width="2"/>
+<path d="M632 287v12h41m-41 0h-41" fill="none" stroke="#173650" stroke-width="4"/>
+<path d="M586 258l29-22 24 25 37-25" fill="none" stroke="#16726b" stroke-width="4"/>
+<text x="632" y="326.5" font-size="19" font-weight="700" fill="#173650">Computer</text>
+<text x="378" y="531.1" font-size="21" font-weight="700" fill="#173650">Broadcast</text>
+<path d="M631 340V470H134V546M631 470V546M380 470V502" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M134 536L134.0 546.8" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M134 558l-6.0 -14.0 12.0 -0.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="27" y="559" width="214" height="75" rx="0" fill="#e9e3f7" stroke="#284766" stroke-width="2"/>
+<text x="134" y="602.6" font-size="18" font-weight="700" fill="#173650">TV newsreader</text>
+<path d="M382 536L382.0 546.8" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M382 558l-6.0 -14.0 12.0 -0.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="275" y="559" width="214" height="75" rx="0" fill="#e9e3f7" stroke="#284766" stroke-width="2"/>
+<text x="382" y="602.6" font-size="18" font-weight="700" fill="#173650">Radio</text>
+<path d="M630 536L630.0 546.8" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M630 558l-6.0 -14.0 12.0 -0.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="523" y="559" width="214" height="75" rx="0" fill="#e9e3f7" stroke="#284766" stroke-width="2"/>
+<text x="630" y="592.4" font-size="18" font-weight="700" fill="#173650">Recorded</text>
+<text x="630" y="612.9" font-size="18" font-weight="700" fill="#173650">announcement</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Australian Bureau of Meteorology · weather forecasts</text>
+</svg>

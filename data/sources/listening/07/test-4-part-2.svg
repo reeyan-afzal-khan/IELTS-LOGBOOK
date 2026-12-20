@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 586" font-family="Arial, sans-serif" role="img" aria-label="Olympic site" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="586" fill="white"/>
+<text x="566" y="72.8" font-size="17" font-weight="700" fill="#173650">N</text>
+<path d="M566 81l-11 30 11-7 11 7Z" fill="#284766" stroke="#284766" stroke-width="2"/>
+<path d="M566 99v24" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M85 201Q13 55 181 79L327 158Q486 91 543 199Q578 300 401 276L282 249Z" fill="#d5edf7" stroke="#2b78a9" stroke-width="2"/>
+<text x="179" y="145.8" font-size="20" font-weight="700" fill="#173650">Lake</text>
+<circle cx="351" cy="202" r="34" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<path d="M103 215v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="103" cy="215" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M131 212v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="131" cy="212" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M160 217v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="160" cy="217" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M186 224v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="186" cy="224" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M217 248v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="217" cy="248" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M341 202v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="341" cy="202" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M362 194v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="362" cy="194" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M317 269v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="317" cy="269" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M358 281v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="358" cy="281" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<text x="457" y="183.8" font-size="17" font-weight="700" fill="#173650">Island</text>
+<path d="M418 178L396.8 189.6" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M387 195l9.4 -12.0 5.8 10.5Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="229" y="227" width="61" height="54" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<text x="431" y="254.1" font-size="18" font-weight="700" fill="#173650">17  ..............</text>
+<path d="M390 250L304.2 254.4" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M293 255l13.7 -6.7 0.6 12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="182" y="332" width="91" height="75" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="227.5" y="375.6" font-size="18" font-weight="700" fill="#173650">Tower</text>
+<text x="340" y="424.1" font-size="18" font-weight="700" fill="#173650">You are here</text>
+<path d="M289 403L270.1 389.5" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M261 383l14.9 3.3 -7.0 9.8Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M90 312C11 332 11 417 90 438L95 411Q33 373 95 337Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="127" y="377.4" font-size="16" font-weight="700" fill="#173650">Benches</text>
+<text x="105" y="494.8" font-size="17" font-weight="700" fill="#173650">16  ...........</text>
+<path d="M65 465L61.8 421.2" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M61 410l7.0 13.5 -12.0 0.9Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<circle cx="251" cy="517" r="38" fill="#d5edf7" stroke="#2b78a9" stroke-width="2"/>
+<text x="339" y="481.8" font-size="17" font-weight="700" fill="#173650">Pond</text>
+<path d="M313 483L288.3 493.6" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M278 498l10.5 -11.0 4.7 11.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M716 96Q664 179 699 312L614 518" fill="none" stroke="#284766" stroke-width="5"/>
+<rect x="598" y="116" width="94" height="64" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<text x="645" y="153.8" font-size="17" font-weight="700" fill="#173650">Stadium</text>
+<rect x="604" y="202" width="79" height="82" rx="0" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<text x="643.5" y="239.5" font-size="15" font-weight="700" fill="#173650">Swimming</text>
+<text x="643.5" y="256.6" font-size="15" font-weight="700" fill="#173650">pool</text>
+<rect x="590" y="302" width="93" height="71" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<text x="636.5" y="333.8" font-size="16" font-weight="700" fill="#173650">Indoor</text>
+<text x="636.5" y="352.1" font-size="16" font-weight="700" fill="#173650">arena</text>
+<text x="558" y="438.8" font-size="17" font-weight="700" fill="#173650">Station</text>
+<path d="M598 432L640.6 415.1" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M651 411l-10.8 10.7 -4.4 -11.2Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M625 500l47-46 50 46-48 50Z" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<text x="551" y="518.8" font-size="17" font-weight="700" fill="#173650">15  ............</text>
+<path d="M608 515L642.8 514.2" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M654 514l-13.9 6.3 -0.3 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Olympic site</text>
+</svg>

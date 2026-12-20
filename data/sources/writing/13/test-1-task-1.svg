@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 895" font-family="Arial, sans-serif" role="img" aria-label="Road access to City Hospital" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="895" fill="white"/>
+<g transform="translate(0 55)">
+<text x="77" y="52.5" font-size="22" font-weight="700" fill="#173650">2007</text>
+<text x="695" y="70.8" font-size="17" font-weight="700" fill="#173650">N</text>
+<path d="M695 79l-11 30 11-7 11 7Z" fill="#284766" stroke="#284766" stroke-width="2"/>
+<path d="M695 97v24" fill="none" stroke="#284766" stroke-width="2"/>
+<rect x="400" y="174" width="140" height="148" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="470" y="233.6" font-size="18" font-weight="700" fill="#173650">Staff and</text>
+<text x="470" y="254.1" font-size="18" font-weight="700" fill="#173650">public</text>
+<text x="470" y="274.6" font-size="18" font-weight="700" fill="#173650">car park</text>
+<rect x="189" y="33" width="333" height="152" rx="20" fill="white" stroke="#284766" stroke-width="2"/>
+<rect x="218" y="60" width="275" height="98" rx="10" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<path d="M342 174V403M85 349H627" fill="none" stroke="#284766" stroke-width="27"/>
+<path d="M342 174V403M85 349H627" fill="none" stroke="#ffffff" stroke-width="24"/>
+<text x="353" y="51.4" font-size="16" font-weight="700" fill="#173650">Ring Road</text>
+<text x="350" y="115.5" font-size="22" font-weight="700" fill="#173650">City Hospital</text>
+<text x="506" y="354.4" font-size="16" font-weight="700" fill="#173650">City Road</text>
+<text x="342" y="265.1" font-size="15" font-weight="700" fill="#173650" transform="rotate(-90 342 260)">Hospital Road</text>
+<circle cx="316" cy="218" r="7" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<circle cx="368" cy="218" r="7" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<circle cx="316" cy="261" r="7" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<circle cx="368" cy="261" r="7" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<circle cx="316" cy="305" r="7" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<circle cx="368" cy="305" r="7" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<circle cx="597" cy="216" r="7" fill="#16726b" stroke="#16726b" stroke-width="2"/>
+<text x="646" y="221.4" font-size="16" font-weight="700" fill="#173650">Bus stop</text>
+</g>
+<g transform="translate(0 479)">
+<text x="77" y="52.5" font-size="22" font-weight="700" fill="#173650">2010</text>
+<text x="695" y="70.8" font-size="17" font-weight="700" fill="#173650">N</text>
+<path d="M695 79l-11 30 11-7 11 7Z" fill="#284766" stroke="#284766" stroke-width="2"/>
+<path d="M695 97v24" fill="none" stroke="#284766" stroke-width="2"/>
+<rect x="400" y="174" width="140" height="148" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="470" y="243.9" font-size="18" font-weight="700" fill="#173650">Staff</text>
+<text x="470" y="264.4" font-size="18" font-weight="700" fill="#173650">car park</text>
+<rect x="529" y="47" width="115" height="137" rx="0" fill="#e9e3f7" stroke="#284766" stroke-width="2"/>
+<text x="586.5" y="111.4" font-size="18" font-weight="700" fill="#173650">Public</text>
+<text x="586.5" y="131.9" font-size="18" font-weight="700" fill="#173650">car park</text>
+<rect x="115" y="220" width="130" height="102" rx="0" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<text x="180" y="266.9" font-size="18" font-weight="700" fill="#173650">Bus</text>
+<text x="180" y="287.4" font-size="18" font-weight="700" fill="#173650">station</text>
+<path d="M239 225L318 188M239 303L318 347M518 106h33" fill="none" stroke="#284766" stroke-width="18"/>
+<path d="M239 225L318 188M239 303L318 347M518 106h33" fill="none" stroke="#ffffff" stroke-width="15"/>
+<rect x="189" y="33" width="333" height="152" rx="20" fill="white" stroke="#284766" stroke-width="2"/>
+<rect x="218" y="60" width="275" height="98" rx="10" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<path d="M342 174V403M85 349H627" fill="none" stroke="#284766" stroke-width="27"/>
+<path d="M342 174V403M85 349H627" fill="none" stroke="#ffffff" stroke-width="24"/>
+<text x="353" y="51.4" font-size="16" font-weight="700" fill="#173650">Ring Road</text>
+<text x="350" y="115.5" font-size="22" font-weight="700" fill="#173650">City Hospital</text>
+<text x="506" y="354.4" font-size="16" font-weight="700" fill="#173650">City Road</text>
+<text x="342" y="265.1" font-size="15" font-weight="700" fill="#173650" transform="rotate(-90 342 260)">Hospital Road</text>
+<circle cx="342" cy="174" r="36" fill="white" stroke="#284766" stroke-width="2"/>
+<circle cx="342" cy="174" r="16" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<circle cx="342" cy="349" r="36" fill="white" stroke="#284766" stroke-width="2"/>
+<circle cx="342" cy="349" r="16" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<circle cx="609" cy="255" r="24" fill="white" stroke="#284766" stroke-width="2"/>
+<circle cx="609" cy="255" r="10" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<text x="609" y="305.4" font-size="16" font-weight="700" fill="#173650">Roundabout</text>
+</g>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Road access to City Hospital</text>
+</svg>

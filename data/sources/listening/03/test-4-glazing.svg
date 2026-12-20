@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 599" font-family="Arial, sans-serif" role="img" aria-label="Acoustic double glazing" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="599" fill="white"/>
+<g transform="translate(19 59) scale(1)">
+<text x="173" y="25.5" font-size="22" font-weight="700" fill="#173650">A</text>
+<rect x="43" y="48" width="70" height="169" rx="0" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<text x="78" y="138.6" font-size="18" font-weight="700" fill="#173650">8 mm</text>
+<rect x="230" y="48" width="70" height="169" rx="0" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<text x="265" y="138.6" font-size="18" font-weight="700" fill="#173650">6 mm</text>
+<path d="M119 80L214.8 80.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M226 80l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M225 80L129.2 80.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M118 80l14.0 -6.0 0.0 12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="172" y="134.6" font-size="19" font-weight="700" fill="#173650">Gap</text>
+<text x="172" y="156.3" font-size="19" font-weight="700" fill="#173650">6 cm</text>
+<text x="78" y="243.8" font-size="17" font-weight="400" fill="#173650">Outside</text>
+<text x="265" y="243.8" font-size="17" font-weight="400" fill="#173650">Inside</text>
+</g>
+<g transform="translate(388 59) scale(1)">
+<text x="173" y="25.5" font-size="22" font-weight="700" fill="#173650">B</text>
+<rect x="43" y="48" width="70" height="169" rx="0" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<text x="78" y="138.6" font-size="18" font-weight="700" fill="#173650">8 mm</text>
+<rect x="230" y="48" width="70" height="169" rx="0" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<text x="265" y="138.6" font-size="18" font-weight="700" fill="#173650">8 mm</text>
+<path d="M119 80L214.8 80.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M226 80l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M225 80L129.2 80.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M118 80l14.0 -6.0 0.0 12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="172" y="134.6" font-size="19" font-weight="700" fill="#173650">Gap</text>
+<text x="172" y="156.3" font-size="19" font-weight="700" fill="#173650">6 cm</text>
+<text x="78" y="243.8" font-size="17" font-weight="400" fill="#173650">Outside</text>
+<text x="265" y="243.8" font-size="17" font-weight="400" fill="#173650">Inside</text>
+</g>
+<g transform="translate(19 324) scale(1)">
+<text x="173" y="25.5" font-size="22" font-weight="700" fill="#173650">C</text>
+<rect x="43" y="48" width="70" height="169" rx="0" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<text x="78" y="138.6" font-size="18" font-weight="700" fill="#173650">6 mm</text>
+<rect x="230" y="48" width="70" height="169" rx="0" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<text x="265" y="138.6" font-size="18" font-weight="700" fill="#173650">7 mm</text>
+<path d="M119 80L214.8 80.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M226 80l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M225 80L129.2 80.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M118 80l14.0 -6.0 0.0 12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="172" y="134.6" font-size="19" font-weight="700" fill="#173650">Gap</text>
+<text x="172" y="156.3" font-size="19" font-weight="700" fill="#173650">7 cm</text>
+<text x="78" y="243.8" font-size="17" font-weight="400" fill="#173650">Outside</text>
+<text x="265" y="243.8" font-size="17" font-weight="400" fill="#173650">Inside</text>
+</g>
+<g transform="translate(388 324) scale(1)">
+<text x="173" y="25.5" font-size="22" font-weight="700" fill="#173650">D</text>
+<rect x="43" y="48" width="70" height="169" rx="0" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<text x="78" y="138.6" font-size="18" font-weight="700" fill="#173650">8 mm</text>
+<rect x="230" y="48" width="70" height="169" rx="0" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<text x="265" y="138.6" font-size="18" font-weight="700" fill="#173650">6 mm</text>
+<path d="M119 80L214.8 80.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M226 80l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M225 80L129.2 80.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M118 80l14.0 -6.0 0.0 12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="172" y="134.6" font-size="19" font-weight="700" fill="#173650">Gap</text>
+<text x="172" y="156.3" font-size="19" font-weight="700" fill="#173650">7 cm</text>
+<text x="78" y="243.8" font-size="17" font-weight="400" fill="#173650">Outside</text>
+<text x="265" y="243.8" font-size="17" font-weight="400" fill="#173650">Inside</text>
+</g>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Acoustic double glazing</text>
+</svg>

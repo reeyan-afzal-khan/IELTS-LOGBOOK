@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 610" font-family="Arial, sans-serif" role="img" aria-label="Cross-section of a beehive" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="610" fill="white"/>
+<path d="M154 365L351 430L515 354V495L352 578L154 506Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M154 365L316 309L515 354L351 430Z M351 430V578" fill="white" stroke="#284766" stroke-width="2"/>
+<path d="M207 433L291 465M410 473L467 445" fill="none" stroke="#173650" stroke-width="8"/>
+<path d="M184 370l127-52" fill="none" stroke="#ae8455" stroke-width="6"/>
+<path d="M206 377l127-52" fill="none" stroke="#ae8455" stroke-width="6"/>
+<path d="M228 384l127-52" fill="none" stroke="#ae8455" stroke-width="6"/>
+<path d="M250 391l127-52" fill="none" stroke="#ae8455" stroke-width="6"/>
+<path d="M272 398l127-52" fill="none" stroke="#ae8455" stroke-width="6"/>
+<path d="M294 405l127-52" fill="none" stroke="#ae8455" stroke-width="6"/>
+<path d="M316 412l127-52" fill="none" stroke="#ae8455" stroke-width="6"/>
+<path d="M145 302L308 248L510 297L348 365Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M166 302l128-44 43 10-128 47Z" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<path d="M229 321l128-44 43 10-128 47Z" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<path d="M292 340l128-44 43 10-128 47Z" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<path d="M145 94L300 66L504 91L350 140V285L145 232Z" fill="white" stroke="#284766" stroke-width="2"/>
+<path d="M150 98l129-29 18 3-122 31v128l-22-5Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M180 104l129-29 18 3-122 31v128l-22-5Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M210 110l129-29 18 3-122 31v128l-22-5Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M240 116l129-29 18 3-122 31v128l-22-5Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M270 122l129-29 18 3-122 31v128l-22-5Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M300 128l129-29 18 3-122 31v128l-22-5Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M353 140L505 95V225L353 285Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M399 175l64-22" fill="none" stroke="#284766" stroke-width="7"/>
+<circle cx="624" cy="158" r="84" fill="white" stroke="#284766" stroke-width="2"/>
+<path d="M600 155l12-21h24l12 21-12 21h-24Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M600 198l12-21h24l12 21-12 21h-24Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M600 112l12-21h24l12 21-12 21h-24Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M564 133l12-21h24l12 21-12 21h-24Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M636 133l12-21h24l12 21-12 21h-24Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M564 177l12-21h24l12 21-12 21h-24Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M636 177l12-21h24l12 21-12 21h-24Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M449 80L533.9 121.1" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M544 126l-15.2 -0.7 5.2 -10.8Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<circle cx="701" cy="269" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="701" y="274.8" font-size="17" font-weight="700" fill="#173650">20</text>
+<path d="M686 256L659.3 217.2" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M653 208l12.9 8.1 -9.9 6.8Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<circle cx="60" cy="133" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="60" y="138.8" font-size="17" font-weight="700" fill="#173650">21</text>
+<path d="M82 140L183.0 158.9" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M194 161l-14.9 3.3 2.2 -11.8Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M82 140L191.6 211.9" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M201 218l-15.0 -2.7 6.6 -10.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<circle cx="647" cy="336" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="647" y="341.8" font-size="17" font-weight="700" fill="#173650">22</text>
+<path d="M626 333L459.1 314.3" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M448 313l14.6 -4.4 -1.3 11.9Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<circle cx="67" cy="528" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="67" y="533.8" font-size="17" font-weight="700" fill="#173650">23</text>
+<path d="M85 521L177.6 484.1" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M188 480l-10.8 10.8 -4.4 -11.1Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Cross-section of a beehive</text>
+</svg>

@@ -17,6 +17,22 @@ function questionFor(section, n) {
   return groupFor(section, n)?.questions.find(question => question.n === n);
 }
 
+export function enlargeFigure(figure) {
+  const copy = figure.cloneNode(true);
+  for (const name of ["tabindex", "role", "title", "loading"]) copy.removeAttribute(name);
+  const close = h("button", { type: "button", text: "Close" });
+  const zoom = h("button", { type: "button", text: "Zoom in" });
+  const dialog = h("dialog", { class: "paper-figure-dialog", "aria-label": "Enlarged figure" },
+    h("div", {}, zoom, close), copy);
+  zoom.addEventListener("click", () => {
+    zoom.textContent = dialog.classList.toggle("is-zoomed") ? "Fit to width" : "Zoom in";
+  });
+  close.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("close", () => dialog.remove(), { once: true });
+  document.body.append(dialog);
+  dialog.showModal();
+}
+
 /** The library's HTML as nodes, with pictures pointed at the library. */
 function fragment(html) {
   const template = document.createElement("template");
@@ -28,6 +44,32 @@ function fragment(html) {
     img.loading = "lazy";
     img.decoding = "async";
     img.draggable = false;
+  }
+  for (const drawing of template.content.querySelectorAll(".paper-drawing")) {
+    const scan = drawing.querySelector(".paper-scan");
+    const toggle = h("button", { type: "button", class: "scan-toggle", text: "View source scan", "aria-expanded": "false" });
+    toggle.addEventListener("click", () => {
+      scan.hidden = !scan.hidden;
+      toggle.textContent = scan.hidden ? "View source scan" : "Hide source scan";
+      toggle.setAttribute("aria-expanded", String(!scan.hidden));
+    });
+    drawing.insertBefore(toggle, scan);
+  }
+  for (const figure of template.content.querySelectorAll("img, .task-figure > svg")) {
+    figure.setAttribute("tabindex", "0");
+    figure.setAttribute("role", "button");
+    const name = figure.getAttribute("aria-label") || figure.getAttribute("alt") || "figure";
+    figure.setAttribute("aria-label", "Enlarge " + name);
+    figure.setAttribute("title", "Enlarge figure");
+    const open = event => {
+      event.preventDefault();
+      event.stopPropagation();
+      enlargeFigure(figure);
+    };
+    figure.addEventListener("click", open);
+    figure.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") open(event);
+    });
   }
   return template.content;
 }

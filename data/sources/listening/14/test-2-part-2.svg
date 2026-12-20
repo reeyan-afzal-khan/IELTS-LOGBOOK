@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 721" font-family="Arial, sans-serif" role="img" aria-label="Branley Castle" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="721" fill="white"/>
+<rect x="22" y="54" width="716" height="644" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<text x="112" y="103.8" font-size="17" font-weight="700" fill="#173650">N</text>
+<path d="M112 112l-11 30 11-7 11 7Z" fill="#284766" stroke="#284766" stroke-width="2"/>
+<path d="M112 130v24" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M96 623Q151 533 141 395T231 175Q329 89 478 144T704 142" fill="none" stroke="#2b78a9" stroke-width="39"/>
+<path d="M96 623Q151 533 141 395T231 175Q329 89 478 144T704 142" fill="none" stroke="#d5edf7" stroke-width="36"/>
+<text x="435" y="136.5" font-size="19" font-weight="700" fill="#173650" transform="rotate(13 435 130)">River</text>
+<path d="M422 650V433M424 581Q234 577 205 430L92 398 41 428M205 430V351 M226 476L309 407M425 512Q662 445 600 171L556 104 M498 398L565 434" fill="none" stroke="#284766" stroke-width="3" stroke-dasharray="7 6"/>
+<path d="M47 420Q136 354 185 422M588 195Q622 165 591 120" fill="none" stroke="#284766" stroke-width="18"/>
+<path d="M47 420Q136 354 185 422M588 195Q622 165 591 120" fill="none" stroke="#ffffff" stroke-width="15"/>
+<circle cx="406" cy="357" r="121" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<circle cx="406" cy="357" r="111" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<circle cx="309" cy="283" r="55" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<circle cx="494" cy="261" r="33" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<circle cx="312" cy="435" r="33" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<circle cx="501" cy="427" r="33" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="310" y="277.9" font-size="18" font-weight="700" fill="#173650">Great</text>
+<text x="310" y="298.4" font-size="18" font-weight="700" fill="#173650">Hall</text>
+<text x="553" y="258.4" font-size="16" font-weight="700" fill="#173650">Tower</text>
+<text x="558" y="349.4" font-size="16" font-weight="700" fill="#173650">Walls</text>
+<rect x="395" y="224" width="27" height="33" rx="0" fill="white" stroke="white" stroke-width="2"/>
+<rect x="395" y="458" width="27" height="33" rx="0" fill="white" stroke="white" stroke-width="2"/>
+<text x="408" y="210.8" font-size="17" font-weight="700" fill="#173650">North gate</text>
+<text x="410" y="437.8" font-size="17" font-weight="700" fill="#173650">South gate</text>
+<rect x="338" y="636" width="167" height="39" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="421.5" y="661.3" font-size="17" font-weight="700" fill="#173650">Main entrance</text>
+<circle cx="555" cy="89" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="555" y="94.8" font-size="17" font-weight="700" fill="#173650">A</text>
+<circle cx="450" cy="222" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="450" y="227.8" font-size="17" font-weight="700" fill="#173650">B</text>
+<circle cx="500" cy="425" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="500" y="430.8" font-size="17" font-weight="700" fill="#173650">C</text>
+<circle cx="205" cy="331" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="205" y="336.8" font-size="17" font-weight="700" fill="#173650">D</text>
+<circle cx="309" cy="436" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="309" y="441.8" font-size="17" font-weight="700" fill="#173650">E</text>
+<circle cx="645" cy="364" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="645" y="369.8" font-size="17" font-weight="700" fill="#173650">F</text>
+<circle cx="47" cy="454" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="47" y="459.8" font-size="17" font-weight="700" fill="#173650">G</text>
+<circle cx="383" cy="507" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="383" y="512.8" font-size="17" font-weight="700" fill="#173650">H</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Branley Castle</text>
+</svg>

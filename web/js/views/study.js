@@ -3,6 +3,7 @@
 // against the clock, then compare it with the sample. Drafts stay in this browser.
 import { h, icon, words, clock, readJson, writeJson, toast, localDay } from "../util.js";
 import { loadSamples, libraryUrl, saveAttempt, saveWarning } from "../api.js";
+import { enlargeFigure } from "../exam/paper.js";
 
 const STORE = "ielts.writing-samples.v1";
 const TASKS = {
@@ -261,18 +262,14 @@ function taskBox(task, sample) {
 }
 
 function figureButton(sample) {
-  const image = h("img", { src: libraryUrl(sample.figure.src), alt: `Figure for report ${sample.id}`, width: sample.figure.w, height: sample.figure.h });
-  const open = () => {
-    const dialog = h("dialog", { class: "dialog figure-dialog", "aria-label": "Figure" },
-      h("form", { method: "dialog" }, h("button", { class: "btn btn-secondary btn-small figure-close", type: "submit", "aria-label": "Close" }, icon("x"), "Close")),
-      h("img", { src: image.src, alt: image.alt }));
-    dialog.addEventListener("click", event => { if (event.target === dialog) dialog.close(); });
-    dialog.addEventListener("close", () => dialog.remove());
-    document.body.append(dialog);
-    dialog.showModal();
-  };
-  return h("button", { class: "task-figure", type: "button", title: "Enlarge the figure", onclick: open }, image,
-    h("span", { class: "task-figure-zoom" }, icon("search"), "Enlarge"));
+  const { src, w, h: height, original } = sample.figure;
+  const image = h("img", { src: libraryUrl(src), alt: `Figure for report ${sample.id}`, width: w, height });
+  return h("div", {},
+    h("button", { class: "task-figure", type: "button", title: "Enlarge the figure", onclick: () => enlargeFigure(image) },
+      image, h("span", { class: "task-figure-zoom" }, icon("search"), "Enlarge")),
+    original ? h("div", { class: "tile-note" }, "Redrawn for practice. Unlabelled values are approximate. ",
+      h("button", { type: "button", class: "scan-toggle", text: "View source figure",
+        onclick: () => enlargeFigure(h("img", { src: libraryUrl(original.src), alt: "Original figure" })) })) : null);
 }
 
 function guidance(task, sample) {

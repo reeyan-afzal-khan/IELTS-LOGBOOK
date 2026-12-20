@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 236" font-family="Arial, sans-serif" role="img" aria-label="Briefcases" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="236" fill="white"/>
+<g transform="translate(97 60) scale(1)">
+<rect x="-23" y="1" width="46" height="27" rx="6" fill="white" stroke="#284766" stroke-width="2"/>
+<rect x="-68" y="17" width="136" height="105" rx="10" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M-68 30L-55 73H55L68 30" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<rect x="-46" y="56" width="14" height="42" rx="3" fill="#284766" stroke="#284766" stroke-width="2"/>
+<rect x="-50" y="69" width="22" height="15" rx="2" fill="#fec048" stroke="#284766" stroke-width="2"/>
+<rect x="32" y="56" width="14" height="42" rx="3" fill="#284766" stroke="#284766" stroke-width="2"/>
+<rect x="28" y="69" width="22" height="15" rx="2" fill="#fec048" stroke="#284766" stroke-width="2"/>
+<text x="0" y="151.8" font-size="23" font-weight="700" fill="#173650">A</text>
+</g>
+<g transform="translate(286 60) scale(1)">
+<path d="M-73 32L-29 10L73 27V85L19 122L-73 92Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M-73 32L16 55L73 27M16 55V122M-73 63L16 89L73 54" fill="none" stroke="#284766" stroke-width="2"/>
+<rect x="-58" y="62.6" width="13" height="17" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<rect x="-4" y="78.8" width="13" height="17" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<path d="M-53 82L-57 103L-15 115L-11 92" fill="none" stroke="#173650" stroke-width="5"/>
+<text x="0" y="151.8" font-size="23" font-weight="700" fill="#173650">B</text>
+</g>
+<g transform="translate(475 60) scale(1)">
+<rect x="-23" y="1" width="46" height="27" rx="6" fill="white" stroke="#284766" stroke-width="2"/>
+<rect x="-68" y="17" width="136" height="105" rx="10" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M-68 30L-55 73H55L68 30" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<rect x="-7" y="56" width="14" height="42" rx="3" fill="#284766" stroke="#284766" stroke-width="2"/>
+<rect x="-11" y="69" width="22" height="15" rx="2" fill="#fec048" stroke="#284766" stroke-width="2"/>
+<text x="0" y="151.8" font-size="23" font-weight="700" fill="#173650">C</text>
+</g>
+<g transform="translate(664 60) scale(1)">
+<path d="M-73 32L-29 10L73 27V85L19 122L-73 92Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M-73 32L16 55L73 27M16 55V122M-73 63L16 89L73 54" fill="none" stroke="#284766" stroke-width="2"/>
+<rect x="-32" y="70.4" width="13" height="17" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<path d="M-53 82L-57 103L-15 115L-11 92" fill="none" stroke="#173650" stroke-width="5"/>
+<text x="0" y="151.8" font-size="23" font-weight="700" fill="#173650">D</text>
+</g>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Briefcases</text>
+</svg>

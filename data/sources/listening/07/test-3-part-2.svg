@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 414" font-family="Arial, sans-serif" role="img" aria-label="Money going to charity" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="414" fill="white"/>
+<circle cx="136" cy="186" r="100" fill="white" stroke="#284766" stroke-width="2"/>
+<path d="M136 186V86A100 100 0 0 1 222.603 236Z" fill="#16726b" stroke="#284766" stroke-width="2"/>
+<text x="136" y="328.5" font-size="22" font-weight="700" fill="#173650">A</text>
+<circle cx="379" cy="186" r="100" fill="white" stroke="#284766" stroke-width="2"/>
+<path d="M379 186V86A100 100 0 0 1 379 286Z" fill="#16726b" stroke="#284766" stroke-width="2"/>
+<text x="379" y="328.5" font-size="22" font-weight="700" fill="#173650">B</text>
+<circle cx="622" cy="186" r="100" fill="white" stroke="#284766" stroke-width="2"/>
+<path d="M622 186V86A100 100 0 1 1 535.397 236Z" fill="#16726b" stroke="#284766" stroke-width="2"/>
+<text x="622" y="328.5" font-size="22" font-weight="700" fill="#173650">C</text>
+<rect x="230" y="360" width="32" height="26" rx="0" fill="#16726b" stroke="#284766" stroke-width="2"/>
+<text x="409" y="378.8" font-size="20" font-weight="700" fill="#173650">Money going to charity</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Money going to charity</text>
+</svg>

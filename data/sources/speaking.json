@@ -3464,5 +3464,87 @@
     ]
    }
   ]
+ },
+ "originals/test-1": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Keeping things organised",
+    "questions": [
+     "Where do you usually keep things you need every day?",
+     "How easy is it for you to find old photos on your phone?",
+     "Did you enjoy tidying your room when you were a child?",
+     "Is there anything you would like to organise better?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a time when you found a new use for something you already owned.",
+   "points": [
+    "what the object was",
+    "what you originally used it for",
+    "how you came up with the new use"
+   ],
+   "explain": "and explain how well the object worked in its new role."
+  },
+  "part3": [
+   {
+    "topic": "Decisions about possessions",
+    "questions": [
+     "What makes some people reluctant to throw away things they rarely use?",
+     "How does the amount of space people live in affect what they buy?",
+     "How might attitudes to owning things change if more products could be rented?"
+    ]
+   },
+   {
+    "topic": "Designing products that last",
+    "questions": [
+     "Why do some people replace a product even when it still works?",
+     "Should manufacturers be expected to teach customers how to maintain their products?",
+     "How could governments encourage businesses to make goods that last longer?"
+    ]
+   }
+  ]
+ },
+ "originals/test-2": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Places to sit",
+    "questions": [
+     "Where do you like to sit when you want to relax at home?",
+     "Do you usually choose a window seat when you travel?",
+     "Are there enough places to sit outdoors in your neighbourhood?",
+     "When did you last sit somewhere and watch people go by?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a place you visited that was very different from what you had expected.",
+   "points": [
+    "where the place was",
+    "what you had heard about it before going there",
+    "what you noticed when you arrived"
+   ],
+   "explain": "and explain how the difference affected your visit."
+  },
+  "part3": [
+   {
+    "topic": "Choosing destinations",
+    "questions": [
+     "Why do travellers sometimes put more trust in a friend's advice than a guidebook?",
+     "How do photographs influence people's expectations of a place?",
+     "What can people learn from visiting a destination without much planning?"
+    ]
+   },
+   {
+    "topic": "Promoting a region",
+    "questions": [
+     "Which aspects of daily life do tourism advertisements tend to leave out?",
+     "What difficulties can arise when a small town suddenly becomes well known?",
+     "How much influence should residents have over the way their region is promoted?"
+    ]
+   }
+  ]
  }
 }

@@ -130,10 +130,15 @@ def check_recording(parts, summary):
             "recording summary disagrees with the parts")
 
 
-def check_transcript(parts, count):
+def check_transcript(parts, count, sections):
     require([part["number"] for part in parts] == [1, 2, 3, 4], "expected transcript parts 1 to 4")
-    for part in parts:
+    for part, section in zip(parts, sections):
         require(part["lines"] and all(nonblank(line["text"]) for line in part["lines"]), f"empty transcript in part {part['number']}")
+        if part.get("source") == "machine":
+            starts = [line["start"] for line in part["lines"]]
+            require(0 <= starts[0] and starts[-1] < section["audio"]["duration"]
+                    and all(a < b for a, b in zip(starts, starts[1:])),
+                    f"invalid transcript times in part {part['number']}")
         marked = [int(n) for line in part["lines"] for n in re.findall(r"\[Q(\d+)\]", line["text"])]
         require(all(1 <= n <= count for n in marked), f"transcript part {part['number']} marks a question the test doesn't have")
 
@@ -195,7 +200,7 @@ class Audit:
                 check_recording(sections, summary)
                 self.counts["recordings"] += 1
                 if data.get("transcript"):
-                    check_transcript(data["transcript"], count)
+                    check_transcript(data["transcript"], count, sections)
                 else:
                     self.supplements["transcripts"].append(folder)
         else:
@@ -239,7 +244,7 @@ class Audit:
         books = set()
         for book in index["books"]:
             book_id = book["id"]
-            require(re.fullmatch(r"\d{2}", book_id) and book_id not in books, "invalid or duplicate book ID")
+            require(re.fullmatch(r"\d{2}|originals", book_id) and book_id not in books, "invalid or duplicate book ID")
             books.add(book_id)
             self.counts["books"] += 1
             for test in book["tests"]:
@@ -273,6 +278,9 @@ class Audit:
         catalog = self.library.parent / "sources" / "catalog.json"
         if catalog.is_file():
             source = json.loads(catalog.read_text(encoding="utf-8-sig"))
+            originals = catalog.with_name("originals.json")
+            if originals.is_file():
+                source["books"].append(json.loads(originals.read_text(encoding="utf-8-sig")))
             expected = {f"books/{book['id']}/{test['id']}" for book in source["books"]
                         for test in book.get("tests", []) if test["track"] == "academic"}
             self.errors.extend(f"index.js: missing test {folder}" for folder in sorted(expected - tests))

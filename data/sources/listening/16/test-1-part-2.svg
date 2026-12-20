@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 703" font-family="Arial, sans-serif" role="img" aria-label="Plan of Stevenson’s site" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="703" fill="white"/>
+<rect x="146" y="57" width="447" height="595" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<rect x="146" y="57" width="447" height="216" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<text x="369.5" y="172.5" font-size="22" font-weight="700" fill="#173650">Factory</text>
+<path d="M76 664H715M541 664V315Q542 261 630 290C727 339 673 428 546 431" fill="none" stroke="#284766" stroke-width="31"/>
+<path d="M76 664H715M541 664V315Q542 261 630 290C727 339 673 428 546 431" fill="none" stroke="#ffffff" stroke-width="28"/>
+<text x="541" y="525.1" font-size="18" font-weight="700" fill="#173650" transform="rotate(-90 541 519)">Access road</text>
+<text x="357" y="671.1" font-size="18" font-weight="700" fill="#173650">Main road</text>
+<path d="M104 274v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="104" cy="274" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M104 346v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="104" cy="346" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M104 416v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="104" cy="416" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M104 487v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="104" cy="487" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M104 553v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="104" cy="553" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M622 337v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="622" cy="337" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<rect x="146" y="273" width="130" height="73" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="211" y="315.3" font-size="17" font-weight="700" fill="#173650">A</text>
+<rect x="276" y="273" width="124" height="73" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="338" y="315.3" font-size="17" font-weight="700" fill="#173650">B</text>
+<rect x="425" y="273" width="101" height="146" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="475.5" y="351.8" font-size="17" font-weight="700" fill="#173650">C</text>
+<rect x="146" y="346" width="120" height="69" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="206" y="386.3" font-size="17" font-weight="700" fill="#173650">D</text>
+<rect x="291" y="346" width="109" height="69" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="345.5" y="386.3" font-size="17" font-weight="700" fill="#173650">E</text>
+<rect x="146" y="415" width="120" height="69" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="206" y="455.3" font-size="17" font-weight="700" fill="#173650">F</text>
+<rect x="425" y="419" width="101" height="154" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="475.5" y="501.8" font-size="17" font-weight="700" fill="#173650">G</text>
+<rect x="146" y="553" width="104" height="98" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="198" y="607.8" font-size="17" font-weight="700" fill="#173650">H</text>
+<rect x="250" y="582" width="75" height="69" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="287.5" y="622.3" font-size="17" font-weight="700" fill="#173650">I</text>
+<rect x="325" y="582" width="75" height="69" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="362.5" y="622.3" font-size="17" font-weight="700" fill="#173650">J</text>
+<rect x="400" y="573" width="126" height="78" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="463" y="617.8" font-size="17" font-weight="700" fill="#173650">Reception</text>
+<path d="M291 415H425V500H398V554H291Z" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<text x="356" y="457.1" font-size="17" font-weight="700" fill="#173650">Open</text>
+<text x="356" y="476.5" font-size="17" font-weight="700" fill="#173650">courtyard</text>
+<path d="M266 484V552M146 484H266 M258 346h40M450 273h41M526 336v24M291 472v22M332 554h23M328 582v25" fill="none" stroke="white" stroke-width="5"/>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Plan of Stevenson’s site</text>
+</svg>

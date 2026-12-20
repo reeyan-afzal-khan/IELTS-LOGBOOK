@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 512" font-family="Arial, sans-serif" role="img" aria-label="Hinchingbrooke Park" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="512" fill="white"/>
+<rect x="27" y="65" width="706" height="418" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<path d="M83 98Q88 67 189 91T391 76Q456 96 348 108Q217 160 138 146Z" fill="#d5edf7" stroke="#2b78a9" stroke-width="2"/>
+<text x="195" y="117.1" font-size="18" font-weight="700" fill="#173650">Lake</text>
+<path d="M55 100Q60 176 221 190 M22 343Q184 361 245 272 M305 191Q318 133 448 133H733 M724 136Q674 205 683 339Q584 288 462 304Q433 258 299 257" fill="none" stroke="#284766" stroke-width="19"/>
+<path d="M55 100Q60 176 221 190 M22 343Q184 361 245 272 M305 191Q318 133 448 133H733 M724 136Q674 205 683 339Q584 288 462 304Q433 258 299 257" fill="none" stroke="#ffffff" stroke-width="16"/>
+<circle cx="262" cy="229" r="63" fill="white" stroke="#284766" stroke-width="2"/>
+<circle cx="262" cy="229" r="45" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<circle cx="467" cy="350" r="32" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="466" y="413.5" font-size="19" font-weight="700" fill="#173650">Refreshments</text>
+<text x="650" y="104.1" font-size="18" font-weight="700" fill="#173650">East gate</text>
+<text x="105" y="391.1" font-size="18" font-weight="700" fill="#173650">West gate</text>
+<circle cx="54" cy="99" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="54" y="104.8" font-size="17" font-weight="700" fill="#173650">A</text>
+<circle cx="99" cy="164" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="99" y="169.8" font-size="17" font-weight="700" fill="#173650">B</text>
+<circle cx="222" cy="157" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="222" y="162.8" font-size="17" font-weight="700" fill="#173650">C</text>
+<circle cx="425" cy="101" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="425" y="106.8" font-size="17" font-weight="700" fill="#173650">D</text>
+<circle cx="96" cy="253" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="96" y="258.8" font-size="17" font-weight="700" fill="#173650">E</text>
+<circle cx="246" cy="209" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="246" y="214.8" font-size="17" font-weight="700" fill="#173650">F</text>
+<circle cx="579" cy="214" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="579" y="219.8" font-size="17" font-weight="700" fill="#173650">G</text>
+<circle cx="62" cy="439" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="62" y="444.8" font-size="17" font-weight="700" fill="#173650">H</text>
+<circle cx="580" cy="344" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="580" y="349.8" font-size="17" font-weight="700" fill="#173650">I</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Hinchingbrooke Park</text>
+</svg>

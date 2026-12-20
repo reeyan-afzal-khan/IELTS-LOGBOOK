@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 664" font-family="Arial, sans-serif" role="img" aria-label="Farley House" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="664" fill="white"/>
+<rect x="24" y="61" width="708" height="574" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<text x="695" y="70.8" font-size="17" font-weight="700" fill="#173650">N</text>
+<path d="M695 79l-11 30 11-7 11 7Z" fill="#284766" stroke="#284766" stroke-width="2"/>
+<path d="M695 97v24" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M130 203Q77 204 58 321T125 435Q151 427 124 338T167 234Q180 202 130 203Z" fill="#d5edf7" stroke="#2b78a9" stroke-width="2"/>
+<path d="M562 260Q611 166 649 153T647 215Q580 320 562 260Z" fill="#d5edf7" stroke="#2b78a9" stroke-width="2"/>
+<text x="98" y="272.8" font-size="17" font-weight="700" fill="#173650">Lake</text>
+<text x="619" y="212.8" font-size="17" font-weight="700" fill="#173650">Lake</text>
+<path d="M111 131v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="111" cy="131" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M154 140v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="154" cy="140" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M230 114v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="230" cy="114" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M275 139v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="275" cy="139" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M323 110v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="323" cy="110" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M493 443v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="493" cy="443" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M545 406v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="545" cy="406" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M605 398v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="605" cy="398" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M652 423v24" fill="none" stroke="#80674f" stroke-width="5"/>
+<circle cx="652" cy="423" r="14" fill="#90c8a8" stroke="#16726b" stroke-width="2"/>
+<path d="M245 234H319V273H389V413H245V363Q310 336 245 297Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="321" y="354.8" font-size="20" font-weight="700" fill="#173650">House</text>
+<path d="M245 431H390V533H342V505H358V462H274V504H294V533H245Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<text x="321" y="451.4" font-size="16" font-weight="700" fill="#173650">Old stables</text>
+<path d="M413 103Q373 186 286 180T224 235V550H368Q416 551 416 489V272Q416 236 374 241 M222 315H161 M416 267L506 200 M416 418L604 356 M333 551V581" fill="none" stroke="#284766" stroke-width="3" stroke-dasharray="7 6"/>
+<rect x="151" y="577" width="256" height="41" rx="0" fill="white" stroke="#284766" stroke-width="2"/>
+<text x="279" y="603.6" font-size="18" font-weight="700" fill="#173650">Car park</text>
+<rect x="443" y="145" width="101" height="60" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="493.5" y="181.1" font-size="18" font-weight="700" fill="#173650">D</text>
+<circle cx="417" cy="101" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="417" y="106.8" font-size="17" font-weight="700" fill="#173650">A</text>
+<circle cx="196" cy="199" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="196" y="204.8" font-size="17" font-weight="700" fill="#173650">B</text>
+<circle cx="372" cy="243" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="372" y="248.8" font-size="17" font-weight="700" fill="#173650">C</text>
+<circle cx="164" cy="314" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="164" y="319.8" font-size="17" font-weight="700" fill="#173650">E</text>
+<circle cx="611" cy="353" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="611" y="358.8" font-size="17" font-weight="700" fill="#173650">F</text>
+<circle cx="259" cy="447" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="259" y="452.8" font-size="17" font-weight="700" fill="#173650">G</text>
+<circle cx="366" cy="518" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="366" y="523.8" font-size="17" font-weight="700" fill="#173650">H</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Farley House</text>
+</svg>

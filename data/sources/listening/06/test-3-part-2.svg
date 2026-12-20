@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 676" font-family="Arial, sans-serif" role="img" aria-label="Route from the information centre" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="676" fill="white"/>
+<path d="M486 585C366 468 289 434 398 358S435 240 327 137" fill="none" stroke="#284766" stroke-width="44"/>
+<path d="M486 585C366 468 289 434 398 358S435 240 327 137" fill="none" stroke="#ffffff" stroke-width="41"/>
+<path d="M418 528L365.0 461.7" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M358 453l13.4 7.2 -9.4 7.5Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M416 261L340.0 165.8" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M333 157l13.4 7.2 -9.4 7.5Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="234" y="92" width="145" height="53" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="306.5" y="124.6" font-size="18" font-weight="700" fill="#173650">House</text>
+<rect x="355" y="593" width="238" height="57" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<text x="474" y="627.6" font-size="18" font-weight="700" fill="#173650">Information centre</text>
+<circle cx="298" cy="63" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="298" y="68.8" font-size="17" font-weight="700" fill="#173650">A</text>
+<circle cx="427" cy="120" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="427" y="125.8" font-size="17" font-weight="700" fill="#173650">B</text>
+<circle cx="528" cy="120" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="528" y="125.8" font-size="17" font-weight="700" fill="#173650">C</text>
+<circle cx="631" cy="120" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="631" y="125.8" font-size="17" font-weight="700" fill="#173650">D</text>
+<circle cx="208" cy="203" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="208" y="208.8" font-size="17" font-weight="700" fill="#173650">E</text>
+<circle cx="430" cy="203" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="430" y="208.8" font-size="17" font-weight="700" fill="#173650">F</text>
+<circle cx="226" cy="329" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="226" y="334.8" font-size="17" font-weight="700" fill="#173650">G</text>
+<circle cx="249" cy="422" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="249" y="427.8" font-size="17" font-weight="700" fill="#173650">H</text>
+<circle cx="460" cy="450" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="460" y="455.8" font-size="17" font-weight="700" fill="#173650">I</text>
+<circle cx="291" cy="552" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="291" y="557.8" font-size="17" font-weight="700" fill="#173650">J</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Route from the information centre</text>
+</svg>

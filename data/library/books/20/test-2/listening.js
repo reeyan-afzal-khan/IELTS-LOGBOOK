@@ -618,23 +618,43 @@
         },
         {
           "speaker": "COLIN",
-          "text": "I thought that had been taken off the syllabus for this year."
+          "text": "Yeah, but quite straightforward to find on the internet."
         },
         {
           "speaker": "ROSIE",
-          "text": "Has it?"
+          "text": "Suppose so. How about health? I'd never thought about the links between that and geography until Professor Lee gave us that lecture on cholera. How, in the 19th century, a physician used street plans and plans of water supplies to find the source of a cholera epidemic."
         },
         {
           "speaker": "COLIN",
-          "text": "I'm not sure, but it might be best to avoid it."
-        },
-        {
-          "speaker": "",
-          "text": "[Some lines about population, health and economies are missing from this transcript. The recording has them.]"
+          "text": "Yes, fascinating, wasn't it? Or we could do something more general, like economies."
         },
         {
           "speaker": "ROSIE",
-          "text": "Okay. Maybe we could do something on culture. We had that lecture about culture and geography last week. I didn't get much out of that. It was also general and the lecturer didn't give any useful examples."
+          "text": "So how financial and commercial factors are linked to the physical environment?"
+        },
+        {
+          "speaker": "COLIN",
+          "text": "Yeah."
+        },
+        {
+          "speaker": "ROSIE",
+          "text": "I thought that had been taken off the syllabus for this year."
+        },
+        {
+          "speaker": "COLIN",
+          "text": "Has it?"
+        },
+        {
+          "speaker": "ROSIE",
+          "text": "I'm not sure, but it might be best to avoid it."
+        },
+        {
+          "speaker": "COLIN",
+          "text": "Okay. Maybe we could do something on culture. We had that lecture about culture and geography last week."
+        },
+        {
+          "speaker": "ROSIE",
+          "text": "I didn't get much out of that. It was all so general and the lecturer didn't give any useful examples."
         },
         {
           "speaker": "COLIN",
@@ -654,7 +674,27 @@
         },
         {
           "speaker": "COLIN",
-          "text": "Things like theft and robbery."
+          "text": "You mean the information gets changed for political reasons?"
+        },
+        {
+          "speaker": "ROSIE",
+          "text": "That sort of thing, yes."
+        },
+        {
+          "speaker": "ROSIE",
+          "text": "So what are we going to do our assignment on? I'll tell you what. One of the possibilities we haven't discussed is urbanisation. And now over half the world's population lives in cities. That's really important."
+        },
+        {
+          "speaker": "COLIN",
+          "text": "Okay, good idea, Rosie. Let's do that."
+        },
+        {
+          "speaker": "ROSIE",
+          "text": "I love living in a big city, but of course there are problems."
+        },
+        {
+          "speaker": "COLIN",
+          "text": "Things like theft and robbery?"
         },
         {
           "speaker": "ROSIE",

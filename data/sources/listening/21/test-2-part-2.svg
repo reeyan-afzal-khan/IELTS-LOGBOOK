@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 628" font-family="Arial, sans-serif" role="img" aria-label="Melby Coal Mine" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="628" fill="white"/>
+<text x="111" y="78.8" font-size="17" font-weight="700" fill="#173650">N</text>
+<path d="M111 87l-11 30 11-7 11 7Z" fill="#284766" stroke="#284766" stroke-width="2"/>
+<path d="M111 105v24" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M300 83H418 M300 93H418" fill="none" stroke="#284766" stroke-width="3" stroke-dasharray="7 6"/>
+<text x="515" y="93.8" font-size="17" font-weight="700" fill="#173650">Covered walkway</text>
+<rect x="36" y="150" width="688" height="449" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<path d="M151 399H222L289 322 M151 415H227L304 333 M231 405L312 452M218 415L304 466 M467 417V494M480 417V494 M512 498H597M512 511H597 M610 414V476M625 414V476" fill="none" stroke="#284766" stroke-width="3" stroke-dasharray="7 6"/>
+<rect x="87" y="173" width="56" height="56" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="115" y="206.8" font-size="17" font-weight="700" fill="#173650">B</text>
+<rect x="83" y="259" width="79" height="79" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="122.5" y="294.6" font-size="17" font-weight="700" fill="#173650">Engine</text>
+<text x="122.5" y="314.0" font-size="17" font-weight="700" fill="#173650">house</text>
+<rect x="162" y="259" width="148" height="79" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="236" y="304.3" font-size="17" font-weight="700" fill="#173650">C</text>
+<rect x="83" y="381" width="78" height="180" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="122" y="476.8" font-size="17" font-weight="700" fill="#173650">A</text>
+<rect x="276" y="447" width="84" height="135" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="318" y="520.3" font-size="17" font-weight="700" fill="#173650">F</text>
+<rect x="360" y="485" width="84" height="78" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="402" y="529.8" font-size="17" font-weight="700" fill="#173650">G</text>
+<rect x="444" y="485" width="74" height="78" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="481" y="520.1" font-size="17" font-weight="700" fill="#173650">Ticket</text>
+<text x="481" y="539.5" font-size="17" font-weight="700" fill="#173650">office</text>
+<rect x="487" y="186" width="168" height="126" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="571" y="254.8" font-size="17" font-weight="700" fill="#173650">H</text>
+<rect x="568" y="349" width="80" height="80" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="608" y="394.8" font-size="17" font-weight="700" fill="#173650">I</text>
+<path d="M324 163H367V196H413V232H324Z M359 287H415V355H491V420H359Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="345" y="216.5" font-size="19" font-weight="700" fill="#173650">D</text>
+<text x="386" y="398.5" font-size="19" font-weight="700" fill="#173650">E</text>
+<path d="M558 477H672V554H660V597H623V554H558Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<text x="616" y="523.8" font-size="17" font-weight="700" fill="#173650">Car park</text>
+<text x="441" y="472.8" font-size="17" font-weight="700" fill="#173650">Main visitor centre</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Melby Coal Mine</text>
+</svg>

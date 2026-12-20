@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" font-family="Arial, sans-serif" role="img" aria-label="Administration building" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="240" fill="white"/>
+<g transform="translate(97 60) scale(1)">
+<rect x="-86" y="10" width="172" height="112" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<path d="M-61 122L-24 48H24L61 122Z" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<path d="M-30 60h60" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M-35 70h70" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M-40 80h80" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M-45 90h90" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M-50 100h100" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M-55 110h110" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M-86 44H86" fill="none" stroke="#284766" stroke-width="17"/>
+<path d="M-86 44H86" fill="none" stroke="#ffffff" stroke-width="14"/>
+<rect x="19" y="5" width="62" height="31" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="50" y="25.6" font-size="15" font-weight="700" fill="#173650">Admin</text>
+<text x="0" y="158.8" font-size="23" font-weight="700" fill="#173650">A</text>
+</g>
+<g transform="translate(286 60) scale(1)">
+<rect x="-86" y="10" width="172" height="112" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<path d="M-61 122L-24 48H24L61 122Z" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<path d="M-30 60h60" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M-35 70h70" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M-40 80h80" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M-45 90h90" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M-50 100h100" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M-55 110h110" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M-86 44H86" fill="none" stroke="#284766" stroke-width="17"/>
+<path d="M-86 44H86" fill="none" stroke="#ffffff" stroke-width="14"/>
+<rect x="19" y="55" width="62" height="31" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="50" y="75.6" font-size="15" font-weight="700" fill="#173650">Admin</text>
+<text x="0" y="158.8" font-size="23" font-weight="700" fill="#173650">B</text>
+</g>
+<g transform="translate(475 60) scale(1)">
+<rect x="-86" y="10" width="172" height="112" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<path d="M-61 122L-24 48H24L61 122Z" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<path d="M-30 60h60" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M-35 70h70" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M-40 80h80" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M-45 90h90" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M-50 100h100" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M-55 110h110" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M-86 44H86" fill="none" stroke="#284766" stroke-width="17"/>
+<path d="M-86 44H86" fill="none" stroke="#ffffff" stroke-width="14"/>
+<rect x="-81" y="5" width="62" height="31" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="-50" y="25.6" font-size="15" font-weight="700" fill="#173650">Admin</text>
+<text x="0" y="158.8" font-size="23" font-weight="700" fill="#173650">C</text>
+</g>
+<g transform="translate(664 60) scale(1)">
+<rect x="-86" y="10" width="172" height="112" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<path d="M-61 122L-24 48H24L61 122Z" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<path d="M-30 60h60" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M-35 70h70" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M-40 80h80" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M-45 90h90" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M-50 100h100" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M-55 110h110" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M-86 44H86" fill="none" stroke="#284766" stroke-width="17"/>
+<path d="M-86 44H86" fill="none" stroke="#ffffff" stroke-width="14"/>
+<rect x="-81" y="55" width="62" height="31" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="-50" y="75.6" font-size="15" font-weight="700" fill="#173650">Admin</text>
+<text x="0" y="158.8" font-size="23" font-weight="700" fill="#173650">D</text>
+</g>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Administration building</text>
+</svg>

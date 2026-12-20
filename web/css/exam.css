@@ -135,7 +135,21 @@ span.x-timer { cursor: default; }
 .x-paper h2, .x-paper h3, .x-paper h4 { color: inherit; font-size: calc(var(--x-size) + 2px); margin: 1em 0 .5em; }
 .x-paper img { display: block; max-width: 100%; height: auto; margin: 10px 0; border: 1px solid var(--x-line); background: #fff; }
 .task-figure { max-width: 100%; overflow-x: auto; }
-.task-figure > svg { display: block; width: 100%; min-width: calc(425px * var(--x-zoom)); height: auto; background: white; margin: 12px auto; user-select: none; }
+.source-figure { font-size: .88em; margin: .5rem 0 1rem; }
+.drawing-note { display: block; font-size: .83em; line-height: 1.4; }
+.x-paper :is(img, svg)[role="button"] { cursor: zoom-in; }
+.paper-drawing { display: block; }
+.scan-toggle { background: none; border: 0; color: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; padding: 4px 0; font: inherit; font-size: .85em; }
+.paper-figure-dialog { background: white; color: #173650; border: 0; border-radius: 12px; padding: 0 16px 16px; width: min(950px, 95vw); max-height: 94vh; overflow: auto; }
+.paper-figure-dialog::backdrop { background: #102438aa; }
+.paper-figure-dialog > div { position: sticky; top: 0; left: 0; background: white; display: flex; justify-content: end; padding: 10px 0; gap: 10px; z-index: 1; }
+.paper-figure-dialog button { border: 1px solid #b0becb; border-radius: 6px; padding: 7px 14px; color: inherit; background: #f5f8fa; cursor: pointer; }
+.paper-figure-dialog > :is(svg,img) { display: block; width: 100%; height: auto; max-width: none; }
+.paper-figure-dialog.is-zoomed > :is(svg,img) { width: max(145%, 900px); }
+.source-figure summary { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.source-figure img { display: block; width: auto; max-width: 100%; height: auto; margin: 1rem auto; }
+.task-figure > svg { display: block; width: 100%; height: auto; background: white; margin: 12px auto; user-select: none; }
+.exam:is([data-size="large"], [data-size="xlarge"]) .task-figure > svg { min-width: calc(425px * var(--x-zoom)); }
 .x-paper .task-figure table { width: 100%; font-variant-numeric: tabular-nums; }
 .x-paper .task-figure caption { font-weight: bold; margin-bottom: 8px; }
 .x-paper .task-figure th, .x-paper .task-figure td { border-color: currentColor; }
@@ -280,6 +294,7 @@ span.x-timer { cursor: default; }
 .x-pre-icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; border: 2px solid var(--x-ink); margin-bottom: 16px; }
 .x-pre-icon .icon { width: 34px; height: 34px; }
 .x-pre-sound { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin: 18px 0; }
+.x-voice { font: inherit; max-width: 100%; padding: 8px; background: var(--x-panel); color: inherit; border: 1px solid var(--x-line); border-radius: 4px; }
 .x-pre-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 26px; align-items: center; }
 .x-details { display: grid; margin: 0 0 16px; border: 1px solid var(--x-line); border-radius: 6px; }
 .x-details > div { display: grid; grid-template-columns: minmax(120px, 200px) 1fr; gap: 12px; padding: 11px 16px; border-top: 1px solid var(--x-line-2); }

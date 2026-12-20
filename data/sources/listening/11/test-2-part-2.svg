@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 651" font-family="Arial, sans-serif" role="img" aria-label="Ground floor of the theatre" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="651" fill="white"/>
+<rect x="81" y="74" width="638" height="462" rx="0" fill="white" stroke="#284766" stroke-width="2"/>
+<path d="M694 103H111V352H628" fill="none" stroke="#e3eaf3" stroke-width="46"/>
+<rect x="137" y="133" width="142" height="68" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="208" y="173.8" font-size="20" font-weight="700" fill="#173650">A</text>
+<rect x="279" y="133" width="139" height="68" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="348.5" y="173.8" font-size="20" font-weight="700" fill="#173650">B</text>
+<rect x="418" y="263" width="145" height="73" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="490.5" y="306.3" font-size="20" font-weight="700" fill="#173650">C</text>
+<rect x="563" y="263" width="156" height="86" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="641" y="312.8" font-size="20" font-weight="700" fill="#173650">D</text>
+<rect x="81" y="378" width="172" height="72" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="167" y="420.8" font-size="20" font-weight="700" fill="#173650">E</text>
+<rect x="481" y="378" width="84" height="72" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="523" y="420.8" font-size="20" font-weight="700" fill="#173650">F</text>
+<rect x="565" y="355" width="154" height="181" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="642" y="452.3" font-size="20" font-weight="700" fill="#173650">G</text>
+<path d="M194 133h25" fill="none" stroke="white" stroke-width="7"/>
+<path d="M194 133l8-17m18 17l-8-17" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M314 133h25" fill="none" stroke="white" stroke-width="7"/>
+<path d="M314 133l8-17m18 17l-8-17" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M493 336h25" fill="none" stroke="white" stroke-width="7"/>
+<path d="M493 336l8-17m18 17l-8-17" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M590 349h25" fill="none" stroke="white" stroke-width="7"/>
+<path d="M590 349l8-17m18 17l-8-17" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M159 378h25" fill="none" stroke="white" stroke-width="7"/>
+<path d="M159 378l8-17m18 17l-8-17" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M340 378h25" fill="none" stroke="white" stroke-width="7"/>
+<path d="M340 378l8-17m18 17l-8-17" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M376 378h25" fill="none" stroke="white" stroke-width="7"/>
+<path d="M376 378l8-17m18 17l-8-17" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M509 378h25" fill="none" stroke="white" stroke-width="7"/>
+<path d="M509 378l8-17m18 17l-8-17" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M588 355h25" fill="none" stroke="white" stroke-width="7"/>
+<path d="M588 355l8-17m18 17l-8-17" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="340" y="489.1" font-size="18" font-weight="700" fill="#173650">Foyer</text>
+<text x="371" y="431.4" font-size="16" font-weight="700" fill="#173650">Double doors</text>
+<circle cx="90" cy="372" r="9" fill="#2b78a9" stroke="#284766" stroke-width="2"/>
+<text x="40" y="410.8" font-size="14" font-weight="700" fill="#173650">Water</text>
+<text x="40" y="426.7" font-size="14" font-weight="700" fill="#173650">cooler</text>
+<path d="M44 385L69.5 375.8" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M80 372l-11.1 10.4 -4.1 -11.3Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M349 536h38" fill="none" stroke="white" stroke-width="6"/>
+<text x="368" y="564.4" font-size="16" font-weight="700" fill="#173650">Entrance</text>
+<path d="M616 536h38" fill="none" stroke="white" stroke-width="6"/>
+<text x="635" y="564.4" font-size="16" font-weight="700" fill="#173650">Entrance</text>
+<path d="M76 607H723" fill="none" stroke="#284766" stroke-width="39"/>
+<path d="M76 607H723" fill="none" stroke="#ffffff" stroke-width="36"/>
+<text x="397" y="613.1" font-size="18" font-weight="700" fill="#173650">Road</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Ground floor of the theatre</text>
+</svg>

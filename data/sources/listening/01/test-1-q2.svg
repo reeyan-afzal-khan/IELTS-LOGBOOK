@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 235" font-family="Arial, sans-serif" role="img" aria-label="Distinguishing features" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="235" fill="white"/>
+<g transform="translate(97 60) scale(1)">
+<path d="M-68 12L-81 88L-75 119H75L81 88L68 12" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M-81 88H81M-62 88Q-58 72-78 71M62 88Q58 72 78 71" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="-44" y="71.4" font-size="16" font-weight="700" fill="#173650">SAGI</text>
+<path d="M30 63l11-6 5 4 12-9" fill="none" stroke="#284766" stroke-width="3"/>
+<text x="0" y="151.8" font-size="23" font-weight="700" fill="#173650">A</text>
+</g>
+<g transform="translate(286 60) scale(1)">
+<path d="M-68 12L-81 88L-75 119H75L81 88L68 12" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M-81 88H81M-62 88Q-58 72-78 71M62 88Q58 72 78 71" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="44" y="71.4" font-size="16" font-weight="700" fill="#173650">SAGI</text>
+<path d="M30 40l11-6 5 4 12-9" fill="none" stroke="#284766" stroke-width="3"/>
+<text x="0" y="151.8" font-size="23" font-weight="700" fill="#173650">B</text>
+</g>
+<g transform="translate(475 60) scale(1)">
+<path d="M-68 12L-81 88L-75 119H75L81 88L68 12" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M-81 88H81M-62 88Q-58 72-78 71M62 88Q58 72 78 71" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="-44" y="71.4" font-size="16" font-weight="700" fill="#173650">SAGI</text>
+<path d="M-58 40l11-6 5 4 12-9" fill="none" stroke="#284766" stroke-width="3"/>
+<text x="0" y="151.8" font-size="23" font-weight="700" fill="#173650">C</text>
+</g>
+<g transform="translate(664 60) scale(1)">
+<path d="M-68 12L-81 88L-75 119H75L81 88L68 12" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M-81 88H81M-62 88Q-58 72-78 71M62 88Q58 72 78 71" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="44" y="71.4" font-size="16" font-weight="700" fill="#173650">SAGI</text>
+<path d="M-58 63l11-6 5 4 12-9" fill="none" stroke="#284766" stroke-width="3"/>
+<text x="0" y="151.8" font-size="23" font-weight="700" fill="#173650">D</text>
+</g>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Distinguishing features</text>
+</svg>

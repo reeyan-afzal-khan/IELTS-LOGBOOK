@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 613" font-family="Arial, sans-serif" role="img" aria-label="Hydroelectric power station" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="613" fill="white"/>
+<path d="M12 94H221L250 236H12Z" fill="#d5edf7" stroke="#2b78a9" stroke-width="2"/>
+<path d="M206 77H237L275 268H233Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<text x="119" y="153.2" font-size="21" font-weight="700" fill="#173650">High-level</text>
+<text x="119" y="177.1" font-size="21" font-weight="700" fill="#173650">reservoir</text>
+<text x="274" y="89.8" font-size="17" font-weight="700" fill="#173650">Dam</text>
+<text x="54" y="72.8" font-size="17" font-weight="700" fill="#173650">River</text>
+<path d="M58 79L129.0 92.9" fill="none" stroke="#2b78a9" stroke-width="3"/>
+<path d="M140 95l-14.9 3.2 2.3 -11.8Z" fill="#2b78a9" stroke="#2b78a9" stroke-width="1"/>
+<path d="M257 243L467 396H690" fill="none" stroke="#284766" stroke-width="34"/>
+<path d="M257 243L467 396H690" fill="none" stroke="white" stroke-width="29"/>
+<path d="M583 311H744V487H583Z" fill="#d5edf7" stroke="#2b78a9" stroke-width="2"/>
+<text x="662" y="349.9" font-size="18" font-weight="700" fill="#173650">Low-level</text>
+<text x="662" y="370.4" font-size="18" font-weight="700" fill="#173650">reservoir</text>
+<path d="M284 234L417.3 330.9" fill="none" stroke="#2b78a9" stroke-width="4"/>
+<path d="M427 338l-15.7 -4.0 7.1 -9.7Z" fill="#2b78a9" stroke="#2b78a9" stroke-width="1"/>
+<text x="368" y="246.8" font-size="17" font-weight="700" fill="#2b78a9" transform="rotate(36 368 241)">Day · generation</text>
+<path d="M406 390L276.6 293.2" fill="none" stroke="#16726b" stroke-width="4"/>
+<path d="M267 286l15.6 4.2 -7.2 9.6Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="325" y="379.8" font-size="17" font-weight="700" fill="#16726b" transform="rotate(36 325 374)">Night · pumping</text>
+<rect x="417" y="133" width="146" height="158" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<text x="490" y="218.1" font-size="18" font-weight="700" fill="#173650">Power station</text>
+<rect x="432" y="231" width="116" height="41" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="490" y="257.3" font-size="17" font-weight="700" fill="#173650">Generator</text>
+<path d="M490 273V394" fill="none" stroke="#173650" stroke-width="6"/>
+<circle cx="490" cy="395" r="37" fill="white" stroke="#284766" stroke-width="2"/>
+<path transform="rotate(0 490 395)" d="M490 395l6-29 12 9Z" fill="#16726b"/>
+<path transform="rotate(90 490 395)" d="M490 395l6-29 12 9Z" fill="#16726b"/>
+<path transform="rotate(180 490 395)" d="M490 395l6-29 12 9Z" fill="#16726b"/>
+<path transform="rotate(270 490 395)" d="M490 395l6-29 12 9Z" fill="#16726b"/>
+<path d="M548 249H568V171H693" fill="none" stroke="#284766" stroke-width="3"/>
+<path d="M670 171L713.8 171.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M725 171l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="650" y="120.3" font-size="16" font-weight="700" fill="#173650">Power lines to</text>
+<text x="650" y="138.6" font-size="16" font-weight="700" fill="#173650">national grid</text>
+<path d="M530 382L577.8 382.0" fill="none" stroke="#2b78a9" stroke-width="3"/>
+<path d="M589 382l-14.0 6.0 0.0 -12.0Z" fill="#2b78a9" stroke="#2b78a9" stroke-width="1"/>
+<path d="M592 417L545.2 417.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M534 417l14.0 -6.0 0.0 12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="116" y="304.6" font-size="18" font-weight="700" fill="#173650">Intake</text>
+<text x="116" y="325.1" font-size="18" font-weight="700" fill="#173650">Open by day</text>
+<text x="116" y="345.6" font-size="18" font-weight="700" fill="#173650">Closed at night</text>
+<path d="M187 300L228.8 250.6" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M236 242l-4.5 14.6 -9.2 -7.7Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="380" y="540.1" font-size="21" font-weight="700" fill="#173650">Reversible turbines</text>
+<path d="M477 512L488.1 448.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M490 437l3.5 14.8 -11.8 -2.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="380" y="586.8" font-size="17" font-weight="400" fill="#173650">Day · operate generator     /     Night · pump water into high-level reservoir</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Hydroelectric power station</text>
+</svg>

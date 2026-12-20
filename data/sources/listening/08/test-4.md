@@ -49,7 +49,7 @@ Choose: A-H
 
 Label the map below. Write the correct letter A-H next to questions 14-20.
 
-![Road Hill Improvement Plan, with the places A to H](test-4-part-2.webp)
+![Red Hill Improvement Plan, with the places A to H](test-4-part-2.webp)
 
 14. Trees [Q14]
 15. Wider footpaths [Q15]

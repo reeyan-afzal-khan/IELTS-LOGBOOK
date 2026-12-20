@@ -59,3 +59,5 @@ Then mark each answer place:
 | `21-22 in any order:` | The answers below it can be given in either order |
 
 The app ignores capitals and punctuation. It also accepts American spelling and the usual ways of writing numbers, times, dates and money, so the list doesn't need them.
+
+An optional `# Explanations` section after the answer key takes one numbered explanation per line, such as `1. Paragraph B gives the date of the first trial.` These appear under **Why?** in review and answer keys. See [Originals Test 1](reading/originals/test-1.md).

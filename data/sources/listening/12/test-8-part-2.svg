@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 559" font-family="Arial, sans-serif" role="img" aria-label="Art and history in the Sheepmarket" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="559" fill="white"/>
+<text x="78" y="93.8" font-size="17" font-weight="700" fill="#173650">N</text>
+<path d="M78 102l-11 30 11-7 11 7Z" fill="#284766" stroke="#284766" stroke-width="2"/>
+<path d="M78 120v24" fill="none" stroke="#284766" stroke-width="2"/>
+<rect x="432" y="263" width="161" height="235" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<text x="512" y="314.6" font-size="19" font-weight="700" fill="#173650">Public</text>
+<text x="512" y="336.3" font-size="19" font-weight="700" fill="#173650">gardens</text>
+<rect x="116" y="216" width="79" height="39" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="155.5" y="241.6" font-size="18" font-weight="700" fill="#173650">Bank</text>
+<rect x="115" y="389" width="142" height="104" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<text x="186" y="436.9" font-size="18" font-weight="700" fill="#173650">Station</text>
+<text x="186" y="457.4" font-size="18" font-weight="700" fill="#173650">Square</text>
+<path d="M33 510H723M610 64V503M35 270H250Q298 270 298 218Q298 186 343 186H610 M169 275V368 M116 507V393Q116 377 143 377H246Q274 377 274 398V510M273 430H368 M442 499V402H594" fill="none" stroke="#284766" stroke-width="23"/>
+<path d="M33 510H723M610 64V503M35 270H250Q298 270 298 218Q298 186 343 186H610 M169 275V368 M116 507V393Q116 377 143 377H246Q274 377 274 398V510M273 430H368 M442 499V402H594" fill="none" stroke="#ffffff" stroke-width="20"/>
+<path d="M262 377L378 198 M425 176Q462 95 498 131T551 122Q558 73 600 73" fill="none" stroke="#284766" stroke-width="13"/>
+<path d="M262 377L378 198 M425 176Q462 95 498 131T551 122Q558 73 600 73" fill="none" stroke="#ffffff" stroke-width="10"/>
+<text x="462" y="192.4" font-size="16" font-weight="700" fill="#173650">Hill Road</text>
+<text x="610" y="329.4" font-size="16" font-weight="700" fill="#173650" transform="rotate(-90 610 324)">City Road</text>
+<text x="365" y="515.4" font-size="16" font-weight="700" fill="#173650">Crawley Road</text>
+<circle cx="254" cy="232" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="254" y="237.8" font-size="17" font-weight="700" fill="#173650">A</text>
+<circle cx="567" cy="147" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="567" y="152.8" font-size="17" font-weight="700" fill="#173650">B</text>
+<circle cx="139" cy="308" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="139" y="313.8" font-size="17" font-weight="700" fill="#173650">C</text>
+<circle cx="343" cy="344" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="343" y="349.8" font-size="17" font-weight="700" fill="#173650">D</text>
+<circle cx="575" cy="220" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="575" y="225.8" font-size="17" font-weight="700" fill="#173650">E</text>
+<circle cx="652" cy="187" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="652" y="192.8" font-size="17" font-weight="700" fill="#173650">F</text>
+<circle cx="387" cy="430" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="387" y="435.8" font-size="17" font-weight="700" fill="#173650">G</text>
+<circle cx="472" cy="471" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="472" y="476.8" font-size="17" font-weight="700" fill="#173650">H</text>
+<circle cx="564" cy="430" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="564" y="435.8" font-size="17" font-weight="700" fill="#173650">I</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Art and history in the Sheepmarket</text>
+</svg>

@@ -418,13 +418,13 @@ function firstPractice(items, settings, hasHistory, resume) {
   const actions = h("div", { class: "btn-row" });
   const modules = h("div", { class: "start-modules" });
   const selection = h("span", { class: "start-label", role: "status" });
-  const picker = h("select", { "aria-label": "Cambridge IELTS book", onchange: () => chooseBook(picker.value) },
+  const picker = h("select", { "aria-label": "Practice book", onchange: () => chooseBook(picker.value) },
     books.map(book => h("option", { value: book.id, text: book.title })));
 
   function chooseTest(item) {
     const { test, resumeHref, start, href, ready } = item;
     for (const button of tests.children) button.setAttribute("aria-pressed", String(button.value === test.id));
-    selection.textContent = `Book ${Number(item.book.id)} · ${test.title}`;
+    selection.textContent = `${item.book.title.replace(/^Cambridge IELTS /, "Book ")} · ${test.title}`;
     const mock = resumeHref || (ready && start);
     actions.replaceChildren(
       h("a", { class: "btn start-cta", href: mock || href }, resumeHref ? "Resume mock" : mock ? "Start mock test" : "View test details", icon("arrow-right")),
@@ -471,7 +471,8 @@ function firstPractice(items, settings, hasHistory, resume) {
 export async function renderDashboard(practice = false) {
   const [all, index] = await Promise.all([listAttempts(), loadIndex()]);
   const settings = getSettings();
-  const items = [...index.books].sort((a, b) => Number(b.id) - Number(a.id))
+  // Keep the newest Cambridge book as the initial practice suggestion.
+  const items = [...index.books].sort((a, b) => (Number(b.id) || 0) - (Number(a.id) || 0))
     .flatMap(book => book.tests.map(test => testInfo(book, test, all)));
   const resume = pendingPractice(items);
   if (items.length && (practice || !all.length)) return firstPractice(items, settings, Boolean(all.length), resume);

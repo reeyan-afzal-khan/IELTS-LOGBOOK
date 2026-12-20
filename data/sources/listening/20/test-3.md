@@ -10,7 +10,7 @@ Complete the table below. Write **ONE WORD AND/OR A NUMBER** for each answer.
 | **Name of company** | **Information about costs** | **Additional notes** |
 | Peak Rentals | Price ranges from $105 to $ [Q1] per room per month | The furniture is very [Q2]<br>Delivers in 1-2 days<br>Special offer:<br>Free [Q3] with every living room set |
 | [Q4] and Oliver | Mid-range prices<br>12% monthly fee for [Q5] | Also offers a cleaning service |
-| Larch Furniture | Offers cheapest process for renting furniture and [Q6] items | Must have own [Q7]<br>Minimum contract length: Six months |
+| Larch Furniture | Offers cheapest prices for renting furniture and [Q6] items | Must have own [Q7]<br>Minimum contract length: Six months |
 | [Q8] Rentals | See the [Q9] for the most up-to-date prices | [Q10] are allowed within 7 days of delivery |
 
 # Part 2

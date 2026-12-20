@@ -8177,6 +8177,78 @@
    "duration": 365.507,
    "phaseFixed": false,
    "start": 1214.621
+  },
+  {
+   "book": "originals",
+   "test": "test-1",
+   "part": 1,
+   "file": "books/originals/test-1/listening.webm",
+   "source": "data/sources/transcripts/originals/test-1.md",
+   "duration": 383.597,
+   "start": 0.0
+  },
+  {
+   "book": "originals",
+   "test": "test-1",
+   "part": 2,
+   "file": "books/originals/test-1/listening.webm",
+   "source": "data/sources/transcripts/originals/test-1.md",
+   "duration": 391.77,
+   "start": 383.597
+  },
+  {
+   "book": "originals",
+   "test": "test-1",
+   "part": 3,
+   "file": "books/originals/test-1/listening.webm",
+   "source": "data/sources/transcripts/originals/test-1.md",
+   "duration": 420.577,
+   "start": 775.367
+  },
+  {
+   "book": "originals",
+   "test": "test-1",
+   "part": 4,
+   "file": "books/originals/test-1/listening.webm",
+   "source": "data/sources/transcripts/originals/test-1.md",
+   "duration": 389.545,
+   "start": 1195.944
+  },
+  {
+   "book": "originals",
+   "test": "test-2",
+   "part": 1,
+   "file": "books/originals/test-2/listening.webm",
+   "source": "data/sources/transcripts/originals/test-2.md",
+   "duration": 372.618,
+   "start": 0.0
+  },
+  {
+   "book": "originals",
+   "test": "test-2",
+   "part": 2,
+   "file": "books/originals/test-2/listening.webm",
+   "source": "data/sources/transcripts/originals/test-2.md",
+   "duration": 383.971,
+   "start": 372.618
+  },
+  {
+   "book": "originals",
+   "test": "test-2",
+   "part": 3,
+   "file": "books/originals/test-2/listening.webm",
+   "source": "data/sources/transcripts/originals/test-2.md",
+   "duration": 388.241,
+   "start": 756.589
+  },
+  {
+   "book": "originals",
+   "test": "test-2",
+   "part": 4,
+   "file": "books/originals/test-2/listening.webm",
+   "source": "data/sources/transcripts/originals/test-2.md",
+   "duration": 360.429,
+   "start": 1144.83
   }
  ]
 }

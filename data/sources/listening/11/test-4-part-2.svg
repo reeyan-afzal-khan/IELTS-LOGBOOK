@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 483" font-family="Arial, sans-serif" role="img" aria-label="Basement of museum" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="483" fill="white"/>
+<rect x="40" y="85" width="439" height="336" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<rect x="40" y="237" width="124" height="74" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="102" y="280.8" font-size="20" font-weight="700" fill="#173650">A</text>
+<rect x="40" y="181" width="124" height="56" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="102" y="215.8" font-size="20" font-weight="700" fill="#173650">B</text>
+<rect x="40" y="85" width="124" height="96" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="102" y="139.8" font-size="20" font-weight="700" fill="#173650">C</text>
+<rect x="192" y="85" width="77" height="96" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="230.5" y="139.8" font-size="20" font-weight="700" fill="#173650">D</text>
+<rect x="424" y="85" width="164" height="187" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="506" y="185.3" font-size="20" font-weight="700" fill="#173650">F</text>
+<rect x="588" y="85" width="132" height="187" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="654" y="185.3" font-size="20" font-weight="700" fill="#173650">G</text>
+<rect x="294" y="272" width="178" height="149" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="383" y="353.3" font-size="20" font-weight="700" fill="#173650">H</text>
+<rect x="40" y="311" width="124" height="110" rx="0" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<text x="102" y="372.8" font-size="20" font-weight="700" fill="#173650">Toilets</text>
+<path d="M269 85H424V241H315V183H269Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="354" y="171.8" font-size="23" font-weight="700" fill="#173650">E</text>
+<path d="M337 241h25" fill="none" stroke="white" stroke-width="7"/>
+<path d="M337 241l8-17m18 17l-8-17" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M361 272h25" fill="none" stroke="white" stroke-width="7"/>
+<path d="M361 272l8-17m18 17l-8-17" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M164 119v23m0-23l14 20" fill="none" stroke="white" stroke-width="7"/>
+<path d="M189 119v23m0-23l14 20" fill="none" stroke="white" stroke-width="7"/>
+<path d="M164 195v23m0-23l14 20" fill="none" stroke="white" stroke-width="7"/>
+<path d="M164 261v23m0-23l14 20" fill="none" stroke="white" stroke-width="7"/>
+<path d="M589 134v23m0-23l14 20" fill="none" stroke="white" stroke-width="7"/>
+<text x="227" y="306.9" font-size="18" font-weight="700" fill="#173650">Sitting</text>
+<text x="227" y="327.4" font-size="18" font-weight="700" fill="#173650">area</text>
+<circle cx="220" cy="210" r="12" fill="white" stroke="#284766" stroke-width="2"/>
+<circle cx="254" cy="210" r="12" fill="white" stroke="#284766" stroke-width="2"/>
+<circle cx="231" cy="244" r="12" fill="white" stroke="#284766" stroke-width="2"/>
+<circle cx="269" cy="282" r="12" fill="white" stroke="#284766" stroke-width="2"/>
+<circle cx="268" cy="340" r="12" fill="white" stroke="#284766" stroke-width="2"/>
+<circle cx="179" cy="368" r="12" fill="white" stroke="#284766" stroke-width="2"/>
+<rect x="214" y="379" width="42" height="42" rx="0" fill="white" stroke="#284766" stroke-width="2"/>
+<path d="M214 386h42" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M214 393h42" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M214 400h42" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M214 407h42" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M214 414h42" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="233" y="458.5" font-size="19" font-weight="700" fill="#173650">Stairs</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Basement of museum</text>
+</svg>

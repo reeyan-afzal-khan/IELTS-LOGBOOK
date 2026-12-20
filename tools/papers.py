@@ -291,7 +291,14 @@ def read_paper(path, skill, picture):
     """A test's Listening parts or Reading passages, and what to check: (sections, issues)."""
     name = path.relative_to(SOURCES).as_posix() if path.is_relative_to(SOURCES) else path.name
     paper, _, key = path.read_text(encoding="utf-8-sig").replace("\r\n", "\n").partition("\n# Answers\n")
+    key, _, notes = key.partition("\n# Explanations\n")
     answers, sets = read_answers(name, key.split("\n"))
+    explanations = {}
+    for line in filter(None, map(str.strip, notes.splitlines())):
+        match = ANSWER.fullmatch(line)
+        if not match or int(match[1]) not in answers or int(match[1]) in explanations:
+            raise PaperError(f"{name}: expected one explanation per keyed question, found {line!r}")
+        explanations[int(match[1])] = match[2]
     page, issues = Page(picture), []
     sections, lines, heading = [], [], None
 
@@ -304,6 +311,9 @@ def read_paper(path, skill, picture):
         section, rows = sections[-1], lines
         if heading:
             group, rows = read_group(name, heading, lines, answers, sets, issues)
+            for question in group["questions"]:
+                if question["n"] in explanations:
+                    question["explanation"] = explanations[question["n"]]
             section["groups"].append(group)
             section["questions"] += f"<p><strong>Question{'s' if heading[2] else ''} {heading[1]}{'–' + heading[2] if heading[2] else ''}</strong></p>"
         section["questions" if heading else "text"] += page.blocks(rows)

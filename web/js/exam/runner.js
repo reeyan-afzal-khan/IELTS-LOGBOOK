@@ -217,6 +217,7 @@ export class Exam {
       ["Test", `${this.test.bookTitle} · ${this.test.title}`],
       ["Module", `Academic ${SKILL_NAMES[this.skill]}`],
     ];
+    if (this.skill === "listening" && this.test.book === "originals") rows.push(["Recording", "Synthetic voices"]);
     if (resume) rows.push(["Saved progress", `${this.sections[resume.section]?.label ?? ""} · ${clock(resume.elapsed)} used`]);
     const ok = h("button", { class: "x-btn", type: "button", text: resume ? "Resume test" : "My details are correct" });
     ok.addEventListener("click", () => {

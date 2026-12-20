@@ -211,7 +211,7 @@ Leaders’ actions affect which focus people use.
 28. A
 29. G
 30. C
-31. achievements
+31. achievement / achievements
 32. personality
 33. situational
 34. friend
@@ -220,4 +220,4 @@ Leaders’ actions affect which focus people use.
 37. development
 38. vision
 39. structures
-40. innovations
+40. innovation / innovations

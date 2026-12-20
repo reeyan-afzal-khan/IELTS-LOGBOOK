@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 913" font-family="Arial, sans-serif" role="img" aria-label="Rockets and arrows" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="913" fill="white"/>
+<g transform="translate(0 121) scale(1)">
+<path d="M62 0v330" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M62 0h11" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="33" y="5.4" font-size="16" font-weight="400" fill="#173650">0 m</text>
+<path d="M62 66h11" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="33" y="71.4" font-size="16" font-weight="400" fill="#173650">1 m</text>
+<path d="M62 132h11" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="33" y="137.4" font-size="16" font-weight="400" fill="#173650">2 m</text>
+<path d="M62 198h11" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="33" y="203.4" font-size="16" font-weight="400" fill="#173650">3 m</text>
+<path d="M62 264h11" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="33" y="269.4" font-size="16" font-weight="400" fill="#173650">4 m</text>
+<path d="M62 330h11" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="33" y="335.4" font-size="16" font-weight="400" fill="#173650">5 m</text>
+<path d="M696 0v330" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M696 0h-11" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="725" y="5.4" font-size="16" font-weight="400" fill="#173650">0 m</text>
+<path d="M696 66h-11" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="725" y="71.4" font-size="16" font-weight="400" fill="#173650">1 m</text>
+<path d="M696 132h-11" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="725" y="137.4" font-size="16" font-weight="400" fill="#173650">2 m</text>
+<path d="M696 198h-11" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="725" y="203.4" font-size="16" font-weight="400" fill="#173650">3 m</text>
+<path d="M696 264h-11" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="725" y="269.4" font-size="16" font-weight="400" fill="#173650">4 m</text>
+<path d="M696 330h-11" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="725" y="335.4" font-size="16" font-weight="400" fill="#173650">5 m</text>
+<text x="142" y="-31.9" font-size="21" font-weight="700" fill="#173650">A</text>
+<g transform="translate(142 0) scale(1)">
+<path d="M0 14V132m-12 12 12-12 12 12" fill="none" stroke="#173650" stroke-width="3"/>
+<circle cx="0" cy="13" r="8" fill="#173650" stroke="#284766" stroke-width="2"/>
+</g>
+<text x="302" y="-31.9" font-size="21" font-weight="700" fill="#173650">B</text>
+<g transform="translate(302 0) scale(1)">
+<g transform="translate(0 71) scale(1)">
+<path d="M-45 16L-17 0H17L45 16v101l-27 15H-18L-45 117Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<path d="M-45 16L-18 33V132M45 16L18 33V132M-18 33H18" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M-32 -4L-32.0 -53.8" fill="none" stroke="#284766" stroke-width="3"/>
+<path d="M-32 -65l6.0 14.0 -12.0 -0.0Z" fill="#284766" stroke="#284766" stroke-width="1"/>
+<path d="M-10 -4L-10.0 -53.8" fill="none" stroke="#284766" stroke-width="3"/>
+<path d="M-10 -65l6.0 14.0 -12.0 -0.0Z" fill="#284766" stroke="#284766" stroke-width="1"/>
+<path d="M11 -4L11.0 -53.8" fill="none" stroke="#284766" stroke-width="3"/>
+<path d="M11 -65l6.0 14.0 -12.0 -0.0Z" fill="#284766" stroke="#284766" stroke-width="1"/>
+<path d="M32 -4L32.0 -53.8" fill="none" stroke="#284766" stroke-width="3"/>
+<path d="M32 -65l6.0 14.0 -12.0 -0.0Z" fill="#284766" stroke="#284766" stroke-width="1"/>
+</g>
+</g>
+<text x="462" y="-31.9" font-size="21" font-weight="700" fill="#173650">C</text>
+<g transform="translate(462 0) scale(1)">
+<path d="M0 0V66 M-50 66H50" fill="none" stroke="#284766" stroke-width="2"/>
+<rect x="-31" y="55" width="62" height="22" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<path d="M-17 55v22M17 55v22" fill="none" stroke="#284766" stroke-width="2"/>
+</g>
+<text x="622" y="-31.9" font-size="21" font-weight="700" fill="#173650">D</text>
+<g transform="translate(622 0) scale(1)">
+<g transform="translate(0 89) scale(1)">
+<path d="M-45 16L-17 0H17L45 16v150l-27 15H-18L-45 166Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<path d="M-45 16L-18 33V181M45 16L18 33V181M-18 33H18" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M-32 -4L-32.0 -53.8" fill="none" stroke="#284766" stroke-width="3"/>
+<path d="M-32 -65l6.0 14.0 -12.0 -0.0Z" fill="#284766" stroke="#284766" stroke-width="1"/>
+<path d="M-10 -4L-10.0 -53.8" fill="none" stroke="#284766" stroke-width="3"/>
+<path d="M-10 -65l6.0 14.0 -12.0 -0.0Z" fill="#284766" stroke="#284766" stroke-width="1"/>
+<path d="M11 -4L11.0 -53.8" fill="none" stroke="#284766" stroke-width="3"/>
+<path d="M11 -65l6.0 14.0 -12.0 -0.0Z" fill="#284766" stroke="#284766" stroke-width="1"/>
+<path d="M32 -4L32.0 -53.8" fill="none" stroke="#284766" stroke-width="3"/>
+<path d="M32 -65l6.0 14.0 -12.0 -0.0Z" fill="#284766" stroke="#284766" stroke-width="1"/>
+</g>
+</g>
+</g>
+<g transform="translate(0 556) scale(1)">
+<path d="M62 0v330" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M62 0h11" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="33" y="5.4" font-size="16" font-weight="400" fill="#173650">0 m</text>
+<path d="M62 66h11" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="33" y="71.4" font-size="16" font-weight="400" fill="#173650">1 m</text>
+<path d="M62 132h11" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="33" y="137.4" font-size="16" font-weight="400" fill="#173650">2 m</text>
+<path d="M62 198h11" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="33" y="203.4" font-size="16" font-weight="400" fill="#173650">3 m</text>
+<path d="M62 264h11" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="33" y="269.4" font-size="16" font-weight="400" fill="#173650">4 m</text>
+<path d="M62 330h11" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="33" y="335.4" font-size="16" font-weight="400" fill="#173650">5 m</text>
+<path d="M696 0v330" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M696 0h-11" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="725" y="5.4" font-size="16" font-weight="400" fill="#173650">0 m</text>
+<path d="M696 66h-11" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="725" y="71.4" font-size="16" font-weight="400" fill="#173650">1 m</text>
+<path d="M696 132h-11" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="725" y="137.4" font-size="16" font-weight="400" fill="#173650">2 m</text>
+<path d="M696 198h-11" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="725" y="203.4" font-size="16" font-weight="400" fill="#173650">3 m</text>
+<path d="M696 264h-11" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="725" y="269.4" font-size="16" font-weight="400" fill="#173650">4 m</text>
+<path d="M696 330h-11" fill="none" stroke="#284766" stroke-width="2"/>
+<text x="725" y="335.4" font-size="16" font-weight="400" fill="#173650">5 m</text>
+<text x="142" y="-31.9" font-size="21" font-weight="700" fill="#173650">E</text>
+<g transform="translate(142 0) scale(1)">
+<path d="M0 14V132m-12 12 12-12 12 12" fill="none" stroke="#173650" stroke-width="3"/>
+<circle cx="0" cy="13" r="8" fill="#173650" stroke="#284766" stroke-width="2"/>
+<path d="M-20 83L-20.0 46.6" fill="none" stroke="#284766" stroke-width="6"/>
+<path d="M-20 33l6.0 17.0 -12.0 -0.0Z" fill="#284766" stroke="#284766" stroke-width="1"/>
+<path d="M20 83L20.0 46.6" fill="none" stroke="#284766" stroke-width="6"/>
+<path d="M20 33l6.0 17.0 -12.0 -0.0Z" fill="#284766" stroke="#284766" stroke-width="1"/>
+<path d="M-20 55H20" fill="none" stroke="#284766" stroke-width="2"/>
+</g>
+<text x="302" y="-31.9" font-size="21" font-weight="700" fill="#173650">F</text>
+<g transform="translate(302 0) scale(1)">
+<path d="M-12 330V31L0 0L12 31V135H-12M-12 31H12" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+</g>
+<text x="462" y="-74" font-size="21" font-weight="700" fill="#173650">G</text>
+<g transform="translate(462 0) scale(1)">
+<path d="M-30 330V-30l30-29 30 29v29H-30M-30 -30h60" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+</g>
+<text x="622" y="-31.9" font-size="21" font-weight="700" fill="#173650">H</text>
+<g transform="translate(622 0) scale(1)">
+<path d="M-30 206V25l30-29 30 29v29H-30M-30 25h60" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+</g>
+</g>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Rockets and arrows</text>
+</svg>

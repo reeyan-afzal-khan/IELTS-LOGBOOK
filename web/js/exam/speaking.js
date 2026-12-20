@@ -132,7 +132,10 @@ export class SpeakingSession {
     document.addEventListener("keydown", this.keyHandler);
     if (window.speechSynthesis) {
       this.voice = this.pickVoice();
-      this.voicesHandler = () => { this.voice = this.pickVoice(); };
+      this.voicesHandler = () => {
+        this.voice = this.pickVoice();
+        this.updateVoiceOptions();
+      };
       window.speechSynthesis.addEventListener?.("voiceschanged", this.voicesHandler);
     }
     this.renderDetails();
@@ -159,12 +162,27 @@ export class SpeakingSession {
     this.root.replaceChildren();
   }
 
-  /** A British English voice if the system has one, else any English voice. */
-  pickVoice() {
+  /** Prefer higher quality English voices, then British English within the same tier. */
+  englishVoices() {
     const voices = window.speechSynthesis?.getVoices() ?? [];
-    const score = voice => (/en[-_]GB/i.test(voice.lang) ? 6 : /en[-_](AU|NZ|IE)/i.test(voice.lang) ? 3 : /^en/i.test(voice.lang) ? 1 : -99)
-      + (/natural|neural|online/i.test(voice.name) ? 2 : 0);
-    return [...voices].filter(voice => score(voice) > 0).sort((a, b) => score(b) - score(a))[0] ?? null;
+    const score = voice => (/^en[-_]GB/i.test(voice.lang) ? 3 : /^en[-_](AU|NZ|IE)/i.test(voice.lang) ? 2 : 0)
+      + (/natural|neural|enhanced|premium/i.test(voice.name) ? 8 : /online/i.test(voice.name) ? 4 : 0);
+    return voices.filter(voice => /^en([-_]|$)/i.test(voice.lang)).sort((a, b) => score(b) - score(a));
+  }
+
+  pickVoice() {
+    const voices = this.englishVoices();
+    return voices.find(voice => this.chosenVoice && voice.voiceURI === this.chosenVoice) ?? voices[0] ?? null;
+  }
+
+  updateVoiceOptions() {
+    if (!this.voiceSelect) return;
+    const voices = this.englishVoices();
+    this.voiceSelect.hidden = !voices.length;
+    this.voiceSelect.replaceChildren(...voices.map(voice => h("option", {
+      value: voice.voiceURI, text: voice.name + (voice.localService === false ? " (online)" : ""),
+      selected: this.voice?.voiceURI === voice.voiceURI,
+    })));
   }
 
   get canSpeak() {
@@ -261,6 +279,11 @@ export class SpeakingSession {
       }
     });
     const voice = h("button", { class: "x-btn x-btn-secondary", type: "button" }, icon("volume"), "Hear the examiner");
+    this.voiceSelect = h("select", { class: "x-voice", "aria-label": "Examiner voice", onchange: event => {
+      this.chosenVoice = event.target.value;
+      this.voice = this.pickVoice();
+    } });
+    this.updateVoiceOptions();
     voice.addEventListener("click", () => this.speak("Hello. This is how the examiner will sound in this test. Can you hear me clearly?"));
     const next = h("button", { class: "x-btn", type: "button", text: "Continue" });
     next.addEventListener("click", () => this.renderInstructions());
@@ -269,8 +292,8 @@ export class SpeakingSession {
       h("h1", { text: "Check your microphone and sound" }),
       h("p", { text: "The examiner's questions are read aloud, and your answers are recorded. Use headphones if you can, so the recording only picks up your voice." }),
       h("div", { class: "x-pre-sound" }, mic, meter, status),
-      h("div", { class: "x-pre-sound" }, voice,
-        h("span", { class: "x-pre-note", text: this.canSpeak ? `Voice: ${this.voice?.name ?? "your system's default"}` : "This browser has no speech voice, so the examiner's words are shown on screen instead." })),
+      h("div", { class: "x-pre-sound" }, this.voiceSelect, this.canSpeak ? voice :
+        h("span", { class: "x-pre-note", text: "This browser has no speech voice, so the examiner's words are shown on screen instead." })),
       h("div", { class: "x-pre-actions" }, next));
   }
 

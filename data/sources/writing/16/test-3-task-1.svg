@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 1176" font-family="Arial, sans-serif" role="img" aria-label="Southwest Airport" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="1176" fill="white"/>
+<g transform="translate(0 59)">
+<text x="104" y="37.5" font-size="19" font-weight="700" fill="#173650">Now</text>
+<path d="M77 331L301 247H459L683 331Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<rect x="77" y="331" width="302" height="56" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<text x="228" y="355.1" font-size="17" font-weight="700" fill="#173650">Security</text>
+<text x="228" y="374.5" font-size="17" font-weight="700" fill="#173650">Passport control</text>
+<rect x="379" y="331" width="304" height="56" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<text x="531" y="355.1" font-size="17" font-weight="700" fill="#173650">Passport control</text>
+<text x="531" y="374.5" font-size="17" font-weight="700" fill="#173650">Customs</text>
+<rect x="77" y="387" width="302" height="103" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<rect x="379" y="387" width="304" height="103" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<text x="227" y="529.5" font-size="19" font-weight="700" fill="#173650">Departures</text>
+<text x="533" y="529.5" font-size="19" font-weight="700" fill="#173650">Arrivals</text>
+<path d="M207 490h42" fill="none" stroke="white" stroke-width="6"/>
+<path d="M207 490l-10-9M249 490l10-9" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M509 490h42" fill="none" stroke="white" stroke-width="6"/>
+<path d="M509 490l-10-9M551 490l10-9" fill="none" stroke="#284766" stroke-width="2"/>
+<rect x="301" y="99" width="158" height="148" rx="0" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<rect x="312" y="110" width="38" height="125" rx="0" fill="white" stroke="#284766" stroke-width="2"/>
+<text x="331" y="178.8" font-size="17" font-weight="700" fill="#173650" transform="rotate(-90 331 173)">Walkway</text>
+<text x="283" y="233.8" font-size="17" font-weight="700" fill="#173650">1</text>
+<text x="283" y="181.8" font-size="17" font-weight="700" fill="#173650">2</text>
+<text x="283" y="127.8" font-size="17" font-weight="700" fill="#173650">3</text>
+<text x="332" y="84.8" font-size="17" font-weight="700" fill="#173650">4</text>
+<text x="428" y="84.8" font-size="17" font-weight="700" fill="#173650">5</text>
+<text x="477" y="127.8" font-size="17" font-weight="700" fill="#173650">6</text>
+<text x="477" y="181.8" font-size="17" font-weight="700" fill="#173650">7</text>
+<text x="477" y="233.8" font-size="17" font-weight="700" fill="#173650">8</text>
+<rect x="97" y="412" width="107" height="37" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<text x="150.5" y="436.6" font-size="18" font-weight="700" fill="#173650">Check-in</text>
+<rect x="273" y="397" width="79" height="33" rx="0" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<text x="312.5" y="419.6" font-size="18" font-weight="700" fill="#173650">Café</text>
+<text x="640" y="214.8" font-size="17" font-weight="700" fill="#173650">Gates 1–8</text>
+</g>
+<g transform="translate(0 623)">
+<text x="104" y="37.5" font-size="19" font-weight="700" fill="#173650">After development</text>
+<path d="M77 331L301 247H459L683 331Z" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<rect x="77" y="331" width="302" height="56" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<text x="228" y="355.1" font-size="17" font-weight="700" fill="#173650">Security</text>
+<text x="228" y="374.5" font-size="17" font-weight="700" fill="#173650">Passport control</text>
+<rect x="379" y="331" width="304" height="56" rx="0" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<text x="531" y="355.1" font-size="17" font-weight="700" fill="#173650">Passport control</text>
+<text x="531" y="374.5" font-size="17" font-weight="700" fill="#173650">Customs</text>
+<rect x="77" y="387" width="302" height="103" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<rect x="379" y="387" width="304" height="103" rx="0" fill="#edf2f4" stroke="#284766" stroke-width="2"/>
+<text x="227" y="529.5" font-size="19" font-weight="700" fill="#173650">Departures</text>
+<text x="533" y="529.5" font-size="19" font-weight="700" fill="#173650">Arrivals</text>
+<path d="M150 490h42" fill="none" stroke="white" stroke-width="6"/>
+<path d="M150 490l-10-9M192 490l10-9" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M259 490h42" fill="none" stroke="white" stroke-width="6"/>
+<path d="M259 490l-10-9M301 490l10-9" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M454 490h42" fill="none" stroke="white" stroke-width="6"/>
+<path d="M454 490l-10-9M496 490l10-9" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M568 490h42" fill="none" stroke="white" stroke-width="6"/>
+<path d="M568 490l-10-9M610 490l10-9" fill="none" stroke="#284766" stroke-width="2"/>
+<path d="M301 247V163L177 75L226 19L380 125L534 19L583 75L459 163V247Z" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<text x="280" y="235.4" font-size="16" font-weight="700" fill="#173650">1</text>
+<text x="280" y="207.4" font-size="16" font-weight="700" fill="#173650">2</text>
+<text x="280" y="180.4" font-size="16" font-weight="700" fill="#173650">3</text>
+<text x="249" y="156.4" font-size="16" font-weight="700" fill="#173650">4</text>
+<text x="215" y="131.4" font-size="16" font-weight="700" fill="#173650">5</text>
+<text x="184" y="107.4" font-size="16" font-weight="700" fill="#173650">6</text>
+<text x="154" y="82.4" font-size="16" font-weight="700" fill="#173650">7</text>
+<text x="202" y="18.4" font-size="16" font-weight="700" fill="#173650">8</text>
+<text x="271" y="33.4" font-size="16" font-weight="700" fill="#173650">9</text>
+<text x="488" y="33.4" font-size="16" font-weight="700" fill="#173650">10</text>
+<text x="554" y="18.4" font-size="16" font-weight="700" fill="#173650">11</text>
+<text x="606" y="82.4" font-size="16" font-weight="700" fill="#173650">12</text>
+<text x="575" y="107.4" font-size="16" font-weight="700" fill="#173650">13</text>
+<text x="544" y="131.4" font-size="16" font-weight="700" fill="#173650">14</text>
+<text x="510" y="156.4" font-size="16" font-weight="700" fill="#173650">15</text>
+<text x="480" y="180.4" font-size="16" font-weight="700" fill="#173650">16</text>
+<text x="480" y="207.4" font-size="16" font-weight="700" fill="#173650">17</text>
+<text x="480" y="235.4" font-size="16" font-weight="700" fill="#173650">18</text>
+<rect x="328" y="156" width="104" height="75" rx="0" fill="white" stroke="#284766" stroke-width="2"/>
+<text x="380" y="199.3" font-size="17" font-weight="700" fill="#173650">Sky train</text>
+<text x="231" y="303.4" font-size="16" font-weight="700" fill="#173650" transform="rotate(-20 231 298)">Shops</text>
+<rect x="90" y="396" width="113" height="34" rx="0" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<text x="146.5" y="418.4" font-size="16" font-weight="700" fill="#173650">Bag drop</text>
+<rect x="265" y="396" width="101" height="34" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<text x="315.5" y="418.4" font-size="16" font-weight="700" fill="#173650">Check-in</text>
+<rect x="88" y="444" width="79" height="33" rx="0" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<text x="127.5" y="466.6" font-size="18" font-weight="700" fill="#173650">Café</text>
+<rect x="591" y="397" width="79" height="33" rx="0" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<text x="630.5" y="419.6" font-size="18" font-weight="700" fill="#173650">Café</text>
+<rect x="591" y="438" width="79" height="33" rx="0" fill="#e9e3f7" stroke="#284766" stroke-width="2"/>
+<text x="630.5" y="460.6" font-size="18" font-weight="700" fill="#173650">ATM</text>
+<rect x="683" y="449" width="66" height="41" rx="0" fill="#d9efe2" stroke="#284766" stroke-width="2"/>
+<text x="716" y="474.6" font-size="15" font-weight="700" fill="#173650">Car hire</text>
+<text x="640" y="214.8" font-size="17" font-weight="700" fill="#173650">Gates 1–18</text>
+</g>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Southwest Airport</text>
+</svg>

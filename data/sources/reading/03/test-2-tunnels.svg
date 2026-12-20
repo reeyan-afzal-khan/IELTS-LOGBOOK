@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 565" font-family="Arial, sans-serif" role="img" aria-label="Tunnels beneath a cow pat" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="565" fill="white"/>
+<rect x="118" y="152" width="607" height="383" rx="0" fill="#a37b51" stroke="#805e40" stroke-width="2"/>
+<path d="M277 151Q285 123 325 101T410 90T520 89Q578 97 612 151Z" fill="#684831" stroke="#573823" stroke-width="2"/>
+<text x="641" y="77.1" font-size="17" font-weight="700" fill="#173650">Cow pat</text>
+<text x="641" y="96.5" font-size="17" font-weight="700" fill="#173650">Dung</text>
+<path d="M592 95L552.0 102.1" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M541 104l12.7 -8.3 2.1 11.8Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M372 151L332 199 270 392 M333 196L316 396 M333 200L369 248 355 388 M353 214L391 243 395 325 M455 151L461 287 402 507 M462 281L467 507 M461 286L522 507 M539 151L516 242 M539 155L539 280 M539 157L563 212 578 283 M539 157L596 227" fill="none" stroke="white" stroke-width="11"/>
+<text x="36" y="339.1" font-size="18" font-weight="700" fill="#173650" transform="rotate(-90 36 333)">Approximate depth below surface (cm)</text>
+<text x="90" y="158.1" font-size="18" font-weight="700" fill="#173650">0</text>
+<text x="90" y="278.1" font-size="18" font-weight="700" fill="#173650">10</text>
+<text x="90" y="398.1" font-size="18" font-weight="700" fill="#173650">20</text>
+<text x="90" y="518.1" font-size="18" font-weight="700" fill="#173650">30</text>
+<circle cx="323" cy="433" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="323" y="438.8" font-size="17" font-weight="700" fill="#173650">6</text>
+<circle cx="552" cy="497" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="552" y="502.8" font-size="17" font-weight="700" fill="#173650">7</text>
+<circle cx="556" cy="311" r="17" fill="white" stroke="#16726b" stroke-width="2"/>
+<text x="556" y="316.8" font-size="17" font-weight="700" fill="#173650">8</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Tunnels beneath a cow pat</text>
+</svg>

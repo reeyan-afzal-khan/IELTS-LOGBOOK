@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 615" font-family="Arial, sans-serif" role="img" aria-label="Formation of rain-shadow deserts" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="615" fill="white"/>
+<path d="M12 391H206V537H12Z" fill="#d5edf7" stroke="#2b78a9" stroke-width="2"/>
+<path d="M142 538L239 380L310 269L376 155L427 128L481 236L557 372L598 410H746V538Z" fill="#e1e8ec" stroke="#284766" stroke-width="2"/>
+<path d="M329 239L376 155L427 128L481 236L427 195L395 218L369 205Z" fill="white" stroke="#284766" stroke-width="2"/>
+<path d="M596 411H746V538H562Z" fill="#fce5b8" stroke="none" stroke-width="2"/>
+<text x="90" y="454.5" font-size="22" font-weight="700" fill="#173650">Sea</text>
+<text x="213" y="498.1" font-size="18" font-weight="700" fill="#173650">Coast</text>
+<text x="410" y="376.8" font-size="20" font-weight="700" fill="#173650">Mountains</text>
+<text x="334" y="310.3" font-size="16" font-weight="700" fill="#173650">Windward</text>
+<text x="334" y="328.6" font-size="16" font-weight="700" fill="#173650">side</text>
+<text x="484" y="301.3" font-size="16" font-weight="700" fill="#173650">Leeward</text>
+<text x="484" y="319.6" font-size="16" font-weight="700" fill="#173650">side</text>
+<text x="654" y="461.8" font-size="19" font-weight="700" fill="#173650">Inland</text>
+<text x="654" y="483.5" font-size="19" font-weight="700" fill="#173650">Rain-shadow</text>
+<text x="654" y="505.1" font-size="19" font-weight="700" fill="#173650">desert</text>
+<path d="M26 370L124.8 370.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M136 370l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="84" y="319.1" font-size="17" font-weight="700" fill="#173650">1  Winds</text>
+<text x="84" y="338.5" font-size="17" font-weight="700" fill="#173650">approach coast</text>
+<path d="M147 369L241.2 294.9" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M250 288l-7.3 13.4 -7.4 -9.4Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="169" y="255.1" font-size="17" font-weight="700" fill="#173650">2  Winds pushed</text>
+<text x="169" y="274.5" font-size="17" font-weight="700" fill="#173650">upwards</text>
+<path d="M254 277L309.3 219.1" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M317 211l-5.3 14.3 -8.7 -8.3Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="213" y="176.1" font-size="17" font-weight="700" fill="#173650">3  Moist air</text>
+<text x="213" y="195.5" font-size="17" font-weight="700" fill="#173650">rises and cools</text>
+<text x="179" y="80.8" font-size="17" font-weight="700" fill="#173650">4  Clouds form</text>
+<text x="340" y="74.8" font-size="17" font-weight="700" fill="#173650">5  Rain falls</text>
+<circle cx="197" cy="119" r="14" fill="white" stroke="#284766" stroke-width="2"/>
+<circle cx="223" cy="119" r="16" fill="white" stroke="#284766" stroke-width="2"/>
+<circle cx="210" cy="111" r="18" fill="white" stroke="#284766" stroke-width="2"/>
+<circle cx="269" cy="103" r="14" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<circle cx="295" cy="103" r="16" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<circle cx="282" cy="95" r="18" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<path d="M273 124l-8 21" fill="none" stroke="#2b78a9" stroke-width="3"/>
+<path d="M285 124l-8 21" fill="none" stroke="#2b78a9" stroke-width="3"/>
+<path d="M297 124l-8 21" fill="none" stroke="#2b78a9" stroke-width="3"/>
+<circle cx="332" cy="103" r="14" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<circle cx="358" cy="103" r="16" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<circle cx="345" cy="95" r="18" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<path d="M336 124l-8 21" fill="none" stroke="#2b78a9" stroke-width="3"/>
+<path d="M348 124l-8 21" fill="none" stroke="#2b78a9" stroke-width="3"/>
+<path d="M360 124l-8 21" fill="none" stroke="#2b78a9" stroke-width="3"/>
+<path d="M414 89L502.6 189.6" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M510 198l-13.8 -6.5 9.0 -7.9Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="564" y="94.1" font-size="17" font-weight="700" fill="#173650">6  Dry air continues</text>
+<text x="564" y="113.5" font-size="17" font-weight="700" fill="#173650">over the mountain</text>
+<path d="M545 251L596.2 357.9" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M601 368l-11.5 -10.0 10.8 -5.2Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<path d="M611 383L721.8 383.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M733 383l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="640" y="258.1" font-size="17" font-weight="700" fill="#173650">7  Dry winds</text>
+<text x="640" y="277.5" font-size="17" font-weight="700" fill="#173650">reach inland areas</text>
+<text x="380" y="573.8" font-size="17" font-weight="700" fill="#173650">Thousands of kilometres</text>
+<path d="M125 589L629.8 589.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M641 589l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Formation of rain-shadow deserts</text>
+</svg>

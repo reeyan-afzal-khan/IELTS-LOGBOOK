@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 755" font-family="Arial, sans-serif" role="img" aria-label="Manufacturing instant noodles" text-anchor="middle" stroke-linejoin="round">
+<rect width="760" height="755" fill="white"/>
+<rect x="36" y="63" width="202" height="186" rx="12" fill="#edf2f4" stroke="#c8d9de" stroke-width="2"/>
+<circle cx="58" cy="85" r="15" fill="#284766" stroke="#284766" stroke-width="2"/>
+<text x="58" y="90.1" font-size="15" font-weight="700" fill="white">1</text>
+<g transform="translate(137 118)" stroke-linecap="round">
+<path d="M-50 27V-7l28-12V-8L4-19V-7L24-20l1-14h13l6 61Z" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<rect x="-36" y="2" width="14" height="12" rx="0" fill="white" stroke="#284766" stroke-width="2"/>
+<rect x="-9" y="2" width="14" height="12" rx="0" fill="white" stroke="#284766" stroke-width="2"/>
+<rect x="18" y="2" width="14" height="12" rx="0" fill="white" stroke="#284766" stroke-width="2"/>
+</g>
+<text x="137" y="196.1" font-size="17" font-weight="700" fill="#173650">Flour delivered to</text>
+<text x="137" y="215.5" font-size="17" font-weight="700" fill="#173650">storage silos</text>
+<path d="M243 154L263.8 154.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M275 154l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="279" y="63" width="202" height="186" rx="12" fill="#eef7f3" stroke="#c8d9de" stroke-width="2"/>
+<circle cx="301" cy="85" r="15" fill="#284766" stroke="#284766" stroke-width="2"/>
+<text x="301" y="90.1" font-size="15" font-weight="700" fill="white">2</text>
+<g transform="translate(380 118)" stroke-linecap="round">
+<path d="M-42-13H42Q32 59-31 14Z" fill="#d5edf7" stroke="#284766" stroke-width="2"/>
+<path d="M-14-32l27 35" fill="none" stroke="#284766" stroke-width="5"/>
+<path d="M-38 3H35" fill="none" stroke="#2b78a9" stroke-width="4"/>
+</g>
+<text x="380" y="196.1" font-size="17" font-weight="700" fill="#173650">Mixer · add water</text>
+<text x="380" y="215.5" font-size="17" font-weight="700" fill="#173650">and oil to flour</text>
+<path d="M486 154L506.8 154.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M518 154l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="522" y="63" width="202" height="186" rx="12" fill="#fff7e9" stroke="#c8d9de" stroke-width="2"/>
+<circle cx="544" cy="85" r="15" fill="#284766" stroke="#284766" stroke-width="2"/>
+<text x="544" y="90.1" font-size="15" font-weight="700" fill="white">3</text>
+<g transform="translate(623 118)" stroke-linecap="round">
+<circle cx="-21" cy="-4" r="19" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<circle cx="-21" cy="-4" r="7" fill="white" stroke="#284766" stroke-width="2"/>
+<circle cx="21" cy="-4" r="19" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<circle cx="21" cy="-4" r="7" fill="white" stroke="#284766" stroke-width="2"/>
+<path d="M-37 28h74M-37 20h74" fill="none" stroke="#16726b" stroke-width="4"/>
+</g>
+<text x="623" y="196.1" font-size="17" font-weight="700" fill="#173650">Rollers form</text>
+<text x="623" y="215.5" font-size="17" font-weight="700" fill="#173650">dough sheets</text>
+<path d="M623 253L623.0 271.8" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M623 283l-6.0 -14.0 12.0 -0.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="522" y="288" width="202" height="186" rx="12" fill="#edf2f4" stroke="#c8d9de" stroke-width="2"/>
+<circle cx="544" cy="310" r="15" fill="#284766" stroke="#284766" stroke-width="2"/>
+<text x="544" y="315.1" font-size="15" font-weight="700" fill="white">4</text>
+<g transform="translate(623 343)" stroke-linecap="round">
+<circle cx="-21" cy="-4" r="19" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<circle cx="-21" cy="-4" r="7" fill="white" stroke="#284766" stroke-width="2"/>
+<circle cx="21" cy="-4" r="19" fill="#e3eaf3" stroke="#284766" stroke-width="2"/>
+<circle cx="21" cy="-4" r="7" fill="white" stroke="#284766" stroke-width="2"/>
+<path d="M-37 28h74M-37 20h74" fill="none" stroke="#16726b" stroke-width="4"/>
+</g>
+<text x="623" y="430.8" font-size="17" font-weight="700" fill="#173650">Dough strips</text>
+<path d="M517 379L496.2 379.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M485 379l14.0 -6.0 0.0 12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="279" y="288" width="202" height="186" rx="12" fill="#eef7f3" stroke="#c8d9de" stroke-width="2"/>
+<circle cx="301" cy="310" r="15" fill="#284766" stroke="#284766" stroke-width="2"/>
+<text x="301" y="315.1" font-size="15" font-weight="700" fill="white">5</text>
+<g transform="translate(380 343)" stroke-linecap="round">
+<circle cx="-27" cy="0" r="23" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<circle cx="-27" cy="0" r="14" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<circle cx="-27" cy="0" r="8" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<circle cx="26" cy="0" r="23" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<circle cx="26" cy="0" r="14" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<circle cx="26" cy="0" r="8" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+</g>
+<text x="380" y="430.8" font-size="17" font-weight="700" fill="#173650">Noodle discs</text>
+<path d="M274 379L253.2 379.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M242 379l14.0 -6.0 0.0 12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="36" y="288" width="202" height="186" rx="12" fill="#fff7e9" stroke="#c8d9de" stroke-width="2"/>
+<circle cx="58" cy="310" r="15" fill="#284766" stroke="#284766" stroke-width="2"/>
+<text x="58" y="315.1" font-size="15" font-weight="700" fill="white">6</text>
+<g transform="translate(137 343)" stroke-linecap="round">
+<rect x="-35" y="-8" width="70" height="37" rx="6" fill="#f8dacc" stroke="#284766" stroke-width="2"/>
+<path d="M-18 -15q-10-6 0-13t0-12" fill="none" stroke="#ab4e31" stroke-width="3"/>
+<path d="M0 -15q-10-6 0-13t0-12" fill="none" stroke="#ab4e31" stroke-width="3"/>
+<path d="M18 -15q-10-6 0-13t0-12" fill="none" stroke="#ab4e31" stroke-width="3"/>
+</g>
+<text x="137" y="421.1" font-size="17" font-weight="700" fill="#173650">Cooking in oil</text>
+<text x="137" y="440.5" font-size="17" font-weight="700" fill="#173650">and drying</text>
+<path d="M137 478L137.0 496.8" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M137 508l-6.0 -14.0 12.0 -0.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="36" y="513" width="202" height="186" rx="12" fill="#edf2f4" stroke="#c8d9de" stroke-width="2"/>
+<circle cx="58" cy="535" r="15" fill="#284766" stroke="#284766" stroke-width="2"/>
+<text x="58" y="540.1" font-size="15" font-weight="700" fill="white">7</text>
+<g transform="translate(137 568)" stroke-linecap="round">
+<path d="M-46 -23h40l-7 53h-26Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<rect x="-47" y="-27" width="42" height="7" rx="0" fill="white" stroke="#284766" stroke-width="2"/>
+<path d="M-38 5h24" fill="none" stroke="#16726b" stroke-width="7"/>
+<path d="M3 -23h40l-7 53h-26Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<rect x="2" y="-27" width="42" height="7" rx="0" fill="white" stroke="#284766" stroke-width="2"/>
+<path d="M11 5h24" fill="none" stroke="#16726b" stroke-width="7"/>
+</g>
+<text x="137" y="646.1" font-size="17" font-weight="700" fill="#173650">Cups filled · add</text>
+<text x="137" y="665.5" font-size="17" font-weight="700" fill="#173650">vegetables and spices</text>
+<path d="M243 604L263.8 604.0" fill="none" stroke="#16726b" stroke-width="3"/>
+<path d="M275 604l-14.0 6.0 0.0 -12.0Z" fill="#16726b" stroke="#16726b" stroke-width="1"/>
+<rect x="279" y="513" width="202" height="186" rx="12" fill="#eef7f3" stroke="#c8d9de" stroke-width="2"/>
+<circle cx="301" cy="535" r="15" fill="#284766" stroke="#284766" stroke-width="2"/>
+<text x="301" y="540.1" font-size="15" font-weight="700" fill="white">8</text>
+<g transform="translate(380 568)" stroke-linecap="round">
+<path d="M-33 28L-27-12L-11-26H16L33-12L38 28Z" fill="#fce5b8" stroke="#284766" stroke-width="2"/>
+<path d="M-16-27h36M-15-16h33M-10 6h20" fill="none" stroke="#16726b" stroke-width="5"/>
+</g>
+<text x="380" y="646.1" font-size="17" font-weight="700" fill="#173650">Labelling</text>
+<text x="380" y="665.5" font-size="17" font-weight="700" fill="#173650">and sealing</text>
+<text x="380" y="35.8" font-size="23" font-weight="700" fill="#173650">Manufacturing instant noodles</text>
+</svg>

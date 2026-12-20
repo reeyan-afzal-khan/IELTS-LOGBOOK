@@ -86,15 +86,25 @@ COLIN: Me too, Rosie. I'll tell you what, let's think about the different aspect
 
 ROSIE: Okay. So, one aspect is population. That would be all about population density and migration and so on. Lots of facts and statistics. Maybe a bit boring.
 
-COLIN: I thought that had been taken off the syllabus for this year.
+COLIN: Yeah, but quite straightforward to find on the internet.
 
-ROSIE: Has it?
+ROSIE: Suppose so. How about health? I'd never thought about the links between that and geography until Professor Lee gave us that lecture on cholera. How, in the 19th century, a physician used street plans and plans of water supplies to find the source of a cholera epidemic.
 
-COLIN: I'm not sure, but it might be best to avoid it.
+COLIN: Yes, fascinating, wasn't it? Or we could do something more general, like economies.
 
-[Some lines about population, health and economies are missing from this transcript. The recording has them.]
+ROSIE: So how financial and commercial factors are linked to the physical environment?
 
-ROSIE: Okay. Maybe we could do something on culture. We had that lecture about culture and geography last week. I didn't get much out of that. It was also general and the lecturer didn't give any useful examples.
+COLIN: Yeah.
+
+ROSIE: I thought that had been taken off the syllabus for this year.
+
+COLIN: Has it?
+
+ROSIE: I'm not sure, but it might be best to avoid it.
+
+COLIN: Okay. Maybe we could do something on culture. We had that lecture about culture and geography last week.
+
+ROSIE: I didn't get much out of that. It was all so general and the lecturer didn't give any useful examples.
 
 COLIN: Yeah, I hardly took any notes. It didn't seem worth it.
 
@@ -104,7 +114,17 @@ COLIN: We could focus on poverty. That's something that's a global problem.
 
 ROSIE: The trouble is Dr. Lee was saying that you have to be careful with some of the figures relating to poverty. They're sometimes deliberately manipulated.
 
-COLIN: Things like theft and robbery.
+COLIN: You mean the information gets changed for political reasons?
+
+ROSIE: That sort of thing, yes.
+
+ROSIE: So what are we going to do our assignment on? I'll tell you what. One of the possibilities we haven't discussed is urbanisation. And now over half the world's population lives in cities. That's really important.
+
+COLIN: Okay, good idea, Rosie. Let's do that.
+
+ROSIE: I love living in a big city, but of course there are problems.
+
+COLIN: Things like theft and robbery?
 
 ROSIE: Yes, but where I come from, that's linked to another more serious issue, which is that a lot of people don't have jobs. That's getting worse and worse. And we also still have quite a lot of people who are homeless, though that's not quite so bad as it was.
 

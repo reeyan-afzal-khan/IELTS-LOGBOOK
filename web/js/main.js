@@ -179,7 +179,7 @@ function setupThemeSwitch() {
   const apply = () => {
     const dark = choice === "dark" || (choice === "auto" && system.matches);
     document.documentElement.dataset.theme = dark ? "dark" : "light";
-    document.querySelector('meta[name="theme-color"]').content = dark ? "#111b1d" : "#f6f8f7";
+    document.querySelector('meta[name="theme-color"]').content = dark ? "#111b1d" : "#f5f7f8";
     buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.themeChoice === choice)));
   };
   try { choice = localStorage.getItem("ielts.theme") || "light"; } catch { /* storage blocked */ }

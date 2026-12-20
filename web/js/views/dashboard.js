@@ -1,8 +1,9 @@
 // Dashboard: where you stand, how you're trending, where marks slip and what to practise next.
 // The time filter scopes scores and activity.
-import { h, icon, bandText, minutes, formatDate, percent, localDay, SKILLS, SKILL_NAMES } from "../util.js";
+import { h, icon, bandText, minutes, formatDate, percent, localDay, readJson, writeJson, SKILLS, SKILL_NAMES } from "../util.js";
 import { listAttempts, loadIndex, getSettings, canAddFolder } from "../api.js";
 import { testInfo } from "./library.js";
+import { bookPicker, picker } from "../picker.js";
 import { retryCard } from "./retry.js";
 import { practiceFocus, choosePaper, selfAssessmentFocus } from "../coach.js";
 import { writingProgress } from "./study.js";
@@ -97,7 +98,7 @@ function dashboardHead(settings, action = null) {
   const name = settings.candidateName?.trim().split(/\s+/)[0];
   const date = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date());
   return h("header", { class: "dash-head" },
-    h("div", {}, h("h1", { text: name ? `Welcome back, ${name}` : "Practice dashboard" }),
+    h("div", {}, h("h1", { text: name ? `Welcome back, ${name}` : "Dashboard" }),
       h("div", { class: "dash-date" }, icon("calendar"), date)),
     h("div", { class: "btn-row" },
       h("a", { class: "dash-target", href: "#/settings", title: "Change your target band",
@@ -451,22 +452,26 @@ function pendingPractice(items) {
 // Before the first result, give the candidate a direct route to the paper and each skill.
 function firstPractice(items, index, settings, hasHistory, resume) {
   const books = [...new Set(items.map(item => item.book))];
-  const first = items.find(item => item.test === resume?.test) ?? items.find(item => item.ready) ?? items[0];
+  const last = readJson("ielts.practice-selection", null);
+  const first = items.find(item => item.test === resume?.test)
+    ?? items.find(item => item.book.id === last?.book && item.test.id === last.test)
+    ?? items.find(item => item.ready) ?? items[0];
   const tests = h("div", { class: "start-tests", role: "group", "aria-label": "Test" });
   const actions = h("div", { class: "btn-row" });
   const modules = h("div", { class: "start-modules" });
   const selection = h("span", { class: "start-label", role: "status" });
-  const picker = h("select", { "aria-label": "Practice book", onchange: () => chooseBook(picker.value) },
-    books.map(book => h("option", { value: book.id, text: book.title })));
+  const bookControl = bookPicker(books, first.book.id, chooseBook);
+  bookControl.classList.add("start-picker");
 
-  function chooseTest(item) {
+  function chooseTest(item, remember = true) {
     const { test, resumeHref, start, href, ready } = item;
+    if (remember) writeJson("ielts.practice-selection", { book: item.book.id, test: test.id });
     for (const button of tests.children) button.setAttribute("aria-pressed", String(button.value === test.id));
     selection.textContent = `${item.book.title.replace(/^Cambridge IELTS /, "Book ")} · ${test.title}`;
     const mock = resumeHref || (ready && start);
     actions.replaceChildren(
       h("a", { class: "btn start-cta", href: mock || href }, resumeHref ? "Resume mock" : mock ? "Start mock test" : "View test details", icon("arrow-right")),
-      ...(mock ? [h("a", { href, class: "start-details", text: "Test details" })] : []));
+      ...(mock ? [h("a", { href, class: "start-details" }, "Test details", icon("right"))] : []));
     const check = Number(settings.listeningCheckMinutes) || 2;
     const times = {
       listening: test.listening?.duration ? minutes(test.listening.duration + check * 60) : "Audio",
@@ -478,32 +483,30 @@ function firstPractice(items, index, settings, hasHistory, resume) {
       return h("a", { href: mod.notes.length ? href : mod.href },
         h("header", {}, skillIcon(skill), saved ? h("b", { text: "Resume" }) : null, icon("arrow-right")),
         h("strong", { text: SKILL_NAMES[skill] }),
-        h("small", { text: mod.notes[0] ?? `${count} · ${times[skill]}` }));
+        h("small", {}, mod.notes[0] ?? [count, h("span", {}, icon("clock"), times[skill])]));
     }));
   }
   function chooseBook(id, selected) {
     const choices = items.filter(item => item.book.id === id);
-    picker.value = id;
     tests.replaceChildren(...choices.map(item => h("button", {
       type: "button", value: item.test.id, text: item.test.title, onclick: () => chooseTest(item),
     })));
-    chooseTest(selected ?? choices[0]);
+    chooseTest(selected ?? choices[0], !selected);
   }
   chooseBook(first.book.id, first);
-  const link = (href, title) => h("a", { href, class: "dash-link" }, title, icon("arrow-right"));
+  const link = (href, title, symbol) => h("a", { href, class: "dash-link" }, symbol ? icon(symbol) : null, title, icon("arrow-right"));
   return h("div", { class: "dashboard" },
     dashboardHead(settings, hasHistory ? link("#/", "View progress") : null),
     h("section", { class: "start-mock" },
       h("div", {},
-        h("h2", {}, icon("clock"), "IELTS Academic", h("span", { text: "Full mock test" })),
-        h("div", { class: "start-picker" }, picker, icon("right")), tests,
-        h("p", { text: "Timed Listening, Reading and Writing, followed by a Speaking simulation." }), actions),
+        h("h2", {}, "IELTS Academic", h("span", { text: "Full mock test" })),
+        bookControl, tests, actions),
       h("img", { alt: "", src: "./assets/study.svg", width: 460, height: 300 })),
     h("div", { class: "start-heading" }, h("h2", {}, "Practise by skill", selection), link("#/practice", items.length > 2 ? `All ${items.length} tests` : "All tests")),
     modules,
     h("div", { class: "start-foot" },
-      resume ? link("#/practice?status=active", "View unfinished tests") : link("#/logbook", "Open logbook"),
-      index.samples?.writing ? link("#/study", "Writing samples")
+      resume ? link("#/practice?status=active", "Unfinished tests", "clock") : link("#/logbook", "Open logbook", "logbook"),
+      index.samples?.writing ? link("#/study", "Writing samples", "writing")
         : canAddFolder() ? link("#/connect", "Open your library folder") : null));
 }
 
@@ -518,11 +521,11 @@ export async function renderDashboard(practice = false) {
   let range = "all";
   try { range = sessionStorage.getItem(RANGE_KEY) || "all"; } catch { /* storage blocked */ }
   if (!RANGES.some(([value]) => value === range)) range = "all";
-  const selector = h("select", { "aria-label": "Time range", onchange: () => {
-    range = selector.value;
+  const selector = picker("Time range", RANGES, range, value => {
+    range = value;
     try { sessionStorage.setItem(RANGE_KEY, range); } catch { /* storage blocked */ }
     draw();
-  } }, RANGES.map(([value, text]) => h("option", { value, text, selected: value === range })));
+  });
   const tabs = ["Overview", "Analysis", "Activity"];
   let tab = tabs[0];
   const body = h("div", { class: "dash-body" });

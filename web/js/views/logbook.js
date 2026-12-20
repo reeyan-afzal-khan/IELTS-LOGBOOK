@@ -2,6 +2,7 @@
 import { h, icon, bandText, minutes, formatDate, formatTime, localDay, download, toast, confirmDialog, SKILLS, SKILL_NAMES } from "../util.js";
 import { listAttempts, saveAttempt, deleteAttempt, loadIndex, saveWarning, TRASH_NOTE, BROWSER_PROGRESS } from "../api.js";
 import { attemptBand, ERROR_TAGS } from "../marking.js";
+import { picker } from "../picker.js";
 import { retryCard } from "./retry.js";
 
 function csvCell(value) {
@@ -127,11 +128,14 @@ function mistakesView(attempts, index) {
   }
   const filter = { skill: "all", type: "all", tag: "all" };
   const types = [...new Set(wrong.map(item => item.question.type))].sort();
-  const typeSelect = h("select", { "aria-label": "Question type" }, h("option", { value: "all", text: "All question types" }),
-    types.map(type => h("option", { value: type, text: index.questionTypes[type] ?? type })));
-  const tagSelect = h("select", { "aria-label": "Reason" }, h("option", { value: "all", text: "Any reason" }), h("option", { value: "untagged", text: "Not tagged yet" }),
-    ERROR_TAGS.map(([id, label]) => h("option", { value: id, text: label })));
-  const skillSelect = h("select", { "aria-label": "Skill" }, [["all", "Listening and Reading"], ["listening", "Listening"], ["reading", "Reading"]].map(([value, text]) => h("option", { value, text })));
+  function change(key, value) {
+    filter[key] = value;
+    limit = 100;
+    draw();
+  }
+  const typeSelect = picker("Question type", [["all", "All question types"], ...types.map(type => [type, index.questionTypes[type] ?? type])], "all", value => change("type", value));
+  const tagSelect = picker("Reason", [["all", "Any reason"], ["untagged", "Not tagged yet"], ...ERROR_TAGS], "all", value => change("tag", value));
+  const skillSelect = picker("Skill", [["all", "Listening and Reading"], ["listening", "Listening"], ["reading", "Reading"]], "all", value => change("skill", value));
   const body = h("tbody");
   const count = h("p", { class: "tile-note", role: "status" });
   const more = h("button", { class: "btn btn-secondary btn-small", type: "button", text: "Show more mistakes" });
@@ -157,9 +161,6 @@ function mistakesView(attempts, index) {
       return row;
     }));
   };
-  for (const [select, key] of [[skillSelect, "skill"], [typeSelect, "type"], [tagSelect, "tag"]]) {
-    select.addEventListener("change", () => { filter[key] = select.value; limit = 100; draw(); });
-  }
   draw();
   return h("section", { class: "card" },
     h("div", { class: "card-head" }, h("h2", { text: "Mistakes notebook" }), count),
@@ -204,15 +205,13 @@ export async function renderLogbook() {
     });
     viewChips.append(button);
   }
-  const skillSelect = h("select", { "aria-label": "Skill" }, [["all", "All skills"], ...SKILLS.map(skill => [skill, SKILL_NAMES[skill]])].map(([value, text]) => h("option", { value, text })));
-  const kindSelect = h("select", { "aria-label": "Entry type" }, [["all", "Tests and logged sessions"], ["test", "Tests only"], ["journal", "Logged sessions only"]].map(([value, text]) => h("option", { value, text })));
-  skillSelect.addEventListener("change", () => { state.skill = skillSelect.value; draw(); });
-  kindSelect.addEventListener("change", () => { state.kind = kindSelect.value; draw(); });
+  const skillSelect = picker("Skill", [["all", "All skills"], ...SKILLS.map(skill => [skill, SKILL_NAMES[skill]])], "all", value => { state.skill = value; draw(); });
+  const kindSelect = picker("Entry type", [["all", "All entries"], ["test", "Tests only"], ["journal", "Logged sessions only"]], "all", value => { state.kind = value; draw(); });
   const sessionFilters = h("div", { class: "filters" }, skillSelect, kindSelect);
 
   function draw() {
     stats.replaceChildren(summary(attempts));
-    sessionFilters.hidden = state.view === "mistakes";
+    sessionFilters.hidden = !attempts.length || state.view === "mistakes";
     if (state.view === "mistakes") {
       body.replaceChildren(...[retryCard(attempts, index), mistakesView(attempts, index)].filter(Boolean));
       return;
@@ -229,7 +228,10 @@ export async function renderLogbook() {
       rows.length ? h("div", {}, [...groups].map(([month, list]) => h("section", { class: "month" },
         h("div", { class: "month-head" }, h("h2", { text: month }), h("span", { text: `${list.length} entr${list.length === 1 ? "y" : "ies"}` })),
         h("ul", { class: "entry-list" }, list.map(attempt => entryCard(attempt, refresh))))))
-        : h("div", { class: "card" }, h("p", { class: "empty-note", text: attempts.length ? "Nothing matches these filters." : "No entries yet. Submit a practice test or log a session." })));
+        : attempts.length ? h("div", { class: "card" }, h("p", { class: "empty-note", text: "Nothing matches these filters." }))
+          : h("section", { class: "card logbook-empty" }, icon("logbook"), h("h2", { text: "No practice sessions yet" }),
+            h("p", { text: "Your results will appear here after your first test. You can also log a session you completed elsewhere." }),
+            h("a", { class: "btn btn-secondary", href: "#/practice" }, "Browse practice tests", icon("arrow-right"))));
   }
   draw();
 
@@ -241,10 +243,8 @@ export async function renderLogbook() {
   json.addEventListener("click", () => download(`ielts-logbook-${localDay(new Date())}.json`, JSON.stringify(attempts, null, 1)));
   container.append(
     h("div", { class: "page-head" },
-      h("div", {}, h("p", { class: "eyebrow", text: "Logbook" }), h("h1", { text: "Practice history" }),
-        h("p", { text: BROWSER_PROGRESS
-          ? "Every submitted test is logged automatically with your answers, in this browser. Export them as JSON to back them up or analyse them elsewhere."
-          : "Every submitted test is logged automatically with your answers. Each one is a JSON file in data/progress/attempts, easy to back up or analyse elsewhere." })),
+      h("div", {}, h("h1", { text: "Logbook" }),
+        h("p", { text: BROWSER_PROGRESS ? "Your results and practice sessions in this browser." : "Your results and practice sessions on this computer." })),
       h("div", { class: "btn-row" }, log, csv, json)),
     stats,
     h("div", { class: "logbook-toolbar" }, viewChips, sessionFilters),

@@ -4,9 +4,9 @@ How to practise with IELTS Logbook, where it keeps your progress and how it scor
 
 ## Start practising
 
-1. Set your target band and, if you like, your candidate details in **Settings**. The sidebar switches between Light, Dark and Auto, which follows the system theme.
-2. Choose a test on the **Dashboard** or in **Practice tests**, where you can filter by skill, test, status and book. A full mock runs Listening, Reading and Writing in sequence and ends with a Speaking simulation. You can also take one skill on its own.
-3. Open a test's **Details** for its transcript, answer keys, example Writing answers and your earlier attempts.
+1. Set your target band and, if you like, your candidate details in **Settings**. Choose Light, Dark or Auto for the app. Auto follows your device's theme.
+2. On the **Dashboard**, tap the book title and choose a book and test. The dashboard remembers your selection in this browser and prioritises unfinished work. You can practise one skill or start a full mock covering Listening, Reading, Writing and Speaking.
+3. In **Practice tests**, filter by skill, book, test or status. Choose a test name for its transcript, answer keys, example Writing answers and earlier attempts. On smaller screens, use **Home**, **Practice** and **Study** in the bottom navigation.
 4. Use **Study material** for single Writing tasks: 54 Task 1 reports and 124 Task 2 essays. Write against the clock with a live word count, then compare with the sample answer, its highlighted linking language and a self-check list. Drafts save in the browser, and **Save to logbook** records the session.
 5. Return to unfinished work with **Resume**. Mock drafts and single-skill drafts are separate. Finish Speaking in one sitting.
 

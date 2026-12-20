@@ -38,21 +38,16 @@
 .study-tab-count b { display: block; font-size: 28px; line-height: 1.05; font-variant-numeric: tabular-nums; letter-spacing: -.5px; }
 
 /* Filters */
-.study-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
-.study-types { flex-wrap: wrap; border-radius: 14px; }
-.study-types button { padding: 7px 15px; }
-.chip-count { margin-left: 6px; padding: 1px 6px; font-size: 11px; color: var(--muted); background: var(--surface-3); border-radius: 999px; font-variant-numeric: tabular-nums; }
-.chips button[aria-pressed="true"] .chip-count { color: var(--brand-ink); background: var(--surface); }
-.study-search { display: flex; align-items: center; gap: 10px; }
-.search-box { position: relative; display: block; }
+.study-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) minmax(160px, 28%) 160px; align-items: center; gap: 10px; }
+.search-box { position: relative; display: block; min-width: 0; }
 .search-box .icon { position: absolute; left: 12px; top: 50%; width: 17px; height: 17px; color: var(--muted); transform: translateY(-50%); pointer-events: none; }
-.search-box input { width: 320px; padding-left: 37px; }
+.search-box input { width: 100%; padding-left: 37px; min-height: 44px; font-size: 14px; }
 .study .practice-count { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; margin: 4px 0 10px; color: var(--muted); font-size: 13px; }
 .study .practice-count button { color: var(--brand-ink); }
 
 /* Sample cards */
-.sample-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
-.sample-grid.text-only { grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); }
+.sample-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 20px; }
+.sample-grid.text-only { grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
 .sample-card {
   display: flex;
   flex-direction: column;
@@ -84,7 +79,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
   gap: 20px;
-  height: max(620px, calc(100vh - 196px));
+  height: max(460px, calc(100dvh - 170px));
 }
 .pane {
   container: pane / inline-size;
@@ -312,12 +307,22 @@ mark.tone { padding: 1px 0; color: inherit; background: var(--tone); border-radi
   :where(textarea).answer-box { min-height: 420px; }
 }
 @container study (max-width: 760px) {
-  .study-tabs { grid-template-columns: 1fr; }
-  .study-search, .search-box { flex: 1 1 auto; }
-  .search-box input { width: 100%; }
+  .study-tabs { gap: 10px; }
+  .study-tab { padding: 12px; gap: 8px; grid-template-columns: minmax(0, 1fr) auto; }
+  .study-tab > span:nth-child(2) small, .study-tab-icon, .study-tab-count small { display: none; }
+  .study-tab strong { font-size: 14px; }
+  .study-tab-count b { font-size: 15px; }
+  .study-toolbar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .study-toolbar .picker { font-size: 13px; }
+  .search-box { grid-column: 1 / -1; }
   .pane-body { padding: 18px; }
   .pane-bar, .pane-foot { padding: 10px 16px; }
   :where(textarea).answer-box { padding: 16px 18px; }
+}
+@container study (max-width: 415px) {
+  .study-tab { grid-template-columns: 1fr; }
+  .study-tab-count { text-align: left; }
+  .study-tab-count b, .study-tab-count small { display: inline; font-size: 12px; margin-right: 4px; }
 }
 /* Inside a pane */
 @container pane (max-width: 720px) {
@@ -334,8 +339,12 @@ mark.tone { padding: 1px 0; color: inherit; background: var(--tone); border-radi
   .word-meter { width: 88px; }
 }
 @container pane (max-width: 520px) {
+  .pane-head { padding-inline: 6px; }
+  .pane-head .badge { display: none; }
+  .pane-tabs { width: 100%; overflow: visible; }
+  .pane-tabs button { flex: 1; white-space: normal; }
   .structure { grid-template-columns: 1fr; }
   .pane-foot .spacer { display: none; }
   .pane-foot .btn { flex: 1 1 auto; justify-content: center; }
-  .pane-tabs button { padding: 0 10px; font-size: 13px; }
+  .pane-tabs button { padding: 0 6px; font-size: 13px; }
 }

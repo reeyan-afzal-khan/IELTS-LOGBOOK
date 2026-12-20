@@ -3,6 +3,7 @@
 // against the clock, then compare it with the sample. Drafts stay in this browser.
 import { h, icon, words, clock, readJson, writeJson, toast, localDay } from "../util.js";
 import { loadSamples, libraryUrl, saveAttempt, saveWarning } from "../api.js";
+import { picker } from "../picker.js";
 import { enlargeFigure } from "../exam/paper.js";
 
 const STORE = "ielts.writing-samples.v1";
@@ -146,10 +147,11 @@ export async function renderStudy(params) {
   };
 
   const tabs = h("div", { class: "study-tabs", role: "group", "aria-label": "Writing task" });
-  const typeChips = h("div", { class: "chips study-types", role: "group", "aria-label": "Type" });
+  const typeControl = picker("Question type", [["all", "All types"]], "all", value => { state.type = value; draw(); });
   const search = h("input", { type: "search", placeholder: "Search questions and answers", "aria-label": "Search samples", value: state.q });
-  const statusSelect = h("select", { "aria-label": "Status" },
-    [["all", "Any status"], ["new", "Not started"], ["draft", "In progress"], ["done", "Done"]].map(([value, text]) => h("option", { value, text })));
+  const statusSelect = picker("Status", [["all", "Any status"], ["new", "Not started"], ["draft", "In progress"], ["done", "Done"]],
+    state.status, value => { state.status = value; draw(); });
+  state.status = statusSelect.value;
   const random = h("button", { class: "btn btn-secondary", type: "button" }, icon("replay"), "Random task");
   const grid = h("div", { class: "sample-grid" });
   const total = h("span", { role: "status" });
@@ -180,12 +182,11 @@ export async function renderStudy(params) {
     const list = data[task.key];
     if (state.type !== "all" && !task.types.includes(state.type)) state.type = "all";
     for (const button of tabs.children) button.setAttribute("aria-pressed", String(button.value === state.task));
-    typeChips.replaceChildren(...[["all", "All types"], ...task.types.map(type => [type, type])].map(([value, text]) => {
-      const n = value === "all" ? list.length : list.filter(sample => typesOf(task, sample).includes(value)).length;
-      return h("button", { type: "button", value, "aria-pressed": String(state.type === value),
-        onclick: () => { state.type = value; draw(); } }, text, h("span", { class: "chip-count", text: String(n) }));
-    }));
-    statusSelect.value = state.status;
+    typeControl.setChoice(state.type, [["all", "All types"], ...task.types.map(type => {
+      const count = list.filter(sample => typesOf(task, sample).includes(type)).length;
+      return [type, `${type} (${count})`, type];
+    })]);
+    statusSelect.setChoice(state.status);
     visible = list.filter(sample => matches(task, sample));
     grid.classList.toggle("text-only", task.number === 2);
     grid.replaceChildren(...visible.map(sample => sampleCard(state.task, task, sample)));
@@ -200,9 +201,8 @@ export async function renderStudy(params) {
   let typing;
   search.addEventListener("input", () => {
     clearTimeout(typing);
-    typing = setTimeout(() => { state.q = search.value; draw(); }, 150);
+    typing = setTimeout(() => { if (search.isConnected) { state.q = search.value; draw(); } }, 150);
   });
-  statusSelect.addEventListener("change", () => { state.status = statusSelect.value; draw(); });
   reset.addEventListener("click", () => { state.type = "all"; state.status = "all"; state.q = ""; search.value = ""; draw(); });
   random.addEventListener("click", () => {
     const pool = visible.length ? visible : data[TASKS[state.task].key];
@@ -214,12 +214,11 @@ export async function renderStudy(params) {
 
   return h("div", { class: "study" },
     h("div", { class: "page-head" },
-      h("div", {}, h("p", { class: "eyebrow", text: "Study material" }), h("h1", { text: "Writing samples" }),
-        h("p", { text: "Pick a task, write your answer against the clock, then compare it with the sample answer. Your drafts are saved in this browser." })),
+      h("div", {}, h("h1", { text: "Writing samples" }),
+        h("p", { text: "Write a timed response, then compare it with a sample answer." })),
       random),
     tabs,
-    h("div", { class: "study-toolbar" }, typeChips,
-      h("div", { class: "study-search" }, h("label", { class: "search-box" }, icon("search"), search), statusSelect)),
+    h("div", { class: "study-toolbar" }, h("label", { class: "search-box" }, icon("search"), search), typeControl, statusSelect),
     h("div", { class: "practice-count" }, total, reset),
     grid);
 }

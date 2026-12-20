@@ -3,6 +3,7 @@ import { h, icon, bandText, minutes, formatDate, SKILLS, SKILL_NAMES } from "../
 import { loadIndex, loadTest, listAttempts, getSettings, canAddFolder } from "../api.js";
 import { attemptBand } from "../marking.js";
 import { savedExamState } from "../exam/runner.js";
+import { picker, bookPicker } from "../picker.js";
 import { studyMaterial } from "./material.js";
 
 const STATUS = [
@@ -54,16 +55,15 @@ export function testInfo(book, test, attempts, data) {
   };
 }
 
-// One skill of a test: a plain row, its state on the right.
+// A direct link to one skill, with progress shown below its name.
 function moduleRow(item, mod) {
   const { skill, info, saved, label, href, count, best, notes } = mod;
   const name = SKILL_NAMES[skill];
-  const state = !info ? "Unavailable" : saved ? "Resume" : count ? (best === null ? `${count} attempt${count === 1 ? "" : "s"}` : `Best ${bandText(best)}`) : "Start";
+  const state = !info ? "Unavailable" : saved ? "Resume" : count ? (best === null ? `${count} attempt${count === 1 ? "" : "s"}` : `Best ${bandText(best)}`) : null;
   const content = [
     h("span", { class: "module-icon" }, icon(skill)),
-    h("span", { class: "module-name" }, name, notes.length && info ? h("small", { text: notes.join(" · ") }) : null),
-    h("span", { class: "module-state" }, state),
-    info ? icon("right") : null,
+    h("span", { class: "module-name" }, name, notes.length && info ? h("small", { text: notes.join(" · ") }) : null,
+      state ? h("small", { class: "module-state", text: state }) : null),
   ];
   const style = { "--skill": `var(--series-${skill})` };
   const kind = saved ? " is-saved" : count ? " is-done" : "";
@@ -71,7 +71,7 @@ function moduleRow(item, mod) {
   return h("a", { class: `module-row${kind}`, href, style, "aria-label": `${label} ${name}, ${item.book.title}, ${item.test.title}` }, ...content);
 }
 
-function testColumn(item, skills) {
+function testRow(item, skills) {
   const { book, test, href, start, ready } = item;
   const resumeHref = ready && item.resumeHref;
   const title = `${book.title}, ${test.title}`;
@@ -81,16 +81,15 @@ function testColumn(item, skills) {
   const [state, tone] = active ? ["In progress", "badge-warn"] : done && done === item.available.length ? ["Complete", "badge-good"]
     : done ? [`${done} of ${item.available.length} done`, "badge-muted"] : [null, ""];
   // Show the missing-material warning before a timed mock starts.
-  const action = resumeHref ? "Resume mock" : start && ready ? "Full mock test" : "Check details";
-  return h("article", { class: `test-col${active ? " is-active" : ""}`, "aria-label": title },
+  const action = resumeHref ? "Resume mock" : start && ready ? "Full mock" : "Check details";
+  return h("article", { class: `test-line${active ? " is-active" : ""}`, "aria-label": title },
     h("header", {},
-      h("a", { class: "test-col-title", href, "aria-label": `${title}, details and study material` }, test.title, icon("right")),
+      h("a", { class: "test-title", href, "aria-label": `${title}, details and study material` }, test.title, icon("right")),
       state ? h("span", { class: `badge ${tone}`, text: state }) : null),
     h("div", { class: "module-list" }, shown.map(mod => moduleRow(item, mod))),
     h("footer", {},
       h("a", { class: `btn btn-small ${resumeHref ? "btn-primary" : "btn-secondary"}`, href: resumeHref || (ready && start) || href,
-        "aria-label": `${action}, ${title}` }, icon(resumeHref ? "play" : "clock"), action),
-      h("a", { class: "test-col-link", href, text: "Details" })));
+        "aria-label": `${action}, ${title}` }, icon("play"), action)));
 }
 
 function bookSection(book, tests, skills) {
@@ -104,39 +103,34 @@ function bookSection(book, tests, skills) {
       h("span", { class: "practice-progress" }, `${attempted} of ${tests.length} attempted`,
         h("span", { class: "practice-track" }, h("span", { style: { width: `${100 * attempted / tests.length}%` } })))),
     book.note ? h("p", { class: "practice-note" }, icon("info"), book.note) : null,
-    h("div", { class: "test-row" }, tests.map(item => testColumn(item, skills))));
+    tests.map(item => testRow(item, skills)));
 }
 
 export async function renderLibrary(params) {
   const [index, attempts] = await Promise.all([loadIndex(), listAttempts()]);
-  // The Originals collection precedes the two-digit book IDs, newest first.
-  const books = [...index.books].sort((a, b) => b.id.localeCompare(a.id, "en"));
+  // Follow the same newest-first order as the dashboard.
+  const books = [...index.books].sort((a, b) => (Number(b.id) || 0) - (Number(a.id) || 0));
   const collection = books.map(book => ({ book, tests: book.tests.map(test => testInfo(book, test, attempts)) }));
   const state = { skill: SKILLS.includes(params.get("skill")) ? params.get("skill") : "all" };
   const chips = h("div", { class: "chips", role: "group", "aria-label": "Skill" },
     [["all", "All skills"], ...SKILLS.map(skill => [skill, SKILL_NAMES[skill]])].map(([value, text]) =>
-      h("button", { type: "button", value, onclick: () => { state.skill = value; draw(); } },
-        value === "all" ? null : icon(value), text)));
+      h("button", { type: "button", value, onclick: () => change("skill", value) },
+        icon(value === "all" ? "dashboard" : value), text)));
 
-  function filter(key, label, options) {
-    const control = h("select", { "aria-label": label, onchange: () => { state[key] = control.value; draw(); } },
-      options.map(([value, text]) => h("option", { value, text })));
-    state[key] = options.some(([value]) => value === params.get(key)) ? params.get(key) : "all";
-    return control;
-  }
-
-  state.book = books.some(book => book.id === params.get("book")) ? params.get("book") : "all";
-  const started = new Set(collection.filter(({ tests }) => tests.some(item => item.mine.length || item.resume || item.modules.some(m => m.saved))).map(({ book }) => book.id));
-  const bookChips = h("div", { class: "book-chips", role: "group", "aria-label": "Book" },
-    [{ id: "all", title: "All books" }, ...books].map(({ id, title }) =>
-      h("button", { type: "button", value: id, text: id === "all" ? title : id === "originals" ? "Originals" : Number(id),
-        class: started.has(id) ? "has-progress" : undefined,
-        title: title + (started.has(id) ? " (started)" : ""), "aria-label": title,
-        onclick: () => { state.book = id; draw(); } })));
-  const testOptions = new Map(books.flatMap(book => book.tests.map(test => [test.id, test.title])));
-  const testSelect = filter("test", "Test", [["all", "All tests"], ...[...testOptions].sort(([a], [b]) => a.localeCompare(b, "en", { numeric: true }))]);
-  const status = filter("status", "Status", STATUS);
   const list = h("div", { class: "practice-books" });
+  function change(key, value) {
+    state[key] = value;
+    draw();
+    // While browsing a long list, bring the first match back under the sticky toolbar.
+    if (total.getBoundingClientRect().top < 0) total.scrollIntoView({ block: "start" });
+  }
+  const started = new Set(collection.filter(({ tests }) => tests.some(item => item.mine.length || item.resume || item.modules.some(m => m.saved))).map(({ book }) => book.id));
+  const numbers = new Map(books.flatMap(book => book.tests.map(test => [test.id, test.title])));
+  const testOptions = [["all", "All tests"], ...[...numbers].sort(([a], [b]) => a.localeCompare(b, "en", { numeric: true }))];
+  const bookControl = bookPicker(books, params.get("book") ?? "all", id => change("book", id), { filter: true, started });
+  const testControl = picker("Test", testOptions, params.get("test"), id => change("test", id));
+  const status = picker("Status", STATUS, params.get("status"), id => change("status", id));
+  Object.assign(state, { book: bookControl.value, test: testControl.value, status: status.value });
   const total = h("span", { role: "status" });
   const reset = h("button", { class: "btn btn-small btn-quiet", type: "button", text: "Clear filters",
     onclick: () => {
@@ -148,14 +142,12 @@ export async function renderLibrary(params) {
   function draw() {
     const selected = books.find(book => book.id === state.book);
     // Some books have different test numbers, e.g. Cambridge 12 contains Tests 5–8.
-    for (const option of testSelect.options) {
-      option.disabled = Boolean(selected && option.value !== "all" && !selected.tests.some(test => test.id === option.value));
-      if (option.disabled && option.value === state.test) state.test = "all";
-    }
+    const choices = selected ? testOptions.filter(([id]) => id === "all" || selected.tests.some(test => test.id === id)) : testOptions;
+    testControl.setChoice(state.test, choices);
+    state.test = testControl.value;
+    status.setChoice(state.status);
+    bookControl.setChoice(state.book);
     chips.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", String(state.skill === button.value)));
-    bookChips.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", String(state.book === button.value)));
-    testSelect.value = state.test;
-    status.value = state.status;
     const skills = state.skill === "all" ? SKILLS : [state.skill];
     const query = new URLSearchParams(Object.entries(state).filter(([, value]) => value !== "all")).toString();
     const sections = [];
@@ -193,15 +185,14 @@ export async function renderLibrary(params) {
   const attempted = all.filter(item => item.mine.length).length;
   return h("div", { class: "practice" },
     h("div", { class: "page-head" },
-      h("div", {}, h("div", { class: "eyebrow", text: "Practice tests" }), h("h1", { text: "IELTS Academic" }),
-        h("p", { text: "Start one skill or a full mock. Open a test for its transcripts, answer keys and your past attempts." })),
+      h("div", {}, h("h1", { text: "Practice tests" }),
+        h("p", { text: "Pick a skill or a full mock. Tap a test name for answer keys and transcripts." })),
       h("div", { class: "practice-summary" },
         h("span", {}, h("b", { text: `${attempted}/${all.length}` }), "tests attempted"),
         h("span", {}, h("b", { text: `${modules.filter(m => m.count).length}/${modules.length}` }), "modules done"),
         active.length ? h("a", { class: "btn btn-primary", href: "#/practice?status=active" }, icon("play"), `Resume practice (${active.length})`) : null)),
     h("div", { class: "practice-toolbar" },
-      h("div", { class: "practice-filters" }, chips, h("div", {}, testSelect, status)),
-      books.length > 1 ? h("div", { class: "book-picker" }, h("span", { class: "book-picker-label", text: "Book" }), bookChips) : null),
+      chips, h("div", { class: "practice-filters" }, books.length > 1 ? bookControl : null, testControl, status)),
     h("div", { class: "practice-count" }, total, reset),
     list,
     canAddFolder() ? h("div", { class: "notice practice-more" }, icon("practice"),

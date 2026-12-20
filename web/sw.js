@@ -2,9 +2,8 @@
 // folder mode only). It keeps the app's own files in this browser, so later visits open at once,
 // offline too. Your library folder is never copied here: it is read from your computer.
 //
-// tools/build_site.py stamps BUILD with a hash of the published files. Each version is stored whole
-// before it replaces the last one, so a page never mixes files from two versions. It also lists the
-// papers that come with the site in LIBRARY; their recordings are large, so those stay online.
+// The build stamps BUILD with a hash of the published files. Install just the app and the catalogue.
+// Save papers and figures as they are opened. Audio stays online for streaming and range requests.
 //
 // Unstamped ("dev"), this is the project's own web/ folder, whose files change as you work on them. A
 // copy kept here would never be replaced, so this version only clears what an earlier one kept.
@@ -12,10 +11,10 @@ const BUILD = "dev";
 const LIBRARY = [];
 const CACHE = `ielts-logbook-${BUILD}`;
 const PUBLISHED = BUILD !== "dev";
-const FILES = ["./", "./css/app.css", "./css/dashboard.css", "./css/practice.css", "./css/study.css", "./css/exam.css", "./assets/study.svg", "./js/app.bundle.js", ...LIBRARY];
+const FILES = ["./", "./css/app.css", "./css/dashboard.css", "./css/practice.css", "./css/study.css", "./css/exam.css", "./assets/study.svg", "./js/app.bundle.js", "./library/index.js"];
 
 const page = new URL("./", self.location).href;
-const kept = new Set(FILES.map(path => new URL(path, self.location).href));
+const kept = new Set([...FILES, ...LIBRARY].map(path => new URL(path, self.location).href));
 
 self.addEventListener("install", event => {
   if (!PUBLISHED) {
@@ -45,7 +44,15 @@ self.addEventListener("fetch", event => {
   url.hash = "";
   const key = request.mode === "navigate" && url.href === `${page}index.html` ? page : url.href;
   if (!kept.has(key)) return;
-  event.respondWith(caches.open(CACHE)
-    .then(cache => cache.match(key))
-    .then(saved => saved ?? fetch(request)));
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE).catch(() => null);
+    const saved = await cache?.match(key).catch(() => null);
+    if (saved) return saved;
+    const response = await fetch(request, { cache: "no-cache" });
+    if (cache && response.status === 200) {
+      // Storage may be full or unavailable on this device. Still serve the online copy.
+      await cache.put(key, response.clone()).catch(() => {});
+    }
+    return response;
+  })());
 });

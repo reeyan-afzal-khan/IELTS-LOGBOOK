@@ -20,7 +20,7 @@ The dashboard suggests a practice paper from your recent results. **Retry mistak
 | Library | 86 Academic tests with recordings, answer keys and transcripts: 84 from Cambridge IELTS 1–21 and two independent Logbook Originals. |
 | Writing samples | 54 Task 1 reports and 124 Task 2 essays. Write your own answer against the clock, then compare it with the sample. |
 
-The site opens with the two Logbook Originals, ready to sit. The Cambridge tests and the Writing samples are not published there: on a computer, select **Open your library folder** in the app and choose your copy of `data/library`. The browser reads it from your computer and uploads nothing. Phones and tablets use the Originals.
+Open [Practice tests](https://reeyan-afzal-khan.github.io/IELTS-LOGBOOK/#/practice) for all 86 tests or [Study material](https://reeyan-afzal-khan.github.io/IELTS-LOGBOOK/#/study) for the 178 Writing samples. Phones, tablets and computers use the same online library. You don't need to download the repository or choose a folder.
 
 ## The test experience
 
@@ -49,7 +49,7 @@ The [app guide](web/README.md) covers each of these, the dashboard and how score
 
 ## Getting started
 
-To use the whole library, double-click `web/index.html` and open it in Chrome or Edge. There is nothing to install. To keep your progress as files instead of in the browser, run the local server with [Node.js](https://nodejs.org) 20 or later:
+You can also use the library offline by opening `web/index.html` from a local copy of the repository in Chrome or Edge. To keep your progress as files instead of in the browser, run the local server with [Node.js](https://nodejs.org) 20 or later:
 
 ```bash
 node tools/serve.mjs                  # http://127.0.0.1:5178/, progress in data/progress/
@@ -57,11 +57,11 @@ node tools/serve.mjs                  # http://127.0.0.1:5178/, progress in data
 
 | Opened from | Tests | Progress |
 | --- | --- | --- |
-| [The site](https://reeyan-afzal-khan.github.io/IELTS-LOGBOOK/) | The Originals, or your own library folder | This browser |
+| [The site](https://reeyan-afzal-khan.github.io/IELTS-LOGBOOK/) | The whole library | This browser |
 | `web/index.html` on disk, or through another web server on your computer | The whole library | This browser |
 | The local server | The whole library | Files in `data/progress/` |
 
-Each keeps its own history, so settle on one. **Logbook → JSON** exports your attempts.
+The library is shared across devices. Your history stays in the browser or local server where you practised. **Logbook → JSON** exports your attempts.
 
 ## Editing a test
 
@@ -78,7 +78,7 @@ The [library guide](data/README.md) says where each kind of content lives. After
 
 ## Publishing the site
 
-Each push to `main` builds the site with `tools/build_site.py` and publishes it through the [Pages workflow](.github/workflows/pages.yml). Only the app and the Originals go online, and the build stops if any other library file turns up. Run `python tools/build_site.py` to make the same build in `tmp/site` before you push.
+Each push to `main` runs the [Pages workflow](.github/workflows/pages.yml). It builds the app with the indexed papers, Writing samples and their figures and audio, then checks the built library before deployment. Source folders and personal progress stay out of the Pages build. Run `python tools/build_site.py` to preview the same build in `tmp/site`. Set `IELTS_SITE=tmp/site` when running `node --test tests/library.test.mjs` to check that output.
 
 In the repository's **Settings → Pages**, the source must be **GitHub Actions**. Making the repository private switches the site off on GitHub's free plan; choose the source again after making it public.
 
@@ -94,7 +94,7 @@ In the repository's **Settings → Pages**, the source must be **GitHub Actions*
 
 **Ownership.** The Cambridge IELTS papers, recordings and figures belong to Cambridge University Press & Assessment, and the Writing samples to their authors and publishers. Nothing in this repository grants any right to them. The app and the Logbook Originals are this project's own work.
 
-**What the site serves.** The app and the two Logbook Originals, with synthetic voices. None of the Cambridge tests or Writing samples.
+**What the site serves.** The public site includes the generated practice library, with the Cambridge tests, Logbook Originals and Writing samples. The Originals use synthetic voices.
 
 **Privacy.** The site sets no cookies and makes no third-party requests. Answers, recordings and settings stay in your browser. Voices labelled online may send the examiner's questions to your browser's voice service.
 

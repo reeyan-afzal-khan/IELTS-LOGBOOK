@@ -7,12 +7,9 @@
 //           straight from disk (file://) or through any web server on this computer, such as VS Code's
 //           Live Server. Browsers refuse fetch() for files on disk, so the library's data files are run
 //           as <script> tags (each is a script holding JSON).
-//   folder  A static copy of the app, such as the GitHub Pages site. tools/build_site.py gives the site
-//           a small library of its own (./library/, the Logbook Originals), so it opens ready to
-//           practise. The full library stays on your computer: you pick its folder (data/library) once,
-//           the browser reads it from there and nothing is uploaded. Files are looked up only when a
-//           test needs them, and this browser keeps a copy of the folder's index, so the dashboard and
-//           logbook open before the folder.
+//   folder  A static copy of the app. GitHub Pages serves the complete library at ./library/.
+//           Copies without that library can also read a user-selected folder, with its index
+//           saved in this browser for the dashboard and logbook.
 // Away from the server, progress stays in this browser: attempts and settings in localStorage,
 // Speaking recordings and the chosen library folder in IndexedDB.
 //
@@ -194,9 +191,13 @@ async function served(path) {
 }
 
 let sitePromise;
+let siteHasWriting = false;
 /** The index of the static site's own library, or null when this copy of the app has none. */
 function siteIndex() {
-  sitePromise ??= served("index.js").catch(error => {
+  sitePromise ??= served("index.js").then(index => {
+    siteHasWriting = Boolean(index.samples?.writing);
+    return index;
+  }).catch(error => {
     if (error.status === 404) return null;
     // The connection failed, which says nothing about the library: ask again next time.
     sitePromise = undefined;
@@ -208,7 +209,8 @@ function siteIndex() {
 /** A data file from the static site's own library. Whatever it doesn't hold needs your folder. */
 async function siteData(path) {
   const index = await siteIndex();
-  const published = index?.books.some(book => book.tests.some(test => path.startsWith(`${test.folder}/`)));
+  const published = path === "samples/writing.js" ? index?.samples?.writing
+    : index?.books.some(book => book.tests.some(test => path.startsWith(`${test.folder}/`)));
   if (!published) throw noLibrary();
   return served(path);
 }
@@ -227,13 +229,16 @@ export function loadIndex() {
       database("cache", "readwrite", store => store.put(index, "index")).catch(() => {});
       return index;
     }
-    // Until your folder is open: the copy of its index saved on the last visit, or else the tests
-    // that come with the site.
+    // A folder index left by an older deployment must not hide the online library.
+    const site = await siteIndex();
+    if (site) {
+      indexSource = "site";
+      return site;
+    }
     const saved = await database("cache", "readonly", store => store.get("index")).catch(() => null);
-    const index = saved ?? await siteIndex();
-    if (!index) throw noLibrary();
-    indexSource = saved ? "saved" : "site";
-    return index;
+    if (!saved) throw noLibrary();
+    indexSource = "saved";
+    return saved;
   })().then(index => ({
     ...index,
     books: index.books.filter(book => /^\d{2}$/.test(book.id) || book.id === "originals")
@@ -263,10 +268,9 @@ const handheld = () => /Android|iPhone|iPad/.test(navigator.userAgent)
   || (window.matchMedia("(pointer: coarse)").matches && !/Windows/.test(navigator.userAgent));
 
 /**
- * The site shows only its own tests, and your library folder could add the rest. That folder is on a
- * computer, so phones and tablets aren't asked for it.
+ * Only offer to supplement a limited, tests-only site on a computer.
  */
-export const canAddFolder = () => librarySource() === "site" && !handheld();
+export const canAddFolder = () => librarySource() === "site" && !siteHasWriting && !handheld();
 
 /** The static site comes with tests of its own. */
 export async function siteHasTests() {
@@ -414,6 +418,8 @@ export async function rememberedFolder() {
 
 /** Reopen the remembered folder without asking, when the browser still allows reading it. */
 export async function reconnectFolder() {
+  // A site with its own study library no longer needs a previously granted directory handle.
+  if (MODE !== "folder" || !canPickFolder() || (await siteIndex().catch(() => null))?.samples?.writing) return false;
   const handle = await rememberedFolder();
   if (!handle) return false;
   try {

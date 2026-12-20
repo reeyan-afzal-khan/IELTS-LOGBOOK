@@ -14,7 +14,7 @@ How to practise with IELTS Logbook, where it keeps your progress and how it scor
 
 | Opened from | Tests | Progress |
 | --- | --- | --- |
-| The site | The Logbook Originals, or your own library folder | This browser, for the site |
+| The site | All 86 tests and 178 Writing samples | This browser, for the site |
 | `web/index.html` on disk | `data/library` beside it | This browser, for this file location |
 | Another web server on your computer | `data/library` beside it | This browser, for that address |
 | The local server | `data/library`, served from `/library/` | Files in `data/progress/` |
@@ -23,11 +23,9 @@ Each has its own history, so keep to one, in the same browser. **Logbook → JSO
 
 ### On the site
 
-The site opens with the Logbook Originals. Phones and tablets use only those. On a computer you can add the Cambridge tests and the Writing samples: select **Open your library folder** in **Practice tests** or **Settings**, then choose `data/library` or the `IELTS-LOGBOOK` folder that contains it. The browser reads the files on your computer and uploads nothing.
+On a phone, tablet or computer, open **Practice tests** to choose a book or **Study material** to browse Writing samples. The site loads the library directly. You can bookmark the link to a particular test or sample and open it on another device. Progress and drafts stay in the original browser.
 
-Edge and Chrome remember the folder. When they next ask to let the site view it, choose **Allow on every visit** and it opens by itself from then on. Other browsers ask for the folder on each visit.
-
-After the first visit the site also opens without a connection, apart from the recordings of the Originals.
+The browser caches the app and catalogue, then saves papers and figures as you open them when offline storage is available. Stay online for Listening recordings and material you haven't opened. If you still see just two tests, reload the page once the update has downloaded. Keep your site data to preserve your progress.
 
 ### From disk
 

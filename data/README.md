@@ -15,7 +15,7 @@ The app reads [library](library/). Open [Book 21, Test 1](library/books/21/test-
 | `listening.webm` | One continuous recording for all four parts |
 | [figures](library/books/21/test-1/figures/) | Photos, maps, diagrams and charts |
 
-The two independent mocks live in [originals](library/books/originals/). Edit their titles and IDs in [originals.json](sources/originals.json). Each skill uses the same source format as the numbered books. They are the only tests published on the site (`SITE_BOOKS` in [build_site.py](../tools/build_site.py)).
+The two independent mocks live in [originals](library/books/originals/). Edit their titles and IDs in [originals.json](sources/originals.json). Each skill uses the same source format as the numbered books. The [Pages build](../tools/build_site.py) publishes both collections and the Writing samples from the generated library.
 
 The **Study material** page reads [samples](library/samples/). Its `writing.js` holds 54 Task 1 reports and 124 Task 2 essays. The `task-1/` folder holds a scalable drawing and a reference image per report.
 

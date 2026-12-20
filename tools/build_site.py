@@ -1,4 +1,4 @@
-"""Build the public site in tmp/site: the app (web/) with the Logbook Originals as its library.
+"""Build the public site in tmp/site from web/ and the generated library.
 
 .github/workflows/pages.yml runs this on every push to main and publishes the result with GitHub
 Pages. To see the site on this computer first, run it and serve the folder:
@@ -9,9 +9,8 @@ Pages. To see the site on this computer first, run it and serve the folder:
 Python's server can't start part-way through a file, so Parts 2 to 4 of a recording replay from the
 beginning there. GitHub Pages can.
 
-Only the books in SITE_BOOKS go online. The Cambridge tests and the Writing samples belong to their
-publishers, so they stay in data/library: on the site you open your own copy of that folder, and the
-browser reads it without uploading anything (folder mode in web/js/api.js).
+Publish the indexed tests, Writing samples and their media. Never copy data/ as a whole:
+it may also contain source files and personal progress.
 """
 
 import hashlib
@@ -27,9 +26,9 @@ WEB = ROOT / "web"
 LIBRARY = ROOT / "data" / "library"
 SITE = ROOT / "tmp" / "site"
 
-SITE_BOOKS = ["originals"]
 RECORDINGS = {".webm", ".mp3", ".ogg", ".m4a"}
-MEDIA = RECORDINGS | {".webp", ".jpg", ".jpeg", ".pdf", ".sqlite"}
+MEDIA = RECORDINGS | {".webp", ".svg", ".jpg", ".jpeg"}
+SKILLS = ("listening", "reading", "writing", "speaking")
 
 
 def published(folder):
@@ -53,38 +52,57 @@ def copy_app():
             raise SystemExit(f"web/{name} must not exist: everything in web/ is published.")
     bundle_app()
     shutil.copytree(WEB, SITE, ignore=shutil.ignore_patterns("README.md"))
+    for path in published(SITE):
+        if Path(path).suffix.lower() in RECORDINGS | {".webp", ".jpg", ".jpeg", ".pdf", ".sqlite"}:
+            raise SystemExit(f"Unexpected media or database in web/: {path}")
+
+
+def read_data(path):
+    """Read the JSON embedded in a generated library script."""
+    text = (LIBRARY / path).read_text(encoding="utf-8")
+    start = text.index(" = ", text.index("})")) + len(" = ")
+    return text[:start], json.loads(text[start:text.rindex(";")])
+
+
+def copy_paper(path):
+    """Copy one data script and just the figures and audio it references."""
+    source = LIBRARY / path
+    destination = SITE / "library" / path
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(source, destination)
+    refs = set(re.findall(r"\b(?:books|samples)/[\w/-]+\.(?!js\b)\w+", source.read_text(encoding="utf-8")))
+    for ref in refs:
+        media = LIBRARY / ref
+        if (not ref.startswith(f"{Path(path).parent.as_posix()}/") or media.suffix.lower() not in MEDIA
+                or not media.is_file() or not media.stat().st_size):
+            raise SystemExit(f"{path} needs a valid library file: {ref}")
+        target = SITE / "library" / ref
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(media, target)
 
 
 def copy_library():
-    """The published books, and the library's index cut down to them."""
-    text = (LIBRARY / "index.js").read_text(encoding="utf-8")
-    start = text.index(" = ", text.index("})")) + len(" = ")
-    index = json.loads(text[start:text.rindex(";")])
-    index["books"] = [book for book in index["books"] if book["id"] in SITE_BOOKS]
-    if len(index["books"]) != len(SITE_BOOKS):
-        raise SystemExit(f"data/library/index.js doesn't list all of {', '.join(SITE_BOOKS)}: run python tools/build_library.py.")
-    # The samples aren't published, and the build time would make every library build a new version.
-    index.pop("samples", None)
+    """Use the same catalogue as the disk and local server versions."""
+    prefix, index = read_data("index.js")
+    # Rebuilding identical papers should not invalidate the offline cache.
     index.pop("generated", None)
     for book in index["books"]:
         for test in book["tests"]:
-            shutil.copytree(LIBRARY / test["folder"], SITE / "library" / test["folder"])
+            folder = test["folder"]
+            if not re.fullmatch(r"books/(?:\d{2}|originals)/test-\d+", folder):
+                raise SystemExit(f"Unexpected library folder: {folder}")
+            for skill in SKILLS:
+                if skill in test:
+                    copy_paper(f"{folder}/{skill}.js")
+
+    _, samples = read_data("samples/writing.js")
+    counts = {task: len(samples[task]) for task in ("task1", "task2")}
+    if index.get("samples", {}).get("writing") != counts:
+        raise SystemExit("Writing sample counts do not match the library index. Run python tools/build_library.py.")
+    copy_paper("samples/writing.js")
     payload = json.dumps(index, ensure_ascii=False, separators=(",", ":"))
-    (SITE / "library" / "index.js").write_text(f"{text[:start]}{payload};\n", encoding="utf-8", newline="\n")
+    (SITE / "library" / "index.js").write_text(f"{prefix}{payload};\n", encoding="utf-8", newline="\n")
     return index
-
-
-def check():
-    """Stop if anything outside the published books would go online, or if one of their files is missing."""
-    allowed = tuple(f"library/books/{book}/" for book in SITE_BOOKS)
-    for path in published(SITE):
-        outside = path.startswith("library/") and path != "library/index.js" and not path.startswith(allowed)
-        if outside or (Path(path).suffix.lower() in MEDIA and not path.startswith(allowed)):
-            raise SystemExit(f"{path} must not be published. Only these books go online: {', '.join(SITE_BOOKS)}.")
-    for script in (SITE / "library" / "books").rglob("*.js"):
-        for path in set(re.findall(r"\bbooks/[\w/-]+\.(?!js\b)\w+", script.read_text(encoding="utf-8"))):
-            if not (SITE / "library" / path).is_file():
-                raise SystemExit(f"{script.relative_to(SITE).as_posix()} needs {path}, which isn't on the site.")
 
 
 def stamp():
@@ -108,12 +126,13 @@ def main():
     clear()
     copy_app()
     index = copy_library()
-    check()
     build = stamp()
     files = published(SITE)
     size = sum((SITE / path).stat().st_size for path in files) / 1e6
-    books = ", ".join(f"{book['title']} ({len(book['tests'])} tests)" for book in index["books"])
-    print(f"Built {SITE.relative_to(ROOT).as_posix()}: {len(files)} files, {size:.1f} MB, version {build}. Library: {books}.")
+    tests = sum(len(book["tests"]) for book in index["books"])
+    samples = sum(index["samples"]["writing"].values())
+    print(f"Built {SITE.relative_to(ROOT).as_posix()}: {len(files)} files, {size:.1f} MB, version {build}. "
+          f"Library: {tests} tests in {len(index['books'])} books, {samples} Writing samples.")
 
 
 if __name__ == "__main__":

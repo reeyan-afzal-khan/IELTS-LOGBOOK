@@ -1,24 +1,21 @@
-// Folder mode (a static copy of the app, such as the GitHub Pages site): choose the library folder on
-// this computer. The site comes with the Logbook Originals at most; everything else is read from your
-// own copy of data/library, in this browser, and never uploaded.
+// Optional library picker for static copies distributed without the full library.
 import { h, icon } from "../util.js";
 import { canAddFolder, canPickFolder, connectFolder, librarySource, loadIndex, rememberedFolder, siteHasTests } from "../api.js";
 
-/** On a phone or tablet: what the site holds, instead of asking for a folder that is on a computer. */
-function siteTests(index) {
+/** A bookmark to the old folder picker can now open the published library directly. */
+function siteLibrary(index) {
   return h("section", { class: "card connect" },
-    h("p", { class: "eyebrow", text: "Study material" }),
-    h("h1", { text: "Logbook Originals" }),
-    h("p", { text: "This site comes with the Logbook Originals mock tests. Open one for its transcript, answer keys and model Writing answers." }),
-    h("div", { class: "btn-row" }, index.books.flatMap(book => book.tests.map(test =>
-      h("a", { class: "btn btn-primary", href: `#/test/${book.id}/${test.id}`, text: `Open ${test.title}` })))),
-    h("p", { class: "tile-note", text: "The Cambridge tests and the Writing samples aren't published here." }));
+    h("h1", { text: "Your IELTS library" }),
+    h("p", { text: "Open a test for its transcript, answer keys and practice questions." }),
+    h("div", { class: "btn-row" },
+      h("a", { class: "btn btn-primary", href: "#/practice", text: "Practice tests" }),
+      index.samples?.writing ? h("a", { class: "btn btn-secondary", href: "#/study", text: "Writing samples" }) : null));
 }
 
 /** The "open your library" screen. Calls onConnected once a library folder is open. */
 export async function renderConnect(onConnected) {
   const index = await loadIndex().catch(() => null);
-  if (index && librarySource() === "site" && !canAddFolder()) return siteTests(index);
+  if (index && librarySource() === "site" && !canAddFolder()) return siteLibrary(index);
   const [remembered, hasTests] = await Promise.all([rememberedFolder(), siteHasTests()]);
   const status = h("p", { class: "connect-status", role: "status" });
   const input = h("input", { type: "file", webkitdirectory: true, multiple: true, hidden: true, "aria-label": "Your library folder" });
@@ -67,11 +64,11 @@ export async function renderConnect(onConnected) {
     h("p", { class: "eyebrow", text: "Your library" }),
     h("h1", { text: "Open your IELTS library" }),
     h("p", { text: hasTests
-      ? "This site comes with the Logbook Originals mock tests. The Cambridge tests and the Writing samples aren't published here: they open from your own copy of the library on this computer."
+      ? "You can add Writing samples and more practice tests from a library on this computer."
       : "This site holds only the app. The tests open from your own copy of the library on this computer." }),
     h("p", { text: "Choose its data/library folder, or the IELTS-LOGBOOK folder that contains it. Your browser reads it here; nothing is uploaded." }),
     h("div", { class: "btn-row" }, buttons, input,
-      hasTests ? h("a", { class: "btn btn-quiet", href: "#/practice", text: "Practise with the Originals" }) : null),
+      hasTests ? h("a", { class: "btn btn-quiet", href: "#/practice", text: "Browse available tests" }) : null),
     status,
     h("p", { class: "tile-note", text: canPickFolder()
       ? "Edge and Chrome remember the folder. When they next ask to let the site view it, choose “Allow on every visit” and it opens by itself from then on. Your progress is kept in this browser."

@@ -1,8 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { File, resolveObjectURL } from "node:buffer";
-import { readFileSync, readdirSync } from "node:fs";
-import { runInThisContext } from "node:vm";
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { runInNewContext, runInThisContext } from "node:vm";
 
 // Each test gets independent module caches, as if the app opened in a new tab. Unless a test serves
 // something, every request is a 404, as on a static copy of the app without tests of its own. A test
@@ -131,7 +132,89 @@ test("folder input switches from schema 4 to schema 3 and releases old media URL
   await assert.rejects(api.loadTest("10u", "test-1"), { status: 404 });
 });
 
-// The library tools/build_site.py publishes: the Originals, and an index that lists nothing else.
+// In CI, read the actual Pages output. Local unit tests can use the generated library directly.
+const output = process.env.IELTS_SITE;
+test("Pages serves every test, recording, figure and Writing sample without a folder", async t => {
+  const root = output ? resolve(output, "library") : resolve("data/library");
+  const requests = [];
+  const api = await browser(t, "https://example.github.io/IELTS-LOGBOOK/", undefined, async url => {
+    requests.push(url);
+    assert.ok(url.startsWith("./library/"), url);
+    return new Response(readFileSync(join(root, url.slice("./library/".length))));
+  });
+  // A returning desktop user may still have the old folder and index in IndexedDB.
+  let opened = false;
+  Object.defineProperty(globalThis, "indexedDB", { configurable: true, value: {
+    open() { opened = true; throw Error("Should not need a local library"); },
+  } });
+  assert.equal(await api.reconnectFolder(), false);
+  const index = await api.loadIndex();
+  assert.equal(opened, false);
+  assert.equal(api.librarySource(), "site");
+  assert.equal(api.canAddFolder(), false);
+  assert.deepEqual(requests, ["./library/index.js"]);
+  assert.equal(index.books.length, 22);
+  assert.equal(index.books.flatMap(book => book.tests).length, 86);
+
+  const recordings = new Set();
+  function checkMedia(data) {
+    for (const [path] of JSON.stringify(data).matchAll(/(?:books|samples)\/[\w/-]+\.(?:webm|webp|svg)/g)) {
+      assert.equal(api.libraryUrl(path), "./library/" + path);
+      assert.ok(statSync(join(root, path)).size, path);
+      if (path.endsWith(".webm")) recordings.add(path);
+    }
+  }
+  for (const book of index.books) {
+    for (const summary of book.tests) {
+      const data = await api.loadTest(book.id, summary.id);
+      for (const skill of ["listening", "reading", "writing", "speaking"]) assert.ok(data[skill], summary.folder + "/" + skill);
+      checkMedia(data);
+    }
+  }
+  assert.equal(recordings.size, 86);
+  const samples = await api.loadSamples();
+  assert.equal(samples.task1.length, 54);
+  assert.equal(samples.task2.length, 124);
+  checkMedia(samples);
+  assert.equal(requests.length, 1 + 86 * 4 + 1);
+});
+
+test("Pages installs just the app and index, then caches requested papers but never audio", { skip: !output }, async () => {
+  const handlers = {};
+  const base = "https://example.github.io/IELTS-LOGBOOK/";
+  const saved = new Map();
+  const cache = {
+    async addAll(requests) {
+      assert.ok(requests.some(r => r.url === base + "library/index.js"));
+      assert.ok(requests.every(r => !/library\/(books|samples)\//.test(r.url)));
+    },
+    async match(key) { return saved.get(key); },
+    async put(key, response) { saved.set(key, response); },
+  };
+  const self = { location: base + "sw.js", addEventListener(name, fn) { handlers[name] = fn; }, skipWaiting() {} };
+  let downloads = 0;
+  runInNewContext(readFileSync(join(output, "sw.js"), "utf8"), {
+    self, URL, Request: class { constructor(path) { this.url = new URL(path, base).href; } },
+    caches: { open: async () => cache }, fetch: async () => { downloads++; return new Response("paper"); },
+  });
+  let installed;
+  handlers.install({ waitUntil(promise) { installed = promise; } });
+  assert.ok(installed);
+  await installed;
+  function get(path) {
+    let result;
+    handlers.fetch({ request: new Request(base + "library/" + path), respondWith(promise) { result = promise; } });
+    return result;
+  }
+  for (const path of ["books/21/test-1/reading.js", "samples/writing.js", "samples/task-1/01.svg"]) {
+    assert.equal(await (await get(path)).text(), "paper");
+    assert.equal(await (await get(path)).text(), "paper");
+  }
+  assert.equal(downloads, 3);
+  assert.equal(get("books/21/test-1/listening.webm"), undefined);
+});
+
+// A limited static copy can still be supplemented with a local folder.
 function site(requests) {
   const root = new URL("../data/library/", import.meta.url);
   const text = readFileSync(new URL("index.js", root), "utf8");

@@ -5,10 +5,12 @@
 //           comes over HTTP (/library) and progress is saved as files in data/progress (/api).
 //   disk    web/index.html opened straight from disk (file://). Browsers refuse fetch() for local
 //           files, so the library's data files are run as <script> tags (each is a script holding JSON).
-//   folder  A static copy of web/, such as the GitHub Pages site, which holds no library. You pick
-//           your library folder (data/library) once; the browser reads it from your computer and
-//           nothing is uploaded. Files are looked up only when a test needs them, and this browser
-//           keeps a copy of the library's index, so the dashboard and logbook open before the folder.
+//   folder  A static copy of the app, such as the GitHub Pages site. tools/build_site.py gives the site
+//           a small library of its own (./library/, the Logbook Originals), so it opens ready to
+//           practise. The full library stays on your computer: you pick its folder (data/library) once,
+//           the browser reads it from there and nothing is uploaded. Files are looked up only when a
+//           test needs them, and this browser keeps a copy of the folder's index, so the dashboard and
+//           logbook open before the folder.
 // Away from the server, progress stays in this browser: attempts and settings in localStorage,
 // Speaking recordings and the chosen library folder in IndexedDB.
 //
@@ -27,7 +29,7 @@ export const MODE = location.protocol === "file:" ? "disk" : servedByLogbook() ?
 /** Progress is kept in this browser rather than as files in data/progress. */
 export const BROWSER_PROGRESS = MODE !== "server";
 
-const LIBRARY = MODE === "disk" ? "../data/library/" : "/library/";
+const LIBRARY = { server: "/library/", disk: "../data/library/", folder: "./library/" }[MODE];
 const LIBRARY_FILES = /\.(js|json|webp|svg|webm|mp3|ogg|m4a)$/i;
 const NOT_A_LIBRARY = "That folder doesn't hold an IELTS Logbook library. Choose data/library, or the IELTS-LOGBOOK folder that contains it.";
 const OFFLINE_KEY = "ielts.offline-attempts.v1";
@@ -46,6 +48,8 @@ let attemptsPromise;
  * up, dirs the subfolders found so far and urls the object URLs made for pages and recordings.
  */
 let folder = null;
+/** Which index a static site uses until your folder is open: "saved" or "site" (see librarySource). */
+let indexSource = null;
 
 /** What a delete does, for the confirmation dialogs. */
 export const TRASH_NOTE = BROWSER_PROGRESS
@@ -80,8 +84,9 @@ const noLibrary = () => Object.assign(new Error("Open your library folder first.
 
 /** The address of a library file (a page image or recording) to put in src. */
 export function libraryUrl(path) {
-  if (MODE !== "folder") return `${LIBRARY}${path}`;
-  const file = folder?.files.get(path);
+  // Only a static site has a folder. Until it's open, what's shown came from the site's own library.
+  if (!folder) return `${LIBRARY}${path}`;
+  const file = folder.files.get(path);
   if (!file) return "";
   let url = folder.urls.get(path);
   if (!url) {
@@ -172,28 +177,52 @@ function libraryPaths(value, found = new Set()) {
 }
 
 async function served(path) {
-  const response = await fetch(libraryUrl(path));
-  if (!response.ok) throw missingFile(path);
+  const response = await fetch(`${LIBRARY}${path}`);
+  if (response.status === 404) throw missingFile(path);
+  if (!response.ok) throw Object.assign(new Error(`Request failed (${response.status})`), { status: response.status });
   return libraryScriptData(await response.text(), path);
+}
+
+let sitePromise;
+/** The index of the static site's own library, or null when this copy of the app has none. */
+function siteIndex() {
+  sitePromise ??= served("index.js").catch(error => {
+    if (error.status === 404) return null;
+    // The connection failed, which says nothing about the library: ask again next time.
+    sitePromise = undefined;
+    throw error;
+  });
+  return sitePromise;
+}
+
+/** A data file from the static site's own library. Whatever it doesn't hold needs your folder. */
+async function siteData(path) {
+  const index = await siteIndex();
+  const published = index?.books.some(book => book.tests.some(test => path.startsWith(`${test.folder}/`)));
+  if (!published) throw noLibrary();
+  return served(path);
 }
 
 function libraryData(path, key) {
   if (MODE === "disk") return libraryScript(`${path}.js`, data => (key ? data.tests?.[key] : data.index));
-  if (MODE === "folder") return folderData(`${path}.js`);
+  if (MODE === "folder") return folder ? folderData(`${path}.js`) : siteData(`${path}.js`);
   return served(`${path}.js`);
 }
 
 export function loadIndex() {
   indexPromise ??= (async () => {
     if (MODE !== "folder") return libraryData("index");
-    // Until the folder is open, use the copy of its index saved on the last visit.
-    if (!folder) {
-      const saved = await database("cache", "readonly", store => store.get("index")).catch(() => null);
-      if (saved) return saved;
-      throw noLibrary();
+    if (folder) {
+      const index = await libraryData("index");
+      database("cache", "readwrite", store => store.put(index, "index")).catch(() => {});
+      return index;
     }
-    const index = await libraryData("index");
-    database("cache", "readwrite", store => store.put(index, "index")).catch(() => {});
+    // Until your folder is open: the copy of its index saved on the last visit, or else the tests
+    // that come with the site.
+    const saved = await database("cache", "readonly", store => store.get("index")).catch(() => null);
+    const index = saved ?? await siteIndex();
+    if (!index) throw noLibrary();
+    indexSource = saved ? "saved" : "site";
     return index;
   })().then(index => ({
     ...index,
@@ -207,10 +236,21 @@ export function loadIndex() {
   return indexPromise;
 }
 
-/** The library can be listed: always, except in folder mode before a folder or a saved index. */
+/** The library can be listed: always, except on a static site with no tests of its own before a folder is open. */
 export async function libraryReady() {
   if (MODE !== "folder" || folder) return true;
-  return loadIndex().then(() => true, () => false);
+  return loadIndex().then(() => true, error => error.status !== "no-library");
+}
+
+/**
+ * Where the tests on a static site come from: your "folder", open now; its "saved" index, kept from
+ * your last visit; or the "site" itself. Null outside folder mode and before the index has loaded.
+ */
+export const librarySource = () => (folder ? "folder" : indexSource);
+
+/** The static site comes with tests of its own. */
+export async function siteHasTests() {
+  return MODE === "folder" && Boolean(await siteIndex().catch(() => null));
 }
 
 /** One skill of a test, or null when the library has none. */
@@ -227,7 +267,7 @@ async function loadSkill(book, test, skill, directory) {
 
 /** Make sure libraryUrl() can show these library files (folder mode looks each one up once). */
 export async function prepareFiles(paths) {
-  if (MODE !== "folder") return;
+  if (!folder) return;
   await Promise.all([...paths].filter(path => !/^(?:[a-z]+:|\/\/)/i.test(path)).map(path => folderFile(path).catch(() => null)));
 }
 

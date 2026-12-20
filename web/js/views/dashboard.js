@@ -1,7 +1,7 @@
 // Dashboard: where you stand, how you're trending, where marks slip and what to practise next.
 // The time filter scopes scores and activity.
 import { h, icon, bandText, minutes, formatDate, percent, localDay, SKILLS, SKILL_NAMES } from "../util.js";
-import { listAttempts, loadIndex, getSettings } from "../api.js";
+import { listAttempts, loadIndex, getSettings, librarySource } from "../api.js";
 import { testInfo } from "./library.js";
 import { writingProgress } from "./study.js";
 import { analyse, attemptBand, ERROR_TAGS, WRITING_CRITERIA, SPEAKING_CRITERIA } from "../marking.js";
@@ -411,7 +411,7 @@ function pendingPractice(items) {
 }
 
 // Before the first result, give the candidate a direct route to the paper and each skill.
-function firstPractice(items, settings, hasHistory, resume) {
+function firstPractice(items, index, settings, hasHistory, resume) {
   const books = [...new Set(items.map(item => item.book))];
   const first = items.find(item => item.test === resume?.test) ?? items.find(item => item.ready) ?? items[0];
   const tests = h("div", { class: "start-tests", role: "group", "aria-label": "Test" });
@@ -461,11 +461,12 @@ function firstPractice(items, settings, hasHistory, resume) {
         h("div", { class: "start-picker" }, picker, icon("right")), tests,
         h("p", { text: "Timed Listening, Reading and Writing, followed by a Speaking simulation." }), actions),
       h("img", { alt: "", src: "./assets/study.svg", width: 460, height: 300 })),
-    h("div", { class: "start-heading" }, h("h2", {}, "Practise by skill", selection), link("#/practice", `All ${items.length} tests`)),
+    h("div", { class: "start-heading" }, h("h2", {}, "Practise by skill", selection), link("#/practice", items.length > 2 ? `All ${items.length} tests` : "All tests")),
     modules,
     h("div", { class: "start-foot" },
       resume ? link("#/practice?status=active", "View unfinished tests") : link("#/logbook", "Open logbook"),
-      link("#/study", "Writing samples")));
+      index.samples?.writing ? link("#/study", "Writing samples")
+        : librarySource() === "site" ? link("#/connect", "Open your library folder") : null));
 }
 
 export async function renderDashboard(practice = false) {
@@ -475,7 +476,7 @@ export async function renderDashboard(practice = false) {
   const items = [...index.books].sort((a, b) => (Number(b.id) || 0) - (Number(a.id) || 0))
     .flatMap(book => book.tests.map(test => testInfo(book, test, all)));
   const resume = pendingPractice(items);
-  if (items.length && (practice || !all.length)) return firstPractice(items, settings, Boolean(all.length), resume);
+  if (items.length && (practice || !all.length)) return firstPractice(items, index, settings, Boolean(all.length), resume);
   let range = "all";
   try { range = sessionStorage.getItem(RANGE_KEY) || "all"; } catch { /* storage blocked */ }
   if (!RANGES.some(([value]) => value === range)) range = "all";

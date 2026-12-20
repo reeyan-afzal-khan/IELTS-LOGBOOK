@@ -1,6 +1,6 @@
 // Settings: candidate details, target band, appearance and exam display.
 import { h, icon, toast } from "../util.js";
-import { getSettings, saveSettings, MODE, BROWSER_PROGRESS, libraryFolder } from "../api.js";
+import { getSettings, saveSettings, MODE, BROWSER_PROGRESS, libraryFolder, librarySource } from "../api.js";
 
 const BANDS = [5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9];
 
@@ -41,6 +41,20 @@ function themeChoice() {
   return group;
 }
 
+// On a static site: which tests are in use, and the way to your own library folder.
+function librarySection() {
+  const siteOnly = librarySource() === "site";
+  const [name, note, action] = libraryFolder() ? [libraryFolder(), "Open in this browser", "Choose another folder"]
+    : siteOnly ? ["Logbook Originals", "The mock tests that come with this site", "Open your library folder"]
+      : ["Not open on this visit", "The dashboard uses the copy of its index saved on your last visit.", "Open the folder"];
+  return section("study", "Library folder", siteOnly
+    ? "Open your own copy of data/library to add the Cambridge tests and Writing samples. Nothing is uploaded."
+    : "The tests are read from your own copy of data/library. Nothing is uploaded.",
+    h("div", { class: "switch-row" },
+      h("span", {}, h("b", { text: name }), h("small", { text: note })),
+      h("a", { class: "btn btn-secondary btn-small", href: "#/connect", text: action })));
+}
+
 export async function renderSettings() {
   const settings = getSettings();
   const save = async changes => {
@@ -71,9 +85,5 @@ export async function renderSettings() {
           radioGroup("Colours", [["standard", "Black on white"], ["dark", "White on black"], ["yellow", "Yellow on black"]], settings.examContrast ?? "standard", value => save({ examContrast: value }), "chips chips-fill")),
         option("Listening check time", "Full mocks always give you 2 minutes. Choose extra time for individual practice.",
           radioGroup("Check time", [["2", "2 minutes"], ["10", "10 minutes"]], String(settings.listeningCheckMinutes ?? 2), value => save({ listeningCheckMinutes: Number(value) }), "chips chips-fill")))),
-    MODE === "folder" ? section("study", "Library folder", "The tests are read from your own copy of data/library. Nothing is uploaded.",
-      h("div", { class: "switch-row" },
-        h("span", {}, h("b", { text: libraryFolder() ?? "Not open on this visit" }),
-          h("small", { text: libraryFolder() ? "Open in this browser" : "The dashboard uses the copy of its index saved on your last visit." })),
-        h("a", { class: "btn btn-secondary btn-small", href: "#/connect", text: libraryFolder() ? "Choose another folder" : "Open the folder" }))) : null);
+    MODE === "folder" ? librarySection() : null);
 }

@@ -1,12 +1,12 @@
 // Folder mode (a static copy of the app, such as the GitHub Pages site): choose the library folder on
-// this computer. The site holds only the app; the tests are read from your own copy of data/library,
-// in this browser, and never uploaded.
+// this computer. The site comes with the Logbook Originals at most; everything else is read from your
+// own copy of data/library, in this browser, and never uploaded.
 import { h, icon } from "../util.js";
-import { canPickFolder, connectFolder, rememberedFolder } from "../api.js";
+import { canPickFolder, connectFolder, rememberedFolder, siteHasTests } from "../api.js";
 
 /** The "open your library" screen. Calls onConnected once a library folder is open. */
 export async function renderConnect(onConnected) {
-  const remembered = await rememberedFolder();
+  const [remembered, hasTests] = await Promise.all([rememberedFolder(), siteHasTests()]);
   const status = h("p", { class: "connect-status", role: "status" });
   const input = h("input", { type: "file", webkitdirectory: true, multiple: true, hidden: true, "aria-label": "Your library folder" });
   const choose = h("button", { class: remembered ? "btn btn-secondary" : "btn btn-primary", type: "button" }, icon("practice"), "Choose your library folder");
@@ -53,8 +53,12 @@ export async function renderConnect(onConnected) {
   return h("section", { class: "card connect" },
     h("p", { class: "eyebrow", text: "Your library" }),
     h("h1", { text: "Open your IELTS library" }),
-    h("p", { text: "This site holds only the app. The tests come from your own copy of the library on this computer: choose its data/library folder, or the IELTS-LOGBOOK folder that contains it. Your browser reads it here; nothing is uploaded." }),
-    h("div", { class: "btn-row" }, buttons, input),
+    h("p", { text: hasTests
+      ? "This site comes with the Logbook Originals mock tests. The Cambridge tests and the Writing samples aren't published here: they open from your own copy of the library on this computer."
+      : "This site holds only the app. The tests open from your own copy of the library on this computer." }),
+    h("p", { text: "Choose its data/library folder, or the IELTS-LOGBOOK folder that contains it. Your browser reads it here; nothing is uploaded." }),
+    h("div", { class: "btn-row" }, buttons, input,
+      hasTests ? h("a", { class: "btn btn-quiet", href: "#/practice", text: "Practise with the Originals" }) : null),
     status,
     h("p", { class: "tile-note", text: canPickFolder()
       ? "Edge and Chrome remember the folder. When they next ask to let the site view it, choose “Allow on every visit” and it opens by itself from then on. Your progress is kept in this browser."

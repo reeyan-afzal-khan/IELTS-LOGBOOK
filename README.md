@@ -1,114 +1,98 @@
 # IELTS Logbook
 
-Practise IELTS Academic with 86 complete tests, including 84 from Cambridge IELTS 1–21 and two independent Logbook Originals. Take a timed mock or practise one skill. The library stays on your computer.
+<img src="web/assets/logo.svg" alt="IELTS Logbook" width="150" align="left" hspace="20" />
 
-**[Open the app](web/index.html)** · [Find and edit test files](data/README.md) · [Writing figure sources](data/sources/writing/README.md)
+Timed IELTS Academic mock tests on screens modelled on the computer-delivered exam. Listening and Reading are marked automatically, and every result goes into a logbook that shows what to practise next.
 
-## Start practising
+**[Open the app →](https://reeyan-afzal-khan.github.io/IELTS-LOGBOOK/)**
 
-Double-click `web/index.html` in File Explorer and open it in Chrome or Edge. The app works from disk with the included [library](data/library/). No installation is needed for this mode.
+[App guide](web/README.md) · [Library guide](data/README.md) · [Paper format](data/sources/papers.md) · [Writing figures](data/sources/writing/README.md) · [Check report](data/sources/check-report.md)
 
-1. Set your target band and optional candidate details in **Settings**. Choose Light, Dark or Auto in the sidebar. Auto follows the system theme.
-2. Choose a Cambridge book or **Practice tests → Originals** and select a test. **Start mock test** runs Listening, Reading and Writing in sequence, followed by a Speaking simulation. The individual skill cards open one module.
-3. Use **Practice tests** to filter by book, test number, skill and status. Each book is a panel with its tests side by side, each listing its four skills and a full mock; open a test number for its transcript, answer keys, example Writing answers and previous attempts where available.
-4. Use **Study material** to practise single Writing tasks: 54 Task 1 reports and 124 Task 2 essays. Write against the clock with a live word count, then compare with the sample answer, its highlighted linking language and a self-check list. Drafts save in this browser; **Save to logbook** records the session.
-5. Return to unfinished work with **Resume**. Listening, Reading and Writing drafts use this browser. Mock drafts and single-skill drafts are separate. Finish Speaking in one sitting.
+<br clear="left" />
 
-### Where progress is stored
+## Overview
 
-| How you open the app | Library | Saved progress |
-| --- | --- | --- |
-| [From disk](web/index.html) | The adjacent `data/library` directory | This browser, for this file location |
-| Local Node server | Project library served from `/library/` | [data/progress](data/progress/) by default |
-| Static site such as GitHub Pages | Choose your local `data/library` folder when prompted | This browser, for that site |
+| Part | What it is |
+| --- | --- |
+| App | A static web app in plain JavaScript: full mocks or single skills, reviews with transcripts, band trends and a mistakes notebook. No account needed, and your progress stays on your device. |
+| Library | 86 Academic tests with recordings, answer keys and transcripts: 84 from Cambridge IELTS 1–21 and two independent Logbook Originals. |
+| Writing samples | 54 Task 1 reports and 124 Task 2 essays. Write your own answer against the clock, then compare it with the sample. |
 
-Each mode has its own history. Stick with the same mode and browser to keep seeing your results. In browser modes, **Logbook → JSON** exports attempts and journal entries. The export excludes audio, drafts and settings. Browser storage also holds Speaking recordings in IndexedDB. Clearing site data can erase them.
-
-To use the local server, run the following from the project root with Node.js 20 or newer and open [IELTS Logbook on port 5178](http://127.0.0.1:5178/).
-
-```sh
-node tools/serve.mjs
-```
-
-The server stores attempts as JSON in `data/progress/attempts/`, audio in `recordings/`, preferences in `settings.json` and removed entries in `trash/`. Back up the whole progress folder. Browser drafts and pending offline edits stay local to the browser. To use a separate practice directory, pass its path, for example `node tools/serve.mjs 5179 --progress D:/ielts-practice`.
+The site opens with the two Logbook Originals, ready to sit. The Cambridge tests and the Writing samples are not published there: select **Open your library folder** in the app and choose your copy of `data/library`. The browser reads it from your computer and uploads nothing.
 
 ## The test experience
 
-- **Listening** includes a sound check, one continuous recording, four parts and two minutes for checking in a full mock. Individual practice can use extra checking time.
-- **Reading** has a 60-minute clock, separately scrolling passages and questions, and a draggable divider. Select text and right-click for highlights and notes. The bottom bar shows answers and review flags.
-- **Writing** gives you 60 minutes for both tasks, separate text areas and live word counts. Minimum lengths are 150 and 250 words. Task 2 carries twice the weight of Task 1 in self-assessment.
-- **Speaking** uses a virtual examiner with optional captions and microphone recording. Part 2 gives you a minute to prepare and up to two minutes to speak. This simulates the interview for individual practice.
-- **Options** includes contrast, text size and help. The submission screen shows outstanding and flagged answers. Standalone Reading and Writing also offer untimed practice.
+- **Listening**: a sound check, then one continuous recording that plays once, as on test day, and two minutes to check your answers.
+- **Reading**: 60 minutes, with the passage and questions side by side, highlights, notes and review flags.
+- **Writing**: both tasks in 60 minutes with live word counts, then self-marking against the band criteria.
+- **Speaking**: a virtual examiner runs all three parts, with preparation time for Part 2, and you can record your answers.
+- **Review**: every answer beside the key, the recording with its transcript, a band estimate, and tags for why you lost a mark.
 
-The simulation draws on [IELTS Academic sample questions](https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test) and [IDP’s computer test guidance](https://ielts.idp.com/prepare/article-how-computer-delivered-ielts-works). It is independent of the exam providers. Timing, presentation and question counts can vary in older source material.
+The [app guide](web/README.md) covers each of these, the dashboard and how scores are worked out.
 
-## Scores and review
+## Repository layout
 
-Listening and Academic Reading are marked against the local keys. Capitals and punctuation don't matter. American spelling and the usual ways of writing numbers, times, dates and money count; a misspelling, a wrong plural or a broken word limit doesn't. The app scales older question counts to 40 for band estimates. Review each answer, replay Listening parts and tag mistakes. Writing and Speaking use your own marks against the criteria. Scores are practice estimates.
+| Folder | Contents |
+| --- | --- |
+| `web/` | The app |
+| `data/library/` | What the app reads, one folder per test. Generated: edit the sources instead |
+| `data/sources/` | Question papers, answer keys, transcripts, Writing tasks and figures as editable files |
+| `data/progress/` | Attempts saved by the local server (not in Git) |
+| `tools/` | The library builder and its checks, the local server and the site builder |
+| `tests/` | Automated checks of the library, marking and saving |
+| `.github/` | Publishes the site with GitHub Pages after each push to `main` |
 
-After you log an attempt, **Overview** shows recent scores, your next practice action and trends. Each skill estimate uses up to the last three scores in the selected period. The overall estimate needs all four skills. With fewer scores you see the average of the skills available.
+## Getting started
 
-**Analysis** breaks down question types, parts and mistakes. **Activity** shows time and practice frequency. Use **Start practice** to return to the test picker. **Logbook** also supports manual entries, a mistakes notebook and CSV export.
+To use the whole library, double-click `web/index.html` and open it in Chrome or Edge. There is nothing to install. To keep your progress as files instead of in the browser, run the local server with [Node.js](https://nodejs.org) 20 or later:
 
-## Organising the library
-
-[Book 21, Test 1](data/library/books/21/test-1/) is a complete example. Every test folder has the same layout: four script files, one recording and a `figures` folder. Transcripts, answer keys and example answers are text inside the scripts. [Book 12](data/library/books/12/) keeps the original Test 5–8 numbering.
-
-```text
-data/
-  library/
-    index.js
-    books/21/
-      test-1/
-        listening.js        Paper, key, transcript and audio offsets
-        listening.webm      Continuous recording
-        reading.js          Passages, questions and key
-        writing.js          Both tasks, with model and sample answers
-        speaking.js         Prompts for all three parts
-        figures/            Photos, maps, charts and diagrams
-    samples/                Writing samples for Study material
-  sources/                  Editable inputs and build report
-    listening/              One question paper per test with its answers, e.g. 21/test-1.md
-    reading/                One paper per test: passages, questions and answers
-    transcripts/            One Listening transcript per test
-    writing/                Both tasks per test, with example answers
-  progress/                 Private local-server history
-tools/                      Import, build, inspection and server scripts
-tests/                      Automated checks
-web/                        App, styles and artwork
+```bash
+node tools/serve.mjs                  # http://127.0.0.1:5178/, progress in data/progress/
 ```
 
-**Back up all of `data/` before replacing any material.** The builder cannot recreate the recordings from the timing manifest alone. The [editing guide](data/README.md) explains where to change a transcript, passage, diagram, key, Writing answer or audio file. Rebuilding replaces generated scripts. Each script contains formatted JSON with a small wrapper for opening it from disk.
+| Opened from | Tests | Progress |
+| --- | --- | --- |
+| [The site](https://reeyan-afzal-khan.github.io/IELTS-LOGBOOK/) | The Originals, or your own library folder | This browser |
+| `web/index.html` on disk | The whole library | This browser |
+| The local server | The whole library | Files in `data/progress/` |
 
-Every Listening and Reading paper is one text file with its answers at the end, such as [reading/21/test-1.md](data/sources/reading/21/test-1.md). To correct a question or an answer, edit that file and rebuild. The [paper guide](data/sources/papers.md) explains the format.
+Each keeps its own history, so settle on one. **Logbook → JSON** exports your attempts.
 
-## Rebuild and verify
+## Editing a test
 
-Use Python 3 with Pillow to build the library. Run these commands from the project root.
+Every paper is a text file with its answers at the end, such as [reading/21/test-1.md](data/sources/reading/21/test-1.md). Change a question, an answer or a transcript there, then check it and rebuild the library (Python 3 with Pillow):
 
-```sh
-python -m pip install Pillow
-python tools/papers.py
-python tools/build_library.py
-python tools/library_status.py
+```bash
+python tools/papers.py 21             # check the papers of Book 21
+python tools/build_library.py         # rebuild data/library
+python tools/library_status.py        # list what each test has and lacks
 node --test tests/library.test.mjs tests/offline.test.mjs tests/questions.test.mjs
 ```
 
-`tools/papers.py` checks the Listening and Reading papers; add a book number, such as `13`, to check one book. Read [build-report.txt](data/sources/build-report.txt) after a build and run `python tools/library_status.py --json audit.json` for per-test findings. The audit reports unavailable study extras separately from broken references. The question tests check that every stored answer can be given on screen and scores its mark.
+The [library guide](data/README.md) says where each kind of content lives. After changing `web/js/`, run `python tools/bundle_web.py`: the site and the copy on disk load that one-file bundle.
 
-Edit JavaScript in `web/js/`. Run `python tools/bundle_web.py` after changes and `python tools/bundle_web.py --check` to verify the generated bundle. The library build also refreshes this bundle. The local server runs the source modules, while disk and static copies use `web/js/app.bundle.js`.
+## Publishing the site
 
-### Static hosting
+Each push to `main` builds the site with `tools/build_site.py` and publishes it through the [Pages workflow](.github/workflows/pages.yml). Only the app and the Originals go online, and the build stops if any other library file turns up. Run `python tools/build_site.py` to make the same build in `tmp/site` before you push.
 
-The [Pages workflow](.github/workflows/pages.yml) publishes only `web/`, rebuilds the bundle and versions the offline cache. Use **GitHub Actions** as the Pages deployment source. On a static site, select your own library folder. Choose another folder from Settings. The browser may ask for access on later visits. The workflow excludes practice content from the site. Repository visibility is separate, so keep private material out of public repositories.
+In the repository's **Settings → Pages**, the source must be **GitHub Actions**. Making the repository private switches the site off on GitHub's free plan; choose the source again after making it public.
 
-## Content notes
+## Acknowledgements
 
-- Every paper is text with its answer boxes in place. For maps and diagrams, the boxes are under the picture.
-- The answer keys were checked in December 2026 against the printed keys, which this copy has for all but Book 4 Reading and Books 6 and 10. Where a printed question or key was plainly wrong, the paper follows the passage or recording. The [check report](data/sources/check-report.md) lists what changed.
-- All 172 Listening and Reading papers have keys. Open **Why?** in an Originals Reading review or answer key for an explanation.
-- Every mock includes a transcript. Books 4, 6 and 10 have machine transcripts made from the recordings. Select a timestamp to hear the corresponding passage. Check names, numbers and uncertain words against the audio. The recordings also supplied the missing passages in Book 20 Test 2 Part 3 and Test 3 Part 1.
-- The Writing examples added to 15 Cambridge tests and both Originals are independent, ungraded practice answers. Each carries a notice that it is not from the original book.
-- Select a drawing to enlarge it, then **Zoom in** for detail. **View source scan** or **View source figure** opens the retained image. Maps and process diagrams are schematic. Some unlabelled chart values are approximate. See the [figure notes](data/sources/writing/README.md).
-- The Originals use locally generated synthetic Listening voices. Cambridge recordings are unchanged. At the Speaking sound check, select an available English voice and choose **Hear the examiner**. Voices labelled online may send the examiner's prompt to the browser's voice service.
-- Books 1 and 2 use adapted three-part Speaking practice in place of their earlier role-play format.
+- [IELTS sample questions](https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test) and [IDP's guide to the computer test](https://ielts.idp.com/prepare/article-how-computer-delivered-ielts-works), for how the exam screens work
+- [faster-whisper](https://github.com/SYSTRAN/faster-whisper), for the transcripts of Books 4, 6 and 10
+- [Kokoro](https://github.com/thewh1teagle/kokoro-onnx), for the voices in the Logbook Originals
+
+## Legal notice
+
+**No affiliation.** IELTS Logbook is an independent, non-commercial study tool. It is not produced, endorsed or approved by the IELTS partners: the British Council, IDP IELTS and Cambridge University Press & Assessment. IELTS is their registered trade mark.
+
+**Ownership.** The Cambridge IELTS papers, recordings and figures belong to Cambridge University Press & Assessment, and the Writing samples to their authors and publishers. Nothing in this repository grants any right to them. The app and the Logbook Originals are this project's own work.
+
+**What the site serves.** The app and the two Logbook Originals, with synthetic voices. None of the Cambridge tests or Writing samples.
+
+**Privacy.** The site sets no cookies and makes no third-party requests. Answers, recordings and settings stay in your browser. Voices labelled online may send the examiner's questions to your browser's voice service.
+
+**No warranty.** Scores are practice estimates, not official results. Keys, transcripts and redrawn figures may contain errors; the [check report](data/sources/check-report.md) lists what has been verified. Everything is provided "as is", without warranty of any kind.
+
+**Requests and removal.** Rights holders can [open an issue](https://github.com/reeyan-afzal-khan/IELTS-LOGBOOK/issues) to request a correction or removal.

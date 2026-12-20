@@ -1,4 +1,6 @@
-# Academic test files
+# Library guide
+
+Where each test lives, how to change it and how to rebuild. For using the app, see the [app guide](../web/README.md).
 
 ## Find a test
 
@@ -13,7 +15,7 @@ The app reads [library](library/). Open [Book 21, Test 1](library/books/21/test-
 | `listening.webm` | One continuous recording for all four parts |
 | [figures](library/books/21/test-1/figures/) | Photos, maps, diagrams and charts |
 
-The two independent mocks live in [originals](library/books/originals/). Edit their titles and IDs in [originals.json](sources/originals.json). Each skill uses the same source format as the numbered books.
+The two independent mocks live in [originals](library/books/originals/). Edit their titles and IDs in [originals.json](sources/originals.json). Each skill uses the same source format as the numbered books. They are the only tests published on the site (`SITE_BOOKS` in [build_site.py](../tools/build_site.py)).
 
 The **Study material** page reads [samples](library/samples/). Its `writing.js` holds 54 Task 1 reports and 124 Task 2 essays. The `task-1/` folder holds a scalable drawing and a reference image per report.
 
@@ -26,6 +28,16 @@ data/
   sources/      What the library is built from. Edit these.
   progress/     Attempts saved by the local server (not in Git)
 ```
+
+## Notes on the tests
+
+- Every paper is text with its answer boxes in place. For maps and diagrams, the boxes are under the picture.
+- All 172 Listening and Reading papers have keys. They were checked in December 2026 against the printed keys, which this copy has for all but Book 4 Reading and Books 6 and 10. Where a printed question or key was plainly wrong, the paper follows the passage or recording. The [check report](sources/check-report.md) lists what changed. In the Originals, **Why?** explains each Reading answer.
+- Every test has a transcript. Those of Books 4, 6 and 10 were made by machine from the recordings: select a timestamp to listen, and check names, numbers and uncertain words against the audio. The recordings also supplied the missing passages in Book 20 Test 2 Part 3 and Test 3 Part 1.
+- The practice answers added to 15 Cambridge tests and both Originals are independent and ungraded. Each says that it is not from the book.
+- Select a drawing to enlarge it, then **Zoom in** for detail. **View source scan** or **View source figure** opens the retained image. Maps and process diagrams are schematic, and some unlabelled chart values are approximate: see the [figure notes](sources/writing/README.md).
+- The Originals use synthetic Listening voices. The Cambridge recordings are unchanged.
+- Books 1 and 2 have adapted three-part Speaking tests in place of their earlier role-play format.
 
 ## Edit the sources
 
@@ -74,7 +86,9 @@ node --test tests/*.test.mjs
 python tools/bundle_web.py --check
 ```
 
-The first command checks the Listening and Reading papers. The second builds the library and writes the [build report](sources/build-report.txt).
+The first command checks the Listening and Reading papers; add a book number, such as `13`, to check one book. The second builds the library and the app bundle, and writes the [build report](sources/build-report.txt). The third lists unavailable study extras separately from broken references; `--json audit.json` saves its findings per test. The tests check, among other things, that every stored answer can be given on screen and scores its mark.
+
+The builder needs Python 3 with Pillow (`python -m pip install Pillow`).
 
 Audio imports require NumPy, FFmpeg and ffprobe. Place `Part 1.mp3` through `Part 4.mp3` in `data/sources/audio/IELTS NN/Test N/`. Preview with `python tools/organize_audio.py --dry-run`. Run it again without `--dry-run` to update recordings and [part timings](sources/audio.json), then rebuild.
 

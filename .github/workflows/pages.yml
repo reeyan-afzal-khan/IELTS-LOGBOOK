@@ -1,16 +1,20 @@
-# Publishes the app (web/) to GitHub Pages, so the site's address opens IELTS Logbook itself.
-# Only web/ is published. The practice library is not: the site asks for your data/library folder
-# and reads it in the browser, without uploading anything.
+# Publishes IELTS Logbook with GitHub Pages: https://reeyan-afzal-khan.github.io/IELTS-LOGBOOK/
 #
-# One-time setup on GitHub (done): Settings > Pages > Build and deployment > Source: GitHub Actions.
-# This is the only workflow that deploys the site. A second one, such as GitHub's Jekyll starter,
-# would overwrite it with the README.
+# The site is the app (web/) with the Logbook Originals as its library, so it opens ready to practise.
+# Nothing else in data/ goes online: tools/build_site.py copies the Originals by name and stops the
+# deployment if any other library file turns up.
+#
+# If the last step says "Ensure GitHub Pages has been enabled", choose Settings > Pages > Source:
+# GitHub Actions, then run this again from the Actions tab. On the free plan GitHub takes the site down
+# when the repository is made private, and it stays off when the repository is public again.
+#
+# Keep this the only workflow that deploys the site. A second one, such as GitHub's Jekyll starter,
+# would overwrite the app with the README.
 name: GitHub Pages
 
 on:
   push:
     branches: [main]
-    paths: ["web/**", "tools/bundle_web.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -29,35 +33,21 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      # Only the app and its bundler are fetched, not the rest of the repository.
+      # Only these folders are fetched, not the rest of the repository. The files beside them, such as
+      # data/library/index.js, come along.
       - uses: actions/checkout@v5
         with:
           sparse-checkout: |
             web
             tools
+            data/library/books/originals
 
-      - name: Check that no library content is published
-        run: |
-          found=$(find web -type f \( -iname '*.webp' -o -iname '*.webm' -o -iname '*.mp3' -o -iname '*.ogg' -o -iname '*.m4a' -o -iname '*.pdf' -o -iname '*.sqlite' \) | head -n 5)
-          if [ -n "$found" ] || [ -e web/library ] || [ -e web/data ]; then
-            echo "::error::web/ contains library files, which must never be published:"
-            echo "$found"
-            exit 1
-          fi
-
-      # The site runs the one-file bundle. Building it here keeps it in step with web/js.
-      # BUILD names this version in the offline copy (web/sw.js), so browsers replace it whole.
-      - name: Build the app bundle and stamp the offline copy
-        run: |
-          python3 tools/bundle_web.py
-          build=$(cd web && find . -type f ! -name sw.js -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-12)
-          sed -i "s/^const BUILD = \"dev\";/const BUILD = \"$build\";/" web/sw.js
-          grep -q "^const BUILD = \"$build\";" web/sw.js
-          echo "Published build $build"
+      - name: Build the site
+        run: python3 tools/build_site.py
 
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: web
+          path: tmp/site
 
       - id: deployment
         uses: actions/deploy-pages@v5

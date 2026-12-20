@@ -3,10 +3,11 @@ import assert from "node:assert/strict";
 import { File, resolveObjectURL } from "node:buffer";
 import { readFileSync, readdirSync } from "node:fs";
 
-// Each test gets independent module caches, as if the app opened in a new tab.
-async function browser(t, protocol = "https:", document) {
+// Each test gets independent module caches, as if the app opened in a new tab. Unless a test serves
+// something, every request is a 404, as on a static copy of the app without tests of its own.
+async function browser(t, protocol = "https:", document, fetch = async () => new Response("", { status: 404 })) {
   const globals = {
-    location: { protocol }, window: { showDirectoryPicker() {} }, document,
+    location: { protocol }, window: { showDirectoryPicker() {} }, document, fetch,
     indexedDB: undefined, localStorage: { getItem: () => null },
   };
   for (const [name, value] of Object.entries(globals)) {
@@ -60,6 +61,7 @@ test("folder handles read the index first, then the requested skills, figures an
   const api = await browser(t);
   assert.equal(api.MODE, "folder");
   assert.equal(await api.libraryReady(), false);
+  assert.equal(await api.siteHasTests(), false);
   assert.equal(await api.reconnectFolder(), false);
   await assert.rejects(api.loadIndex(), { status: "no-library" });
 
@@ -124,6 +126,60 @@ test("folder input switches from schema 4 to schema 3 and releases old media URL
   assert.equal(result.listening, undefined);
   await assert.rejects(api.loadTest("21", "general"), { status: 404 });
   await assert.rejects(api.loadTest("10u", "test-1"), { status: 404 });
+});
+
+// The library tools/build_site.py publishes: the Originals, and an index that lists nothing else.
+function site(requests) {
+  const root = new URL("../data/library/", import.meta.url);
+  const text = readFileSync(new URL("index.js", root), "utf8");
+  const index = JSON.parse(text.slice(text.indexOf(" = ", text.indexOf("})")) + 3, text.lastIndexOf(";")));
+  index.books = index.books.filter(book => book.id === "originals");
+  delete index.samples;
+  return async url => {
+    requests.push(url);
+    if (url === "./library/index.js") return new Response(script("index", index));
+    const path = url.match(/^\.\/library\/(books\/originals\/.+)$/)?.[1];
+    return path ? new Response(readFileSync(new URL(path, root))) : new Response("", { status: 404 });
+  };
+}
+
+test("a site with tests of its own opens them without a folder and asks for yours for the rest", async t => {
+  const requests = [];
+  const api = await browser(t, "https:", undefined, site(requests));
+  assert.equal(api.MODE, "folder");
+  assert.equal(await api.libraryReady(), true);
+  assert.equal(await api.siteHasTests(), true);
+  assert.equal(api.librarySource(), "site");
+  assert.deepEqual((await api.loadIndex()).books.map(book => book.id), ["originals"]);
+
+  const data = await api.loadTest("originals", "test-1");
+  assert.equal(data.listening.parts.length, 4);
+  assert.equal(data.reading.questionCount, 40);
+  assert.equal(data.writing.tasks.length, 2);
+  assert.equal(data.speaking.parts.length, 3);
+  assert.equal(api.libraryUrl(data.listening.parts[0].audio.src), "./library/books/originals/test-1/listening.webm");
+  await assert.rejects(api.loadSamples(), { status: "no-library" });
+  // Only published files are ever asked for.
+  assert.ok(requests.every(url => url === "./library/index.js" || url.startsWith("./library/books/originals/")), requests.join());
+
+  await api.connectFolder({ handle: directory(currentFiles(), []) });
+  assert.equal(api.librarySource(), "folder");
+  assert.equal((await api.loadIndex()).books.length, 22);
+  assert.match(api.libraryUrl((await api.loadTest("21", "test-1")).listening.parts[0].audio.src), /^blob:/);
+});
+
+test("a dropped connection is not mistaken for a site without tests", async t => {
+  let offline = true;
+  const serve = site([]);
+  const api = await browser(t, "https:", undefined, async url => {
+    if (offline) throw new TypeError("Failed to fetch");
+    return serve(url);
+  });
+  // Ready, so the app goes on to say what went wrong and offers to try again.
+  assert.equal(await api.libraryReady(), true);
+  await assert.rejects(api.loadIndex(), TypeError);
+  offline = false;
+  assert.equal((await api.loadTest("originals", "test-2")).reading.questionCount, 40);
 });
 
 test("a missing test can be retried after the library is repaired", async t => {

@@ -3,6 +3,8 @@
 .practice .page-head { align-items: center; }
 .practice .crumbs { flex-wrap: wrap; }
 .practice .notice { margin-bottom: 18px; }
+.practice .practice-more { flex-wrap: wrap; align-items: center; gap: 12px; margin: 22px 0 0; padding: 14px 18px; }
+.practice-more p { flex: 1 1 300px; }
 .practice-summary { display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; }
 .practice-summary > span { display: grid; font-size: 12px; color: var(--muted); line-height: 1.25; }
 .practice-summary b { font-size: 22px; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.3px; }

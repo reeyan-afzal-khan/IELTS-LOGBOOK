@@ -93,9 +93,9 @@ async function route() {
   const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
   const [area = "", ...rest] = parts;
 
-  // On a static copy of the app (GitHub Pages) the tests come from your library folder. Before it's
-  // open, the dashboard, practice list and logbook use the copy of its index saved on the last
-  // visit, and whatever shows a test asks for the folder first. #/connect switches folders.
+  // A static copy of the app (GitHub Pages) opens with the tests that come with the site, or with the
+  // index of your library folder saved on your last visit. Whatever needs the folder itself asks for
+  // it first. #/connect opens a folder or switches to another.
   if (MODE === "folder" && (area === "connect" || !(await libraryReady()))) {
     if (token === renderToken) await showConnect(token, () => (area === "connect" ? go("#/") : route()), area === "connect" ? "settings" : "");
     return;
@@ -158,7 +158,9 @@ async function route() {
     main.replaceChildren(h("div", { class: "card" },
       h("h1", { text: "Something went wrong" }),
       h("p", { text: MODE === "folder"
-        ? "Part of your library folder couldn't be read. Choose the data/library folder again in Settings, then try again."
+        ? libraryFolder()
+          ? "Part of your library folder couldn't be read. Choose the data/library folder again in Settings, then try again."
+          : "Part of the site couldn't be downloaded. Check your connection, then try again."
         : error.status === 404 || MODE === "disk"
           ? "The practice library is missing from data/library. Run python tools/build_library.py from the project folder, then try again."
           : "Check that IELTS Logbook is running (node tools/serve.mjs), then try again." }),
@@ -207,7 +209,7 @@ window.addEventListener("hashchange", route);
   await loadSettings();
   // Reopen last visit's library folder straight away when the browser still allows it.
   if (MODE === "folder") await reconnectFolder();
-  if (MODE !== "folder" || libraryFolder()) loadIndex().catch(() => {});
+  loadIndex().catch(() => {});
   migrateLegacyEntries().then(moved => {
     if (moved) toast(`Moved ${moved} earlier logbook ${moved === 1 ? "entry" : "entries"} into your progress files.`, "good");
   }).catch(() => {});

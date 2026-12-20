@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import { answered, bindCheckboxes, screenInstructions } from "../web/js/exam/controls.js";
 import { markAnswers, questionsOf } from "../web/js/marking.js";
 import { words } from "../web/js/util.js";
@@ -166,8 +168,11 @@ test("every keyed Listening and Reading question offers and accepts its answer",
   assert.ok(modules > 0);
 });
 
-test("both Originals have four complete skills, aligned Listening markers and Reading explanations", () => {
-  for (const id of ["test-1", "test-2"]) {
+const originals = Array.from({ length: 52 }, (_, index) => index + 1);
+
+test("all Originals have aligned Listening markers, timed turns and Reading explanations", () => {
+  for (const no of originals) {
+    const id = "test-" + no;
     const load = skill => moduleData(`originals/${id}/${skill}`);
     const listening = load("listening"), reading = load("reading");
     assert.equal(listening.parts.length, 4);
@@ -175,6 +180,12 @@ test("both Originals have four complete skills, aligned Listening markers and Re
     for (const [index, part] of listening.transcript.entries()) {
       const refs = part.lines.flatMap(line => [...line.text.matchAll(/\[Q(\d+)\]/g)].map(m => +m[1]));
       assert.deepEqual(refs, Array.from({ length: 10 }, (_, i) => 10 * index + i + 1));
+      let previous = -1;
+      for (const line of part.lines) {
+        assert.ok(line.start > previous && line.start < listening.parts[index].audio.duration, id);
+        assert.doesNotMatch(line.text, /\s[ABQ]: /);
+        previous = line.start;
+      }
     }
     assert.equal(reading.passages.length, 3);
     assert.equal(load("speaking").parts.length, 3);
@@ -182,12 +193,52 @@ test("both Originals have four complete skills, aligned Listening markers and Re
       const questions = questionsOf({ listening, reading }, skill);
       assert.equal(questions.length, 40);
       assert.ok(Object.values(markAnswers(questions, {})).every(mark => !mark.correct));
-      if (skill === "reading") for (const q of questions) {
+      if (skill === "reading" || no >= 3) for (const q of questions) {
         assert.ok(q.explanation?.length > 20, `${id} Q${q.n}`);
-        assert.ok(!reading.passages[q.section-1].questionsHtml.includes(q.explanation));
+        const section = skill === "reading" ? reading.passages[q.section-1] : listening.parts[q.section-1];
+        assert.ok(!(section.questionsHtml ?? section.html).includes(q.explanation));
       }
     }
   }
+});
+
+test("the 50 new Originals have distinct passages, Listening topics and essay questions", () => {
+  const passages = new Set(), topics = new Set(), essays = new Set();
+  for (const n of originals.slice(2)) {
+    const load = skill => moduleData("originals/test-" + n + "/" + skill);
+    const reading = load("reading").passages;
+    // Count the passages themselves, excluding titles and paragraph letters.
+    const count = reading.map(p => p.textHtml.replace(/<h2>.*?<\/h2>|<strong>[A-H]<\/strong>/g, "")
+      .replace(/<[^>]+>/g, " ").trim().split(/\s+/).length)
+      .reduce((a, b) => a + b, 0);
+    assert.ok(count >= 2150 && count <= 2750, "Test " + n + " has " + count + " words");
+    for (const passage of reading) passages.add(passage.title);
+    for (const part of load("listening").parts) topics.add(part.html.match(/<h3>(.*?)<\/h3>/)?.[1]);
+    essays.add(load("writing").tasks[1].html);
+  }
+  assert.ok(!topics.has(undefined));
+  assert.equal(topics.size, 200);
+  assert.equal(passages.size, 150);
+  assert.equal(essays.size, 50);
+});
+
+test("each Original has a complete examiner recording and a unique cue card", () => {
+  const exporter = fileURLToPath(new URL("../tools/import/examiner_lines.mjs", import.meta.url));
+  const scripts = JSON.parse(execFileSync(process.execPath, [exporter]));
+  const cards = new Set();
+  for (const n of originals) {
+    const id = "test-" + n;
+    const { parts, examiner } = moduleData("originals/" + id + "/speaking");
+    cards.add(parts[1].card.task);
+    assert.equal(examiner.src, "books/originals/" + id + "/examiner.m4a");
+    assert.deepEqual(Object.keys(examiner.clips), scripts[id], id);
+    let previous = -1;
+    for (const [start, end] of Object.values(examiner.clips)) {
+      assert.ok(start > previous && end > start, id);
+      previous = end;
+    }
+  }
+  assert.equal(cards.size, 52);
 });
 
 test("machine transcripts cover every part with ordered, playable offsets", () => {
@@ -208,7 +259,7 @@ test("machine transcripts cover every part with ordered, playable offsets", () =
 
 test("independent Writing models are attributed, ungraded and meet both word counts", () => {
   for (const book of ["01", "04", "06", "10", "originals"]) {
-    const ids = book === "01" ? [1, 2, 4] : book === "originals" ? [1, 2] : [1, 2, 3, 4];
+    const ids = book === "01" ? [1, 2, 4] : book === "originals" ? originals : [1, 2, 3, 4];
     for (const id of ids) {
       const { tasks, samples } = moduleData(`${book}/test-${id}/writing`);
       assert.deepEqual(samples.map(s => s.task), [1, 2]);

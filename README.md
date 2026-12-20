@@ -17,10 +17,12 @@ The dashboard suggests a practice paper from your recent results. **Retry mistak
 | Part | What it is |
 | --- | --- |
 | App | A static web app in plain JavaScript: full mocks or single skills, reviews with transcripts, band trends and a mistakes notebook. No account needed, and your progress stays on your device. |
-| Library | 86 Academic tests with recordings, answer keys and transcripts: 84 from Cambridge IELTS 1–21 and two independent Logbook Originals. |
+| Library | 136 Academic tests with recordings, answer keys and transcripts. These include 84 from Cambridge IELTS 1–21 and 52 independent Logbook Originals. |
 | Writing samples | 54 Task 1 reports and 124 Task 2 essays. Write your own answer against the clock, then compare it with the sample. |
 
-Open [Practice tests](https://reeyan-afzal-khan.github.io/IELTS-LOGBOOK/#/practice) for all 86 tests or [Study material](https://reeyan-afzal-khan.github.io/IELTS-LOGBOOK/#/study) for the 178 Writing samples. Phones, tablets and computers use the same online library. You don't need to download the repository or choose a folder.
+Open [Practice tests](https://reeyan-afzal-khan.github.io/IELTS-LOGBOOK/#/practice) for all 136 tests or [Study material](https://reeyan-afzal-khan.github.io/IELTS-LOGBOOK/#/study) for the 178 Writing samples. Phones, tablets and computers use the same online library. You don't need to download the repository or choose a folder.
+
+In [Logbook Originals](https://reeyan-afzal-khan.github.io/IELTS-LOGBOOK/#/practice?book=originals), search for a topic or try a new test from the dashboard. Tests 3–52 add 50 full mocks. Each includes four Listening parts, three Reading passages, two Writing tasks with example answers and a three-part Speaking interview. During review, tap a timestamp in the transcript to hear that line again.
 
 ## The test experience
 
@@ -86,7 +88,7 @@ In the repository's **Settings → Pages**, the source must be **GitHub Actions*
 
 - [IELTS sample questions](https://ielts.org/take-a-test/preparation-resources/sample-test-questions/academic-test) and [IDP's guide to the computer test](https://ielts.idp.com/prepare/article-how-computer-delivered-ielts-works), for how the exam screens work
 - [faster-whisper](https://github.com/SYSTRAN/faster-whisper), for the transcripts of Books 4, 6 and 10
-- [Kokoro](https://github.com/thewh1teagle/kokoro-onnx), for the voices in the Logbook Originals
+- [Supertonic 3](https://huggingface.co/Supertone/supertonic-3) for the recorded voices and [Qwen3](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) for help drafting practice material
 
 ## Legal notice
 
@@ -94,7 +96,7 @@ In the repository's **Settings → Pages**, the source must be **GitHub Actions*
 
 **Ownership.** The Cambridge IELTS papers, recordings and figures belong to Cambridge University Press & Assessment, and the Writing samples to their authors and publishers. Nothing in this repository grants any right to them. The app and the Logbook Originals are this project's own work.
 
-**What the site serves.** The public site includes the generated practice library, with the Cambridge tests, Logbook Originals and Writing samples. The Originals use synthetic voices.
+**What the site serves.** The public site includes the practice library, with the Cambridge tests, Logbook Originals and Writing samples. The Originals are independent, AI-assisted exercises with simulated situations, recorded synthetic voices and illustrative data. They may contain errors. Scores are estimates and the example answers are ungraded.
 
 **Privacy.** The site sets no cookies and makes no third-party requests. Answers, recordings and settings stay in your browser. Voices labelled online may send the examiner's questions to your browser's voice service.
 

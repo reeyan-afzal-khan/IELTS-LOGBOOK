@@ -43,6 +43,11 @@
   min-height: 44px; padding: 7px 5px; font: 600 14px var(--font); cursor: pointer; white-space: nowrap;
 }
 .start-tests button:hover { background: #ffffff25; }
+.start-tests .picker, .start-tests .picker + button { flex: 0 1 auto; padding-inline: 12px; }
+.start-tests .picker { color: #094639; background: white; }
+.start-tests .picker:hover { background: #e7faf5; }
+.start-tests .picker .icon { color: inherit; }
+.start-tests .picker + button { white-space: normal; }
 .start-tests button[aria-pressed="true"] { background: white; border-color: white; color: #094639; }
 .start-mock .btn-row { gap: 8px 24px; margin-top: 24px; }
 .start-cta { min-height: 46px; color: #20332b; background: #ffcf7b; gap: 15px; padding: 0 20px; font-size: 14px; }

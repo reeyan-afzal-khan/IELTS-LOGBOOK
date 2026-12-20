@@ -17,15 +17,16 @@ export function picker(label, options, current, onPick, { books = false, started
   trigger.setChoice(current);
 
   trigger.addEventListener("click", () => {
-    const title = books ? "Choose a book" : label;
-    const dialog = h("dialog", { class: books ? "choices book-choices" : "choices list-choices", "aria-label": title });
+    const tests = label === "Test" && options.length > 9;
+    const title = books ? "Choose a book" : tests ? "Choose a test" : label;
+    const dialog = h("dialog", { class: books || tests ? "choices book-choices" : "choices list-choices", "aria-label": title });
     const close = () => dialog.close();
     const heading = h("header", {}, h("h2", { text: title }),
       h("button", { type: "button", "aria-label": "Close", onclick: close }, icon("x")));
     const list = h("div", { class: "choice-list" });
     const grid = h("div", { class: "choice-grid" });
     for (const [id, name] of options) {
-      const numbered = books && /^\d+$/.test(id);
+      const numbered = (books && /^\d+$/.test(id)) || (tests && /^test-\d+$/.test(id));
       const selected = id === trigger.value;
       const button = h("button", {
         type: "button", class: started.has(id) ? "has-progress" : undefined, value: id,
@@ -35,11 +36,11 @@ export function picker(label, options, current, onPick, { books = false, started
           trigger.setChoice(id);
           onPick(id);
         },
-      }, numbered ? Number(id) : [books ? icon(id === "all" ? "practice" : "study") : null, name, selected ? icon("check") : null]);
+      }, numbered ? Number(id.replace("test-", "")) : [books ? icon(id === "all" ? "practice" : "study") : null, name, selected ? icon("check") : null]);
       (numbered ? grid : list).append(button);
     }
     dialog.append(heading, list);
-    if (grid.childElementCount) dialog.append(h("h3", { text: "Cambridge IELTS" }), grid);
+    if (grid.childElementCount) dialog.append(h("h3", { text: tests ? "Test number" : "Cambridge IELTS" }), grid);
     dialog.addEventListener("click", event => {
       const rect = dialog.getBoundingClientRect();
       if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) close();
@@ -56,7 +57,7 @@ export function picker(label, options, current, onPick, { books = false, started
     });
     // Short lists open next to their filter. On phones the same options form a bottom sheet.
     function position() {
-      if (books) return;
+      if (books || tests) return;
       dialog.removeAttribute("style");
       if (window.innerWidth <= 600) return;
       const rect = trigger.getBoundingClientRect();

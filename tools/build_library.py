@@ -36,7 +36,7 @@ Usage: python tools/build_library.py
 import argparse
 import filecmp
 from datetime import datetime, timezone
-from html import escape
+from html import escape, unescape
 import json
 import os
 from pathlib import Path
@@ -136,8 +136,13 @@ def scored_skill(skill, book, test, folder, audio, issues):
         for part in sections:
             if part["number"] in audio:
                 part["audio"] = audio[part["number"]]
-        data.update(parts=sections, audioComplete=all("audio" in part for part in sections),
-                    transcript=transcript(book, test, data["questionCount"], issues))
+        lines = transcript(book, test, data["questionCount"], issues)
+        for section in lines or []:
+            offsets = audio.get(section["number"], {}).pop("turns", None)
+            if offsets is not None:
+                for line, offset in zip(section["lines"], offsets, strict=True):
+                    line["start"] = offset
+        data.update(parts=sections, audioComplete=all("audio" in part for part in sections), transcript=lines)
     else:
         data["passages"] = sections
     return data
@@ -314,7 +319,11 @@ def speaking(book, test, typed):
     parts = [{"number": 1, "topics": entry["part1"], "speak": 5 * 60},
              {"number": 2, "card": entry["part2"], "prepare": 60, "speak": 2 * 60},
              {"number": 3, "topics": entry["part3"], "speak": 5 * 60}]
-    return {"timeLimit": TIME_LIMITS["speaking"], "note": note, "source": entry["source"], "parts": parts}
+    data = {"timeLimit": TIME_LIMITS["speaking"], "note": note, "source": entry["source"], "parts": parts}
+    timing = SOURCES / "examiner" / f"{test['id']}.json"
+    if book == "originals" and timing.is_file():
+        data["examiner"] = json.loads(timing.read_text(encoding="utf-8"))
+    return data
 
 
 # --- The library files ----------------------------------------------------------------------------------
@@ -330,6 +339,8 @@ def load_audio():
         if (LIBRARY / src).is_file():
             audio.setdefault((part["book"], part["test"]), {})[part["part"]] = {
                 "src": src, "duration": part.get("duration"), "start": part.get("start", 0)}
+            if "turns" in part:
+                audio[(part["book"], part["test"])][part["part"]]["turns"] = part["turns"]
     return audio
 
 
@@ -358,6 +369,26 @@ def summarise(skill_data, skill):
     return {"parts": len(skill_data["parts"])}
 
 
+def original_topics(data):
+    """Index short labels only. Searching must not load papers or reveal answers."""
+    topics = {}
+    if data["reading"]:
+        topics["reading"] = [part["title"] for part in data["reading"]["passages"]]
+    if data["listening"]:
+        topics["listening"] = [unescape(title) for part in data["listening"]["parts"]
+                               for title in re.findall(r"<h3>([^<]+)</h3>", part["html"])]
+    if data["speaking"]:
+        topics["speaking"] = [topic["topic"] for part in data["speaking"]["parts"]
+                              for topic in part.get("topics", [])]
+    if data["writing"]:
+        figure = data["writing"]["tasks"][0]["html"]
+        label = re.search(r'aria-label="([^"]+)"|<(?:caption|title)\b[^>]*>([^<]+)<', figure)
+        kind = re.search(r"\b(table|bar chart|line graph|graph|pie charts?|plans|diagram)\b", figure, re.I)
+        topics["writing"] = ([unescape(label[1] or label[2])] if label else []) + (
+            [kind[1].capitalize()] if kind else [])
+    return topics
+
+
 def main():
     argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter).parse_args()
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -383,6 +414,8 @@ def main():
                 "speaking": speaking(book_id, test, typed_speaking),
             }
             summary = {"id": test["id"], "title": test["title"], "track": test["track"], "folder": folder}
+            if book_id == "originals":
+                summary["topics"] = original_topics(data)
             for skill in SKILLS:
                 if not data[skill]:
                     continue

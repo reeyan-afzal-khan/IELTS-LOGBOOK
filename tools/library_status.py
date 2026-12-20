@@ -134,7 +134,7 @@ def check_transcript(parts, count, sections):
     require([part["number"] for part in parts] == [1, 2, 3, 4], "expected transcript parts 1 to 4")
     for part, section in zip(parts, sections):
         require(part["lines"] and all(nonblank(line["text"]) for line in part["lines"]), f"empty transcript in part {part['number']}")
-        if part.get("source") == "machine":
+        if part.get("source") == "machine" or any("start" in line for line in part["lines"]):
             starts = [line["start"] for line in part["lines"]]
             require(0 <= starts[0] and starts[-1] < section["audio"]["duration"]
                     and all(a < b for a, b in zip(starts, starts[1:])),

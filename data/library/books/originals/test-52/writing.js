@@ -1,0 +1,52 @@
+(window.IELTS_LIBRARY = window.IELTS_LIBRARY || { tests: {} }).tests["books/originals/test-52/writing"] = {
+  "schema": 4,
+  "book": "originals",
+  "bookTitle": "Logbook Originals",
+  "test": "test-52",
+  "title": "Test 52",
+  "timeLimit": 3600,
+  "note": null,
+  "tasks": [
+    {
+      "number": 1,
+      "html": "<p>The bar chart shows how many households moved within a town, between towns or to another country each year in four selected years between 2010 and 2022.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p><div class=\"task-figure\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 528\" role=\"img\" aria-label=\"Households moving each year (thousands)\" font-family=\"Arial, sans-serif\" stroke-linejoin=\"round\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><text x=\"18\" y=\"33\" text-anchor=\"start\" font-size=\"23.0\" font-weight=\"700\" fill=\"#152e47\">Households moving each year (thousands)</text><rect x=\"20\" y=\"52\" width=\"26\" height=\"17\" rx=\"2\" fill=\"#147c79\"/><text x=\"57\" y=\"68\" text-anchor=\"start\" font-size=\"18.0\" font-weight=\"400\" fill=\"#152e47\">Within town</text><rect x=\"184.4\" y=\"52\" width=\"26\" height=\"17\" rx=\"2\" fill=\"#3456a5\"/><text x=\"221.4\" y=\"68\" text-anchor=\"start\" font-size=\"18.0\" font-weight=\"400\" fill=\"#152e47\">Between towns</text><rect x=\"367.6\" y=\"52\" width=\"26\" height=\"17\" rx=\"2\" fill=\"#d47728\"/><text x=\"404.6\" y=\"68\" text-anchor=\"start\" font-size=\"18.0\" font-weight=\"400\" fill=\"#152e47\">Overseas</text><path d=\"M230 98V482\" fill=\"none\" stroke=\"#40596f\" stroke-width=\"1.5\"/><text x=\"230\" y=\"508\" text-anchor=\"middle\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">0</text><path d=\"M320.4 98V482\" fill=\"none\" stroke=\"#d5dfe8\" stroke-width=\"1.5\"/><text x=\"320.4\" y=\"508\" text-anchor=\"middle\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">20</text><path d=\"M410.8 98V482\" fill=\"none\" stroke=\"#d5dfe8\" stroke-width=\"1.5\"/><text x=\"410.8\" y=\"508\" text-anchor=\"middle\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">40</text><path d=\"M501.2 98V482\" fill=\"none\" stroke=\"#d5dfe8\" stroke-width=\"1.5\"/><text x=\"501.2\" y=\"508\" text-anchor=\"middle\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">60</text><path d=\"M591.6 98V482\" fill=\"none\" stroke=\"#d5dfe8\" stroke-width=\"1.5\"/><text x=\"591.6\" y=\"508\" text-anchor=\"middle\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">80</text><path d=\"M682 98V482\" fill=\"none\" stroke=\"#d5dfe8\" stroke-width=\"1.5\"/><text x=\"682\" y=\"508\" text-anchor=\"middle\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">100</text><text x=\"217\" y=\"152\" text-anchor=\"end\" font-size=\"18.0\" font-weight=\"400\" fill=\"#152e47\">2010</text><text x=\"217\" y=\"248\" text-anchor=\"end\" font-size=\"18.0\" font-weight=\"400\" fill=\"#152e47\">2014</text><text x=\"217\" y=\"344\" text-anchor=\"end\" font-size=\"18.0\" font-weight=\"400\" fill=\"#152e47\">2018</text><text x=\"217\" y=\"440\" text-anchor=\"end\" font-size=\"18.0\" font-weight=\"400\" fill=\"#152e47\">2022</text><rect x=\"230\" y=\"109.52\" width=\"302.84\" height=\"22.3744\" rx=\"0\" fill=\"#147c79\"/><text x=\"538.84\" y=\"126.68\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">67</text><rect x=\"230\" y=\"205.52\" width=\"339\" height=\"22.3744\" rx=\"0\" fill=\"#147c79\"/><text x=\"575\" y=\"222.68\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">75</text><rect x=\"230\" y=\"301.52\" width=\"339\" height=\"22.3744\" rx=\"0\" fill=\"#147c79\"/><text x=\"575\" y=\"318.68\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">75</text><rect x=\"230\" y=\"397.52\" width=\"329.96\" height=\"22.3744\" rx=\"0\" fill=\"#147c79\"/><text x=\"565.96\" y=\"414.68\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">73</text><rect x=\"230\" y=\"133.84\" width=\"149.16\" height=\"22.3744\" rx=\"0\" fill=\"#3456a5\"/><text x=\"385.16\" y=\"151\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">33</text><rect x=\"230\" y=\"229.84\" width=\"140.12\" height=\"22.3744\" rx=\"0\" fill=\"#3456a5\"/><text x=\"376.12\" y=\"247\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">31</text><rect x=\"230\" y=\"325.84\" width=\"149.16\" height=\"22.3744\" rx=\"0\" fill=\"#3456a5\"/><text x=\"385.16\" y=\"343\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">33</text><rect x=\"230\" y=\"421.84\" width=\"90.4\" height=\"22.3744\" rx=\"0\" fill=\"#3456a5\"/><text x=\"326.4\" y=\"439\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">20</text><rect x=\"230\" y=\"158.16\" width=\"81.36\" height=\"22.3744\" rx=\"0\" fill=\"#d47728\"/><text x=\"317.36\" y=\"175.32\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">18</text><rect x=\"230\" y=\"254.16\" width=\"103.96\" height=\"22.3744\" rx=\"0\" fill=\"#d47728\"/><text x=\"339.96\" y=\"271.32\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">23</text><rect x=\"230\" y=\"350.16\" width=\"76.84\" height=\"22.3744\" rx=\"0\" fill=\"#d47728\"/><text x=\"312.84\" y=\"367.32\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">17</text><rect x=\"230\" y=\"446.16\" width=\"108.48\" height=\"22.3744\" rx=\"0\" fill=\"#d47728\"/><text x=\"344.48\" y=\"463.32\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">24</text></svg></div>",
+      "minutes": 20,
+      "minWords": 150,
+      "prompt": "The bar chart shows how many households moved within a town, between towns or to another country each year in four selected years between 2010 and 2022. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    },
+    {
+      "number": 2,
+      "html": "<p>Some people stay in one place throughout their lives while others often move to new towns or countries. Discuss the advantages of both choices and give your opinion.</p><p>Give reasons for your answer and include any relevant examples from your own knowledge or experience.</p>",
+      "minutes": 40,
+      "minWords": 250,
+      "prompt": "Some people stay in one place throughout their lives while others often move to new towns or countries. Discuss the advantages of both choices and give your opinion. Give reasons for your answer and include any relevant examples from your own knowledge or experience."
+    }
+  ],
+  "samples": [
+    {
+      "task": 1,
+      "kind": "model",
+      "band": null,
+      "answer": [
+        "The bar chart presents data on households moving each year over the period from 2010 to 2022. The figures are broken down into 3 groups and are given at intervals of 4 years. All values are expressed in thousands.",
+        "Two features stand out. Firstly, all but one of the figures increased overall. Secondly, Within town had the highest figure at both ends of the period.",
+        "In 2010, the figures ranged from 18 for Overseas to 67 for Within town. The difference between the highest and lowest values was 49, compared with 53 in 2022. The figure for Within town rose to 75 in 2014 and remained at 75 in 2018. It ended the period at 73, compared with 67 at the start.",
+        "For Between towns, the change from 33 in 2010 to 20 in 2022 was a decrease of 13. The corresponding figures for 2014 and 2018 were 31 and 33 respectively. In the case of Overseas, the figures for the first two years were 18 and 23. The value subsequently fell to 17 in 2018 and rose to 24 in the final year."
+      ],
+      "comment": [],
+      "source": "logbook"
+    },
+    {
+      "task": 2,
+      "kind": "model",
+      "band": null,
+      "answer": [
+        "In today’s rapidly changing world, people face a fundamental choice: to remain in one place throughout their lives or to move frequently to new towns or countries. Each option offers distinct advantages that depend on individual goals and personal circumstances. Staying in one place allows individuals to build deep-rooted relationships, develop a strong sense of identity, and maintain stability in daily life. For example, a teacher who stays in a small village may form lasting bonds with local families and become a familiar figure in the community, which fosters trust and continuity. This consistency supports emotional well-being and personal growth over time.",
+        "On the other hand, frequent relocation offers unique benefits such as exposure to diverse cultures, new perspectives, and opportunities for personal development. A young professional who moves from one city to another might gain practical experience in different work environments, enhancing adaptability and problem-solving skills. For instance, someone who relocates from a quiet coastal town to a bustling urban centre could learn valuable teamwork and communication strategies in high-pressure settings. These experiences often contribute to greater self-confidence and a broader worldview. Moreover, moving allows people to escape routine, which can be especially beneficial for those struggling with mental fatigue or burnout.",
+        "In my view, while both choices have merit, staying in one place generally provides more long-term stability and emotional satisfaction. People who grow up in the same town often develop a strong sense of belonging, which is essential for mental health. A parent who stays near their children’s school can easily maintain routines and support their education without disruption. In contrast, repeated moves can lead to feelings of isolation or disconnection, especially when individuals struggle to form lasting friendships. Although new experiences are valuable, they should not come at the cost of emotional security. Ultimately, the best choice depends on personal priorities—whether one values rootedness and continuity or exploration and change. However, for most people, a balance between stability and occasional growth is ideal, allowing them to enjoy both the comfort of familiarity and the benefits of new experiences."
+      ],
+      "comment": [],
+      "source": "logbook"
+    }
+  ]
+};

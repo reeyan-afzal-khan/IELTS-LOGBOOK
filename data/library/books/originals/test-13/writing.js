@@ -1,0 +1,53 @@
+(window.IELTS_LIBRARY = window.IELTS_LIBRARY || { tests: {} }).tests["books/originals/test-13/writing"] = {
+  "schema": 4,
+  "book": "originals",
+  "bookTitle": "Logbook Originals",
+  "test": "test-13",
+  "title": "Test 13",
+  "timeLimit": 3600,
+  "note": null,
+  "tasks": [
+    {
+      "number": 1,
+      "html": "<p>The bar chart shows how many letters, parcels and catalogues the average household received each month in four selected years between 2008 and 2023.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p><div class=\"task-figure\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 474\" role=\"img\" aria-label=\"Items delivered per household per month\" font-family=\"Arial, sans-serif\" stroke-linejoin=\"round\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><text x=\"18\" y=\"33\" text-anchor=\"start\" font-size=\"23.0\" font-weight=\"700\" fill=\"#152e47\">Items delivered per household per month</text><rect x=\"20\" y=\"52\" width=\"26\" height=\"17\" rx=\"2\" fill=\"#147c79\"/><text x=\"57\" y=\"68\" text-anchor=\"start\" font-size=\"18.0\" font-weight=\"400\" fill=\"#152e47\">Letters</text><rect x=\"146.8\" y=\"52\" width=\"26\" height=\"17\" rx=\"2\" fill=\"#3456a5\"/><text x=\"183.8\" y=\"68\" text-anchor=\"start\" font-size=\"18.0\" font-weight=\"400\" fill=\"#152e47\">Parcels</text><rect x=\"273.6\" y=\"52\" width=\"26\" height=\"17\" rx=\"2\" fill=\"#d47728\"/><text x=\"310.6\" y=\"68\" text-anchor=\"start\" font-size=\"18.0\" font-weight=\"400\" fill=\"#152e47\">Catalogues</text><path d=\"M80 428H725\" fill=\"none\" stroke=\"#40596f\" stroke-width=\"1.5\"/><text x=\"68\" y=\"434\" text-anchor=\"end\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">0</text><path d=\"M80 362H725\" fill=\"none\" stroke=\"#d5dfe8\" stroke-width=\"1.5\"/><text x=\"68\" y=\"368\" text-anchor=\"end\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">5</text><path d=\"M80 296H725\" fill=\"none\" stroke=\"#d5dfe8\" stroke-width=\"1.5\"/><text x=\"68\" y=\"302\" text-anchor=\"end\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">10</text><path d=\"M80 230H725\" fill=\"none\" stroke=\"#d5dfe8\" stroke-width=\"1.5\"/><text x=\"68\" y=\"236\" text-anchor=\"end\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">15</text><path d=\"M80 164H725\" fill=\"none\" stroke=\"#d5dfe8\" stroke-width=\"1.5\"/><text x=\"68\" y=\"170\" text-anchor=\"end\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">20</text><path d=\"M80 98H725\" fill=\"none\" stroke=\"#d5dfe8\" stroke-width=\"1.5\"/><text x=\"68\" y=\"104\" text-anchor=\"end\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">25</text><text x=\"160.625\" y=\"455\" text-anchor=\"middle\" font-size=\"17.0\" font-weight=\"400\" fill=\"#152e47\">2008</text><text x=\"321.875\" y=\"455\" text-anchor=\"middle\" font-size=\"17.0\" font-weight=\"400\" fill=\"#152e47\">2013</text><text x=\"483.125\" y=\"455\" text-anchor=\"middle\" font-size=\"17.0\" font-weight=\"400\" fill=\"#152e47\">2018</text><text x=\"644.375\" y=\"455\" text-anchor=\"middle\" font-size=\"17.0\" font-weight=\"400\" fill=\"#152e47\">2023</text><rect x=\"99.35\" y=\"256.4\" width=\"37.582\" height=\"171.6\" rx=\"0\" fill=\"#147c79\"/><text x=\"118.141\" y=\"250.4\" text-anchor=\"middle\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">13</text><rect x=\"260.6\" y=\"243.2\" width=\"37.582\" height=\"184.8\" rx=\"0\" fill=\"#147c79\"/><text x=\"279.391\" y=\"237.2\" text-anchor=\"middle\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">14</text><rect x=\"421.85\" y=\"164\" width=\"37.582\" height=\"264\" rx=\"0\" fill=\"#147c79\"/><text x=\"440.641\" y=\"158\" text-anchor=\"middle\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">20</text><rect x=\"583.1\" y=\"137.6\" width=\"37.582\" height=\"290.4\" rx=\"0\" fill=\"#147c79\"/><text x=\"601.891\" y=\"131.6\" text-anchor=\"middle\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">22</text><rect x=\"140.2\" y=\"335.6\" width=\"37.582\" height=\"92.4\" rx=\"0\" fill=\"#3456a5\"/><text x=\"158.991\" y=\"329.6\" text-anchor=\"middle\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">7</text><rect x=\"301.45\" y=\"322.4\" width=\"37.582\" height=\"105.6\" rx=\"0\" fill=\"#3456a5\"/><text x=\"320.241\" y=\"316.4\" text-anchor=\"middle\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">8</text><rect x=\"462.7\" y=\"401.6\" width=\"37.582\" height=\"26.4\" rx=\"0\" fill=\"#3456a5\"/><text x=\"481.491\" y=\"395.6\" text-anchor=\"middle\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">2</text><rect x=\"623.95\" y=\"375.2\" width=\"37.582\" height=\"52.8\" rx=\"0\" fill=\"#3456a5\"/><text x=\"642.741\" y=\"369.2\" text-anchor=\"middle\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">4</text><rect x=\"181.05\" y=\"282.8\" width=\"37.582\" height=\"145.2\" rx=\"0\" fill=\"#d47728\"/><text x=\"199.841\" y=\"276.8\" text-anchor=\"middle\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">11</text><rect x=\"342.3\" y=\"243.2\" width=\"37.582\" height=\"184.8\" rx=\"0\" fill=\"#d47728\"/><text x=\"361.091\" y=\"237.2\" text-anchor=\"middle\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">14</text><rect x=\"503.55\" y=\"322.4\" width=\"37.582\" height=\"105.6\" rx=\"0\" fill=\"#d47728\"/><text x=\"522.341\" y=\"316.4\" text-anchor=\"middle\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">8</text><rect x=\"664.8\" y=\"296\" width=\"37.582\" height=\"132\" rx=\"0\" fill=\"#d47728\"/><text x=\"683.591\" y=\"290\" text-anchor=\"middle\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">10</text></svg></div>",
+      "minutes": 20,
+      "minWords": 150,
+      "prompt": "The bar chart shows how many letters, parcels and catalogues the average household received each month in four selected years between 2008 and 2023. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    },
+    {
+      "number": 2,
+      "html": "<p>Fewer people send personal letters now. Why has this happened? Is there any reason to encourage children to write letters by hand?</p><p>Give reasons for your answer and include any relevant examples from your own knowledge or experience.</p>",
+      "minutes": 40,
+      "minWords": 250,
+      "prompt": "Fewer people send personal letters now. Why has this happened? Is there any reason to encourage children to write letters by hand? Give reasons for your answer and include any relevant examples from your own knowledge or experience."
+    }
+  ],
+  "samples": [
+    {
+      "task": 1,
+      "kind": "model",
+      "band": null,
+      "answer": [
+        "The bar chart presents data on items delivered per household per month over the period from 2008 to 2023. The figures are broken down into 3 groups and are given at intervals of 5 years.",
+        "Two features stand out. Firstly, only one category recorded an overall rise. Secondly, Letters had the highest figure at both ends of the period.",
+        "In 2008, the range extended from 7 for Parcels to 13 for Letters. The difference between the highest and lowest values was 6, compared with 18 in 2023. For Parcels, the change from 7 in 2008 to 4 in 2023 was a decrease of 3. The corresponding figures for 2013 and 2018 were 8 and 2 respectively.",
+        "In the case of Catalogues, the figures for the first two years were 11 and 14. The value subsequently fell to 8 in 2018 and rose to 10 in the final year. Turning to Letters, the initial value of 13 was followed by 14 in 2013. The figure then rose to 20 in 2018, before rising to 22 by 2023."
+      ],
+      "comment": [],
+      "source": "logbook"
+    },
+    {
+      "task": 2,
+      "kind": "model",
+      "band": null,
+      "answer": [
+        "In recent years, a noticeable decline in personal letter writing has occurred across many societies. This shift is primarily driven by the rise of digital communication. People now prefer emails, text messages, and social media updates because they are quicker, more convenient, and allow instant replies. For example, instead of writing a letter to a friend in another town and waiting weeks for a reply, someone can simply send a text or message that arrives within seconds. This immediacy makes digital tools more appealing, especially among younger generations who have grown up with technology as a core part of daily life.",
+        "Another significant factor is the changing lifestyle and priorities of modern individuals. Busy schedules and increasing demands at work or school leave little time for the thoughtful process of writing letters by hand. A person might find it difficult to sit down and compose a letter that reflects their true feelings, especially when they are juggling multiple responsibilities. Moreover, many people now rely on digital platforms to manage relationships, such as using apps to share photos or update status messages. These alternatives require less effort than handwriting a letter, which involves planning, reflection, and physical effort. This shift reduces the frequency of personal correspondence and weakens emotional bonds that letters can strengthen.",
+        "Despite these trends, there are valid reasons to encourage children to write letters by hand. Handwriting fosters patience, focus, and emotional awareness. When a child writes a letter to their grandmother, for instance, they are forced to pause, reflect, and choose their words carefully. This process builds empathy and strengthens communication skills. Additionally, handwriting helps develop fine motor skills and can improve memory as children learn to associate written words with their meanings. In contrast, typing often leads to superficial exchanges, where messages are quick and impersonal. By teaching children to write by hand, families can nurture deeper connections and a more thoughtful approach to relationships.",
+        "In conclusion, the decline in handwritten letters is largely due to digital convenience and modern lifestyles. However, encouraging children to write letters by hand offers lasting benefits in terms of emotional intelligence and personal development. While technology serves practical purposes, handwriting allows for meaningful expression that cannot be easily replicated online. It is not a matter of choosing between progress and tradition, but of balancing both—using technology wisely while preserving the value of thoughtful, human connection."
+      ],
+      "comment": [],
+      "source": "logbook"
+    }
+  ]
+};

@@ -154,14 +154,17 @@ test("Pages serves every test, recording, figure and Writing sample without a fo
   assert.equal(api.canAddFolder(), false);
   assert.deepEqual(requests, ["./library/index.js"]);
   assert.equal(index.books.length, 22);
-  assert.equal(index.books.flatMap(book => book.tests).length, 86);
+  assert.equal(index.books.flatMap(book => book.tests).length, 136);
+  assert.equal(index.books.find(book => book.id === "originals").tests.length, 52);
 
   const recordings = new Set();
+  const examiners = new Set();
   function checkMedia(data) {
-    for (const [path] of JSON.stringify(data).matchAll(/(?:books|samples)\/[\w/-]+\.(?:webm|webp|svg)/g)) {
+    for (const [path] of JSON.stringify(data).matchAll(/(?:books|samples)\/[\w/-]+\.(?:webm|webp|svg|m4a)/g)) {
       assert.equal(api.libraryUrl(path), "./library/" + path);
       assert.ok(statSync(join(root, path)).size, path);
       if (path.endsWith(".webm")) recordings.add(path);
+      if (path.endsWith(".m4a")) examiners.add(path);
     }
   }
   for (const book of index.books) {
@@ -171,12 +174,13 @@ test("Pages serves every test, recording, figure and Writing sample without a fo
       checkMedia(data);
     }
   }
-  assert.equal(recordings.size, 86);
+  assert.equal(recordings.size, 136);
+  assert.equal(examiners.size, 52);
   const samples = await api.loadSamples();
   assert.equal(samples.task1.length, 54);
   assert.equal(samples.task2.length, 124);
   checkMedia(samples);
-  assert.equal(requests.length, 1 + 86 * 4 + 1);
+  assert.equal(requests.length, 1 + 136 * 4 + 1);
 });
 
 test("Pages installs just the app and index, then caches requested papers but never audio", { skip: !output }, async () => {
@@ -212,6 +216,7 @@ test("Pages installs just the app and index, then caches requested papers but ne
   }
   assert.equal(downloads, 3);
   assert.equal(get("books/21/test-1/listening.webm"), undefined);
+  assert.equal(get("books/originals/test-52/examiner.m4a"), undefined);
 });
 
 // A limited static copy can still be supplemented with a local folder.

@@ -14,7 +14,7 @@ How to practise with IELTS Logbook, where it keeps your progress and how it scor
 
 | Opened from | Tests | Progress |
 | --- | --- | --- |
-| The site | All 86 tests and 178 Writing samples | This browser, for the site |
+| The site | All 136 tests and 178 Writing samples | This browser, for the site |
 | `web/index.html` on disk | `data/library` beside it | This browser, for this file location |
 | Another web server on your computer | `data/library` beside it | This browser, for that address |
 | The local server | `data/library`, served from `/library/` | Files in `data/progress/` |
@@ -25,7 +25,9 @@ Each has its own history, so keep to one, in the same browser. **Logbook → JSO
 
 On a phone, tablet or computer, open **Practice tests** to choose a book or **Study material** to browse Writing samples. The site loads the library directly. You can bookmark the link to a particular test or sample and open it on another device. Progress and drafts stay in the original browser.
 
-The browser caches the app and catalogue, then saves papers and figures as you open them when offline storage is available. Stay online for Listening recordings and material you haven't opened. If you still see just two tests, reload the page once the update has downloaded. Keep your site data to preserve your progress.
+Choose **Logbook Originals** for 52 independent practice tests. Search by topic or chart type, select a number or use **Pick an untried test** on the dashboard. Tap a test name to review answers and replay individual turns in the Listening transcript.
+
+The browser caches the app and catalogue, then saves papers and figures as you open them when offline storage is available. Stay online for Listening and examiner recordings and material you haven't opened. Reload once the update has downloaded. Keep your site data to preserve your progress.
 
 ### From disk
 
@@ -48,7 +50,7 @@ It saves attempts as JSON in `data/progress/attempts/`, audio in `recordings/`, 
 - **Listening** has a sound check, one continuous recording that plays once, four parts and two minutes to check your answers. On its own it can give you more checking time (**Settings**).
 - **Reading** has a 60-minute clock, separately scrolling passages and questions, and a draggable divider. Select text and right-click to highlight it or add a note. The bottom bar shows answered and flagged questions.
 - **Writing** gives you 60 minutes for both tasks, with separate text areas and live word counts. The minimum lengths are 150 and 250 words. Task 2 carries twice the weight of Task 1 in self-assessment.
-- **Speaking** uses a virtual examiner, with optional captions and microphone recording. Part 2 gives you a minute to prepare and up to two minutes to speak. At the sound check, choose an English voice and select **Hear the examiner**. Voices labelled online may send the examiner's questions to the browser's voice service.
+- **Speaking** uses a virtual examiner, with optional captions and microphone recording. Part 2 gives you a minute to prepare and up to two minutes to speak. The Originals use a recorded AI examiner by default. Select **Hear the examiner** to check the sound. If a clip cannot play, the app can use device speech or captions. Voices labelled online may send the examiner's questions to the browser's voice service.
 - **Options** has contrast, text size and help. The submission screen shows unanswered and flagged questions. Reading and Writing on their own also offer untimed practice.
 
 Timing, layout and question counts can vary in older source material. See the [notes on the tests](../data/README.md#notes-on-the-tests).

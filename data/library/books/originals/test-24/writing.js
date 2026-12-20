@@ -1,0 +1,53 @@
+(window.IELTS_LIBRARY = window.IELTS_LIBRARY || { tests: {} }).tests["books/originals/test-24/writing"] = {
+  "schema": 4,
+  "book": "originals",
+  "bookTitle": "Logbook Originals",
+  "test": "test-24",
+  "title": "Test 24",
+  "timeLimit": 3600,
+  "note": null,
+  "tasks": [
+    {
+      "number": 1,
+      "html": "<p>The bar chart shows the percentage of pupils who went to school by bus in three types of area in 2008, 2013, 2018 and 2023.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p><div class=\"task-figure\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 528\" role=\"img\" aria-label=\"Pupils travelling to school by bus (%)\" font-family=\"Arial, sans-serif\" stroke-linejoin=\"round\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><text x=\"18\" y=\"33\" text-anchor=\"start\" font-size=\"23.0\" font-weight=\"700\" fill=\"#152e47\">Pupils travelling to school by bus (%)</text><rect x=\"20\" y=\"52\" width=\"26\" height=\"17\" rx=\"2\" fill=\"#147c79\"/><text x=\"57\" y=\"68\" text-anchor=\"start\" font-size=\"18.0\" font-weight=\"400\" fill=\"#152e47\">Rural areas</text><rect x=\"184.4\" y=\"52\" width=\"26\" height=\"17\" rx=\"2\" fill=\"#3456a5\"/><text x=\"221.4\" y=\"68\" text-anchor=\"start\" font-size=\"18.0\" font-weight=\"400\" fill=\"#152e47\">Small towns</text><rect x=\"348.8\" y=\"52\" width=\"26\" height=\"17\" rx=\"2\" fill=\"#d47728\"/><text x=\"385.8\" y=\"68\" text-anchor=\"start\" font-size=\"18.0\" font-weight=\"400\" fill=\"#152e47\">Large cities</text><path d=\"M230 98V482\" fill=\"none\" stroke=\"#40596f\" stroke-width=\"1.5\"/><text x=\"230\" y=\"508\" text-anchor=\"middle\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">0</text><path d=\"M320.4 98V482\" fill=\"none\" stroke=\"#d5dfe8\" stroke-width=\"1.5\"/><text x=\"320.4\" y=\"508\" text-anchor=\"middle\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">20</text><path d=\"M410.8 98V482\" fill=\"none\" stroke=\"#d5dfe8\" stroke-width=\"1.5\"/><text x=\"410.8\" y=\"508\" text-anchor=\"middle\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">40</text><path d=\"M501.2 98V482\" fill=\"none\" stroke=\"#d5dfe8\" stroke-width=\"1.5\"/><text x=\"501.2\" y=\"508\" text-anchor=\"middle\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">60</text><path d=\"M591.6 98V482\" fill=\"none\" stroke=\"#d5dfe8\" stroke-width=\"1.5\"/><text x=\"591.6\" y=\"508\" text-anchor=\"middle\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">80</text><path d=\"M682 98V482\" fill=\"none\" stroke=\"#d5dfe8\" stroke-width=\"1.5\"/><text x=\"682\" y=\"508\" text-anchor=\"middle\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">100</text><text x=\"217\" y=\"152\" text-anchor=\"end\" font-size=\"18.0\" font-weight=\"400\" fill=\"#152e47\">2008</text><text x=\"217\" y=\"248\" text-anchor=\"end\" font-size=\"18.0\" font-weight=\"400\" fill=\"#152e47\">2013</text><text x=\"217\" y=\"344\" text-anchor=\"end\" font-size=\"18.0\" font-weight=\"400\" fill=\"#152e47\">2018</text><text x=\"217\" y=\"440\" text-anchor=\"end\" font-size=\"18.0\" font-weight=\"400\" fill=\"#152e47\">2023</text><rect x=\"230\" y=\"109.52\" width=\"375.16\" height=\"22.3744\" rx=\"0\" fill=\"#147c79\"/><text x=\"611.16\" y=\"126.68\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">83</text><rect x=\"230\" y=\"205.52\" width=\"271.2\" height=\"22.3744\" rx=\"0\" fill=\"#147c79\"/><text x=\"507.2\" y=\"222.68\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">60</text><rect x=\"230\" y=\"301.52\" width=\"262.16\" height=\"22.3744\" rx=\"0\" fill=\"#147c79\"/><text x=\"498.16\" y=\"318.68\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">58</text><rect x=\"230\" y=\"397.52\" width=\"158.2\" height=\"22.3744\" rx=\"0\" fill=\"#147c79\"/><text x=\"394.2\" y=\"414.68\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">35</text><rect x=\"230\" y=\"133.84\" width=\"361.6\" height=\"22.3744\" rx=\"0\" fill=\"#3456a5\"/><text x=\"597.6\" y=\"151\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">80</text><rect x=\"230\" y=\"229.84\" width=\"406.8\" height=\"22.3744\" rx=\"0\" fill=\"#3456a5\"/><text x=\"642.8\" y=\"247\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">90</text><rect x=\"230\" y=\"325.84\" width=\"379.68\" height=\"22.3744\" rx=\"0\" fill=\"#3456a5\"/><text x=\"615.68\" y=\"343\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">84</text><rect x=\"230\" y=\"421.84\" width=\"275.72\" height=\"22.3744\" rx=\"0\" fill=\"#3456a5\"/><text x=\"511.72\" y=\"439\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">61</text><rect x=\"230\" y=\"158.16\" width=\"266.68\" height=\"22.3744\" rx=\"0\" fill=\"#d47728\"/><text x=\"502.68\" y=\"175.32\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">59</text><rect x=\"230\" y=\"254.16\" width=\"329.96\" height=\"22.3744\" rx=\"0\" fill=\"#d47728\"/><text x=\"565.96\" y=\"271.32\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">73</text><rect x=\"230\" y=\"350.16\" width=\"334.48\" height=\"22.3744\" rx=\"0\" fill=\"#d47728\"/><text x=\"570.48\" y=\"367.32\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">74</text><rect x=\"230\" y=\"446.16\" width=\"366.12\" height=\"22.3744\" rx=\"0\" fill=\"#d47728\"/><text x=\"602.12\" y=\"463.32\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">81</text></svg></div>",
+      "minutes": 20,
+      "minWords": 150,
+      "prompt": "The bar chart shows the percentage of pupils who went to school by bus in three types of area in 2008, 2013, 2018 and 2023. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    },
+    {
+      "number": 2,
+      "html": "<p>Some people think that the school day should start later for teenagers. Others would keep existing schedules. Discuss both views and give your own opinion.</p><p>Give reasons for your answer and include any relevant examples from your own knowledge or experience.</p>",
+      "minutes": 40,
+      "minWords": 250,
+      "prompt": "Some people think that the school day should start later for teenagers. Others would keep existing schedules. Discuss both views and give your own opinion. Give reasons for your answer and include any relevant examples from your own knowledge or experience."
+    }
+  ],
+  "samples": [
+    {
+      "task": 1,
+      "kind": "model",
+      "band": null,
+      "answer": [
+        "Between 2008 and 2023, the figures for pupils travelling to school by bus were recorded on four occasions. The bar chart gives separate figures for Rural areas, Small towns and Large cities.",
+        "Overall, only one category recorded an overall rise. Rural areas led the other categories in 2008, but Large cities occupied first place in 2023.",
+        "In 2008, the figures ranged from 59% for Large cities to 83% for Rural areas. The difference between the highest and lowest values was 24 percentage points, compared with 46 percentage points in 2023. The figure for Rural areas fell to 60% in 2013 and fell to 58% in 2018. It ended the period at 35%, compared with 83% at the start.",
+        "For Small towns, the change from 80% in 2008 to 61% in 2023 was a decrease of 19 percentage points. The corresponding figures for 2013 and 2018 were 90% and 84% respectively. In the case of Large cities, the figures for the first two years were 59% and 73%. The value subsequently rose to 74% in 2018 and rose to 81% in the final year."
+      ],
+      "comment": [],
+      "source": "logbook"
+    },
+    {
+      "task": 2,
+      "kind": "model",
+      "band": null,
+      "answer": [
+        "In recent years, there has been growing debate about whether school days should start later, especially for teenagers. Some argue that a later start would better align with adolescents’ natural sleep patterns and improve concentration and mental health. Others believe that current schedules are necessary to maintain social order and ensure students have time for extracurriculars. Both perspectives offer valid points, but the potential benefits of shifting school start times for teenagers outweigh the concerns about routine and structure.",
+        "Teenagers naturally go to bed later and wake up later, a biological shift that occurs during adolescence due to changes in their circadian rhythm. If school starts at 8:30 a.m., many students are still groggy and disengaged, which can result in poor classroom performance. For example, a student who struggles with morning classes might find it hard to focus during the first few hours of the day, leading to lower test scores or even absenteeism. A later start, say at 9:00 a.m., would allow them to wake up more naturally, improving alertness and memory retention. This would not only benefit academic outcomes but also reduce stress-related symptoms like anxiety and irritability.",
+        "On the other hand, some people argue that maintaining early school hours is essential for daily routines, such as getting to school on time, attending after-school activities, or participating in extracurriculars. A student who needs to travel a long distance might find it difficult to adjust to a later start, especially if their parents work regular daytime shifts. Also, many teenagers still value early morning classes for social bonding and school culture. However, these concerns can be addressed by adjusting the school day slightly rather than completely changing the schedule. For instance, schools could introduce staggered entry times or flexible arrival policies to balance responsibilities without disrupting daily life.",
+        "In conclusion, while some believe that traditional school hours are vital for routine and structure, the biological realities of teenage sleep cycles strongly support a later start. Students would be more alert, focused, and emotionally stable, which leads to better learning outcomes. Although practical concerns exist, they can be managed through thoughtful planning. Ultimately, schools should prioritise students’ well-being by aligning academic schedules with natural human rhythms, creating a healthier and more effective learning environment for teenagers."
+      ],
+      "comment": [],
+      "source": "logbook"
+    }
+  ]
+};

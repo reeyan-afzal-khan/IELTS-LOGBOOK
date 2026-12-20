@@ -1,9 +1,267 @@
 {
   "id": "originals",
   "title": "Logbook Originals",
-  "note": "Independent practice with synthetic Listening voices, Reading explanations and model Writing answers. Scores are practice estimates.",
+  "note": "Independent, AI-assisted practice. Listening and Speaking use recorded AI voices. The scenarios are illustrative and scores are estimates. Tap a test for transcripts, answer explanations and Writing examples.",
   "tests": [
-    { "id": "test-1", "title": "Test 1", "track": "academic" },
-    { "id": "test-2", "title": "Test 2", "track": "academic" }
+    {
+      "id": "test-1",
+      "title": "Test 1",
+      "track": "academic"
+    },
+    {
+      "id": "test-2",
+      "title": "Test 2",
+      "track": "academic"
+    },
+    {
+      "id": "test-3",
+      "title": "Test 3",
+      "track": "academic"
+    },
+    {
+      "id": "test-4",
+      "title": "Test 4",
+      "track": "academic"
+    },
+    {
+      "id": "test-5",
+      "title": "Test 5",
+      "track": "academic"
+    },
+    {
+      "id": "test-6",
+      "title": "Test 6",
+      "track": "academic"
+    },
+    {
+      "id": "test-7",
+      "title": "Test 7",
+      "track": "academic"
+    },
+    {
+      "id": "test-8",
+      "title": "Test 8",
+      "track": "academic"
+    },
+    {
+      "id": "test-9",
+      "title": "Test 9",
+      "track": "academic"
+    },
+    {
+      "id": "test-10",
+      "title": "Test 10",
+      "track": "academic"
+    },
+    {
+      "id": "test-11",
+      "title": "Test 11",
+      "track": "academic"
+    },
+    {
+      "id": "test-12",
+      "title": "Test 12",
+      "track": "academic"
+    },
+    {
+      "id": "test-13",
+      "title": "Test 13",
+      "track": "academic"
+    },
+    {
+      "id": "test-14",
+      "title": "Test 14",
+      "track": "academic"
+    },
+    {
+      "id": "test-15",
+      "title": "Test 15",
+      "track": "academic"
+    },
+    {
+      "id": "test-16",
+      "title": "Test 16",
+      "track": "academic"
+    },
+    {
+      "id": "test-17",
+      "title": "Test 17",
+      "track": "academic"
+    },
+    {
+      "id": "test-18",
+      "title": "Test 18",
+      "track": "academic"
+    },
+    {
+      "id": "test-19",
+      "title": "Test 19",
+      "track": "academic"
+    },
+    {
+      "id": "test-20",
+      "title": "Test 20",
+      "track": "academic"
+    },
+    {
+      "id": "test-21",
+      "title": "Test 21",
+      "track": "academic"
+    },
+    {
+      "id": "test-22",
+      "title": "Test 22",
+      "track": "academic"
+    },
+    {
+      "id": "test-23",
+      "title": "Test 23",
+      "track": "academic"
+    },
+    {
+      "id": "test-24",
+      "title": "Test 24",
+      "track": "academic"
+    },
+    {
+      "id": "test-25",
+      "title": "Test 25",
+      "track": "academic"
+    },
+    {
+      "id": "test-26",
+      "title": "Test 26",
+      "track": "academic"
+    },
+    {
+      "id": "test-27",
+      "title": "Test 27",
+      "track": "academic"
+    },
+    {
+      "id": "test-28",
+      "title": "Test 28",
+      "track": "academic"
+    },
+    {
+      "id": "test-29",
+      "title": "Test 29",
+      "track": "academic"
+    },
+    {
+      "id": "test-30",
+      "title": "Test 30",
+      "track": "academic"
+    },
+    {
+      "id": "test-31",
+      "title": "Test 31",
+      "track": "academic"
+    },
+    {
+      "id": "test-32",
+      "title": "Test 32",
+      "track": "academic"
+    },
+    {
+      "id": "test-33",
+      "title": "Test 33",
+      "track": "academic"
+    },
+    {
+      "id": "test-34",
+      "title": "Test 34",
+      "track": "academic"
+    },
+    {
+      "id": "test-35",
+      "title": "Test 35",
+      "track": "academic"
+    },
+    {
+      "id": "test-36",
+      "title": "Test 36",
+      "track": "academic"
+    },
+    {
+      "id": "test-37",
+      "title": "Test 37",
+      "track": "academic"
+    },
+    {
+      "id": "test-38",
+      "title": "Test 38",
+      "track": "academic"
+    },
+    {
+      "id": "test-39",
+      "title": "Test 39",
+      "track": "academic"
+    },
+    {
+      "id": "test-40",
+      "title": "Test 40",
+      "track": "academic"
+    },
+    {
+      "id": "test-41",
+      "title": "Test 41",
+      "track": "academic"
+    },
+    {
+      "id": "test-42",
+      "title": "Test 42",
+      "track": "academic"
+    },
+    {
+      "id": "test-43",
+      "title": "Test 43",
+      "track": "academic"
+    },
+    {
+      "id": "test-44",
+      "title": "Test 44",
+      "track": "academic"
+    },
+    {
+      "id": "test-45",
+      "title": "Test 45",
+      "track": "academic"
+    },
+    {
+      "id": "test-46",
+      "title": "Test 46",
+      "track": "academic"
+    },
+    {
+      "id": "test-47",
+      "title": "Test 47",
+      "track": "academic"
+    },
+    {
+      "id": "test-48",
+      "title": "Test 48",
+      "track": "academic"
+    },
+    {
+      "id": "test-49",
+      "title": "Test 49",
+      "track": "academic"
+    },
+    {
+      "id": "test-50",
+      "title": "Test 50",
+      "track": "academic"
+    },
+    {
+      "id": "test-51",
+      "title": "Test 51",
+      "track": "academic"
+    },
+    {
+      "id": "test-52",
+      "title": "Test 52",
+      "track": "academic"
+    }
   ]
 }

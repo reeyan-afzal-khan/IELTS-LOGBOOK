@@ -85,6 +85,7 @@ function testRow(item, skills) {
   return h("article", { class: `test-line${active ? " is-active" : ""}`, "aria-label": title },
     h("header", {},
       h("a", { class: "test-title", href, "aria-label": `${title}, details and study material` }, test.title, icon("right")),
+      item.topic ? h("small", { class: "test-topic", text: item.topic }) : null,
       state ? h("span", { class: `badge ${tone}`, text: state }) : null),
     h("div", { class: "module-list" }, shown.map(mod => moduleRow(item, mod))),
     h("footer", {},
@@ -132,9 +133,16 @@ export async function renderLibrary(params) {
   const status = picker("Status", STATUS, params.get("status"), id => change("status", id));
   Object.assign(state, { book: bookControl.value, test: testControl.value, status: status.value });
   const total = h("span", { role: "status" });
+  const originals = books.find(b => b.id === "originals");
+  const search = h("input", { type: "search", placeholder: "Search topics or chart types",
+    "aria-label": "Search Originals topics", value: params.get("q") ?? "", oninput: () => draw() });
+  const searchBox = h("label", { class: "search-box" }, icon("search"), search);
+  const shortcut = originals && h("button", { class: "btn btn-small btn-quiet", type: "button",
+    onclick: () => change("book", "originals") }, icon("study"), `Originals (${originals.tests.length})`);
   const reset = h("button", { class: "btn btn-small btn-quiet", type: "button", text: "Clear filters",
     onclick: () => {
       for (const key of Object.keys(state)) state[key] = "all";
+      search.value = "";
       draw();
       chips.querySelector("button").focus();
     } });
@@ -149,13 +157,22 @@ export async function renderLibrary(params) {
     bookControl.setChoice(state.book);
     chips.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", String(state.skill === button.value)));
     const skills = state.skill === "all" ? SKILLS : [state.skill];
-    const query = new URLSearchParams(Object.entries(state).filter(([, value]) => value !== "all")).toString();
+    searchBox.hidden = selected?.id !== "originals" || !selected.tests.some(test => test.topics);
+    if (searchBox.hidden) search.value = "";
+    const term = search.value.trim().toLowerCase();
+    const filters = new URLSearchParams(Object.entries(state).filter(([, value]) => value !== "all"));
+    if (term) filters.set("q", search.value.trim());
+    const query = filters.toString();
     const sections = [];
     let count = 0;
     for (const { book, tests } of collection) {
       if (selected && book !== selected) continue;
       const visible = tests.filter(item => {
         if (state.test !== "all" && item.test.id !== state.test) return false;
+        const topics = item.test.topics ?? {};
+        const labels = state.skill === "all" ? Object.values(topics).flat() : topics[state.skill] ?? [];
+        item.topic = labels.find(label => label.toLowerCase().includes(term));
+        if (term && !item.topic) return false;
         const modules = item.available.filter(m => skills.includes(m.skill));
         if (!modules.length) return false;
         const done = modules.some(m => m.count);
@@ -171,9 +188,12 @@ export async function renderLibrary(params) {
       sections.push(bookSection(book, visible, skills));
     }
     reset.hidden = !query;
+    if (shortcut) shortcut.hidden = !!query;
     total.textContent = `${count} test${count === 1 ? "" : "s"} in ${sections.length} book${sections.length === 1 ? "" : "s"}`;
     list.replaceChildren(...sections);
-    if (!count) list.append(h("p", { class: "card empty-note", text: "No tests match these filters. Try another book or clear the filters." }));
+    if (!count) list.append(h("p", { class: "card empty-note", text: term
+      ? "No matching topics. Try a shorter search or choose All skills."
+      : "No tests match these filters. Try another book or clear the filters." }));
     const hash = `#/practice${query ? `?${query}` : ""}`;
     if (location.hash !== hash) window.history.replaceState(null, "", hash);
   }
@@ -193,7 +213,7 @@ export async function renderLibrary(params) {
         active.length ? h("a", { class: "btn btn-primary", href: "#/practice?status=active" }, icon("play"), `Resume practice (${active.length})`) : null)),
     h("div", { class: "practice-toolbar" },
       chips, h("div", { class: "practice-filters" }, books.length > 1 ? bookControl : null, testControl, status)),
-    h("div", { class: "practice-count" }, total, reset),
+    h("div", { class: "practice-count" }, total, shortcut, searchBox, reset),
     list,
     canAddFolder() ? h("div", { class: "notice practice-more" }, icon("practice"),
       h("p", {}, h("b", { text: "Have the full library on this computer?" }),

@@ -13,9 +13,10 @@ The app reads [library](library/). Open [Book 21, Test 1](library/books/21/test-
 | `writing.js` | Both tasks, with model and sample answers and examiner comments |
 | `speaking.js` | Prompts for all three parts |
 | `listening.webm` | One continuous recording for all four parts |
+| `examiner.m4a` | Recorded examiner prompts for a Logbook Original |
 | [figures](library/books/21/test-1/figures/) | Photos, maps, diagrams and charts |
 
-The two independent mocks live in [originals](library/books/originals/). Edit their titles and IDs in [originals.json](sources/originals.json). Each skill uses the same source format as the numbered books. The [Pages build](../tools/build_site.py) publishes both collections and the Writing samples from the generated library.
+The 52 independent mocks live in [originals](library/books/originals/). Edit their titles and IDs in [originals.json](sources/originals.json). Each skill uses the same source format as the numbered books. The [Pages build](../tools/build_site.py) publishes both collections and the Writing samples from the generated library.
 
 The **Study material** page reads [samples](library/samples/). Its `writing.js` holds 54 Task 1 reports and 124 Task 2 essays. The `task-1/` folder holds a scalable drawing and a reference image per report.
 
@@ -32,11 +33,11 @@ data/
 ## Notes on the tests
 
 - Every paper is text with its answer boxes in place. For maps and diagrams, the boxes are under the picture.
-- All 172 Listening and Reading papers have keys. They were checked in December 2026 against the printed keys, which this copy has for all but Book 4 Reading and Books 6 and 10. Where a printed question or key was plainly wrong, the paper follows the passage or recording. The [check report](../docs/check-report.md) lists what changed. In the Originals, **Why?** explains each Reading answer.
+- All 272 Listening and Reading papers have keys. The Cambridge papers were checked against the available printed keys in December 2026. See the [check report](../docs/check-report.md) for exceptions and corrections. The Originals include Reading explanations. Tests 3–52 also point to evidence in the Listening script.
 - Every test has a transcript. Those of Books 4, 6 and 10 were made by machine from the recordings: select a timestamp to listen, and check names, numbers and uncertain words against the audio. The recordings also supplied the missing passages in Book 20 Test 2 Part 3 and Test 3 Part 1.
-- The practice answers added to 15 Cambridge tests and both Originals are independent and ungraded. Each says that it is not from the book.
+- The practice answers added to 15 Cambridge tests and all 52 Originals are independent and ungraded.
 - Select a drawing to enlarge it, then **Zoom in** for detail. **View source scan** or **View source figure** opens the retained image. Maps and process diagrams are schematic, and some unlabelled chart values are approximate: see the [figure notes](sources/writing/README.md).
-- The Originals use synthetic Listening voices. The Cambridge recordings are unchanged.
+- The Originals use prerecorded AI voices for Listening and Speaking. The Cambridge recordings are unchanged.
 - Books 1 and 2 have adapted three-part Speaking tests in place of their earlier role-play format.
 
 ## Edit the sources
@@ -94,9 +95,9 @@ Audio imports require NumPy, FFmpeg and ffprobe. Place `Part 1.mp3` through `Par
 
 ### Regenerate the Originals audio
 
-Playback and routine library builds use the included recordings. Only regenerate audio after changing an Originals script or its voices. Install FFmpeg and run `python -m pip install kokoro-onnx==0.4.7` in a separate Python environment. Put `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the [Kokoro ONNX model release](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) in `tmp/kokoro/`.
+Playback and routine builds use the supplied files. To record a changed script, install FFmpeg and Node.js, then run `python -m pip install supertonic==1.3.1` in a separate Python environment. The first run downloads [Supertonic 3](https://huggingface.co/Supertone/supertonic-3). Generation runs locally.
 
-Close any open players. Run `python tools/import/voice_originals.py` to regenerate both mocks, or add `test-1` or `test-2` to limit the run. This replaces the selected Originals recordings and their part timings in `sources/audio.json`. Run the build and checks above afterwards.
+Close open players. Run `python tools/import/voice_originals.py --skill listening test-3` to replace one recording and its part and turn timings in `sources/audio.json`. Use `--skill speaking` to regenerate the interview audio and clip offsets in `sources/examiner/`. The exporter reads the actual examiner lines from the app. Regenerate affected recordings when those lines change. With no arguments the command records both skills for the entire collection, which can take hours. Rebuild and run the checks above afterwards.
 
 ## Backups
 

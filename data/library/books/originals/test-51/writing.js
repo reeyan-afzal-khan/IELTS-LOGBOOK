@@ -1,0 +1,53 @@
+(window.IELTS_LIBRARY = window.IELTS_LIBRARY || { tests: {} }).tests["books/originals/test-51/writing"] = {
+  "schema": 4,
+  "book": "originals",
+  "bookTitle": "Logbook Originals",
+  "test": "test-51",
+  "title": "Test 51",
+  "timeLimit": 3600,
+  "note": null,
+  "tasks": [
+    {
+      "number": 1,
+      "html": "<p>The bar chart shows the percentage of learners who completed online courses in three different study formats in 2008, 2013, 2018 and 2023.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p><div class=\"task-figure\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 474\" role=\"img\" aria-label=\"Online course completion rates (%)\" font-family=\"Arial, sans-serif\" stroke-linejoin=\"round\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><text x=\"18\" y=\"33\" text-anchor=\"start\" font-size=\"23.0\" font-weight=\"700\" fill=\"#152e47\">Online course completion rates (%)</text><rect x=\"20\" y=\"52\" width=\"26\" height=\"17\" rx=\"2\" fill=\"#147c79\"/><text x=\"57\" y=\"68\" text-anchor=\"start\" font-size=\"18.0\" font-weight=\"400\" fill=\"#152e47\">Evening classes</text><rect x=\"222\" y=\"52\" width=\"26\" height=\"17\" rx=\"2\" fill=\"#3456a5\"/><text x=\"259\" y=\"68\" text-anchor=\"start\" font-size=\"18.0\" font-weight=\"400\" fill=\"#152e47\">Self-paced study</text><rect x=\"433.4\" y=\"52\" width=\"26\" height=\"17\" rx=\"2\" fill=\"#d47728\"/><text x=\"470.4\" y=\"68\" text-anchor=\"start\" font-size=\"18.0\" font-weight=\"400\" fill=\"#152e47\">Weekend classes</text><path d=\"M80 428H725\" fill=\"none\" stroke=\"#40596f\" stroke-width=\"1.5\"/><text x=\"68\" y=\"434\" text-anchor=\"end\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">0</text><path d=\"M80 362H725\" fill=\"none\" stroke=\"#d5dfe8\" stroke-width=\"1.5\"/><text x=\"68\" y=\"368\" text-anchor=\"end\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">20</text><path d=\"M80 296H725\" fill=\"none\" stroke=\"#d5dfe8\" stroke-width=\"1.5\"/><text x=\"68\" y=\"302\" text-anchor=\"end\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">40</text><path d=\"M80 230H725\" fill=\"none\" stroke=\"#d5dfe8\" stroke-width=\"1.5\"/><text x=\"68\" y=\"236\" text-anchor=\"end\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">60</text><path d=\"M80 164H725\" fill=\"none\" stroke=\"#d5dfe8\" stroke-width=\"1.5\"/><text x=\"68\" y=\"170\" text-anchor=\"end\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">80</text><path d=\"M80 98H725\" fill=\"none\" stroke=\"#d5dfe8\" stroke-width=\"1.5\"/><text x=\"68\" y=\"104\" text-anchor=\"end\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">100</text><text x=\"160.625\" y=\"455\" text-anchor=\"middle\" font-size=\"17.0\" font-weight=\"400\" fill=\"#152e47\">2008</text><text x=\"321.875\" y=\"455\" text-anchor=\"middle\" font-size=\"17.0\" font-weight=\"400\" fill=\"#152e47\">2013</text><text x=\"483.125\" y=\"455\" text-anchor=\"middle\" font-size=\"17.0\" font-weight=\"400\" fill=\"#152e47\">2018</text><text x=\"644.375\" y=\"455\" text-anchor=\"middle\" font-size=\"17.0\" font-weight=\"400\" fill=\"#152e47\">2023</text><rect x=\"99.35\" y=\"230\" width=\"37.582\" height=\"198\" rx=\"0\" fill=\"#147c79\"/><text x=\"118.141\" y=\"224\" text-anchor=\"middle\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">60</text><rect x=\"260.6\" y=\"200.3\" width=\"37.582\" height=\"227.7\" rx=\"0\" fill=\"#147c79\"/><text x=\"279.391\" y=\"194.3\" text-anchor=\"middle\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">69</text><rect x=\"421.85\" y=\"286.1\" width=\"37.582\" height=\"141.9\" rx=\"0\" fill=\"#147c79\"/><text x=\"440.641\" y=\"280.1\" text-anchor=\"middle\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">43</text><rect x=\"583.1\" y=\"256.4\" width=\"37.582\" height=\"171.6\" rx=\"0\" fill=\"#147c79\"/><text x=\"601.891\" y=\"250.4\" text-anchor=\"middle\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">52</text><rect x=\"140.2\" y=\"352.1\" width=\"37.582\" height=\"75.9\" rx=\"0\" fill=\"#3456a5\"/><text x=\"158.991\" y=\"346.1\" text-anchor=\"middle\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">23</text><rect x=\"301.45\" y=\"371.9\" width=\"37.582\" height=\"56.1\" rx=\"0\" fill=\"#3456a5\"/><text x=\"320.241\" y=\"365.9\" text-anchor=\"middle\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">17</text><rect x=\"462.7\" y=\"272.9\" width=\"37.582\" height=\"155.1\" rx=\"0\" fill=\"#3456a5\"/><text x=\"481.491\" y=\"266.9\" text-anchor=\"middle\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">47</text><rect x=\"623.95\" y=\"246.5\" width=\"37.582\" height=\"181.5\" rx=\"0\" fill=\"#3456a5\"/><text x=\"642.741\" y=\"240.5\" text-anchor=\"middle\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">55</text><rect x=\"181.05\" y=\"292.7\" width=\"37.582\" height=\"135.3\" rx=\"0\" fill=\"#d47728\"/><text x=\"199.841\" y=\"286.7\" text-anchor=\"middle\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">41</text><rect x=\"342.3\" y=\"253.1\" width=\"37.582\" height=\"174.9\" rx=\"0\" fill=\"#d47728\"/><text x=\"361.091\" y=\"247.1\" text-anchor=\"middle\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">53</text><rect x=\"503.55\" y=\"253.1\" width=\"37.582\" height=\"174.9\" rx=\"0\" fill=\"#d47728\"/><text x=\"522.341\" y=\"247.1\" text-anchor=\"middle\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">53</text><rect x=\"664.8\" y=\"173.9\" width=\"37.582\" height=\"254.1\" rx=\"0\" fill=\"#d47728\"/><text x=\"683.591\" y=\"167.9\" text-anchor=\"middle\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">77</text></svg></div>",
+      "minutes": 20,
+      "minWords": 150,
+      "prompt": "The bar chart shows the percentage of learners who completed online courses in three different study formats in 2008, 2013, 2018 and 2023. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    },
+    {
+      "number": 2,
+      "html": "<p>Many people start online courses but fail to complete them. What leads to this problem? How can course providers help students finish?</p><p>Give reasons for your answer and include any relevant examples from your own knowledge or experience.</p>",
+      "minutes": 40,
+      "minWords": 250,
+      "prompt": "Many people start online courses but fail to complete them. What leads to this problem? How can course providers help students finish? Give reasons for your answer and include any relevant examples from your own knowledge or experience."
+    }
+  ],
+  "samples": [
+    {
+      "task": 1,
+      "kind": "model",
+      "band": null,
+      "answer": [
+        "Between 2008 and 2023, the figures for online course completion rates were recorded on four occasions. The bar chart gives separate figures for Evening classes, Self-paced study and Weekend classes.",
+        "Overall, all but one of the figures increased overall. Evening classes led the other categories in 2008, but Weekend classes occupied first place in 2023.",
+        "In 2008, the figures ranged from 23% for Self-paced study to 60% for Evening classes. The difference between the highest and lowest values was 37 percentage points, compared with 25 percentage points in 2023. Turning to Self-paced study, the initial value of 23% was followed by 17% in 2013. The figure then rose to 47% in 2018, before rising to 55% by 2023.",
+        "The figure for Weekend classes rose to 53% in 2013 and remained at 53% in 2018. It ended the period at 77%, compared with 41% at the start. For Evening classes, the change from 60% in 2008 to 52% in 2023 was a decrease of 8 percentage points. The corresponding figures for 2013 and 2018 were 69% and 43% respectively."
+      ],
+      "comment": [],
+      "source": "logbook"
+    },
+    {
+      "task": 2,
+      "kind": "model",
+      "band": null,
+      "answer": [
+        "In recent years, online learning has become increasingly popular, with many individuals enrolling in courses to gain new skills or advance their careers. Despite this growth, a significant number of learners begin these programmes but never finish. This failure to complete courses often stems from a lack of clear goals, poor time management, and insufficient support from providers. Without understanding why they are taking the course, students may lose motivation quickly, especially when progress feels slow or disconnected from real-life outcomes.",
+        "One major reason for dropout is the absence of a clear learning plan. Students often start online courses with vague intentions, such as “I want to learn something useful,” without setting specific milestones. For instance, someone might begin a course on digital marketing but not know how many weeks they need to commit or what kind of project they should complete each week. Without structure, learners can easily fall behind and feel overwhelmed. This confusion leads to procrastination and eventually disengagement. A student who starts a course on financial planning might abandon it after one week because they don’t see how the knowledge applies to their daily life or career path.",
+        "Course providers also play a crucial role in helping students stay on track. They can design courses with built-in progress checks, weekly goals, and real-world application exercises that make learning more tangible. For example, a course on graphic design could include a monthly project where learners create a mock-up for a local business, giving them a sense of purpose and achievement. Providers should also offer regular feedback and live Q&A sessions to build confidence and reduce isolation. When students feel supported and see progress, they are more likely to continue. Additionally, incorporating flexible deadlines and reminders can reduce the pressure of rigid schedules, allowing learners to fit education into busy lives.",
+        "In conclusion, many people start online courses but fail to finish due to unclear goals, poor time management, and limited support. These challenges can be overcome by course providers who design structured, goal-oriented content with practical applications and consistent engagement. By offering clear milestones, real-life projects, and timely feedback, providers can significantly increase completion rates. Ultimately, student success depends not just on the quality of teaching, but on how well learning is made visible, achievable, and relevant to everyday life."
+      ],
+      "comment": [],
+      "source": "logbook"
+    }
+  ]
+};

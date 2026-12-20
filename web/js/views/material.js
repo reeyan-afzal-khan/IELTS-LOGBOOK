@@ -96,7 +96,8 @@ export function transcriptText(part, answers = {}, player = null, start = 0) {
         const number = piece.match(/^\[Q(\d+)\]$/)?.[1];
         return number ? mark(Number(number)) : rich(piece);
       }));
-      if (Number.isFinite(line.start)) return h("div", { class: "timed-turn" }, replayButton(player, start + line.start), text);
+      if (Number.isFinite(line.start)) return h("div", { class: "timed-turn" }, replayButton(player, start + line.start),
+        line.speaker ? h("div", {}, h("b", { text: line.speaker }), text) : text);
       return spoken ? h("div", { class: "turn" }, h("b", { text: line.speaker }), text) : text;
     }));
 }
@@ -217,7 +218,9 @@ export async function renderMaterial(bookId, testId, kind) {
     h("div", { class: "page-head" }, h("div", {}, h("p", { class: "eyebrow", text: name }), h("h1", { text: item?.title ?? "Study material" }),
       kind === "listening-transcript" && item ? h("p", { text: transcriptParts(test.listening).some(part => part.source === "machine")
         ? "Follow the recording using the time links below."
-        : "Each number marks the words that answer that question. Point to it for the answer." }) : null)),
+        : transcriptParts(test.listening).some(part => part.lines.some(line => Number.isFinite(line.start)))
+          ? "Tap a time to replay that line. The numbers mark where to listen for each answer."
+          : "Each number marks the words that answer that question. Point to it for the answer." }) : null)),
     all.length > 1 ? h("nav", { class: "chips material-tabs", "aria-label": "Study material" }, all.map(entry =>
       h("a", { href: `#/material/${bookId}/${testId}/${entry.kind}`, "aria-current": entry === item ? "page" : undefined }, entry.title))) : null,
     item ? item.view() : h("div", { class: "card" }, h("p", { class: "empty-note", text: "This copy doesn't include this material." })));

@@ -1,9 +1,10 @@
-// Speaking: a practice of the face-to-face test. An on-screen examiner (the browser's own speech
-// voice) runs Parts 1, 2 and 3 as on the day, with captions you can switch off. Each part is
+// Speaking: a recorded examiner or a device voice runs Parts 1, 2 and 3 with optional captions. Each part is
 // recorded so you can listen back and mark yourself. The examiner's words are written for this
 // app; the questions and the Part 2 card come from the library.
 import { h, icon, clock, toast } from "../util.js";
-import { getSettings, saveSettings, saveAttempt, saveWarning, uploadRecording } from "../api.js";
+import { getSettings, saveSettings, saveAttempt, saveWarning, uploadRecording, libraryUrl } from "../api.js";
+
+export const EXAMINER_CHECK = "Hello. This is how the examiner will sound in this test. Can you hear me clearly?";
 
 const PARTS = {
   1: "Introduction and interview. About 4 to 5 minutes.",
@@ -81,7 +82,7 @@ export class SpeakingSession {
     const seed = [...`${this.test.book}${this.test.id}`].reduce((sum, char) => sum + char.charCodeAt(0), 0);
     const opener = OPENERS[seed % OPENERS.length];
 
-    steps.push({ part: 1, say: `${greeting()}. I'm your examiner today. Can you tell me your full name, please?`, answer: true, brief: true });
+    steps.push({ part: 1, say: `${this.test.book === "originals" ? "Hello" : greeting()}. I'm your examiner today. Can you tell me your full name, please?`, answer: true, brief: true });
     steps.push({ part: 1, say: "Thank you. And what shall I call you?", answer: true, brief: true });
     steps.push({ part: 1, say: "And can you tell me where you're from?", answer: true, brief: true });
     steps.push({ part: 1, say: "Thank you. Now, in this first part of the test, I'd like to ask you some questions about yourself." });
@@ -149,6 +150,9 @@ export class SpeakingSession {
 
   destroy() {
     this.token += 1;
+    this.stopClip?.();
+    this.player?.removeAttribute("src");
+    this.player?.load();
     clearInterval(this.interval);
     cancelAnimationFrame(this.meterFrame);
     window.speechSynthesis?.cancel();
@@ -178,22 +182,66 @@ export class SpeakingSession {
   updateVoiceOptions() {
     if (!this.voiceSelect) return;
     const voices = this.englishVoices();
-    this.voiceSelect.hidden = !voices.length;
-    this.voiceSelect.replaceChildren(...voices.map(voice => h("option", {
+    this.voiceSelect.hidden = !voices.length && !this.data.examiner;
+    this.voiceSelect.replaceChildren(...(this.data.examiner ? [h("option", {
+      value: "", text: "Logbook examiner (AI recording)", selected: !this.chosenVoice,
+    })] : []), ...voices.map(voice => h("option", {
       value: voice.voiceURI, text: voice.name + (voice.localService === false ? " (online)" : ""),
-      selected: this.voice?.voiceURI === voice.voiceURI,
+      selected: (!this.data.examiner || !!this.chosenVoice) && this.voice?.voiceURI === voice.voiceURI,
     })));
   }
 
   get canSpeak() {
-    return Boolean(window.speechSynthesis && window.SpeechSynthesisUtterance);
+    return Boolean((this.data.examiner && !this.clipFailed && !this.chosenVoice) ||
+      (window.speechSynthesis && window.SpeechSynthesisUtterance));
+  }
+
+  // Each paper has one recording. Only play a clip for an exact script match.
+  playClip([start, end]) {
+    const audio = this.player ??= new Audio(libraryUrl(this.data.examiner.src));
+    return new Promise((resolve, reject) => {
+      const finish = error => {
+        if (this.stopClip !== stop) return;
+        this.stopClip = null;
+        clearInterval(timer);
+        audio.pause();
+        audio.onerror = audio.onended = null;
+        if (error) reject(error);
+        else resolve();
+      };
+      const stop = () => finish();
+      this.stopClip = stop;
+      let previous = start, last = performance.now();
+      const timer = setInterval(() => {
+        if (!audio.seeking && audio.currentTime >= end) return stop();
+        if (audio.currentTime !== previous) {
+          previous = audio.currentTime;
+          last = performance.now();
+        } else if (performance.now() - last > 8000) finish(new Error("Audio stalled"));
+      }, 40);
+      audio.onended = stop;
+      audio.onerror = () => finish(new Error("Missing recording"));
+      audio.currentTime = start;
+      audio.play().catch(finish);
+    });
   }
 
   /** Say a line; resolves when it has been said (or after reading time without a voice). */
-  speak(text) {
+  async speak(text) {
+    this.stopClip?.();
+    const clip = this.data.examiner?.clips[text];
+    if (clip && !this.chosenVoice && !this.clipFailed) {
+      try {
+        return await this.playClip(clip);
+      } catch {
+        this.clipFailed = true;
+        this.showCaption();
+        toast("Examiner recording unavailable. Using device speech or captions.", "bad");
+      }
+    }
     return new Promise(resolve => {
       const synth = window.speechSynthesis;
-      if (!this.canSpeak) {
+      if (!synth || !window.SpeechSynthesisUtterance) {
         setTimeout(resolve, readingTime(text));
         return;
       }
@@ -280,13 +328,19 @@ export class SpeakingSession {
     });
     const voice = h("button", { class: "x-btn x-btn-secondary", type: "button" }, icon("volume"), "Hear the examiner");
     this.voiceSelect = h("select", { class: "x-voice", "aria-label": "Examiner voice", onchange: event => {
+      this.stopClip?.();
+      this.clipFailed = false;
       this.chosenVoice = event.target.value;
       this.voice = this.pickVoice();
     } });
     this.updateVoiceOptions();
-    voice.addEventListener("click", () => this.speak("Hello. This is how the examiner will sound in this test. Can you hear me clearly?"));
+    voice.addEventListener("click", () => this.speak(EXAMINER_CHECK));
     const next = h("button", { class: "x-btn", type: "button", text: "Continue" });
-    next.addEventListener("click", () => this.renderInstructions());
+    next.addEventListener("click", () => {
+      this.stopClip?.();
+      window.speechSynthesis?.cancel();
+      this.renderInstructions();
+    });
     this.screen(
       h("div", { class: "x-pre-icon" }, icon("speaking")),
       h("h1", { text: "Check your microphone and sound" }),

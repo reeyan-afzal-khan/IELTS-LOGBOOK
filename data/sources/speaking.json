@@ -3546,5 +3546,2055 @@
     ]
    }
   ]
+ },
+ "originals/test-3": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Public gardens",
+    "questions": [
+     "Are there any gardens in your area that anyone can visit?",
+     "What do you enjoy doing in a garden?",
+     "Did you spend much time in gardens as a child?",
+     "If you could design a public garden, what would you put in it?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a place close to home where you enjoy watching people.",
+   "points": [
+    "where it is",
+    "when you go there",
+    "who you usually see"
+   ],
+   "explain": "and explain what makes this a good place to observe people."
+  },
+  "part3": [
+   {
+    "topic": "People in public places",
+    "questions": [
+     "What makes some places particularly attractive to people who are on their own?",
+     "Why might people enjoy seeing other people even when they have no intention of talking to them?",
+     "How does the design of a public space affect the way strangers interact?"
+    ]
+   },
+   {
+    "topic": "Privacy in public",
+    "questions": [
+     "How have mobile phones changed the way people behave in shared spaces?",
+     "Should people have to ask permission before photographing strangers in the street?",
+     "How should a city decide whether to install cameras in a public square?"
+    ]
+   }
+  ]
+ },
+ "originals/test-4": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Cooking for friends",
+    "questions": [
+     "Do you usually cook for your friends when you're having a social gathering?",
+     "What kind of food do you tend to prefer when cooking for friends?",
+     "Have you ever made a meal for friends that didn’t turn out as expected?",
+     "Would you ever consider cooking a special dish for friends in the future?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a practical skill you learnt by watching someone else.",
+   "points": [
+    "what the skill is",
+    "who you watched",
+    "how you practised it"
+   ],
+   "explain": "and explain why watching helped you learn."
+  },
+  "part3": [
+   {
+    "topic": "Learning practical skills",
+    "questions": [
+     "Has society changed in the way people learn practical skills these days?",
+     "Why do you think people are more likely to learn skills by watching others than through formal training?",
+     "How have changes in technology affected the way we pass on practical knowledge?"
+    ]
+   },
+   {
+    "topic": "Sharing knowledge",
+    "questions": [
+     "Are there any social groups today that rely more on shared learning than on traditional teaching?",
+     "What might be the long-term effects of relying on online tutorials for everyday skills?",
+     "How do you think this trend of learning by observation affects community connections?"
+    ]
+   }
+  ]
+ },
+ "originals/test-5": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Music on the move",
+    "questions": [
+     "Do you ever listen to music when you're commuting?",
+     "What’s your favourite type of music to listen to on the bus or train?",
+     "Have you ever had a memorable experience listening to a song while travelling somewhere?",
+     "Is there a song you think might become popular in the future for people who travel a lot?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a song that brings back a particular memory.",
+   "points": [
+    "what the song is",
+    "when you first heard it",
+    "what it reminds you of"
+   ],
+   "explain": "and explain why the memory is important to you."
+  },
+  "part3": [
+   {
+    "topic": "Music and memory",
+    "questions": [
+     "How has music influenced social behaviour in recent years?",
+     "Has there been a major change in how people use music in their daily lives over the past decade?",
+     "Why do you think certain songs become so widely shared on social media?"
+    ]
+   },
+   {
+    "topic": "Access to music",
+    "questions": [
+     "What are some of the consequences of music being constantly available on devices?",
+     "How do you think music reflects or shapes societal values?",
+     "Can you compare how music is experienced in urban areas versus rural communities today?"
+    ]
+   }
+  ]
+ },
+ "originals/test-6": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Weather forecasts",
+    "questions": [
+     "Do you prefer sunny weather or rainy weather?",
+     "Do most people in your country plan their weekend activities based on the weather forecast?",
+     "Have you ever had to cancel a trip because of bad weather?",
+     "Would you be likely to go on a holiday during a period of heavy rain?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe an occasion when poor weather changed your plans.",
+   "points": [
+    "where you were going",
+    "what the weather was like",
+    "what you decided to do instead"
+   ],
+   "explain": "and explain how you felt about the change."
+  },
+  "part3": [
+   {
+    "topic": "Planning for bad weather",
+    "questions": [
+     "How has technology changed the way people prepare for bad weather?",
+     "Is it fair to say that climate change is making extreme weather more common?",
+     "What do you think are the biggest challenges cities face when dealing with severe weather?"
+    ]
+   },
+   {
+    "topic": "Public forecasts",
+    "questions": [
+     "Have societal attitudes towards outdoor activities changed over the past decade?",
+     "Why do some communities seem to be better prepared for storms than others?",
+     "What might happen if governments stopped investing in weather prediction systems?"
+    ]
+   }
+  ]
+ },
+ "originals/test-7": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Keeping in touch",
+    "questions": [
+     "Do you prefer texting or calling people when you're in touch?",
+     "What do you usually do when you haven’t seen someone for a while?",
+     "Can you remember a time when a message or call really changed how you felt about something?",
+     "Have you ever thought about staying in touch with someone even if it’s not easy?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a conversation that made you reconsider a decision.",
+   "points": [
+    "who you spoke to",
+    "what you had planned",
+    "what the other person said"
+   ],
+   "explain": "and explain why the conversation affected your decision."
+  },
+  "part3": [
+   {
+    "topic": "Personal decisions",
+    "questions": [
+     "Has society changed in the last decade when it comes to how people communicate?",
+     "Why do you think people are starting to rely more on digital messages rather than face-to-face talks?",
+     "How do you think social media has affected the way decisions are made in communities?"
+    ]
+   },
+   {
+    "topic": "Social connections",
+    "questions": [
+     "Is it fair to say that modern life makes people less patient when it comes to waiting for replies?",
+     "What would happen if most people stopped using smartphones for communication altogether?",
+     "How might future generations deal with loneliness if they don’t have regular contact with others?"
+    ]
+   }
+  ]
+ },
+ "originals/test-8": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Wearing watches",
+    "questions": [
+     "Do you prefer wearing a smartwatch or a traditional analogue watch?",
+     "Do you ever wear a watch when you're busy with work or other things?",
+     "Have you ever bought a watch as a gift for someone and found it useful?",
+     "Would you like to have a watch that can show the weather or tell time in different time zones in the future?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a time you had to wait longer than you expected.",
+   "points": [
+    "what you were waiting for",
+    "where you waited",
+    "how you passed the time"
+   ],
+   "explain": "and explain what made the wait memorable."
+  },
+  "part3": [
+   {
+    "topic": "Attitudes to waiting",
+    "questions": [
+     "How has waiting for longer than expected become more common in modern society?",
+     "Why do you think people are less patient with each other these days compared to the past?",
+     "In what ways do long waits affect social interactions in public places?"
+    ]
+   },
+   {
+    "topic": "The value of time",
+    "questions": [
+     "Are there any situations where people today still wait much longer than they should?",
+     "How have changes in technology made waiting feel different over time?",
+     "What might happen if people stopped waiting for others in everyday life?"
+    ]
+   }
+  ]
+ },
+ "originals/test-9": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Board games",
+    "questions": [
+     "Do you prefer playing board games alone or with others?",
+     "What’s your usual routine when you play board games at home?",
+     "Can you remember a time when you won a board game that really surprised you?",
+     "Have you ever considered starting a new board game that combines traditional rules with modern ideas?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a game you enjoyed learning as a child.",
+   "points": [
+    "what the game was",
+    "who taught you to play",
+    "what the rules were"
+   ],
+   "explain": "and explain why learning the game was enjoyable."
+  },
+  "part3": [
+   {
+    "topic": "Children's games",
+    "questions": [
+     "How has society’s approach to leisure activities changed over the past few decades?",
+     "Why do you think board games are still popular despite digital entertainment?",
+     "Are there any significant differences in how children play games now compared to when you were young?"
+    ]
+   },
+   {
+    "topic": "Competition and cooperation",
+    "questions": [
+     "What might happen if board games completely disappeared from social life?",
+     "Could the values taught through board games influence broader societal attitudes?",
+     "What impact do you think competitive games have on teamwork and cooperation in communities?"
+    ]
+   }
+  ]
+ },
+ "originals/test-10": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Small shops",
+    "questions": [
+     "Do you often go into small shops when you're out and about?",
+     "What do you usually buy in a local shop?",
+     "Have you ever had a really memorable experience in a small shop?",
+     "Would you ever consider opening a small shop yourself in the future?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a business you would like to start with a friend.",
+   "points": [
+    "what you would sell or offer",
+    "who you would work with",
+    "how you would find customers"
+   ],
+   "explain": "and explain why you would choose this person as a business partner."
+  },
+  "part3": [
+   {
+    "topic": "Starting a business",
+    "questions": [
+     "How has shopping behaviour changed over the last decade?",
+     "Why do you think people are moving away from traditional shops now?",
+     "What do you think is the biggest challenge facing local businesses today?"
+    ]
+   },
+   {
+    "topic": "Local economies",
+    "questions": [
+     "How might increased online shopping affect community spaces like town centres?",
+     "In what ways do you see small businesses helping to build stronger communities?",
+     "Could a new business in a small town have a bigger impact than one in a big city?"
+    ]
+   }
+  ]
+ },
+ "originals/test-11": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Birds",
+    "questions": [
+     "Do you prefer watching birds in the wild or in a garden?",
+     "What time of day do you usually spot birds being most active?",
+     "Have you ever had a memorable experience watching birds in their natural habitat?",
+     "Would you like to see more wildlife protected in urban areas in the future?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe an interesting animal you saw in its natural surroundings.",
+   "points": [
+    "what it was",
+    "where you saw it",
+    "what it was doing"
+   ],
+   "explain": "and explain why it caught your attention."
+  },
+  "part3": [
+   {
+    "topic": "Wildlife encounters",
+    "questions": [
+     "How has human activity changed the way animals live and interact with their environment over the past few decades?",
+     "What do you think are the main reasons why people are becoming more aware of animal conservation today?",
+     "Could you compare how birds behave in rural areas versus city environments?"
+    ]
+   },
+   {
+    "topic": "Protecting habitats",
+    "questions": [
+     "What are some potential long-term effects if wildlife habitats continue to shrink due to development?",
+     "How might climate change influence bird migration patterns in the coming years?",
+     "Are there any social policies you think could help protect animals and their natural surroundings better?"
+    ]
+   }
+  ]
+ },
+ "originals/test-12": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Travelling by bus",
+    "questions": [
+     "Do you prefer taking the bus to work or using another form of transport?",
+     "What’s your usual routine when you take the bus to get somewhere?",
+     "Have you ever had a particularly memorable experience on a bus journey?",
+     "Would you ever consider taking the bus more often in the future?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a journey that turned out better than you expected.",
+   "points": [
+    "where you went",
+    "who you travelled with",
+    "what you had expected"
+   ],
+   "explain": "and explain why the journey was a pleasant surprise."
+  },
+  "part3": [
+   {
+    "topic": "Changes in travel",
+    "questions": [
+     "How has public transport use changed in cities over the past decade?",
+     "Why do you think people are choosing buses over cars nowadays?",
+     "Are there any major differences in how people travel in urban areas compared to rural ones?"
+    ]
+   },
+   {
+    "topic": "Access to transport",
+    "questions": [
+     "What might happen if more people started using public transport instead of private vehicles?",
+     "How do you see society’s relationship with transportation changing in the next 20 years?",
+     "Could better bus services actually improve social equality in communities?"
+    ]
+   }
+  ]
+ },
+ "originals/test-13": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Handwriting",
+    "questions": [
+     "Do you prefer handwriting or typing?",
+     "Do you usually write by hand when you're doing schoolwork?",
+     "Can you remember a time when you wrote something by hand and it turned out badly?",
+     "Have you ever considered using handwriting as a way to stay in touch with old friends?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe an important message you received in writing.",
+   "points": [
+    "who sent it",
+    "how you received it",
+    "what the message said"
+   ],
+   "explain": "and explain why it mattered to you."
+  },
+  "part3": [
+   {
+    "topic": "Written communication",
+    "questions": [
+     "How has the way people communicate changed over the past few decades?",
+     "Why do you think social media has become so dominant in everyday life?",
+     "Are there any differences in how people share information now compared to 20 years ago?"
+    ]
+   },
+   {
+    "topic": "The future of handwriting",
+    "questions": [
+     "What might happen if digital communication becomes completely replaced by handwritten notes?",
+     "How do you think technology is affecting trust in written messages?",
+     "Could a return to handwriting in official documents improve transparency in society?"
+    ]
+   }
+  ]
+ },
+ "originals/test-14": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Home decoration",
+    "questions": [
+     "Do you prefer bright colours or calm tones when decorating your home?",
+     "What’s your usual routine when you’re setting up a new room?",
+     "Have you ever completely renovated a space in your house and what was the experience like?",
+     "Would you ever consider converting a spare room into a home office in the future?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a room in someone else's home that you liked.",
+   "points": [
+    "whose home it was",
+    "what the room looked like",
+    "how it was used"
+   ],
+   "explain": "and explain what you liked about the room."
+  },
+  "part3": [
+   {
+    "topic": "Interior design",
+    "questions": [
+     "How has the way people decorate their homes changed over the past decade?",
+     "Why do you think people are increasingly choosing minimalist designs today?",
+     "Is it fair to say that home decoration reflects broader social values?"
+    ]
+   },
+   {
+    "topic": "Changing homes",
+    "questions": [
+     "How might changes in housing costs affect how families design their living spaces?",
+     "Could a person’s choice of furniture reveal more about their lifestyle than their income?",
+     "What might be the long-term consequences of homes becoming more compact due to urbanisation?"
+    ]
+   }
+  ]
+ },
+ "originals/test-15": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Weekend routines",
+    "questions": [
+     "What do you usually do on weekends?",
+     "Do you prefer to spend your weekend at home or out and about?",
+     "Have you ever had a weekend that was completely different from your usual routine?",
+     "Would you like to have a weekend where you do absolutely nothing at all?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a free day you spent in an unusual way.",
+   "points": [
+    "when this was",
+    "what you normally do on a free day",
+    "what you did instead"
+   ],
+   "explain": "and explain how you felt by the end of the day."
+  },
+  "part3": [
+   {
+    "topic": "Leisure time",
+    "questions": [
+     "How has people’s approach to free time changed over the past few decades?",
+     "Why do you think so many people are now choosing to spend their free time indoors rather than outdoors?",
+     "Is it possible that social media is affecting how people spend their weekends today?"
+    ]
+   },
+   {
+    "topic": "Changes in leisure",
+    "questions": [
+     "In your opinion, does a lack of routine in life lead to more stress or better mental health?",
+     "How might society change if more people started to take regular breaks from work and technology?",
+     "What do you think are the main consequences of people spending too much time on screens during free time?"
+    ]
+   }
+  ]
+ },
+ "originals/test-16": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Making lists",
+    "questions": [
+     "When do you find it useful to make a list?",
+     "Do you prefer to write things down on paper or on your phone?",
+     "What was the last thing you forgot to put on a list?",
+     "Would you like to plan your days in more detail?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a goal that took you a long time to achieve.",
+   "points": [
+    "what the goal was",
+    "when you set it",
+    "what difficulties you faced"
+   ],
+   "explain": "and explain what helped you keep going."
+  },
+  "part3": [
+   {
+    "topic": "Setting goals",
+    "questions": [
+     "Why do some people set themselves very ambitious goals?",
+     "How can a teacher tell when a goal is too difficult for a student?",
+     "Should employers reward effort as well as achievement?"
+    ]
+   },
+   {
+    "topic": "Measuring progress",
+    "questions": [
+     "How has technology changed the way we measure progress?",
+     "What are the risks of comparing our own progress with other people's?",
+     "When is it sensible to give up a long-term plan?"
+    ]
+   }
+  ]
+ },
+ "originals/test-17": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Street food",
+    "questions": [
+     "What street food do you usually prefer when you're out and about?",
+     "Do you think people are more likely to try new street food now than they used to?",
+     "Can you remember a time when you tried a street food that completely changed your view of that kind of cuisine?",
+     "Have you ever considered starting your own street food stall in the future?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a meal from another country that you enjoyed.",
+   "points": [
+    "what the meal was",
+    "where you tried it",
+    "who prepared it"
+   ],
+   "explain": "and explain what you especially liked about it."
+  },
+  "part3": [
+   {
+    "topic": "Trying unfamiliar food",
+    "questions": [
+     "How has the way people eat out changed over the past decade in cities like London or Manchester?",
+     "Why do you think international street food is becoming more popular among local communities?",
+     "Are there any big differences between how street food is served in different countries?"
+    ]
+   },
+   {
+    "topic": "Street food and health",
+    "questions": [
+     "What might happen to traditional street food if food safety regulations become stricter?",
+     "How do you think globalisation affects the variety of food available on the streets?",
+     "Could the rise of street food lead to more people making healthier lifestyle choices?"
+    ]
+   }
+  ]
+ },
+ "originals/test-18": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Drawing",
+    "questions": [
+     "Do you prefer drawing with pencils or with coloured pencils?",
+     "What’s your typical routine when you’re drawing something?",
+     "Have you ever drawn a piece of art that you’re still proud of from your past?",
+     "Would you like to see more people drawing in public spaces in the future?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a piece of art you would like to have in your home.",
+   "points": [
+    "what it looks like",
+    "where you saw it",
+    "where you would put it"
+   ],
+   "explain": "and explain why you would like to own it."
+  },
+  "part3": [
+   {
+    "topic": "Choosing art",
+    "questions": [
+     "How has society’s attitude towards visual art changed over the last few decades?",
+     "Why do you think art is still such a powerful influence on how people understand emotions?",
+     "Is there a difference between how traditional art is valued and how digital art is viewed today?"
+    ]
+   },
+   {
+    "topic": "Displaying art",
+    "questions": [
+     "What might happen in communities if more people started creating art together?",
+     "Could art have a greater role in addressing social problems like inequality or climate change?",
+     "How do you think the way we display art in homes has changed since the 1950s?"
+    ]
+   }
+  ]
+ },
+ "originals/test-19": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Names",
+    "questions": [
+     "What’s your favourite name to hear?",
+     "Do you have a regular habit of naming things when you come across them?",
+     "Can you remember a time when someone gave you a name that really stuck with you?",
+     "Would you ever consider giving a new name to something you own in the future?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a person you remember well from your first school.",
+   "points": [
+    "who this person was",
+    "how you met",
+    "what you did together"
+   ],
+   "explain": "and explain why you remember this person so well."
+  },
+  "part3": [
+   {
+    "topic": "School experiences",
+    "questions": [
+     "How has society changed when it comes to people being known by their first names only?",
+     "What do you think are the main reasons people today prefer short or simple names over longer ones?",
+     "Is there a difference in how names are chosen in different countries or cultures?"
+    ]
+   },
+   {
+    "topic": "Names and identity",
+    "questions": [
+     "How might naming traditions reflect broader changes in social values?",
+     "Could the way we choose names be linked to how we view identity and belonging?",
+     "What do you think would happen if schools stopped using formal names and started using nicknames instead?"
+    ]
+   }
+  ]
+ },
+ "originals/test-20": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Team sports",
+    "questions": [
+     "Which team sport do you prefer and why?",
+     "What’s a typical day like when you’re playing or training in a team sport?",
+     "Can you remember a time when you helped someone get better at a team sport?",
+     "Do you think team sports will become more popular in the future?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a time you helped someone improve at a sport.",
+   "points": [
+    "who you helped",
+    "what the person wanted to improve",
+    "how you practised together"
+   ],
+   "explain": "and explain how you knew whether your help made a difference."
+  },
+  "part3": [
+   {
+    "topic": "Coaching and support",
+    "questions": [
+     "How has society’s view of physical activity changed over the past decade?",
+     "Why do you think young people today are less likely to join sports clubs than before?",
+     "In what ways do team sports contribute to social cohesion in communities?"
+    ]
+   },
+   {
+    "topic": "Sport in schools",
+    "questions": [
+     "How do competitive sports influence attitudes about fairness and teamwork in everyday life?",
+     "Are there any differences in how men and women approach team sports today?",
+     "What might happen if schools stopped offering team sports as part of the curriculum?"
+    ]
+   }
+  ]
+ },
+ "originals/test-21": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Local news",
+    "questions": [
+     "Do you prefer reading the local paper or watching the news on TV?",
+     "What do you usually do on a typical weekend morning in your town?",
+     "Can you remember a time when something in the local news really surprised you?",
+     "Have you ever considered moving to a different area because of what’s happening there now?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a news story that affected people in your area.",
+   "points": [
+    "what happened",
+    "how you heard about it",
+    "who was affected"
+   ],
+   "explain": "and explain how people in the area reacted."
+  },
+  "part3": [
+   {
+    "topic": "Local journalism",
+    "questions": [
+     "How has society changed in terms of how people handle emergencies over the past decade?",
+     "Why do you think some communities react more strongly to certain types of news than others?",
+     "Could you compare how people used to respond to local disasters with how they respond today?"
+    ]
+   },
+   {
+    "topic": "Community life",
+    "questions": [
+     "What might happen if similar issues keep growing in urban areas without new solutions?",
+     "How do you see public trust in local institutions changing as more information becomes available online?",
+     "What are the main consequences of people feeling disconnected from their local environment?"
+    ]
+   }
+  ]
+ },
+ "originals/test-22": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Maps",
+    "questions": [
+     "Do you prefer using paper maps or digital ones?",
+     "Do you usually check a map before starting a journey?",
+     "Can you remember a time when you got lost and had to rely on a map?",
+     "Have you ever imagined a future where people no longer need maps at all?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a time you had difficulty finding your way.",
+   "points": [
+    "where you were going",
+    "why you were unsure of the route",
+    "what you did to find your way"
+   ],
+   "explain": "and explain what you learnt from the experience."
+  },
+  "part3": [
+   {
+    "topic": "Finding the way",
+    "questions": [
+     "How has the way people navigate their surroundings changed over the past decade?",
+     "Why do you think technology has made it easier or harder for people to find their way around?",
+     "Are there any places in society where people still rely on traditional methods rather than modern tools?"
+    ]
+   },
+   {
+    "topic": "Navigation skills",
+    "questions": [
+     "What might happen if more people stopped using maps and started relying entirely on GPS?",
+     "How do you think people’s sense of direction has changed because of smartphones?",
+     "Is it possible that not being able to read a map could become a disadvantage in certain situations?"
+    ]
+   }
+  ]
+ },
+ "originals/test-23": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Buying gifts",
+    "questions": [
+     "Who do you find it easiest to choose a present for?",
+     "How do you decide how much to spend on a gift?",
+     "Did you ever make presents for people when you were a child?",
+     "What would you like to give a close friend on their next birthday?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a present that required a lot of thought.",
+   "points": [
+    "who it was for",
+    "what you chose",
+    "what other ideas you considered"
+   ],
+   "explain": "and explain why the choice was difficult."
+  },
+  "part3": [
+   {
+    "topic": "Gift giving",
+    "questions": [
+     "What do children learn from exchanging gifts?",
+     "Why are presents associated with so many celebrations?",
+     "When might a gift make someone feel uncomfortable?"
+    ]
+   },
+   {
+    "topic": "Spending on gifts",
+    "questions": [
+     "How does advertising influence what we give each other?",
+     "Is it better for companies to give staff a present or extra time off?",
+     "What might happen if people stopped buying gifts for festivals?"
+    ]
+   }
+  ]
+ },
+ "originals/test-24": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Morning routines",
+    "questions": [
+     "Do you usually wake up early in the morning?",
+     "What’s your favourite thing to do when you get up in the morning?",
+     "Have you ever stayed up late just to get up early and try something new?",
+     "Would you ever choose to start your day earlier if it meant more time for work or personal goals?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe an early start that was worth the effort.",
+   "points": [
+    "when you got up",
+    "why you had to start early",
+    "what happened that morning"
+   ],
+   "explain": "and explain why you were glad you got up so early."
+  },
+  "part3": [
+   {
+    "topic": "Early starts",
+    "questions": [
+     "How has daily life changed in terms of people starting their day earlier?",
+     "Why do you think some people prefer a relaxed morning routine over an early start?",
+     "Have social habits changed in the past decade when it comes to waking up at dawn?"
+    ]
+   },
+   {
+    "topic": "Managing time",
+    "questions": [
+     "What are the positive effects of people beginning their day early?",
+     "Could an early morning routine help reduce stress in modern society?",
+     "How might changes in lifestyle affect how people manage their time in the future?"
+    ]
+   }
+  ]
+ },
+ "originals/test-25": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Photographs",
+    "questions": [
+     "What do you most enjoy taking photos of?",
+     "How often do you look at your old photographs?",
+     "What do you remember about having your photograph taken at school?",
+     "Is there a place you would like to photograph one day?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a photograph you took that tells a story.",
+   "points": [
+    "what it shows",
+    "where you took it",
+    "who has seen it"
+   ],
+   "explain": "and explain what someone can learn from the photograph."
+  },
+  "part3": [
+   {
+    "topic": "Recording the past",
+    "questions": [
+     "Why do families keep photos of ordinary occasions?",
+     "How reliable are pictures as a record of the past?",
+     "Who should decide which photos belong in a museum?"
+    ]
+   },
+   {
+    "topic": "Sharing photographs",
+    "questions": [
+     "Why do some people share so much of their lives in pictures?",
+     "What responsibilities do photographers have towards the people in their pictures?",
+     "How might editing tools change our trust in news photographs?"
+    ]
+   }
+  ]
+ },
+ "originals/test-26": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Pets",
+    "questions": [
+     "Do you prefer cats or dogs as pets?",
+     "What do you usually do when you're looking after a pet at home?",
+     "Have you ever had a pet that caused a problem in your household?",
+     "Would you ever consider getting a pet that needs a lot of attention?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a responsibility you took on for someone else.",
+   "points": [
+    "who needed your help",
+    "what you had to do",
+    "how long you did it for"
+   ],
+   "explain": "and explain how you felt about taking on the responsibility."
+  },
+  "part3": [
+   {
+    "topic": "Caring for others",
+    "questions": [
+     "How has society changed in terms of people taking on responsibilities for others?",
+     "Why do you think more people today are willing to help out with chores or tasks for others?",
+     "How are responsibilities shared differently in big cities compared to rural areas?"
+    ]
+   },
+   {
+    "topic": "Shared responsibility",
+    "questions": [
+     "What problems might arise if people don’t take on responsibilities in their communities?",
+     "In what ways do you think future generations will handle responsibilities differently?",
+     "Could it be a good thing if more people took on responsibilities without being asked?"
+    ]
+   }
+  ]
+ },
+ "originals/test-27": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Getting around on foot",
+    "questions": [
+     "Do you prefer walking to public transport when you're going to work?",
+     "What do you usually do when you walk somewhere in the city?",
+     "Have you ever walked a long distance just for fun or relaxation?",
+     "Would it be possible for more people to walk instead of drive in the future?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a walk you would like to do again.",
+   "points": [
+    "where the route took you",
+    "what you saw",
+    "who was with you"
+   ],
+   "explain": "and explain why you would enjoy repeating the walk."
+  },
+  "part3": [
+   {
+    "topic": "Walking for pleasure",
+    "questions": [
+     "How has walking changed in cities over the last decade?",
+     "Why do you think people are choosing to walk less nowadays?",
+     "In your opinion, how does walking compare to using a bike for short trips?"
+    ]
+   },
+   {
+    "topic": "Outdoor spaces",
+    "questions": [
+     "What impact do you think urban planning has on people's ability to walk safely?",
+     "Are there any social benefits that come from communities that encourage walking?",
+     "How might changes in climate affect people’s choices about walking outdoors?"
+    ]
+   }
+  ]
+ },
+ "originals/test-28": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Clothes for special occasions",
+    "questions": [
+     "What would you usually wear to a wedding?",
+     "Do you enjoy choosing clothes for special occasions?",
+     "Can you remember an outfit you particularly liked as a child?",
+     "Would you ever rent clothes for an important event?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe an item you bought after saving up for it.",
+   "points": [
+    "what you bought",
+    "how you saved the money",
+    "how long it took"
+   ],
+   "explain": "and explain whether the purchase was worth the effort."
+  },
+  "part3": [
+   {
+    "topic": "Saving money",
+    "questions": [
+     "Why might someone prefer to save up for an item instead of borrowing money?",
+     "Should schools give children more experience of managing a budget?",
+     "What can make it difficult for young adults to save?"
+    ]
+   },
+   {
+    "topic": "Consumer choices",
+    "questions": [
+     "How does advertising affect the way we judge the value of a product?",
+     "Why do some products become more desirable when they are difficult to obtain?",
+     "What would be the consequences if consumers kept their purchases for longer?"
+    ]
+   }
+  ]
+ },
+ "originals/test-29": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Podcasts",
+    "questions": [
+     "Do you listen to podcasts regularly?",
+     "What kind of podcast do you usually prefer?",
+     "Have you ever listened to a podcast that really changed the way you thought about something?",
+     "Would you like to start listening to a podcast about a topic you're not currently interested in?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a programme that taught you about a new subject.",
+   "points": [
+    "what it was about",
+    "how you found it",
+    "what you learnt"
+   ],
+   "explain": "and explain why the subject interested you."
+  },
+  "part3": [
+   {
+    "topic": "Educational media",
+    "questions": [
+     "How has society's approach to learning new skills changed over the past decade?",
+     "Why do you think people are increasingly turning to online content instead of traditional education?",
+     "Are there any major differences in how different age groups learn about new topics today?"
+    ]
+   },
+   {
+    "topic": "Access to learning",
+    "questions": [
+     "What might be the long-term effects of relying more on short-form digital content for knowledge?",
+     "How do you think social media influences public understanding of complex issues?",
+     "Could increased access to free online learning lead to greater equality in education?"
+    ]
+   }
+  ]
+ },
+ "originals/test-30": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Learning vocabulary",
+    "questions": [
+     "Do you prefer learning new vocabulary through flashcards or by reading books?",
+     "What’s your usual routine when you’re trying to improve your vocabulary?",
+     "Can you remember a time when you struggled to use a new word in conversation?",
+     "Would it be possible for schools to include more vocabulary-building activities in the curriculum in the future?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a word or expression you found difficult to use.",
+   "points": [
+    "what it means",
+    "where you learnt it",
+    "how you tried to use it"
+   ],
+   "explain": "and explain what made it difficult to use correctly."
+  },
+  "part3": [
+   {
+    "topic": "Learning languages",
+    "questions": [
+     "Has society changed in terms of how people communicate online compared to in person?",
+     "Why do you think language use has become more casual over the past decade?",
+     "How do you see social media influencing the way young people learn and use new expressions?"
+    ]
+   },
+   {
+    "topic": "Technology and language",
+    "questions": [
+     "What might be the long-term effects of people relying on slang or abbreviations in formal communication?",
+     "In what ways do cultural differences affect how language is used across countries?",
+     "Could the rise of AI tools change the way we think about language learning in the future?"
+    ]
+   }
+  ]
+ },
+ "originals/test-31": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Tools",
+    "questions": [
+     "What tool do you prefer for everyday tasks?",
+     "Do you always use the same tool when doing repairs at home?",
+     "Can you remember a time when a simple tool failed and caused a problem?",
+     "Would it be possible to have tools that are fully automated in the future?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a repair you carried out successfully.",
+   "points": [
+    "what needed fixing",
+    "how it was damaged",
+    "what tools or materials you used"
+   ],
+   "explain": "and explain how you felt when it worked again."
+  },
+  "part3": [
+   {
+    "topic": "Practical repairs",
+    "questions": [
+     "How has the way people maintain their homes changed over the past decade?",
+     "Why do you think more people are relying on DIY solutions nowadays?",
+     "How does DIY repair compare to professional maintenance in terms of cost and quality?"
+    ]
+   },
+   {
+    "topic": "Changing technology",
+    "questions": [
+     "What might happen if there were fewer people learning practical skills like fixing things?",
+     "Are there any major changes in home maintenance due to climate change?",
+     "In what ways do you think society’s trust in technology is affecting how we fix problems?"
+    ]
+   }
+  ]
+ },
+ "originals/test-32": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Seasons",
+    "questions": [
+     "Do you prefer summer or winter?",
+     "What do you usually do in the spring months?",
+     "Have you ever experienced a particularly memorable autumn festival?",
+     "Would you like to live in a place with a more extreme seasonal change in the future?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a seasonal event that you look forward to.",
+   "points": [
+    "what the event is",
+    "when it happens",
+    "how you prepare for it"
+   ],
+   "explain": "and explain what makes it special to you."
+  },
+  "part3": [
+   {
+    "topic": "Seasonal traditions",
+    "questions": [
+     "How has public spending on outdoor events changed over the past decade?",
+     "Why do you think people are increasingly turning to seasonal festivals as a form of social connection?",
+     "Are there any major differences in how communities celebrate seasonal changes compared to other parts of the world?"
+    ]
+   },
+   {
+    "topic": "Environmental change",
+    "questions": [
+     "What impact do seasonal traditions have on local economies?",
+     "Could seasonal celebrations be more inclusive for people who don’t share the same cultural background?",
+     "How might climate change affect traditional seasonal events in the coming years?"
+    ]
+   }
+  ]
+ },
+ "originals/test-33": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Shopping for food",
+    "questions": [
+     "Do you usually go shopping for fresh food at the supermarket or at a local market?",
+     "What’s your favourite type of food to buy when you’re out shopping?",
+     "Have you ever bought something at a market that you later regretted?",
+     "Would you prefer to shop for food online or in person in the future?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a market you enjoyed exploring.",
+   "points": [
+    "where the market was",
+    "what was on sale",
+    "who you went with"
+   ],
+   "explain": "and explain what made the visit enjoyable."
+  },
+  "part3": [
+   {
+    "topic": "Food markets",
+    "questions": [
+     "How has the way people shop for groceries changed over the past decade?",
+     "Why do you think more people are now choosing to buy local produce instead of imported food?",
+     "Are there any major differences between how urban and rural communities approach food shopping today?"
+    ]
+   },
+   {
+    "topic": "Future food supplies",
+    "questions": [
+     "What impact do you think changes in food shopping habits have on the environment?",
+     "How might rising food prices affect the way people make shopping decisions?",
+     "Could you imagine a future where most food is grown right in people’s homes?"
+    ]
+   }
+  ]
+ },
+ "originals/test-34": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Quiet places",
+    "questions": [
+     "Do you prefer quiet places or noisy environments?",
+     "Have you ever found a quiet place that became important to you?",
+     "What do you usually do when you're in a quiet space?",
+     "Is there a place you'd like to go where silence is guaranteed in the future?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a time you needed complete silence to work.",
+   "points": [
+    "what you had to do",
+    "where you chose to work",
+    "what you did to avoid noise"
+   ],
+   "explain": "and explain how the silence affected your work."
+  },
+  "part3": [
+   {
+    "topic": "Noise and concentration",
+    "questions": [
+     "Has society become more or less tolerant of quiet spaces in recent years?",
+     "Why do you think people are increasingly seeking silence in busy urban areas?",
+     "How has the way people communicate changed over time in terms of noise levels?"
+    ]
+   },
+   {
+    "topic": "Silence in daily life",
+    "questions": [
+     "Are there any social groups that naturally value silence more than others?",
+     "What might happen if public spaces were designed to reduce noise and encourage calm?",
+     "Could complete silence ever be a desirable part of everyday life in society?"
+    ]
+   }
+  ]
+ },
+ "originals/test-35": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Library visits",
+    "questions": [
+     "Do you prefer going to the library or staying at home to read?",
+     "What time of day do you usually visit a library?",
+     "Have you ever stayed at a library for a long time to read or study?",
+     "Would you like to go to a library in a different country in the future?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a book you recommended to another person.",
+   "points": [
+    "what it was about",
+    "who you recommended it to",
+    "how you described it"
+   ],
+   "explain": "and explain why you thought this person would enjoy it."
+  },
+  "part3": [
+   {
+    "topic": "Choosing books",
+    "questions": [
+     "How has reading habits changed in society over the past few decades?",
+     "Why do you think people are turning to online books instead of physical ones now?",
+     "In your opinion, how does access to books affect social equality?"
+    ]
+   },
+   {
+    "topic": "Encouraging reading",
+    "questions": [
+     "Are there any differences in book borrowing between urban and rural areas?",
+     "What might happen if libraries stopped offering free access to reading materials?",
+     "How do you think schools should teach children about the value of reading?"
+    ]
+   }
+  ]
+ },
+ "originals/test-36": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Daily exercise",
+    "questions": [
+     "When is it easiest for you to fit exercise into your day?",
+     "Do you prefer to exercise alone or with other people?",
+     "What kind of exercise did you enjoy at school?",
+     "Is there a new activity you would like to try?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a new routine that was initially hard to maintain.",
+   "points": [
+    "what you decided to do",
+    "why you started",
+    "what got in the way"
+   ],
+   "explain": "and explain what helped you establish the routine."
+  },
+  "part3": [
+   {
+    "topic": "Forming habits",
+    "questions": [
+     "Why can it be hard to keep up a new routine?",
+     "Do people tend to form good habits more easily in a group?",
+     "How useful are rewards for encouraging children to develop regular habits?"
+    ]
+   },
+   {
+    "topic": "Active lifestyles",
+    "questions": [
+     "How has working from home changed people's daily routines?",
+     "Should employers set aside time for exercise during the working day?",
+     "How could towns be designed to make an active lifestyle easier?"
+    ]
+   }
+  ]
+ },
+ "originals/test-37": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Fixing appointments",
+    "questions": [
+     "Do you usually prefer to book appointments in advance or on the day?",
+     "What’s a typical routine you follow when arranging meetings with others?",
+     "Can you remember a time when you had to deal with a missed appointment?",
+     "Have you ever thought about using technology to make group bookings easier?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe an occasion when you had to organise a group.",
+   "points": [
+    "who was involved",
+    "what you needed to achieve",
+    "how you divided the work"
+   ],
+   "explain": "and explain what you found most challenging."
+  },
+  "part3": [
+   {
+    "topic": "Organising groups",
+    "questions": [
+     "How has the way people organise social events changed over the past decade?",
+     "Why do you think groups are still struggling to coordinate plans today?",
+     "In your opinion, is it harder for large groups to plan activities now compared to the past?"
+    ]
+   },
+   {
+    "topic": "Communication and planning",
+    "questions": [
+     "What might happen if more people stopped relying on phone calls to organise events?",
+     "How do you think social media has affected group coordination in modern life?",
+     "Could better communication tools lead to more successful group outings overall?"
+    ]
+   }
+  ]
+ },
+ "originals/test-38": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "The night sky",
+    "questions": [
+     "Do you ever find yourself looking up at the night sky when you're alone?",
+     "What time of night do you usually look at the stars?",
+     "Have you ever gone on a camping trip where you saw something amazing in the sky?",
+     "Would it be possible to live in a place where you could see the stars every night?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a scientific subject you would like to understand better.",
+   "points": [
+    "what it is",
+    "how you became interested in it",
+    "how you would study it"
+   ],
+   "explain": "and explain why you would like to learn more."
+  },
+  "part3": [
+   {
+    "topic": "Interest in science",
+    "questions": [
+     "How has society’s relationship with science changed over the past few decades?",
+     "Why do you think people are becoming more interested in scientific topics these days?",
+     "Is it fair to say that technological progress has made life better for most people?"
+    ]
+   },
+   {
+    "topic": "Science in public life",
+    "questions": [
+     "How do you think climate change is affecting the way we understand natural phenomena?",
+     "What would be the biggest social consequence if everyone had access to a basic science education?",
+     "Could the spread of scientific knowledge lead to more balanced public decisions in politics?"
+    ]
+   }
+  ]
+ },
+ "originals/test-39": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Making videos",
+    "questions": [
+     "Do you prefer making short videos or longer documentaries?",
+     "What time of day do you usually record videos?",
+     "Have you ever made a video that went viral or got a lot of views?",
+     "Do you think video content will become more popular in the future?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a short video that made a lasting impression on you.",
+   "points": [
+    "where you saw it",
+    "who made it",
+    "what happened in the video"
+   ],
+   "explain": "and explain why you still remember it."
+  },
+  "part3": [
+   {
+    "topic": "Online videos",
+    "questions": [
+     "Has society changed its approach to sharing personal stories online?",
+     "Why do you think people are increasingly turning to videos instead of written articles?",
+     "How has technology affected the way we communicate with each other?"
+    ]
+   },
+   {
+    "topic": "Changing audiences",
+    "questions": [
+     "Could video sharing lead to more misunderstandings in conversations?",
+     "What might happen if everyone started making videos about their daily lives?",
+     "Are there any differences between how young people and older generations use video content?"
+    ]
+   }
+  ]
+ },
+ "originals/test-40": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Borrowing things",
+    "questions": [
+     "Do you prefer borrowing books or electronics from others?",
+     "What do you usually do when you need to borrow something from a friend?",
+     "Can you remember a time when you borrowed something and it didn’t come back?",
+     "Have you ever thought about lending something to someone in the future?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe something useful that you lent to another person.",
+   "points": [
+    "what it was",
+    "who borrowed it",
+    "what they needed it for"
+   ],
+   "explain": "and explain how you felt about lending it."
+  },
+  "part3": [
+   {
+    "topic": "Sharing possessions",
+    "questions": [
+     "How has the way people borrow things changed over the past few decades?",
+     "Why do you think people are more likely to lend things now than in the past?",
+     "Are there any social groups where borrowing is more common than in others?"
+    ]
+   },
+   {
+    "topic": "Changes in borrowing",
+    "questions": [
+     "What might happen if people stopped lending things to each other?",
+     "How do you think technology has affected whether we trust each other to borrow items?",
+     "Could it be possible that borrowing physical items is becoming less important in modern society?"
+    ]
+   }
+  ]
+ },
+ "originals/test-41": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Holiday accommodation",
+    "questions": [
+     "Have you ever stayed in a holiday cottage before?",
+     "What do you usually look for when choosing where to stay on holiday?",
+     "Can you remember a holiday accommodation experience that was particularly memorable?",
+     "Would you ever consider staying in a house shared by strangers instead of a hotel?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a place where you stayed for just one night.",
+   "points": [
+    "where it was",
+    "why you stayed there",
+    "what the accommodation was like"
+   ],
+   "explain": "and explain whether you would stay there again."
+  },
+  "part3": [
+   {
+    "topic": "Places to stay",
+    "questions": [
+     "How has the way people live in rural areas changed over the past decade?",
+     "What do you think are the main reasons behind the rise in remote living?",
+     "Is it fair to say that urban and rural communities are becoming more different from each other?"
+    ]
+   },
+   {
+    "topic": "Tourism and communities",
+    "questions": [
+     "How might changes in travel habits affect housing patterns in small towns?",
+     "What consequences could there be for local communities if more people start staying in holiday homes?",
+     "Do you think government policies should encourage or restrict holiday accommodation in popular areas?"
+    ]
+   }
+  ]
+ },
+ "originals/test-42": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Colours",
+    "questions": [
+     "What’s your favourite colour and why?",
+     "Do you have a specific colour that you always associate with a certain time of day?",
+     "Can you remember a time when you were really excited about a particular colour?",
+     "Would you ever want to live in a house with unusual coloured walls in the future?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a building with an unusual appearance.",
+   "points": [
+    "where it is",
+    "what it is used for",
+    "what it looks like"
+   ],
+   "explain": "and explain how it differs from nearby buildings."
+  },
+  "part3": [
+   {
+    "topic": "Building design",
+    "questions": [
+     "How do you think modern cities are changing in terms of design and appearance?",
+     "What do you think causes people to build buildings that look very different from normal ones?",
+     "How does the way people live in cities compare to how they lived fifty years ago?"
+    ]
+   },
+   {
+    "topic": "The character of cities",
+    "questions": [
+     "Are there any social consequences when a building looks out of place in its surroundings?",
+     "Could having unusual-looking buildings actually make a community feel more connected?",
+     "What do you think would happen if all new buildings were required to have a unique design?"
+    ]
+   }
+  ]
+ },
+ "originals/test-43": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Learning to swim",
+    "questions": [
+     "Did you always prefer swimming in a lake rather than a pool?",
+     "What did your typical swim routine look like when you were learning?",
+     "Can you remember a time when you really struggled to learn swimming?",
+     "Do you think swimming skills will become more accessible for people in the future?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a difficult thing you finally learnt to do.",
+   "points": [
+    "what you learnt",
+    "how you first tried it",
+    "who helped you"
+   ],
+   "explain": "and explain what eventually made it possible for you to succeed."
+  },
+  "part3": [
+   {
+    "topic": "Learning new skills",
+    "questions": [
+     "How has society’s approach to physical activity changed over the past few decades?",
+     "Why do you think so many people still avoid participating in outdoor sports today?",
+     "Is it fair to say that access to swimming facilities is now more equal across different communities?"
+    ]
+   },
+   {
+    "topic": "Confidence and independence",
+    "questions": [
+     "How do you see the role of physical education in schools changing in the next ten years?",
+     "Are there any other activities people find difficult but eventually learn to master?",
+     "What impact do you think learning such skills has on people’s confidence in general?"
+    ]
+   }
+  ]
+ },
+ "originals/test-44": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Eating outdoors",
+    "questions": [
+     "Do you usually eat outside when you're with friends?",
+     "Is there a particular type of food you prefer to eat outdoors?",
+     "Have you ever had a memorable meal while eating outside in a public space?",
+     "Would you like to see more outdoor seating areas built in city centres in the future?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe an outdoor space that was improved in your neighbourhood.",
+   "points": [
+    "where it is",
+    "what it used to be like",
+    "what was changed"
+   ],
+   "explain": "and explain how people benefit from the improvements."
+  },
+  "part3": [
+   {
+    "topic": "Public spaces",
+    "questions": [
+     "How do you think improvements in public spaces affect community interaction?",
+     "What changes have you noticed in how people use outdoor areas over the past decade?",
+     "Why do you think some communities invest more in green spaces than others?"
+    ]
+   },
+   {
+    "topic": "Outdoor design",
+    "questions": [
+     "Could you compare how urban parks are managed in different countries?",
+     "What might happen if cities stopped improving public outdoor spaces?",
+     "How do you see the balance between convenience and sustainability in outdoor design?"
+    ]
+   }
+  ]
+ },
+ "originals/test-45": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Pocket money",
+    "questions": [
+     "Do you always spend your pocket money the same way?",
+     "Have you ever saved all your pocket money for a big purchase?",
+     "What do you think is the most important thing to consider when deciding how much pocket money to give someone?",
+     "Would you prefer to receive pocket money in cash or through a bank account?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a financial decision you made when you were younger.",
+   "points": [
+    "what the decision was",
+    "what alternatives you had",
+    "whose advice you considered"
+   ],
+   "explain": "and explain how you view that decision now."
+  },
+  "part3": [
+   {
+    "topic": "Money and young people",
+    "questions": [
+     "How has society’s view on financial independence changed over the past few decades?",
+     "What do you think are the main reasons people today are more likely to borrow money than to save it?",
+     "In your opinion, has the rise of digital payments made spending habits more transparent or more secretive?"
+    ]
+   },
+   {
+    "topic": "Financial independence",
+    "questions": [
+     "How do you think economic inequality affects decisions people make about money in everyday life?",
+     "Are there any social trends that make it harder for young people to manage their finances today?",
+     "What might happen if governments stopped offering financial support to young adults entering the workforce?"
+    ]
+   }
+  ]
+ },
+ "originals/test-46": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Learning local history",
+    "questions": [
+     "What do you think people in your town remember most about their local history?",
+     "Do you prefer visiting historical sites or reading about them in books?",
+     "Can you recall a time when you learned something new about your area’s past from a family member?",
+     "Would you ever want to live in a place where the local history is more visible and celebrated?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe an older person who told you an interesting story.",
+   "points": [
+    "who this person was",
+    "when you heard the story",
+    "what the story was about"
+   ],
+   "explain": "and explain why it stayed in your mind."
+  },
+  "part3": [
+   {
+    "topic": "Learning from older people",
+    "questions": [
+     "How has society’s attitude towards tradition changed over the last few decades?",
+     "Why do you think stories passed down from older generations are still valued today?",
+     "In your opinion, how have technological advances affected people’s interest in local history?"
+    ]
+   },
+   {
+    "topic": "The value of stories",
+    "questions": [
+     "Are there any differences between how younger and older people view historical events now?",
+     "What might happen if communities stopped preserving their local stories altogether?",
+     "Could a simple story from an older person actually influence broader social change?"
+    ]
+   }
+  ]
+ },
+ "originals/test-47": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Water at home",
+    "questions": [
+     "Do you prefer drinking tap water or bottled water at home?",
+     "Do you usually have a regular routine when you use water in your kitchen?",
+     "Have you ever had a situation where you accidentally wasted a lot of water at home?",
+     "Would it be possible to reduce water usage in homes in the future?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a change that helped you waste less of something.",
+   "points": [
+    "what you used to waste",
+    "what prompted you to change",
+    "what you do differently now"
+   ],
+   "explain": "and explain how successful the change has been."
+  },
+  "part3": [
+   {
+    "topic": "Reducing waste",
+    "questions": [
+     "How do you think society deals with waste overall these days?",
+     "Has there been a big change in how people manage resources over the past few decades?",
+     "What do you think are the main reasons people still waste things like electricity or food?"
+    ]
+   },
+   {
+    "topic": "Patterns of consumption",
+    "questions": [
+     "How does the way we use resources in developed countries compare to those in less developed ones?",
+     "Could reducing waste in one area lead to bigger changes across society?",
+     "What might happen if more people started being mindful about what they use every day?"
+    ]
+   }
+  ]
+ },
+ "originals/test-48": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Text messages",
+    "questions": [
+     "Do you usually prefer texting over calling when talking to friends?",
+     "What time of day do most people tend to check their messages on their phones?",
+     "Can you remember a time when a text message caused a big misunderstanding?",
+     "Do you think it’s likely that people will stop using text messages altogether in the next decade?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a misunderstanding that you managed to resolve.",
+   "points": [
+    "who was involved",
+    "how the confusion arose",
+    "what you did to clear things up"
+   ],
+   "explain": "and explain what you would do differently next time."
+  },
+  "part3": [
+   {
+    "topic": "Misunderstandings",
+    "questions": [
+     "How has technology changed the way people communicate with each other over the past 20 years?",
+     "Why do you think younger generations place more trust in online messages than in face-to-face conversations?",
+     "Are there any social issues today that feel more urgent than others when it comes to communication?"
+    ]
+   },
+   {
+    "topic": "Clear communication",
+    "questions": [
+     "How have misunderstandings in digital communication affected relationships in families or workplaces?",
+     "What do you think will happen if people continue to rely more on short messages rather than long, detailed talks?",
+     "Could a lack of clarity in text messages lead to bigger problems in society, like mistrust or conflict?"
+    ]
+   }
+  ]
+ },
+ "originals/test-49": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Local festivals",
+    "questions": [
+     "Do you have a favourite local festival that you always go to?",
+     "What do you usually do during the biggest festival in your area?",
+     "Have you ever attended a festival that was particularly memorable?",
+     "Would you like to see a new festival introduced in your town in the future?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a public event you helped to organise.",
+   "points": [
+    "what the event was",
+    "who else helped",
+    "what your role was"
+   ],
+   "explain": "and explain what you found rewarding about the experience."
+  },
+  "part3": [
+   {
+    "topic": "Community events",
+    "questions": [
+     "How has public engagement with community events changed over the past decade?",
+     "Why do you think people are increasingly turning to online platforms for social activities now?",
+     "Is there a difference in how festivals are celebrated in rural versus urban areas?"
+    ]
+   },
+   {
+    "topic": "Cultural participation",
+    "questions": [
+     "What do you think are the main reasons behind declining attendance at traditional public gatherings?",
+     "How might changes in technology affect future community events?",
+     "Could increased government support help improve access to cultural activities for everyone?"
+    ]
+   }
+  ]
+ },
+ "originals/test-50": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Using a bicycle",
+    "questions": [
+     "How often do you travel by bicycle?",
+     "Where near your home would you most enjoy cycling?",
+     "Who taught you to ride a bicycle?",
+     "Would you take a cycling holiday in the future?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a route you travel along regularly.",
+   "points": [
+    "where you go",
+    "how you normally travel",
+    "what you pass on the way"
+   ],
+   "explain": "and explain what you would change about the route."
+  },
+  "part3": [
+   {
+    "topic": "Everyday journeys",
+    "questions": [
+     "What influences the route people take to work?",
+     "How do long journeys to work affect family life?",
+     "Why might people continue to drive even when public transport is available?"
+    ]
+   },
+   {
+    "topic": "Urban transport",
+    "questions": [
+     "How could cities make it easier to combine different forms of transport?",
+     "Should cyclists and pedestrians be given more space on busy streets?",
+     "What effect could free public transport have on the design of cities?"
+    ]
+   }
+  ]
+ },
+ "originals/test-51": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Learning online",
+    "questions": [
+     "Do you prefer learning online or in person?",
+     "What does a typical day of online learning look like for you?",
+     "Have you ever found it difficult to understand something online, and how did you manage it?",
+     "Do you think online learning will become more common in the future?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a person who explained something difficult very clearly.",
+   "points": [
+    "who this person was",
+    "what you were trying to understand",
+    "how the person explained it"
+   ],
+   "explain": "and explain why the explanation worked for you."
+  },
+  "part3": [
+   {
+    "topic": "Explaining difficult ideas",
+    "questions": [
+     "How do people today explain complex ideas in a simple way?",
+     "Has the way we share information changed over the last few decades?",
+     "Why do some people find it harder to understand complicated topics than others?"
+    ]
+   },
+   {
+    "topic": "Communication in society",
+    "questions": [
+     "How do clear explanations in education compare to those in the workplace?",
+     "What might happen if everyone relied on simple explanations for difficult subjects?",
+     "Could clearer communication in society lead to better decisions overall?"
+    ]
+   }
+  ]
+ },
+ "originals/test-52": {
+  "source": "originals",
+  "part1": [
+   {
+    "topic": "Moving house",
+    "questions": [
+     "Have you ever preferred one type of house to another when moving?",
+     "Do you usually plan your moves well in advance or do you go with the flow?",
+     "Can you remember a time when you struggled to adjust after moving to a new house?",
+     "Is it likely that people will continue to move more often in the future?"
+    ]
+   }
+  ],
+  "part2": {
+   "task": "Describe a change in your life that felt difficult at first.",
+   "points": [
+    "what changed",
+    "when it happened",
+    "how you dealt with it"
+   ],
+   "explain": "and explain what you think about the change now."
+  },
+  "part3": [
+   {
+    "topic": "Adapting to change",
+    "questions": [
+     "How has technology changed the way people live in their homes over the past decade?",
+     "Are modern cities becoming less welcoming to people who don’t own property?",
+     "What do you think causes major social changes in communities, like shifts in housing patterns?"
+    ]
+   },
+   {
+    "topic": "Moving home",
+    "questions": [
+     "How do you see the gap between rich and poor in access to good housing developing?",
+     "Could changes in government policy affect how families decide where to live?",
+     "Is there a difference in how younger and older generations approach moving house?"
+    ]
+   }
+  ]
  }
 }

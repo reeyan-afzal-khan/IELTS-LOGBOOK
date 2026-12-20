@@ -27,6 +27,15 @@
 .practice-count { justify-content: space-between; color: var(--muted); font-size: 13px; min-height: 38px; margin: 0 0 10px; }
 .practice-count [role="status"] { scroll-margin-top: 75px; }
 .practice-count button { color: var(--brand-ink); }
+.practice-count .search-box { flex: 0 1 320px; margin-left: auto; }
+.practice-count .search-box[hidden] { display: none; }
+@container (max-width: 600px) {
+  .practice-count { flex-wrap: wrap; }
+  .practice-count .search-box { flex: 1 1 100%; order: -1; }
+  .practice-count .search-box input { font-size: 16px; }
+}
+.test-topic { display: block; font-size: 12px; color: var(--muted); line-height: 1.35; text-wrap: pretty; }
+.test-line header .test-topic { flex-basis: 100%; overflow-wrap: anywhere; }
 @container (max-width: 970px) {
   .practice-toolbar { display: grid; grid-template-columns: minmax(0, 1fr); }
   .practice-toolbar .chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }

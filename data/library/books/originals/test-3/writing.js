@@ -1,0 +1,54 @@
+(window.IELTS_LIBRARY = window.IELTS_LIBRARY || { tests: {} }).tests["books/originals/test-3/writing"] = {
+  "schema": 4,
+  "book": "originals",
+  "bookTitle": "Logbook Originals",
+  "test": "test-3",
+  "title": "Test 3",
+  "timeLimit": 3600,
+  "note": null,
+  "tasks": [
+    {
+      "number": 1,
+      "html": "<p>The bar chart shows the number of visits to four tourist attractions in one region in 1995, 2000, 2005 and 2010.</p><p>Summarise the information by selecting and reporting the main features, and make comparisons where relevant.</p><div class=\"task-figure\"><svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 760 632\" role=\"img\" aria-label=\"Annual visits to local attractions (thousands)\" font-family=\"Arial, sans-serif\" stroke-linejoin=\"round\"><rect width=\"100%\" height=\"100%\" fill=\"white\"/><text x=\"18\" y=\"33\" text-anchor=\"start\" font-size=\"23.0\" font-weight=\"700\" fill=\"#152e47\">Annual visits to local attractions (thousands)</text><rect x=\"20\" y=\"52\" width=\"26\" height=\"17\" rx=\"2\" fill=\"#147c79\"/><text x=\"57\" y=\"68\" text-anchor=\"start\" font-size=\"18.0\" font-weight=\"400\" fill=\"#152e47\">Art gallery</text><rect x=\"184.4\" y=\"52\" width=\"26\" height=\"17\" rx=\"2\" fill=\"#3456a5\"/><text x=\"221.4\" y=\"68\" text-anchor=\"start\" font-size=\"18.0\" font-weight=\"400\" fill=\"#152e47\">Museum</text><rect x=\"301.8\" y=\"52\" width=\"26\" height=\"17\" rx=\"2\" fill=\"#d47728\"/><text x=\"338.8\" y=\"68\" text-anchor=\"start\" font-size=\"18.0\" font-weight=\"400\" fill=\"#152e47\">Aquarium</text><rect x=\"438\" y=\"52\" width=\"26\" height=\"17\" rx=\"2\" fill=\"#8651a0\"/><text x=\"475\" y=\"68\" text-anchor=\"start\" font-size=\"18.0\" font-weight=\"400\" fill=\"#152e47\">Castle</text><path d=\"M230 98V586\" fill=\"none\" stroke=\"#40596f\" stroke-width=\"1.5\"/><text x=\"230\" y=\"612\" text-anchor=\"middle\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">0</text><path d=\"M320.4 98V586\" fill=\"none\" stroke=\"#d5dfe8\" stroke-width=\"1.5\"/><text x=\"320.4\" y=\"612\" text-anchor=\"middle\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">20</text><path d=\"M410.8 98V586\" fill=\"none\" stroke=\"#d5dfe8\" stroke-width=\"1.5\"/><text x=\"410.8\" y=\"612\" text-anchor=\"middle\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">40</text><path d=\"M501.2 98V586\" fill=\"none\" stroke=\"#d5dfe8\" stroke-width=\"1.5\"/><text x=\"501.2\" y=\"612\" text-anchor=\"middle\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">60</text><path d=\"M591.6 98V586\" fill=\"none\" stroke=\"#d5dfe8\" stroke-width=\"1.5\"/><text x=\"591.6\" y=\"612\" text-anchor=\"middle\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">80</text><path d=\"M682 98V586\" fill=\"none\" stroke=\"#d5dfe8\" stroke-width=\"1.5\"/><text x=\"682\" y=\"612\" text-anchor=\"middle\" font-size=\"17.0\" font-weight=\"400\" fill=\"#40596f\">100</text><text x=\"217\" y=\"165\" text-anchor=\"end\" font-size=\"18.0\" font-weight=\"400\" fill=\"#152e47\">1995</text><text x=\"217\" y=\"287\" text-anchor=\"end\" font-size=\"18.0\" font-weight=\"400\" fill=\"#152e47\">2000</text><text x=\"217\" y=\"409\" text-anchor=\"end\" font-size=\"18.0\" font-weight=\"400\" fill=\"#152e47\">2005</text><text x=\"217\" y=\"531\" text-anchor=\"end\" font-size=\"18.0\" font-weight=\"400\" fill=\"#152e47\">2010</text><rect x=\"230\" y=\"112.64\" width=\"293.8\" height=\"21.3256\" rx=\"0\" fill=\"#147c79\"/><text x=\"529.8\" y=\"129.23\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">65</text><rect x=\"230\" y=\"234.64\" width=\"257.64\" height=\"21.3256\" rx=\"0\" fill=\"#147c79\"/><text x=\"493.64\" y=\"251.23\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">57</text><rect x=\"230\" y=\"356.64\" width=\"140.12\" height=\"21.3256\" rx=\"0\" fill=\"#147c79\"/><text x=\"376.12\" y=\"373.23\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">31</text><rect x=\"230\" y=\"478.64\" width=\"99.44\" height=\"21.3256\" rx=\"0\" fill=\"#147c79\"/><text x=\"335.44\" y=\"495.23\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">22</text><rect x=\"230\" y=\"135.82\" width=\"76.84\" height=\"21.3256\" rx=\"0\" fill=\"#3456a5\"/><text x=\"312.84\" y=\"152.41\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">17</text><rect x=\"230\" y=\"257.82\" width=\"194.36\" height=\"21.3256\" rx=\"0\" fill=\"#3456a5\"/><text x=\"430.36\" y=\"274.41\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">43</text><rect x=\"230\" y=\"379.82\" width=\"239.56\" height=\"21.3256\" rx=\"0\" fill=\"#3456a5\"/><text x=\"475.56\" y=\"396.41\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">53</text><rect x=\"230\" y=\"501.82\" width=\"375.16\" height=\"21.3256\" rx=\"0\" fill=\"#3456a5\"/><text x=\"611.16\" y=\"518.41\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">83</text><rect x=\"230\" y=\"159\" width=\"153.68\" height=\"21.3256\" rx=\"0\" fill=\"#d47728\"/><text x=\"389.68\" y=\"175.59\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">34</text><rect x=\"230\" y=\"281\" width=\"293.8\" height=\"21.3256\" rx=\"0\" fill=\"#d47728\"/><text x=\"529.8\" y=\"297.59\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">65</text><rect x=\"230\" y=\"403\" width=\"221.48\" height=\"21.3256\" rx=\"0\" fill=\"#d47728\"/><text x=\"457.48\" y=\"419.59\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">49</text><rect x=\"230\" y=\"525\" width=\"352.56\" height=\"21.3256\" rx=\"0\" fill=\"#d47728\"/><text x=\"588.56\" y=\"541.59\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">78</text><rect x=\"230\" y=\"182.18\" width=\"375.16\" height=\"21.3256\" rx=\"0\" fill=\"#8651a0\"/><text x=\"611.16\" y=\"198.77\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">83</text><rect x=\"230\" y=\"304.18\" width=\"221.48\" height=\"21.3256\" rx=\"0\" fill=\"#8651a0\"/><text x=\"457.48\" y=\"320.77\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">49</text><rect x=\"230\" y=\"426.18\" width=\"271.2\" height=\"21.3256\" rx=\"0\" fill=\"#8651a0\"/><text x=\"507.2\" y=\"442.77\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">60</text><rect x=\"230\" y=\"548.18\" width=\"117.52\" height=\"21.3256\" rx=\"0\" fill=\"#8651a0\"/><text x=\"353.52\" y=\"564.77\" text-anchor=\"start\" font-size=\"16.0\" font-weight=\"400\" fill=\"#152e47\">26</text></svg></div>",
+      "minutes": 20,
+      "minWords": 150,
+      "prompt": "The bar chart shows the number of visits to four tourist attractions in one region in 1995, 2000, 2005 and 2010. Summarise the information by selecting and reporting the main features, and make comparisons where relevant."
+    },
+    {
+      "number": 2,
+      "html": "<p>Some cities have started converting car parks into public gardens. Do the advantages of this policy outweigh the disadvantages?</p><p>Give reasons for your answer and include any relevant examples from your own knowledge or experience.</p>",
+      "minutes": 40,
+      "minWords": 250,
+      "prompt": "Some cities have started converting car parks into public gardens. Do the advantages of this policy outweigh the disadvantages? Give reasons for your answer and include any relevant examples from your own knowledge or experience."
+    }
+  ],
+  "samples": [
+    {
+      "task": 1,
+      "kind": "model",
+      "band": null,
+      "answer": [
+        "The chart compares the annual attendance figures for a castle, a museum, an art gallery and an aquarium at five-year intervals from 1995 to 2010.",
+        "Overall, the two attractions that were least popular at the start of the period had become the most visited by the end. Only the museum recorded an increase at every point shown.",
+        "The castle attracted 83,000 visits in 1995, almost five times as many as the museum, which received just 17,000. By 2000 the gap had narrowed to 6,000. Despite a brief recovery to 60,000 visits in 2005, the castle finished the period at only 26,000. The museum, by contrast, reached 83,000 in 2010, matching the castle's initial figure.",
+        "The art gallery experienced a steady decline from 65,000 visits to 22,000. Attendance at the aquarium followed a less consistent pattern. It almost doubled from 34,000 to 65,000 in the first five years, fell to 49,000 in 2005 and then rose sharply to 78,000, just 5,000 below the museum."
+      ],
+      "comment": [],
+      "source": "logbook"
+    },
+    {
+      "task": 2,
+      "kind": "model",
+      "band": null,
+      "answer": [
+        "A row of parked cars can occupy as much space as a small neighbourhood garden. In a densely populated city where many families live in flats, I think the benefit of giving that land to the public usually justifies the inconvenience to drivers, provided that people who genuinely need to arrive by car can still do so.",
+        "The strongest objection to removing a car park concerns access. A parent collecting a heavy item from a shop may be able to arrange delivery instead. A person who has difficulty walking and needs to visit a nearby clinic has fewer alternatives. If the nearest available space is now several streets away, a routine appointment can become a considerable undertaking. Before converting a site, the council should investigate who uses it and reserve suitable spaces close to essential services.",
+        "There is, however, a cost to retaining a car park which is rarely included in the price of a ticket. On a hot afternoon, a large paved surface offers little shelter to anyone walking past. Replacing part of it with trees and benches gives older residents somewhere to rest on the way to the shops. A route that was previously too demanding may become manageable again. In this respect, a carefully designed garden can itself improve access.",
+        "The same space can meet quite different needs throughout the day. Office workers might eat lunch there, children could play after school and neighbours could meet in the evening without having to buy anything. A parking space occupied by a commuter for nine hours offers a much narrower benefit.",
+        "I would therefore favour conversion in neighbourhoods short of green space. Retaining a small number of accessible bays and a loading area would address the most serious objections while leaving most of the land available for everyone to enjoy."
+      ],
+      "comment": [],
+      "source": "logbook"
+    }
+  ]
+};

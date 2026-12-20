@@ -466,7 +466,10 @@ function firstPractice(items, index, settings, hasHistory, resume) {
   function chooseTest(item, remember = true) {
     const { test, resumeHref, start, href, ready } = item;
     if (remember) writeJson("ielts.practice-selection", { book: item.book.id, test: test.id });
-    for (const button of tests.children) button.setAttribute("aria-pressed", String(button.value === test.id));
+    for (const button of tests.children) {
+      if (button.setChoice) button.setChoice(test.id);
+      else if (button.value) button.setAttribute("aria-pressed", String(button.value === test.id));
+    }
     selection.textContent = `${item.book.title.replace(/^Cambridge IELTS /, "Book ")} · ${test.title}`;
     const mock = resumeHref || (ready && start);
     actions.replaceChildren(
@@ -488,7 +491,17 @@ function firstPractice(items, index, settings, hasHistory, resume) {
   }
   function chooseBook(id, selected) {
     const choices = items.filter(item => item.book.id === id);
-    tests.replaceChildren(...choices.map(item => h("button", {
+    if (choices.length > 4) {
+      const started = new Set(choices.filter(i => i.mine.length || i.resume || i.modules.some(m => m.saved)).map(i => i.test.id));
+      const control = picker("Test", choices.map(i => [i.test.id, i.test.title]), selected?.test.id,
+        value => chooseTest(choices.find(i => i.test.id === value)), { started });
+      const fresh = choices.filter(i => !started.has(i.test.id));
+      tests.replaceChildren(control);
+      if (fresh.length > 1) tests.append(h("button", { type: "button", text: "Pick an untried test", onclick: () => {
+        const pool = fresh.filter(i => i.test.id !== control.value);
+        chooseTest(pool[Math.floor(Math.random() * pool.length)]);
+      } }));
+    } else tests.replaceChildren(...choices.map(item => h("button", {
       type: "button", value: item.test.id, text: item.test.title, onclick: () => chooseTest(item),
     })));
     chooseTest(selected ?? choices[0], !selected);
@@ -505,6 +518,7 @@ function firstPractice(items, index, settings, hasHistory, resume) {
     h("div", { class: "start-heading" }, h("h2", {}, "Practise by skill", selection), link("#/practice", items.length > 2 ? `All ${items.length} tests` : "All tests")),
     modules,
     h("div", { class: "start-foot" },
+      books.some(book => book.id === "originals") ? link("#/practice?book=originals", "Logbook Originals", "study") : null,
       resume ? link("#/practice?status=active", "Unfinished tests", "clock") : link("#/logbook", "Open logbook", "logbook"),
       index.samples?.writing ? link("#/study", "Writing samples", "writing")
         : canAddFolder() ? link("#/connect", "Open your library folder") : null));

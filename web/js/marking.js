@@ -265,17 +265,22 @@ export const BAND_GUIDE = {
   4: "Limited: basic competence; frequent problems with understanding and expression.",
 };
 
-export function criteriaBand(scores) {
-  const values = Object.values(scores ?? {}).filter(Number.isFinite);
-  return values.length ? roundBand(values.reduce((a, b) => a + b, 0) / values.length) : null;
+function criteriaMean(scores, criteria) {
+  const values = criteria.map(({ id }) => scores?.[id]);
+  if (!values.every(value => Number.isFinite(value) && value >= 0 && value <= 9)) return null;
+  return values.reduce((a, b) => a + b, 0) / values.length;
 }
 
-/** Task 2 counts twice as much as Task 1. */
+export function criteriaBand(scores, criteria = scores?.task != null ? WRITING_CRITERIA : SPEAKING_CRITERIA) {
+  const mean = criteriaMean(scores, criteria);
+  return mean === null ? null : roundBand(mean);
+}
+
+/** Combine the two complete, unrounded means. Task 2 counts twice. */
 export function writingBand(tasks) {
-  const bands = tasks.map(task => ({ band: criteriaBand(task.scores), weight: task.number === 2 ? 2 : 1 })).filter(item => item.band !== null);
-  if (!bands.length) return null;
-  const weight = bands.reduce((sum, item) => sum + item.weight, 0);
-  return roundBand(bands.reduce((sum, item) => sum + item.band * item.weight, 0) / weight);
+  const mean = number => criteriaMean(tasks?.find(task => task.number === number)?.scores, WRITING_CRITERIA);
+  const first = mean(1), second = mean(2);
+  return first === null || second === null ? null : roundBand((first + 2 * second) / 3);
 }
 
 // --- Analytics -------------------------------------------------------------------------------------
@@ -292,6 +297,11 @@ export const ERROR_TAGS = [
 ];
 
 export function attemptBand(attempt) {
+  // Older reviews cached a band after the very first click. Leave manual entries alone.
+  if (attempt?.kind === "test") {
+    if (attempt.skill === "writing" && attempt.writing) return writingBand(attempt.writing.tasks);
+    if (attempt.skill === "speaking" && attempt.speaking) return criteriaBand(attempt.speaking.scores);
+  }
   return Number.isFinite(attempt?.score?.band) ? attempt.score.band : Number.isFinite(attempt?.band) ? attempt.band : null;
 }
 
@@ -346,12 +356,12 @@ export function analyse(attempts) {
     const day = localDay(when);
     const spent = attempt.durationSec ?? (attempt.minutes ? attempt.minutes * 60 : 0);
     seconds += spent || 0;
-    days[day] = (days[day] ?? 0) + Math.max(1, Math.round((spent || 600) / 60));
+    days[day] = (days[day] ?? 0) + Math.round((spent || 0) / 60);
   }
   let streak = 0;
   for (let cursor = new Date(); ; cursor.setDate(cursor.getDate() - 1)) {
     const day = localDay(cursor);
-    if (days[day]) streak += 1;
+    if (Object.hasOwn(days, day)) streak += 1;
     else if (streak > 0 || day !== localDay(new Date())) break;
   }
 

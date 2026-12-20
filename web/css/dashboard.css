@@ -127,6 +127,12 @@
 .dash-next:hover { color: var(--brand-ink); }
 .dash-next > .icon { margin-left: auto; }
 .dash-next small { display: block; color: var(--ink-2); font-size: 12px; }
+.practice-focus { display: grid; gap: 9px; margin-top: 16px; }
+.practice-focus h3 { font-size: 15px; margin: 0; }
+.practice-focus p { font-size: 13px; color: var(--ink-2); margin: 0; line-height: 1.5; }
+.practice-focus details { font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; }
+.practice-focus summary { cursor: pointer; }
+.practice-focus details p { margin-top: 6px; }
 .dash-caption { color: var(--muted); font-size: 13px; margin: 0; }
 .findings, .reco-list { list-style: none; margin: 0; padding: 0; }
 .findings li, .reco-list li { font-size: 14px; padding: 12px 0; color: var(--ink-2); }

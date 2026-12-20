@@ -395,3 +395,46 @@ table.data tr.clickable:hover td { background: var(--surface-2); }
 .speak-topic ul, .speak-card ul { margin: 0 0 12px; padding-left: 18px; color: var(--ink-2); font-size: 14px; }
 .speak-card { border: 1px solid var(--line-2); border-radius: 10px; padding: 12px 14px; background: var(--surface-2); font-size: 14px; }
 .speak-card p { margin: 0 0 6px; }
+
+/* Short reviews use the original question paper, outside the timed runner. */
+.retry-banner, .retry-bar { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding: 16px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); margin-bottom: 18px; }
+.dash-body .retry-banner { margin-bottom: 0; }
+.retry-symbol { display: grid; place-items: center; color: var(--brand-ink); background: var(--brand-soft); width: 42px; height: 42px; border-radius: 12px; }
+.retry-symbol .icon { width: 22px; height: 22px; }
+.retry-intro { flex: 1 1 250px; }
+.retry-intro h2, .retry-pane h2 { font-size: 16px; margin: 0; }
+.retry-intro p, .retry-row p { font-size: 14px; color: var(--ink-2); margin: 3px 0 0; }
+.retry-counts { display: grid; gap: 2px; }
+.retry-counts, .retry-bar, .retry-row small { font-size: 13px; color: var(--ink-2); }
+.retry-bar { padding: 12px 16px; gap: 12px; }
+.retry-jump { display: flex; gap: 6px; flex-wrap: wrap; margin-right: auto; }
+.retry-jump button { font: inherit; font-weight: 700; color: var(--ink); background: var(--surface); border: 1px solid var(--line-2); min-width: 38px; min-height: 38px; border-radius: 9px; cursor: pointer; }
+.retry-jump button.filled { color: var(--brand-ink); background: var(--brand-soft); border-color: var(--brand); }
+.retry-work { display: grid; gap: 18px; grid-template-columns: minmax(0,1fr); }
+.retry-work.reading { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.retry-work:not(.reading) .x-paper { margin: auto; }
+.retry-pane h2 { margin-bottom: 8px; }
+.retry-pane .review-paper { max-height: clamp(320px, 58vh, 780px); }
+.retry-pane .x-paper .retry-inactive { opacity: .38; cursor: default; }
+.retry-pane .x-paper .retry-active { accent-color: #086c5a; }
+.retry-pane .x-paper .retry-active.x-gap { border: 2px solid #086c5a; background: #f2fbf8; }
+.retry-pane .x-paper :is(.x-opt,.x-choice label):has(.retry-active) { background: #e7f6f0; border-radius: 4px; }
+.retry-pane .x-paper .retry-active:focus-visible { outline: 3px solid var(--x-accent); outline-offset: 2px; }
+.retry-results { padding: 0; list-style: none; }
+.retry-row { display: grid; grid-template-columns: 110px minmax(0, 1fr) auto; align-items: start; justify-items: start; gap: 8px 16px; padding: 12px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.retry-transcript { margin: 16px 0; }
+.retry-transcript summary { cursor: pointer; font-weight: 700; color: var(--brand-ink); }
+.retry-view .tile-note:empty { display: none; }
+@media (max-width: 980px) {
+  .retry-work.reading { grid-template-columns: minmax(0, 1fr); }
+  .retry-work.reading .retry-pane:first-child .review-paper { max-height: 32vh; }
+}
+@media (max-width: 640px) {
+  .retry-banner, .retry-bar { padding: 14px; gap: 10px; }
+  .retry-symbol { display: none; }
+  .retry-banner .btn, .retry-jump { width: 100%; }
+  .retry-bar .btn { margin-left: auto; }
+  .retry-row { grid-template-columns: 1fr auto; }
+  .retry-row > div { grid-column: 1/-1; grid-row: 2; }
+  .retry-pane .review-paper { padding: 12px; }
+}

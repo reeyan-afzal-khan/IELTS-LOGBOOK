@@ -3,6 +3,8 @@
 import { h, icon, bandText, minutes, formatDate, percent, localDay, SKILLS, SKILL_NAMES } from "../util.js";
 import { listAttempts, loadIndex, getSettings, librarySource } from "../api.js";
 import { testInfo } from "./library.js";
+import { retryCard } from "./retry.js";
+import { practiceFocus, choosePaper, selfAssessmentFocus } from "../coach.js";
 import { writingProgress } from "./study.js";
 import { analyse, attemptBand, ERROR_TAGS, WRITING_CRITERIA, SPEAKING_CRITERIA } from "../marking.js";
 import { bandTrend, sparkline, accuracyBars, countBars, divergingBars, columns, stackedColumns, activityHeatmap, tableView } from "../charts.js";
@@ -27,6 +29,16 @@ export const TYPE_TIPS = {
   "true-false-not-given": "FALSE means the text says the opposite. NOT GIVEN means it says nothing about that exact point.",
   "yes-no-not-given": "Focus on the writer's opinion, not facts. NO means the writer disagrees with the statement.",
 };
+
+function typeTip(skill, type) {
+  if (skill === "reading") {
+    if (type === "multiple-choice" || type === "multiple-choice-multi") return "Find the sentence that supports each choice. Eliminate options that only repeat a keyword.";
+    if (type === "matching") return "Locate the name or phrase, then check the sentence before and after it for evidence.";
+    if (type === "table-completion") return "Use the row and column headings to locate the right detail. Check spelling and the word limit.";
+  }
+  if (skill === "listening" && type === "sentence-completion") return "Predict the missing part of speech before listening. Check spelling and the word limit afterwards.";
+  return TYPE_TIPS[type] ?? "";
+}
 
 const RANGES = [["all", "All time"], ["90", "Last 90 days"], ["30", "Last 30 days"]];
 const RANGE_KEY = "ielts.dashboard.range";
@@ -137,29 +149,60 @@ function recommendations(stats, index, settings) {
   }
   weakTypes.sort((a, b) => a.share - b.share);
   for (const item of weakTypes.slice(0, 2)) {
-    items.push(["alert", `${SKILL_NAMES[item.skill]}: ${index.questionTypes[item.type] ?? item.type}`, `${percent(item.share)} correct (${item.correct}/${item.total}). ${TYPE_TIPS[item.type] ?? ""}`]);
+    items.push(["alert", `${SKILL_NAMES[item.skill]}: ${index.questionTypes[item.type] ?? item.type}`, `${percent(item.share)} correct (${item.correct}/${item.total}). ${typeTip(item.skill, item.type)}`]);
   }
   if (stats.unansweredRate !== null && stats.unansweredRate > 0.04) {
     items.push(["hourglass", "Never leave a blank", `${percent(stats.unansweredRate)} of questions were left empty. There's no penalty for a wrong answer, so always make a guess.`]);
   }
-  const shortEssays = stats.tests.filter(test => test.skill === "writing").flatMap(test => test.writing?.tasks ?? []).filter(task => task.words && task.words < task.minWords);
+  const shortEssays = stats.tests.filter(test => test.skill === "writing").flatMap(test => test.writing?.tasks ?? []).filter(task => Number.isFinite(task.words) && task.words < task.minWords);
   if (shortEssays.length) {
     items.push(["writing", "Write to the word count", `${shortEssays.length} writing ${shortEssays.length === 1 ? "task was" : "tasks were"} under the minimum length. Short answers lose marks for task achievement.`]);
   }
   return items.slice(0, 4);
 }
 
-function nextTest(stats, items, target) {
+function focusDetail(focus, index, items) {
+  const { skill, type, latest, latestMisses, previousAccuracy, reviewId } = focus;
+  const right = latest.length - latestMisses;
+  const review = items.some(item => item.mine.some(a => a.id === reviewId));
+  const before = previousAccuracy === null ? "" : ` Earlier accuracy was ${percent(previousAccuracy)}.`;
+  return h("div", { class: "practice-focus" },
+    h("h3", { text: index.questionTypes[type] ?? type }),
+    h("p", { text: `You got ${right} of ${latest.length} right on your last ${SKILL_NAMES[skill]} paper with this question type.${before}` }),
+    h("p", { text: typeTip(skill, type) }),
+    review ? h("a", { class: "dash-link", href: `#/review/${encodeURIComponent(reviewId)}?type=${encodeURIComponent(type)}` },
+      `Review ${latestMisses} missed ${latestMisses === 1 ? "answer" : "answers"}`, icon("arrow-right")) : null,
+    h("details", {}, h("summary", { text: "Why this suggestion?" }),
+      h("p", { text: `An experimental model trained on simulated results ranks question types using up to eight recent papers. You missed ${focus.misses} of ${focus.total} questions of this type. Only the latest try on each paper counts. Your band is scored separately.` })));
+}
+
+function practiceCard(stats, items, index, settings, resume) {
+  const target = Number(settings.targetBand) || 7;
+  const link = (item, label, detail) => h("a", { class: "dash-next", href: item.href ?? `#/exam/${item.book.id}/${item.test.id}/${item.skill}` },
+    skillIcon(item.skill), h("span", {}, h("strong", { text: label }),
+      h("small", { text: `${item.book.title} · ${item.test.title}` }), detail ? h("small", { text: detail }) : null), icon("arrow-right"));
+  const hints = () => h("ul", { class: "reco-list" }, recommendations(stats, index, settings).slice(0, 2).map(([, title, text]) =>
+    h("li", {}, h("b", { text: title }), h("p", { text }))));
+  if (resume) return card("Continue practice", "", link(resume, `${resume.mock ? "Mock · " : ""}${SKILL_NAMES[resume.skill]}`), hints());
+  // An old unmarked exercise should not displace every future suggestion.
+  const pending = stats.tests.slice(0, 2).find(a => ["writing", "speaking"].includes(a.skill) && attemptBand(a) === null &&
+    stats.tests.find(t => t.skill === a.skill) === a && items.some(item => item.mine.includes(a)));
+  if (pending) return card("Finish self-assessment", "",
+    link({ skill: pending.skill, book: { title: pending.bookTitle }, test: { title: pending.testTitle }, href: `#/review/${encodeURIComponent(pending.id)}` },
+      `Mark ${SKILL_NAMES[pending.skill]}`, "Complete all criteria to see your estimate."), hints());
   for (const skill of practiceOrder(stats, target)) {
-    let best;
-    for (const { book, test, available } of items) {
-      const mod = available.find(item => item.skill === skill && !item.notes.length);
-      if (mod && (!best || mod.count < best.count)) best = { book, test, skill, count: mod.count };
-      if (best?.count === 0) break;
-    }
-    if (best) return best;
+    const objective = skill === "listening" || skill === "reading";
+    const focus = objective ? practiceFocus(stats.tests, skill) : null;
+    const next = choosePaper(items, skill, focus);
+    if (!next) continue;
+    const rubric = objective ? null : selfAssessmentFocus(stats.tests, skill);
+    const action = link(next, `${next.count ? "Retake" : "Start"} ${SKILL_NAMES[skill]}`, next.matches
+      ? `Full paper with ${next.matches} ${next.matches === 1 ? "question" : "questions"} of this type` : "");
+    return card("Recommended practice", "", action, focus ? focusDetail(focus, index, items)
+      : rubric ? h("div", { class: "practice-focus" }, h("h3", { text: rubric.name }),
+        h("p", { text: `Recent self-assessment average ${rubric.average.toFixed(1)} out of 9.` }), h("p", { text: rubric.tip })) : hints());
   }
-  return null;
+  return card("Recommended practice", "", h("a", { class: "btn btn-secondary", href: "#/practice", text: "Choose a test" }));
 }
 
 /** Accuracy per question type in the earlier and the recent half of the range. */
@@ -319,16 +362,7 @@ function overview(stats, items, index, settings, resume) {
     kpi("fire", `${stats.streak} day${stats.streak === 1 ? "" : "s"}`, "Current streak"),
     kpi("target", questionCount.toLocaleString("en-GB"), stats.unansweredRate !== null ? `Questions marked · ${percent(stats.unansweredRate)} blank` : "Questions marked"));
 
-  const next = resume ?? nextTest(stats, items, target);
-  const tips = recommendations(stats, index, settings);
-  const reco = card(resume ? "Continue practice" : "Recommended practice", "",
-    next ? h("a", { class: "dash-next", href: next.href ?? `#/exam/${next.book.id}/${next.test.id}/${next.skill}` },
-      skillIcon(next.skill),
-      h("span", {}, h("strong", { text: `${next.mock ? "Mock · " : ""}${SKILL_NAMES[next.skill]}` }),
-        h("small", { text: `${next.book.title} · ${next.test.title}` })), icon("arrow-right"))
-      : h("a", { class: "btn btn-secondary", href: "#/practice", text: "Choose a test" }),
-    tips.length ? h("ul", { class: "reco-list" }, tips.slice(0, 2).map(([, title, text]) =>
-      h("li", {}, h("b", { text: title }), h("p", { text })))) : null);
+  const reco = practiceCard(stats, items, index, settings, resume);
   const recent = cardWithControl("Recent activity", null, h("a", { class: "dash-link", href: "#/logbook" }, "Open logbook", icon("arrow-right")), recentTable(stats));
   const writing = writingCard(index);
   return [hero, kpis, h("div", { class: "dash-summary" },
@@ -337,13 +371,17 @@ function overview(stats, items, index, settings, resume) {
     h("p", { class: "dash-caption", text: "Band estimates use up to three recent scores per skill. Writing and Speaking scores come from your self-assessment." })];
 }
 
-function analysisCards(stats, index, settings, range) {
+function analysisCards(stats, index, settings, range, items) {
   // Where marks slip: question types, weakest first, for one skill at a time.
   const typeRows = skill => Object.entries(stats.types[skill]).map(([type, value]) => ({ label: index.questionTypes[type] ?? type, ...value }))
     .sort((a, b) => a.correct / a.total - b.correct / b.total);
   const typeBody = h("div");
   const firstSkill = Object.keys(stats.types.reading).length > Object.keys(stats.types.listening).length ? "reading" : "listening";
-  const showTypes = skill => typeBody.replaceChildren(accuracyBars(typeRows(skill), { emptyText: `No ${SKILL_NAMES[skill]} questions marked yet.` }));
+  const showTypes = skill => {
+    const focus = practiceFocus(stats.tests, skill);
+    typeBody.replaceChildren(accuracyBars(typeRows(skill), { emptyText: `No ${SKILL_NAMES[skill]} questions marked yet.` }));
+    if (focus) typeBody.append(focusDetail(focus, index, items));
+  };
   showTypes(firstSkill);
   const typesCard = cardWithControl("Where marks slip", "Accuracy by question type, weakest first. The line marks 60%.",
     chips([["listening", "Listening"], ["reading", "Reading"]], firstSkill, showTypes, "Skill"), typeBody);
@@ -499,7 +537,11 @@ export async function renderDashboard(practice = false) {
       return;
     }
     const cards = tab === "Overview" ? overview(stats, items, index, settings, resume)
-      : tab === "Analysis" ? analysisCards(stats, index, settings, range) : activityCards(stats);
+      : tab === "Analysis" ? analysisCards(stats, index, settings, range, items) : activityCards(stats);
+    if (tab === "Overview") {
+      const review = retryCard(all, index);
+      if (review) cards.splice(2, 0, review);
+    }
     body.replaceChildren(...cards);
   }
   draw();

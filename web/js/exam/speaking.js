@@ -353,21 +353,24 @@ export class SpeakingSession {
   }
 
   async startRecording(part) {
+    if (this.recordingUnavailable || !window.MediaRecorder) return false;
     try {
       await this.ensureStream();
+      const type = ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/webm"].find(candidate => MediaRecorder.isTypeSupported(candidate));
+      const chunks = [];
+      const recorder = new MediaRecorder(this.stream, type ? { mimeType: type } : undefined);
+      recorder.addEventListener("dataavailable", event => event.data.size && chunks.push(event.data));
+      const done = new Promise(resolve => recorder.addEventListener("stop", () => resolve(new Blob(chunks, { type: recorder.mimeType || "audio/webm" }))));
+      recorder.start(1000);
+      this.recorder = recorder;
+      this.recordingPart = part;
+      this.current = { part, done, started: performance.now() };
+      return true;
     } catch {
+      // One denial or unsupported codec should not interrupt every question.
+      this.recordingUnavailable = true;
       return false;
     }
-    const type = ["audio/webm;codecs=opus", "audio/ogg;codecs=opus", "audio/webm"].find(candidate => MediaRecorder.isTypeSupported(candidate));
-    const chunks = [];
-    const recorder = new MediaRecorder(this.stream, type ? { mimeType: type } : undefined);
-    recorder.addEventListener("dataavailable", event => event.data.size && chunks.push(event.data));
-    const done = new Promise(resolve => recorder.addEventListener("stop", () => resolve(new Blob(chunks, { type: recorder.mimeType || "audio/webm" }))));
-    recorder.start(1000);
-    this.recorder = recorder;
-    this.recordingPart = part;
-    this.current = { part, done, started: performance.now() };
-    return true;
   }
 
   async stopRecording() {

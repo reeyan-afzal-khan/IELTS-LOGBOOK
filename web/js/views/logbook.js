@@ -2,6 +2,7 @@
 import { h, icon, bandText, minutes, formatDate, formatTime, localDay, download, toast, confirmDialog, SKILLS, SKILL_NAMES } from "../util.js";
 import { listAttempts, saveAttempt, deleteAttempt, loadIndex, saveWarning, TRASH_NOTE, BROWSER_PROGRESS } from "../api.js";
 import { attemptBand, ERROR_TAGS } from "../marking.js";
+import { retryCard } from "./retry.js";
 
 function csvCell(value) {
   const text = value === null || value === undefined ? "" : String(value);
@@ -133,12 +134,16 @@ function mistakesView(attempts, index) {
   const skillSelect = h("select", { "aria-label": "Skill" }, [["all", "Listening and Reading"], ["listening", "Listening"], ["reading", "Reading"]].map(([value, text]) => h("option", { value, text })));
   const body = h("tbody");
   const count = h("p", { class: "tile-note", role: "status" });
+  const more = h("button", { class: "btn btn-secondary btn-small", type: "button", text: "Show more mistakes" });
+  let limit = 100;
+  more.addEventListener("click", () => { limit += 100; draw(); });
   const draw = () => {
     const rows = wrong.filter(({ attempt, question }) => (filter.skill === "all" || attempt.skill === filter.skill)
       && (filter.type === "all" || question.type === filter.type)
       && (filter.tag === "all" || (filter.tag === "untagged" ? !(question.tags ?? []).length : (question.tags ?? []).includes(filter.tag))));
-    count.textContent = `${rows.length} wrong answer${rows.length === 1 ? "" : "s"}`;
-    body.replaceChildren(...rows.slice(0, 400).map(({ attempt, question }) => {
+    more.hidden = rows.length <= limit;
+    count.textContent = `${more.hidden ? "" : limit + " of "}${rows.length} wrong answer${rows.length === 1 ? "" : "s"}`;
+    body.replaceChildren(...rows.slice(0, limit).map(({ attempt, question }) => {
       const row = h("tr", { class: "clickable", tabindex: "0" },
         h("td", { text: formatDate(attempt.finishedAt, true) }),
         h("td", { text: `${attempt.bookTitle?.replace("Cambridge IELTS ", "C")} ${attempt.testTitle} · ${SKILL_NAMES[attempt.skill]} Q${question.n}` }),
@@ -153,7 +158,7 @@ function mistakesView(attempts, index) {
     }));
   };
   for (const [select, key] of [[skillSelect, "skill"], [typeSelect, "type"], [tagSelect, "tag"]]) {
-    select.addEventListener("change", () => { filter[key] = select.value; draw(); });
+    select.addEventListener("change", () => { filter[key] = select.value; limit = 100; draw(); });
   }
   draw();
   return h("section", { class: "card" },
@@ -162,7 +167,7 @@ function mistakesView(attempts, index) {
     h("div", { class: "filters" }, skillSelect, typeSelect, tagSelect),
     wrong.length ? h("div", { class: "table-wrap" }, h("table", { class: "data answer-table" },
       h("thead", {}, h("tr", {}, ["Date", "Question", "Your answer", "Correct answer", "Type", "Reason"].map(text => h("th", { text })))), body))
-      : h("p", { class: "empty-note", text: "No mistakes recorded yet." }));
+      : h("p", { class: "empty-note", text: "No mistakes recorded yet." }), more);
 }
 
 function summary(attempts) {
@@ -209,7 +214,7 @@ export async function renderLogbook() {
     stats.replaceChildren(summary(attempts));
     sessionFilters.hidden = state.view === "mistakes";
     if (state.view === "mistakes") {
-      body.replaceChildren(mistakesView(attempts, index));
+      body.replaceChildren(...[retryCard(attempts, index), mistakesView(attempts, index)].filter(Boolean));
       return;
     }
     const rows = attempts.filter(attempt => (state.skill === "all" || attempt.skill === state.skill) && (state.kind === "all" || attempt.kind === state.kind));

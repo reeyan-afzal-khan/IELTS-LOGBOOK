@@ -341,6 +341,13 @@ def summarise(skill_data, skill):
         questions = [q for s in sections for g in s["groups"] for q in g["questions"]]
         keyed = sum(1 for q in questions if q["accept"] or q.get("all"))
         summary = {"questions": skill_data["questionCount"], "keyed": keyed}
+        # Match practice suggestions without opening every paper and its media.
+        counts = {}
+        for section in sections:
+            for group in section["groups"]:
+                kind = group["type"]
+                counts[kind] = counts.get(kind, 0) + len(group["questions"])
+        summary["typeCounts"] = counts
         if skill == "listening":
             durations = [p["audio"]["duration"] for p in sections if p.get("audio") and p["audio"].get("duration")]
             summary["audio"] = skill_data["audioComplete"]

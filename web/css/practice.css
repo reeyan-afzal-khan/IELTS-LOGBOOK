@@ -189,7 +189,7 @@ a.module-row:hover > .icon { color: var(--skill); transform: translateX(2px); }
 .material .card + .card { margin-top: 18px; }
 .material-tabs { flex-wrap: wrap; border-radius: 18px; margin-bottom: 18px; }
 
-.transcript { display: grid; gap: 10px; max-width: 900px; font-size: 15px; line-height: 1.65; }
+.transcript { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; max-width: 900px; overflow-wrap: anywhere; font-size: 15px; line-height: 1.65; }
 .transcript p { margin: 0; }
 .transcript.is-talk { gap: 14px; max-width: 78ch; }
 .transcript-note { padding: 10px 14px; background: var(--surface-2); border-radius: 10px; color: var(--ink-2); font-size: 14px; }

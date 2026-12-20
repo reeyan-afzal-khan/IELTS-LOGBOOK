@@ -7,6 +7,7 @@ import { renderDashboard } from "./views/dashboard.js";
 import { renderLibrary, renderTest } from "./views/library.js";
 import { renderLogbook } from "./views/logbook.js";
 import { renderReview, renderMockSummary } from "./views/review.js";
+import { renderRetry } from "./views/retry.js";
 import { renderSettings } from "./views/settings.js";
 import { renderMaterial } from "./views/material.js";
 import { renderStudy, renderSample } from "./views/study.js";
@@ -88,6 +89,7 @@ async function showConnect(token, onConnected, area = "") {
 }
 
 async function route() {
+  for (const player of main.querySelectorAll("audio.transcript-audio")) player.pause();
   const token = ++renderToken;
   const [path] = location.hash.replace(/^#/, "").split("?");
   const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
@@ -128,7 +130,7 @@ async function route() {
     active = null;
   }
   const navArea = { "": "dashboard", practice: "practice", test: "practice", material: "practice", study: "study", logbook: "logbook", review: "logbook", "mock-summary": "logbook", settings: "settings" }[area] ?? "dashboard";
-  setNav(navArea);
+  setNav(area === "retry" ? "logbook" : navArea);
   main.replaceChildren(h("p", { class: "loading", text: "Loading…" }));
   try {
     let view;
@@ -139,6 +141,7 @@ async function route() {
     else if (area === "study") view = rest[0] ? await renderSample(rest[0], rest[1]) : await renderStudy(new URLSearchParams(location.hash.split("?")[1] ?? ""));
     else if (area === "logbook") view = await renderLogbook();
     else if (area === "review") view = await renderReview(rest[0]);
+    else if (area === "retry") view = await renderRetry(rest[0], Number(rest[1]));
     else if (area === "mock-summary") view = await renderMockSummary(rest[0]);
     else if (area === "settings") view = await renderSettings();
     else view = h("div", {}, h("h1", { text: "Page not found" }), h("p", {}, h("a", { href: "#/", text: "Back to the dashboard" })));

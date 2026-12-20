@@ -6,6 +6,8 @@ Timed IELTS Academic mock tests on screens modelled on the computer-delivered ex
 
 **[Open the app →](https://reeyan-afzal-khan.github.io/IELTS-LOGBOOK/)**
 
+The dashboard suggests a practice paper from your recent results. **Retry mistakes** lets you answer missed questions before seeing the key, then revisit them on later days. [How the recommendations work and how to test them](PRACTICE.md)
+
 [App guide](web/README.md) · [Library guide](data/README.md) · [Paper format](data/sources/papers.md) · [Writing figures](data/sources/writing/README.md) · [Check report](data/sources/check-report.md)
 
 <br clear="left" />
@@ -66,7 +68,7 @@ Every paper is a text file with its answers at the end, such as [reading/21/test
 python tools/papers.py 21             # check the papers of Book 21
 python tools/build_library.py         # rebuild data/library
 python tools/library_status.py        # list what each test has and lacks
-node --test tests/library.test.mjs tests/offline.test.mjs tests/questions.test.mjs
+node --test tests/*.test.mjs
 ```
 
 The [library guide](data/README.md) says where each kind of content lives. After changing `web/js/`, run `python tools/bundle_web.py`: the site and the copy on disk load that one-file bundle.

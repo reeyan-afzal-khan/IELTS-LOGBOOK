@@ -3,6 +3,8 @@ import { h, icon, bandText, minutes, clock, formatDate, formatTime, percent, wor
 import { listAttempts, getAttempt, saveAttempt, deleteAttempt, loadTest, loadIndex, recordingSource, saveWarning, TRASH_NOTE } from "../api.js";
 import { ERROR_TAGS, WRITING_CRITERIA, SPEAKING_CRITERIA, BAND_GUIDE, criteriaBand, writingBand, attemptBand, overallBand, questionsOf } from "../marking.js";
 import { accuracyBars } from "../charts.js";
+import { focusProgress } from "../coach.js";
+import { retryCard } from "./retry.js";
 import { renderPaper } from "../exam/paper.js";
 import { taskPaper, transcriptParts, transcriptText, partPlayer, writingAnswer, answerExplanation } from "./material.js";
 
@@ -78,15 +80,16 @@ function actions(attempt) {
 }
 
 function persistFor(attempt) {
-  let pending = Promise.resolve();
-  return message => {
-    pending = pending.then(async () => {
-      const result = await saveAttempt(attempt);
-      Object.assign(attempt, result.attempt);
-      const warning = saveWarning(result);
-      if (message || warning) toast(warning ?? message, warning ? "bad" : "good", warning ? 5000 : 1800);
-    });
-    return pending;
+  // The API queues writes. Delay only the confirmation, so navigating away
+  // immediately after rating a criterion cannot drop the last mark.
+  const confirmSaved = debounce(message => toast(message, "good", 1800), 600);
+  return async message => {
+    const result = await saveAttempt(attempt);
+    // Keep the live objects the form is editing, even after a server round-trip.
+    attempt.savedAt = result.attempt.savedAt;
+    const warning = saveWarning(result);
+    if (warning) toast(warning, "bad", 5000);
+    else if (message) confirmSaved(message);
   };
 }
 
@@ -94,12 +97,20 @@ function persistFor(attempt) {
 
 function answersTable(attempt, index, persist, test) {
   const key = new Map(questionsOf(test, attempt.skill).map(q => [q.n, q]));
-  const filter = { mode: "all" };
+  const focus = new URLSearchParams(location.hash.split("?")[1] ?? "").get("type");
+  const missed = attempt.questions.filter(q => q.keyed && !q.correct && q.type === focus);
+  const filter = { mode: missed.length ? "focus" : "all" };
   const chips = h("div", { class: "chips", role: "group", "aria-label": "Show" });
   const body = h("tbody");
   const wrong = attempt.questions.filter(q => q.keyed && !q.correct).length;
   const flagged = attempt.questions.filter(q => q.flagged).length;
-  for (const [value, label] of [["all", `All ${attempt.questions.length}`], ["wrong", `Wrong ${wrong}`], ["flagged", `Flagged ${flagged}`]]) {
+  const modes = [["all", `All ${attempt.questions.length}`], ["wrong", `Wrong ${wrong}`], ["flagged", `Flagged ${flagged}`]];
+  if (missed.length) {
+    modes.unshift(["focus", `${index.questionTypes[focus] ?? focus} (${missed.length})`]);
+    chips.style.flexWrap = "wrap";
+    chips.style.borderRadius = "16px";
+  }
+  for (const [value, label] of modes) {
     const button = h("button", { type: "button", text: label, "aria-pressed": String(filter.mode === value) });
     button.addEventListener("click", () => {
       filter.mode = value;
@@ -108,9 +119,9 @@ function answersTable(attempt, index, persist, test) {
     });
     chips.append(button);
   }
-  const saveTags = debounce(() => persist("Tags saved."), 700);
+  const saveTags = () => persist("Tags saved.");
   function draw() {
-    const rows = attempt.questions.filter(q => filter.mode === "all" || (filter.mode === "wrong" ? q.keyed && !q.correct : q.flagged));
+    const rows = filter.mode === "focus" ? missed : attempt.questions.filter(q => filter.mode === "all" || (filter.mode === "wrong" ? q.keyed && !q.correct : q.flagged));
     body.replaceChildren(...rows.map(q => {
       const question = key.get(q.n);
       const mark = !q.keyed ? h("span", { class: "badge badge-muted", text: "No key" })
@@ -152,7 +163,7 @@ function answersTable(attempt, index, persist, test) {
   }
   draw();
   return h("section", { class: "card" },
-    h("div", { class: "card-head" }, h("h2", { text: "Answers" }), chips),
+    h("div", { class: "card-head", style: { flexWrap: "wrap" } }, h("h2", { text: "Answers" }), chips),
     h("p", { class: "tile-note", style: { margin: "-4px 0 10px" }, text: "Tag why each wrong answer happened. The dashboard adds these up so you can see your patterns." }),
     h("div", { class: "table-wrap" }, h("table", { class: "data answer-table" },
       h("thead", {}, h("tr", {}, ["#", "Your answer", "Correct answer", "", "Question type", "Why it went wrong"].map(text => h("th", { text })))),
@@ -194,7 +205,8 @@ function markedPaper(html, section, attempt) {
 }
 
 async function objectiveReview(attempt) {
-  const [test, index] = await Promise.all([loadTest(attempt.book, attempt.test), loadIndex()]);
+  const [test, index, attempts] = await Promise.all([loadTest(attempt.book, attempt.test), loadIndex(), listAttempts()]);
+  const progress = focusProgress(attempt, attempts);
   const persist = persistFor(attempt);
   const sectionLabel = attempt.skill === "listening" ? "Part" : "Passage";
   const sections = {};
@@ -217,6 +229,11 @@ async function objectiveReview(attempt) {
       scoreTile("Correct", score.raw !== null && score.raw !== undefined ? `${score.raw} / ${score.max}` : "–", `${answeredCount} of ${attempt.questions.length} answered`),
       scoreTile("Accuracy", score.max ? percent(score.raw / score.max) : "–", `${attempt.questions.filter(q => q.flagged).length} flagged for review`),
       scoreTile("Time used", minutes(used), attempt.timeLimitSec ? `of ${minutes(attempt.timeLimitSec)}` : "")),
+    retryCard(attempts, index, attempt.id),
+    progress ? h("div", { class: "notice", style: { marginBottom: "18px" } }, icon("target"),
+      h("p", {}, h("b", { text: index.questionTypes[progress.type] ?? progress.type }),
+        ` — You got ${progress.now} of ${progress.total} right (${percent(progress.now / progress.total)}) on this paper. You got ${progress.before} of ${progress.previousTotal} (${percent(progress.before / progress.previousTotal)}) on the previous paper with this question type. `,
+        h("a", { href: "#/", text: "See your next practice suggestion" }))) : null,
     score.partialKey ? h("div", { class: "notice notice-warn", style: { marginBottom: "18px" } }, icon("alert"),
       h("p", { text: `This copy's answer key covers ${score.max} of ${score.total} questions, so the band is estimated from those. Unkeyed answers show "No key".` })) : null,
     h("div", { class: "grid grid-2", style: { marginBottom: "18px" } },
@@ -252,15 +269,18 @@ async function writingReview(attempt) {
   const persist = persistFor(attempt);
   const tasks = attempt.writing?.tasks ?? [];
   const samples = test.writing?.samples ?? [];
-  const overall = h("span", { class: "tile-value" });
+  const overall = h("span", { class: "tile-value", "aria-live": "polite" });
+  const markingNote = h("span", { class: "tile-note" });
   const refresh = () => {
-    for (const task of tasks) task.band = criteriaBand(task.scores);
+    for (const task of tasks) task.band = criteriaBand(task.scores, WRITING_CRITERIA);
     attempt.writing.band = writingBand(tasks);
     attempt.score = { band: attempt.writing.band };
     overall.textContent = bandText(attempt.writing.band);
+    const marked = tasks.reduce((count, task) => count + WRITING_CRITERIA.filter(c => Number.isFinite(task.scores?.[c.id])).length, 0);
+    markingNote.textContent = attempt.writing.band === null ? `${marked} of 8 marked. Complete both tasks for an estimate.` : "Self-assessed. Task 2 counts twice as much as Task 1.";
   };
   refresh();
-  const saveMarks = debounce(() => persist("Marks saved."), 600);
+  const saveMarks = () => persist("Marks saved.");
   const cards = tasks.map(task => {
     const prompt = test.writing?.tasks.find(item => item.number === task.number);
     const stats = textStats(task.text);
@@ -285,7 +305,7 @@ async function writingReview(attempt) {
   });
   return h("div", {}, ...header(attempt, actions(attempt)),
     h("div", { class: "score-strip" },
-      h("div", { class: "tile" }, h("span", { class: "tile-label", text: "Writing band" }), overall, h("span", { class: "tile-note", text: "Task 2 counts twice as much as Task 1" })),
+      h("div", { class: "tile" }, h("span", { class: "tile-label", text: "Writing band" }), overall, markingNote),
       scoreTile("Task 1 length", `${tasks.find(t => t.number === 1)?.words ?? 0} words`, "At least 150"),
       scoreTile("Task 2 length", `${tasks.find(t => t.number === 2)?.words ?? 0} words`, "At least 250"),
       scoreTile("Time used", minutes(attempt.durationSec), `of ${minutes(attempt.timeLimitSec)}`)),
@@ -314,11 +334,20 @@ async function speakingReview(attempt) {
   const test = await loadTest(attempt.book, attempt.test);
   const persist = persistFor(attempt);
   const speaking = attempt.speaking ??= { recordings: [], scores: {} };
-  const overall = h("span", { class: "tile-value", text: bandText(criteriaBand(speaking.scores)) });
-  const saveMarks = debounce(() => persist("Marks saved."), 600);
+  const overall = h("span", { class: "tile-value", "aria-live": "polite", text: bandText(criteriaBand(speaking.scores)) });
+  const markingNote = h("span", { class: "tile-note" });
+  const refresh = () => {
+    const band = criteriaBand(speaking.scores);
+    attempt.score = { band };
+    overall.textContent = bandText(band);
+    const marked = SPEAKING_CRITERIA.filter(c => Number.isFinite(speaking.scores?.[c.id])).length;
+    markingNote.textContent = band === null ? `${marked} of 4 marked. Rate all four criteria for an estimate.` : "Self-assessed average of the four criteria.";
+  };
+  refresh();
+  const saveMarks = () => persist("Marks saved.");
   return h("div", {}, ...header(attempt, actions(attempt)),
     h("div", { class: "score-strip" },
-      h("div", { class: "tile" }, h("span", { class: "tile-label", text: "Speaking band" }), overall, h("span", { class: "tile-note", text: "Average of the four criteria" })),
+      h("div", { class: "tile" }, h("span", { class: "tile-label", text: "Speaking band" }), overall, markingNote),
       scoreTile("Recordings", String(speaking.recordings.length), "One per part"),
       scoreTile("Time", minutes(attempt.durationSec), "Real test: 11–14 minutes"),
       scoreTile("Part 2 talk", (() => {
@@ -334,9 +363,7 @@ async function speakingReview(attempt) {
         speaking.notes ? h("div", {}, h("h3", { text: "Your Part 2 notes" }), h("div", { class: "essay", text: speaking.notes })) : null),
       h("section", { class: "card" }, h("div", { class: "card-head" }, h("h2", { text: "Mark yourself" })),
         criteriaForm(SPEAKING_CRITERIA, speaking.scores, () => {
-          const band = criteriaBand(speaking.scores);
-          attempt.score = { band };
-          overall.textContent = bandText(band);
+          refresh();
           saveMarks();
         }))),
     reflectionCard(attempt, persist),

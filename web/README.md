@@ -58,8 +58,26 @@ Listening and Reading are marked against the answer keys. Capitals and punctuati
 
 In a review, check each answer, replay the Listening parts and tag why you lost a mark.
 
+### Retry missed questions
+
+Choose **Retry mistakes** on the dashboard, in the mistakes notebook or on a Listening or Reading review. Answer up to five highlighted questions from one passage or recording before checking the key. Use the numbered buttons to jump to the active fields. For a linked set of answers, get the whole set right to move on.
+
+The first correct retry schedules another for tomorrow. Two more correct reviews schedule the question three days and then seven days ahead. A fourth correct review completes it. A miss restarts the sequence tomorrow. Dates use your local calendar. The dashboard shows scheduled work even when no questions are due today.
+
+The schedule follows your latest test for each paper and skill in the current library, across all dates. A fresh attempt on that paper replaces its earlier review list. Retries leave the original answers, band and recommendation history intact. Use a different paper to check whether you can apply what you learned.
+
 The **Dashboard** then shows recent scores, your next practice step and trends:
 
 - Each skill estimate uses up to the last three scores in the chosen period. The overall estimate needs all four skills; with fewer, you see the average of the ones you have.
 - **Analysis** breaks down question types, parts and mistakes. **Activity** shows time and frequency.
 - **Logbook** also takes manual entries, keeps a mistakes notebook and exports CSV.
+
+### Use your next result
+
+1. Open **Dashboard → Analysis → Where marks slip** and choose Listening or Reading. If there is enough history, use **Review missed answers** to open the last paper with that question type. The table starts with just the relevant mistakes. Choose **All** to see the rest.
+2. On **Overview**, the recommendation prioritises unfinished work and skills below your target. For Listening and Reading, it can point to a full paper containing the suggested question type. It prefers a fresh paper when one is available. An older library without question counts by type still works, but the suggested paper may lack that type.
+3. After you submit a fresh paper, the review compares the earlier focus with your latest result when both contain that question type. Different papers can vary in difficulty. Use the comparison to decide what to review next.
+
+The experimental model ranks question types based on simulated training data and your local results. It checks up to eight different recent papers in the chosen period, using your latest attempt per paper. A type needs five marked questions and at least one mistake on the latest paper containing that type. Open **Why this suggestion?** for the evidence. The model never sets a band.
+
+For Writing, complete four criteria on each of the two tasks. For Speaking, mark all four criteria. A partially marked attempt stays in your logbook without a skill band. Earlier partial self-assessments may therefore need completing. Writing combines the two task averages before rounding. The recommended exercise for these skills uses the lowest criterion average from up to three complete self-assessments.

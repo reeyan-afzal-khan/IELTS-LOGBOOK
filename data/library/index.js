@@ -1,6 +1,6 @@
 (window.IELTS_LIBRARY = window.IELTS_LIBRARY || { tests: {} }).index = {
   "schema": 4,
-  "generated": "2026-12-20T22:48:49+00:00",
+  "generated": "2026-12-20T22:52:34+00:00",
   "questionTypes": {
     "form-completion": "Form completion",
     "note-completion": "Note completion",
@@ -5684,7 +5684,8 @@
               "Changing audiences"
             ],
             "writing": [
-              "Share of weekly viewing time"
+              "Share of weekly viewing time",
+              "Pie charts"
             ]
           },
           "listening": {

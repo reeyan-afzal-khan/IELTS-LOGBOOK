@@ -65,6 +65,8 @@ async function check(width, height) {
     await search.fill("canal boat");
     assert.ok(await at(".test-topic").count() >= 1);
     assert.match(await at(".test-topic").first().innerText(), /canal boat/i);
+    await search.fill("pie chart");
+    assert.deepEqual(await at(".test-title").allTextContents(), ["Test 18", "Test 39", "Test 49"]);
     await search.fill("");
     await choose("Test", "test-52");
     assert.equal(await at(".test-topic").count(), 1);

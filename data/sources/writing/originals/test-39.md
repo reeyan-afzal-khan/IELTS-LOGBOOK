@@ -2,7 +2,7 @@
 
 You should spend about 20 minutes on this task.
 
-The charts show the distribution of weekly viewing time across five types of programme for two age groups in one country.
+The pie charts show the distribution of weekly viewing time across five types of programme for two age groups in one country.
 
 Summarise the information by selecting and reporting the main features, and make comparisons where relevant.
 

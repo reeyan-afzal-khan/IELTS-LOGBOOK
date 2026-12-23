@@ -1,5 +1,5 @@
 // Settings: candidate details, target band, appearance and exam display.
-import { h, icon } from "../util.js";
+import { h, icon, section, sectionRow } from "../util.js";
 import { getSettings, saveSettings, MODE, BROWSER_PROGRESS, libraryFolder, librarySource, canAddFolder } from "../api.js";
 
 const BANDS = [5, 5.5, 6, 6.5, 7, 7.5, 8, 8.5, 9];
@@ -15,9 +15,8 @@ function radioGroup(name, options, current, onChange, className = "chips") {
       symbol ? icon(symbol) : null, label));
   }
   group.addEventListener("keydown", event => {
-    const stride = className === "band-grid" ? 3 : 1;
-    const move = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -stride, ArrowDown: stride }[event.key];
-    if (!Number.isInteger(move)) return;
+    const move = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -1, ArrowDown: 1 }[event.key];
+    if (!move) return;
     event.preventDefault();
     const buttons = [...group.children];
     const next = buttons[(buttons.indexOf(event.target) + move + buttons.length) % buttons.length];
@@ -29,15 +28,11 @@ function radioGroup(name, options, current, onChange, className = "chips") {
   return group;
 }
 
-function section(iconName, title, note, ...body) {
-  return h("section", { class: "card settings-card" },
-    h("header", {}, h("span", { class: "settings-icon" }, icon(iconName)), h("div", {}, h("h2", { text: title }), note ? h("p", { text: note }) : null)),
-    ...body);
-}
+/** What a group of settings is for on the left, its controls on the right. */
+const group = (title, note, ...controls) => sectionRow([section(title, note, null, h("div", { class: "settings-controls" }, controls))]);
 
-function option(title, note, control) {
-  return h("div", { class: "settings-option" }, h("b", { text: title }), control, note ? h("small", { text: note }) : null);
-}
+const option = (title, note, control) => h("div", { class: "settings-option" },
+  h("div", {}, h("b", { text: title }), note ? h("small", { text: note }) : null), control);
 
 // The sidebar switch owns the theme; these buttons press it, and follow it when it changes.
 function themeChoice() {
@@ -59,7 +54,7 @@ function librarySection() {
   const [name, note, action] = libraryFolder() ? [libraryFolder(), "Open in this browser", "Choose another folder"]
     : siteOnly ? ["Logbook Originals", "The mock tests that come with this site", "Open your library folder"]
       : ["Not open on this visit", "The dashboard uses the copy of its index saved on your last visit.", "Open the folder"];
-  return section("study", "Library folder", siteOnly
+  return group("Library folder", siteOnly
     ? "Open your own copy of data/library to add the Cambridge tests and Writing samples. Nothing is uploaded."
     : "The tests are read from your own copy of data/library. Nothing is uploaded.",
     h("div", { class: "switch-row" },
@@ -79,21 +74,19 @@ export async function renderSettings() {
   return h("div", { class: "settings" },
     h("div", { class: "page-head" }, h("div", {}, h("h1", { text: "Settings" }),
       h("p", { text: BROWSER_PROGRESS ? "Changes save automatically in this browser." : "Changes save automatically on this computer." }))),
-    h("div", { class: "settings-grid" },
-      section("user", "Candidate details", "Your name and number appear on the exam screen.",
-        h("label", { class: "field" }, "Name", name), h("label", { class: "field" }, "Candidate number", number),
-        h("div", { class: "settings-goal" },
-          h("h2", {}, icon("target"), "Target band"),
-          h("p", { text: "Track your progress towards this score on the dashboard." }),
-          radioGroup("Target band", BANDS.map(band => [String(band), band.toFixed(1)]), target,
-            value => save({ targetBand: Number(value) }), "band-grid"))),
-      section("settings", "Display and timing", "Choose a theme for the app and adjust your exam screen.",
+    h("div", { class: "sections settings-grid" },
+      group("Candidate details", "Your name and number appear on the exam screen.",
+        h("div", { class: "settings-fields" }, h("label", { class: "field" }, "Name", name), h("label", { class: "field" }, "Candidate number", number))),
+      group("Target band", "Track your progress towards this score on the dashboard.",
+        radioGroup("Target band", BANDS.map(band => [String(band), band.toFixed(1)]), target,
+          value => save({ targetBand: Number(value) }), "band-grid")),
+      group("Display and timing", "Choose a theme for the app and adjust your exam screen.",
         option("App theme", null, themeChoice()),
         option("Exam text size", null,
           radioGroup("Text size", [["standard", "Standard"], ["large", "Large"], ["xlarge", "Extra large"]], settings.examTextSize ?? "standard", value => save({ examTextSize: value }))),
         option("Exam colours", null,
           radioGroup("Colours", [["standard", "Black on white"], ["dark", "White on black"], ["yellow", "Yellow on black"]], settings.examContrast ?? "standard", value => save({ examContrast: value }))),
         option("Listening check time", "For individual practice. Full mocks always allow 2 minutes.",
-          radioGroup("Check time", [["2", "2 minutes"], ["10", "10 minutes"]], String(settings.listeningCheckMinutes ?? 2), value => save({ listeningCheckMinutes: Number(value) }))))),
-    MODE === "folder" ? librarySection() : null);
+          radioGroup("Check time", [["2", "2 minutes"], ["10", "10 minutes"]], String(settings.listeningCheckMinutes ?? 2), value => save({ listeningCheckMinutes: Number(value) })))),
+      MODE === "folder" ? librarySection() : null));
 }

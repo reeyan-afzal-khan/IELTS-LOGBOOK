@@ -1,6 +1,6 @@
 // A test's study material as text: the transcript, answer keys, and model or sample Writing answers.
 // The test page links to each on its own screen; the review screens show them beside your attempt.
-import { h, icon, words, clock, toast } from "../util.js";
+import { h, icon, section, sectionRow, blank, words, clock, toast } from "../util.js";
 import { loadIndex, loadTest, libraryUrl } from "../api.js";
 import { renderPaper } from "../exam/paper.js";
 
@@ -107,12 +107,12 @@ function transcriptView(test) {
   const answers = {};
   for (const question of questionsOf(parts)) answers[question.n] = { key: question.key };
   return transcriptParts(test.listening).map(part => {
-    const section = parts.find(item => item.number === part.number);
-    const player = partPlayer(section?.audio);
-    return h("section", { class: "card material-part", id: `part-${part.number}` },
-      h("div", { class: "card-head" }, h("h2", { text: `Part ${part.number}` }),
-        section ? h("p", { text: `Questions ${section.first}–${section.last}` }) : null),
-      player, transcriptText(part, answers, player, section?.audio?.start));
+    const source = parts.find(item => item.number === part.number);
+    const player = partPlayer(source?.audio);
+    return h("section", { class: "transcript-part", id: `part-${part.number}` },
+      h("header", {}, h("h2", { text: `Part ${part.number}` }),
+        source ? h("p", { text: `Questions ${source.first}–${source.last}` }) : null, player),
+      transcriptText(part, answers, player, source?.audio?.start));
   });
 }
 
@@ -126,9 +126,8 @@ export function answerExplanation(text) {
 }
 
 function answerKey(sections, name) {
-  return h("div", { class: "key-grid" }, sections.map(section => h("section", { class: "card" },
-    h("div", { class: "card-head" }, h("h2", { text: `${name} ${section.number}` }), h("p", { text: `Questions ${section.first}–${section.last}` })),
-    h("ol", { class: "key-list" }, keyRows(section).map(([numbers, answer, note, explanation]) =>
+  return h("div", { class: "key-grid" }, sections.map(part => section(`${name} ${part.number}`, `Questions ${part.first}–${part.last}`, null,
+    h("ol", { class: "key-list" }, keyRows(part).map(([numbers, answer, note, explanation]) =>
       h("li", {}, h("b", { text: numbers }), h("div", {}, answer || "–",
         note ? h("small", { text: note }) : null, answerExplanation(explanation))))))));
 }
@@ -178,11 +177,9 @@ export const taskPaper = task => h("div", { class: "review-paper" },
 
 function writingView(test) {
   const { tasks, samples } = test.writing;
-  return tasks.filter(task => samples.some(sample => sample.task === task.number)).map(task =>
-    h("section", { class: "card material-part" },
-      h("div", { class: "card-head" }, h("h2", { text: `Task ${task.number}` })),
-      h("div", { class: "writing-pair" }, taskPaper(task),
-        h("div", {}, samples.filter(sample => sample.task === task.number).map(writingAnswer)))));
+  return tasks.filter(task => samples.some(sample => sample.task === task.number)).map(task => sectionRow([
+    section(`Task ${task.number}`, null, null, h("div", { class: "writing-pair" }, taskPaper(task),
+      h("div", {}, samples.filter(sample => sample.task === task.number).map(writingAnswer))))]));
 }
 
 // --- Pages --------------------------------------------------------------------------------------
@@ -215,13 +212,15 @@ export async function renderMaterial(bookId, testId, kind) {
   const name = `${book?.title ?? ""} · ${test.title}`;
   return h("div", { class: "material" },
     h("nav", { class: "crumbs" }, h("a", { href: `#/test/${bookId}/${testId}` }, icon("arrow-left"), name)),
-    h("div", { class: "page-head" }, h("div", {}, h("p", { class: "eyebrow", text: name }), h("h1", { text: item?.title ?? "Study material" }),
+    h("div", { class: "page-head" }, h("div", {}, h("h1", { text: item?.title ?? "Study material" }),
       kind === "listening-transcript" && item ? h("p", { text: transcriptParts(test.listening).some(part => part.source === "machine")
         ? "Follow the recording using the time links below."
         : transcriptParts(test.listening).some(part => part.lines.some(line => Number.isFinite(line.start)))
           ? "Tap a time to replay that line. The numbers mark where to listen for each answer."
           : "Each number marks the words that answer that question. Point to it for the answer." }) : null)),
-    all.length > 1 ? h("nav", { class: "chips material-tabs", "aria-label": "Study material" }, all.map(entry =>
-      h("a", { href: `#/material/${bookId}/${testId}/${entry.kind}`, "aria-current": entry === item ? "page" : undefined }, entry.title))) : null,
-    item ? item.view() : h("div", { class: "card" }, h("p", { class: "empty-note", text: "This copy doesn't include this material." })));
+    all.length > 1 ? h("div", { class: "tab-bar" }, h("nav", { class: "tabs", "aria-label": "Study material" }, all.map(entry =>
+      h("a", { href: `#/material/${bookId}/${testId}/${entry.kind}`, "aria-current": entry === item ? "page" : undefined }, entry.title)))) : null,
+    h("div", { class: "sections" }, item ? item.view()
+      : blank("info", h("h2", { text: "Not in this library" }), "This copy doesn't include this material.",
+        h("a", { class: "btn btn-secondary", href: `#/test/${bookId}/${testId}` }, icon("arrow-left"), "Back to the test"))));
 }

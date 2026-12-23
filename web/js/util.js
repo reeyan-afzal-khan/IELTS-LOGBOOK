@@ -47,6 +47,29 @@ export function icon(name, label) {
   return node;
 }
 
+/** A section of a page: its heading, an optional note and control, and its content. */
+export function section(title, note, control, ...body) {
+  return h("section", { class: "section" },
+    h("div", { class: "section-head" }, h("div", {}, h("h2", { text: title }), note ? h("p", { text: note }) : null), control), ...body);
+}
+
+/** Sections share the width of a row. One on its own takes all of it. */
+export function sectionRow(sections, shape = "") {
+  return h("div", { class: `section-row ${shape}`.trim() }, sections);
+}
+
+/** A part of a page that opens on request. */
+export function fold(title, note, badge, ...body) {
+  return h("details", { class: "fold" },
+    h("summary", {}, h("span", {}, h("b", { text: title }), note ? h("small", { text: note }) : null), badge, icon("right")),
+    h("div", { class: "fold-body" }, ...body));
+}
+
+/** A page, or part of one, with nothing to show yet: what that means and what to do about it. */
+export function blank(symbol, heading, text, ...body) {
+  return h("section", { class: "blank" }, icon(symbol), heading, text ? h("p", { text }) : null, ...body);
+}
+
 export const SKILLS = ["listening", "reading", "writing", "speaking"];
 export const SKILL_NAMES = { listening: "Listening", reading: "Reading", writing: "Writing", speaking: "Speaking" };
 export const TRACK_NAMES = { academic: "Academic", general: "General Training", shared: "Academic & General Training" };

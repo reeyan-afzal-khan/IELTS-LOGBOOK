@@ -1,5 +1,5 @@
 // Practice tests and the overview shared by individual modules and full mocks.
-import { h, icon, bandText, minutes, formatDate, SKILLS, SKILL_NAMES } from "../util.js";
+import { h, icon, section, sectionRow, bandText, minutes, formatDate, SKILLS, SKILL_NAMES } from "../util.js";
 import { loadIndex, loadTest, listAttempts, getSettings, canAddFolder } from "../api.js";
 import { attemptBand } from "../marking.js";
 import { savedExamState } from "../exam/runner.js";
@@ -89,14 +89,14 @@ function testRow(item, skills) {
       state ? h("span", { class: `badge ${tone}`, text: state }) : null),
     h("div", { class: "module-list" }, shown.map(mod => moduleRow(item, mod))),
     h("footer", {},
-      h("a", { class: `btn btn-small ${resumeHref ? "btn-primary" : "btn-secondary"}`, href: resumeHref || (ready && start) || href,
+      h("a", { class: `btn btn-small ${resumeHref ? "btn-primary" : "btn-quiet"}`, href: resumeHref || (ready && start) || href,
         "aria-label": `${action}, ${title}` }, icon("play"), action)));
 }
 
 function bookSection(book, tests, skills) {
   const attempted = tests.filter(item => item.modules.some(m => skills.includes(m.skill) && m.count)).length;
   const hasAudio = tests.every(item => item.test.listening?.audio);
-  return h("section", { class: "book-panel", "aria-label": book.title },
+  return h("section", { class: "book", "aria-label": book.title },
     h("header", { class: "book-head" },
       h("span", { class: "practice-cover", "aria-hidden": "true" }, book.id === "originals" ? icon("study") : Number(book.id)),
       h("div", {}, h("h2", { text: book.title }),
@@ -113,12 +113,12 @@ export async function renderLibrary(params) {
   const books = [...index.books].sort((a, b) => (Number(b.id) || 0) - (Number(a.id) || 0));
   const collection = books.map(book => ({ book, tests: book.tests.map(test => testInfo(book, test, attempts)) }));
   const state = { skill: SKILLS.includes(params.get("skill")) ? params.get("skill") : "all" };
-  const chips = h("div", { class: "chips", role: "group", "aria-label": "Skill" },
+  const skillTabs = h("div", { class: "tabs", role: "group", "aria-label": "Skill" },
     [["all", "All skills"], ...SKILLS.map(skill => [skill, SKILL_NAMES[skill]])].map(([value, text]) =>
       h("button", { type: "button", value, onclick: () => change("skill", value) },
         icon(value === "all" ? "dashboard" : value), text)));
 
-  const list = h("div", { class: "practice-books" });
+  const list = h("div", { class: "practice-books sections" });
   function change(key, value) {
     state[key] = value;
     draw();
@@ -144,7 +144,7 @@ export async function renderLibrary(params) {
       for (const key of Object.keys(state)) state[key] = "all";
       search.value = "";
       draw();
-      chips.querySelector("button").focus();
+      skillTabs.querySelector("button").focus();
     } });
 
   function draw() {
@@ -155,7 +155,7 @@ export async function renderLibrary(params) {
     state.test = testControl.value;
     status.setChoice(state.status);
     bookControl.setChoice(state.book);
-    chips.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", String(state.skill === button.value)));
+    skillTabs.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", String(state.skill === button.value)));
     const skills = state.skill === "all" ? SKILLS : [state.skill];
     searchBox.hidden = selected?.id !== "originals" || !selected.tests.some(test => test.topics);
     if (searchBox.hidden) search.value = "";
@@ -191,7 +191,7 @@ export async function renderLibrary(params) {
     if (shortcut) shortcut.hidden = !!query;
     total.textContent = `${count} test${count === 1 ? "" : "s"} in ${sections.length} book${sections.length === 1 ? "" : "s"}`;
     list.replaceChildren(...sections);
-    if (!count) list.append(h("p", { class: "card empty-note", text: term
+    if (!count) list.append(h("p", { class: "empty-note", text: term
       ? "No matching topics. Try a shorter search or choose All skills."
       : "No tests match these filters. Try another book or clear the filters." }));
     const hash = `#/practice${query ? `?${query}` : ""}`;
@@ -211,8 +211,8 @@ export async function renderLibrary(params) {
         h("span", {}, h("b", { text: `${attempted}/${all.length}` }), "tests attempted"),
         h("span", {}, h("b", { text: `${modules.filter(m => m.count).length}/${modules.length}` }), "modules done"),
         active.length ? h("a", { class: "btn btn-primary", href: "#/practice?status=active" }, icon("play"), `Resume practice (${active.length})`) : null)),
-    h("div", { class: "practice-toolbar" },
-      chips, h("div", { class: "practice-filters" }, books.length > 1 ? bookControl : null, testControl, status)),
+    h("div", { class: "tab-bar practice-toolbar" },
+      skillTabs, h("div", { class: "filters" }, books.length > 1 ? bookControl : null, testControl, status)),
     h("div", { class: "practice-count" }, total, shortcut, searchBox, reset),
     list,
     canAddFolder() ? h("div", { class: "notice practice-more" }, icon("practice"),
@@ -234,7 +234,7 @@ function moduleCard(mod, data) {
   const score = skill === "writing" ? (data.writing?.samples?.length ? "Self-marking · Example answers" : "Self-marking")
     : skill === "speaking" ? "Self-marking" : info.keyed >= info.questions ? "Automatic marking" : "Partial marking";
   const history = count ? `${count} attempt${count === 1 ? "" : "s"}${best === null ? "" : ` · Best ${bandText(best)}`}` : "";
-  return h("section", { class: "card practice-module", style: { "--skill": `var(--series-${skill})` } },
+  return h("section", { class: "practice-module", style: { "--skill": `var(--series-${skill})` } },
     h("h2", {}, icon(skill), SKILL_NAMES[skill]),
     h("strong", { text: time }),
     h("div", {}, h("p", { text: format }), h("p", { text: marking }),
@@ -252,7 +252,7 @@ function mockBanner(item) {
   const skills = available.filter(m => m.skill !== "speaking").map(m => SKILL_NAMES[m.skill]);
   const text = `Complete ${new Intl.ListFormat("en-GB").format(skills)} on computer in that order.`
     + (available.some(m => m.skill === "speaking") ? " Finish with a simulation of the face-to-face Speaking test." : "");
-  return h("section", { class: "mock-banner" },
+  return h("section", { class: "mock-banner signature" },
     h("div", {}, h("h2", { text: "Full mock test" }), h("p", { text })),
     h("div", { class: "btn-row" },
       resume ? h("a", { class: "btn btn-primary", href: resumeHref }, icon("play"), `Resume · ${SKILL_NAMES[resume.skill]}`) : null,
@@ -261,17 +261,17 @@ function mockBanner(item) {
 }
 
 function attemptsPanel(attempts) {
-  return h("section", { class: "card" }, h("h2", { text: "Your attempts" }),
-    attempts.length ? attempts.map(attempt => {
+  return section("Your attempts", null, null,
+    ...attempts.length ? attempts.map(attempt => {
       const raw = attempt.score?.raw;
       const mode = attempt.mock ? "Mock" : attempt.mode === "practice" ? "Practice" : "Exam";
       const score = attemptBand(attempt);
-      return h("a", { class: "practice-resource", href: `#/review/${encodeURIComponent(attempt.id)}` },
+      return h("a", { class: "practice-resource", href: `#/review/${encodeURIComponent(attempt.id)}`, style: { "--skill": `var(--series-${attempt.skill})` } },
         icon(attempt.skill), h("span", {}, SKILL_NAMES[attempt.skill],
           h("small", { text: `${formatDate(attempt.finishedAt)} · ${mode}` })),
         h("span", {}, Number.isFinite(score) ? `Band ${bandText(score)}` : "Review",
           Number.isFinite(raw) ? h("small", { text: `${raw}/${attempt.score.max}` }) : null), icon("right"));
-    }) : h("p", { class: "empty-note", text: "Your results will appear here when you submit a module." }));
+    }) : [h("p", { class: "empty-note", text: "Your results will appear here when you submit a module." })]);
 }
 
 export async function renderTest(bookId, testId) {
@@ -294,14 +294,14 @@ export async function renderTest(bookId, testId) {
     h("div", { class: "page-head" }, h("div", {}, h("div", { class: "eyebrow", text: "Academic" }),
       h("h1", { text: `${book.title} · ${test.title}` }),
       book.note ? h("p", { text: book.note }) : null)),
-    notes.length ? h("div", { class: "notice notice-warn", role: "status" }, icon("alert"),
-      h("div", {}, h("strong", { text: "Full mock unavailable" }), notes.map(text => h("p", { text })),
-        item.available.length ? h("p", { text: "You can still practise the available skills individually." }) : null)) : null,
-    item.ready && item.start ? mockBanner(item) : null,
-    h("div", { class: "practice-modules" }, item.available.map(mod => moduleCard(mod, data))),
-    h("div", { class: "practice-resources" }, attemptsPanel(item.mine),
-      h("section", { class: "card" }, h("h2", { text: "Study material" }),
-        study.length ? study.map(item => h("a", { class: "practice-resource", href: `#/material/${book.id}/${test.id}/${item.kind}` },
+    h("div", { class: "sections" },
+      notes.length ? h("div", { class: "notice notice-warn", role: "status" }, icon("alert"),
+        h("div", {}, h("strong", { text: "Full mock unavailable" }), notes.map(text => h("p", { text })),
+          item.available.length ? h("p", { text: "You can still practise the available skills individually." }) : null)) : null,
+      item.ready && item.start ? mockBanner(item) : null,
+      h("div", { class: "practice-modules" }, item.available.map(mod => moduleCard(mod, data))),
+      sectionRow([attemptsPanel(item.mine), section("Study material", null, null,
+        ...study.length ? study.map(item => h("a", { class: "practice-resource", href: `#/material/${book.id}/${test.id}/${item.kind}`, style: { "--skill": `var(--series-${item.skill})` } },
           icon(item.skill), h("span", { text: item.title }), h("small", { text: item.size }), icon("right")))
-          : h("p", { class: "empty-note", text: "This copy has no transcript, answer keys or example answers for this test." }))));
+          : [h("p", { class: "empty-note", text: "This copy has no transcript, answer keys or example answers for this test." })])])));
 }

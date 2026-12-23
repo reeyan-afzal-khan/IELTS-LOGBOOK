@@ -1,5 +1,5 @@
 // Routing between the app's views and the full-screen exam.
-import { h, toast } from "./util.js";
+import { h, blank, toast } from "./util.js";
 import { loadIndex, loadTest, loadSettings, migrateLegacyEntries, MODE, libraryFolder, libraryReady, reconnectFolder } from "./api.js";
 import { Exam } from "./exam/runner.js";
 import { SpeakingSession } from "./exam/speaking.js";
@@ -144,7 +144,8 @@ async function route() {
     else if (area === "retry") view = await renderRetry(rest[0], Number(rest[1]));
     else if (area === "mock-summary") view = await renderMockSummary(rest[0]);
     else if (area === "settings") view = await renderSettings();
-    else view = h("div", {}, h("h1", { text: "Page not found" }), h("p", {}, h("a", { href: "#/", text: "Back to the dashboard" })));
+    else view = blank("search", h("h1", { text: "Page not found" }), "The address may have been mistyped, or the page has moved.",
+      h("a", { class: "btn btn-primary", href: "#/", text: "Back to the dashboard" }));
     if (token !== renderToken) return;
     main.replaceChildren(view);
     main.focus({ preventScroll: true });
@@ -158,16 +159,13 @@ async function route() {
     console.error(error);
     const retry = h("button", { class: "btn btn-primary", type: "button", text: "Try again" });
     retry.addEventListener("click", route);
-    main.replaceChildren(h("div", { class: "card" },
-      h("h1", { text: "Something went wrong" }),
-      h("p", { text: MODE === "folder"
-        ? libraryFolder()
-          ? "Part of your library folder couldn't be read. Choose the data/library folder again in Settings, then try again."
-          : "Part of the site couldn't be downloaded. Check your connection, then try again."
-        : error.status === 404 || MODE === "disk"
-          ? "The practice library is missing from data/library. Run python tools/build_library.py from the project folder, then try again."
-          : "Check that IELTS Logbook is running (node tools/serve.mjs), then try again." }),
-      retry));
+    main.replaceChildren(blank("alert", h("h1", { text: "Something went wrong" }), MODE === "folder"
+      ? libraryFolder()
+        ? "Part of your library folder couldn't be read. Choose the data/library folder again in Settings, then try again."
+        : "Part of the site couldn't be downloaded. Check your connection, then try again."
+      : error.status === 404 || MODE === "disk"
+        ? "The practice library is missing from data/library. Run python tools/build_library.py from the project folder, then try again."
+        : "Check that IELTS Logbook is running (node tools/serve.mjs), then try again.", retry));
   }
 }
 
@@ -179,7 +177,7 @@ function setupThemeSwitch() {
   const apply = () => {
     const dark = choice === "dark" || (choice === "auto" && system.matches);
     document.documentElement.dataset.theme = dark ? "dark" : "light";
-    document.querySelector('meta[name="theme-color"]').content = dark ? "#111b1d" : "#f5f7f8";
+    document.querySelector('meta[name="theme-color"]').content = dark ? "#101627" : "#fef9f4";
     buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.themeChoice === choice)));
   };
   try { choice = localStorage.getItem("ielts.theme") || "light"; } catch { /* storage blocked */ }

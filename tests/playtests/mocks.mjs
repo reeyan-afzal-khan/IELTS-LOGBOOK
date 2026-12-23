@@ -185,11 +185,15 @@ try {
   assert.equal(clips.length, 3);
   const samples = await page.evaluate(async () => {
     const { loadSamples } = await import("/js/api.js");
-    const { renderSample } = await import("/js/views/study.js");
+    const { renderSample, renderStudy } = await import("/js/views/study.js");
     const data = await loadSamples(), counts = [];
     for (const number of [1, 2]) {
       const list = data["task" + number];
+      // The list is for picking a question. It shows neither an answer nor the task's wording.
+      const cards = await renderStudy(new URLSearchParams({ task: "task-" + number }));
+      if (cards.querySelectorAll(".sample-card").length !== list.length) throw Error(`Task ${number} list`);
       for (const item of list) {
+        if ([item.prompt, ...item.answer].some(text => cards.textContent.includes(text))) throw Error(`Task ${number} list, sample ${item.id}`);
         const view = await renderSample("task-" + number, item.id);
         document.querySelector("#main").replaceChildren(view);
         const answer = view.querySelector("textarea.answer-box");

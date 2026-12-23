@@ -11,7 +11,7 @@ The coach helps a learner choose a question type to revisit and a paper on which
 | Edge playtest | 86 mocks, 344 saved skill submissions | The browser accepted all 6,887 keyed answers through the controls, checked blank and mixed scores, counted words in both Writing tasks and ran all three Speaking parts. |
 | Offline retry | 1,468 batches over 602 sections at each of four widths | The app hid the answer and transcript until submission, accepted each key, saved each schedule once and preserved the original attempt. |
 | Audio | 344 part starts and three synthetic Speaking clips | Edge played a short excerpt at each Listening part. The server saved and returned three decodable recordings with an audible signal. |
-| Study material | 54 Task 1 and 124 Task 2 examples | The answer and comparison panels opened with sample input. |
+| Study material | 54 Task 1 and 124 Task 2 examples | The answer and comparison panels opened with sample input. The list showed no answers. |
 | Score persistence | Writing and Speaking | A partial rating stayed unscored. Completing the criteria in separate saves produced the expected result after reload. |
 
 The [practice report](practice-report.xlsx) is an Excel workbook with every simulated sitting, the suggested practice, the model’s errors and the playtest results.

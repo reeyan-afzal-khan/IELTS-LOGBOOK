@@ -1,6 +1,6 @@
 # IELTS Logbook
 
-<img src="web/assets/logo.svg" alt="IELTS Logbook" width="150" align="left" hspace="20" />
+<img src="web/assets/logo.png" alt="IELTS Logbook" width="150" align="left" hspace="20" />
 
 Timed IELTS Academic mock tests on screens modelled on the computer-delivered exam. Listening and Reading are marked automatically, and every result goes into a logbook that shows what to practise next.
 

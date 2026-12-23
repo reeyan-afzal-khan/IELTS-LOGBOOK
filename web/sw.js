@@ -11,7 +11,7 @@ const BUILD = "dev";
 const LIBRARY = [];
 const CACHE = `ielts-logbook-${BUILD}`;
 const PUBLISHED = BUILD !== "dev";
-const FILES = ["./", "./css/app.css", "./css/dashboard.css", "./css/practice.css", "./css/study.css", "./css/exam.css", "./assets/study.svg", "./js/app.bundle.js", "./library/index.js"];
+const FILES = ["./", "./css/app.css", "./css/dashboard.css", "./css/practice.css", "./css/study.css", "./css/exam.css", "./assets/icon.png", "./assets/study.svg", "./js/app.bundle.js", "./library/index.js"];
 
 const page = new URL("./", self.location).href;
 const kept = new Set([...FILES, ...LIBRARY].map(path => new URL(path, self.location).href));

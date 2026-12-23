@@ -1,4 +1,4 @@
-import { h, icon, formatDate, SKILL_NAMES } from "../util.js";
+import { h, icon, formatDate, SKILL_NAMES, blank } from "../util.js";
 import { listAttempts, loadIndex, loadTest, saveAttempt, saveWarning, librarySource } from "../api.js";
 import { renderPaper } from "../exam/paper.js";
 import { answered } from "../exam/controls.js";
@@ -55,13 +55,14 @@ export async function renderRetry(id, first) {
   const queue = reviewQueue(attempts, index, { id });
   const pending = queue.ready[0];
   const back = h("a", { href: "#/", class: "dash-link" }, icon("arrow-left"), "Dashboard");
-  if (!pending) return h("div", { class: "card" }, back, h("h1", { text: "Nothing due on this paper" }),
-    h("p", { text: "Only the latest attempt on each paper in your current library counts." }), retryCard(attempts, index));
+  const home = h("a", { class: "btn btn-secondary", href: "#/" }, icon("arrow-left"), "Dashboard");
+  if (!pending) return h("div", { class: "sections" }, blank("check", h("h1", { text: "Nothing due on this paper" }),
+    "Only the latest attempt on each paper in your current library counts.", home), retryCard(attempts, index));
   const attempt = pending.attempt;
   const test = await loadTest(attempt.book, attempt.test);
   const batch = retryBatch(queue, test, first);
-  if (!batch) return h("div", { class: "card" }, back, h("h1", { text: "Questions unavailable" }),
-    h("p", { text: "The current paper no longer matches this attempt. Open the original library or take the updated test." }));
+  if (!batch) return blank("alert", h("h1", { text: "Questions unavailable" }),
+    "The current paper no longer matches this attempt. Open the original library or take the updated test.", home);
   const { questions, section, due } = batch;
   const reading = attempt.skill === "reading";
   const title = `${SKILL_NAMES[attempt.skill]} · ${reading ? "Passage" : "Part"} ${section.number}`;
@@ -69,7 +70,7 @@ export async function renderRetry(id, first) {
   const save = h("button", { type: "button", class: "btn btn-primary", disabled: true, text: "Check answers" });
   const meter = h("span", { role: "status" });
   const warning = h("p", { class: "tile-note", role: "alert" });
-  const resultBox = h("section", { class: "card retry-feedback", tabindex: "-1", hidden: true });
+  const resultBox = h("section", { class: "retry-feedback", tabindex: "-1", hidden: true });
   const jump = h("div", { class: "retry-jump", role: "group", "aria-label": "Go to question" });
   const controls = new Map();
   const numbers = new Set(questions.map(q => q.n));
@@ -120,7 +121,7 @@ export async function renderRetry(id, first) {
     h("div", { class: "page-head" }, h("div", {},
       h("p", { class: "eyebrow", text: `${test.bookTitle} · ${test.title}` }), h("h1", { text: title }),
       h("p", { text: `${instructions} Your original band stays the same.` }))),
-    player || (!reading ? h("p", { class: "notice", text: "This recording is unavailable. Reopen your library to play it." }) : null),
+    player || (!reading ? h("p", { class: "notice notice-warn", text: "This recording is unavailable. Reopen your library to play it." }) : null),
     toolbar, warning, resultBox, work,
     h("p", { class: "tile-note", text: "Correct answers come back after 1, 3 and 7 days. A fourth correct review completes the question. Misses return tomorrow." }));
   if (player) player.addEventListener("error", () => {
@@ -160,10 +161,10 @@ export async function renderRetry(id, first) {
       const next = reviewQueue(updated, index).ready[0];
       const follow = next ? h("a", { class: "btn btn-primary", href: linkTo(next) }, "Next review", icon("arrow-right"))
         : h("a", { class: "btn btn-primary", href: "#/", text: "Back to dashboard" });
-      resultBox.replaceChildren(retryResults(batch, result, index),
+      resultBox.replaceChildren(h("div", {}, retryResults(batch, result, index),
         transcript ? h("details", { class: "retry-transcript" }, h("summary", { text: "Read the transcript" }),
           transcriptText(transcript, result.marks, player, section.audio?.start)) : null,
-        h("div", { class: "btn-row" }, follow, h("a", { class: "btn btn-secondary", href: `#/review/${encodeURIComponent(attempt.id)}`, text: "Full review" })));
+        h("div", { class: "btn-row" }, follow, h("a", { class: "btn btn-secondary", href: `#/review/${encodeURIComponent(attempt.id)}`, text: "Full review" }))));
       toolbar.hidden = true;
       resultBox.hidden = false;
       resultBox.focus({ preventScroll: true });

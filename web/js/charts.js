@@ -279,7 +279,7 @@ export function accuracyBars(rows, { weakBelow = 0.6, emptyText = "No marked que
       h("span", { class: "track" },
         h("span", { class: "fill", style: { width: `${row.share * 100}%` } }),
         h("span", { class: "threshold", style: { left: `${weakBelow * 100}%` }, "aria-hidden": "true" })),
-      h("span", { class: "value" }, `${Math.round(row.share * 100)}%`, h("small", { text: ` · ${row.correct}/${row.total}` })));
+      h("span", { class: "value" }, `${Math.round(row.share * 100)}%`, h("small", {}, h("span", { text: " · " }), `${row.correct}/${row.total}`)));
   });
   return h("div", {}, chart, tableView(["Area", "Correct", "Total", "Accuracy"], rows.map(row => [row.label, row.correct, row.total, `${Math.round((row.correct / (row.total || 1)) * 100)}%`])));
 }
@@ -300,17 +300,18 @@ export function countBars(rows, { unit = "" } = {}) {
 export function divergingBars(rows, { before = "Earlier", after = "Recent" } = {}) {
   if (!rows.length) return h("p", { class: "chart-empty", text: "Sit a few more tests: this compares your earlier and recent attempts." });
   const scale = Math.max(10, ...rows.map(row => Math.abs(row.delta)));
+  const signed = delta => `${delta > 0 ? "+" : delta < 0 ? "−" : ""}${Math.abs(delta)}`;
   const chart = barList("diverge", rows.map(row => ({ ...row, tipTitle: row.label, tipRows: [
-    { colour: row.delta >= 0 ? "var(--div-up)" : "var(--div-down)", value: `${row.delta >= 0 ? "+" : "−"}${Math.abs(row.delta)} pts`, label: "" },
+    { colour: row.delta >= 0 ? "var(--div-up)" : "var(--div-down)", value: `${signed(row.delta)} pts`, label: "" },
     { value: `${row.before}% → ${row.after}%`, label: `${before.toLowerCase()} → ${after.toLowerCase()}` }] })), row =>
-    h("div", { class: "diverge-row", "aria-label": `${row.label}: ${row.delta >= 0 ? "up" : "down"} ${Math.abs(row.delta)} points, ${row.before}% to ${row.after}%` },
+    h("div", { class: "diverge-row", "aria-label": `${row.label}: ${row.delta ? `${row.delta > 0 ? "up" : "down"} ${Math.abs(row.delta)} points` : "no change"}, ${row.before}% to ${row.after}%` },
       h("span", { class: "name", text: row.label }),
       h("span", { class: "axis" }, h("span", { class: row.delta >= 0 ? "up" : "down", style: { width: `${(Math.abs(row.delta) / scale) * 50}%` } })),
-      h("span", { class: "value", text: `${row.delta >= 0 ? "▲ +" : "▼ −"}${Math.abs(row.delta)}` })));
+      h("span", { class: "value", text: `${row.delta > 0 ? "▲ " : row.delta < 0 ? "▼ " : ""}${signed(row.delta)}` })));
   return h("div", {},
     h("div", { class: "diverge-key" }, h("span", {}, h("i", { style: { background: "var(--div-up)" } }), "Better than before"), h("span", {}, h("i", { style: { background: "var(--div-down)" } }), "Worse than before")),
     chart,
-    tableView(["Question type", before, after, "Change (points)"], rows.map(row => [row.label, `${row.before}%`, `${row.after}%`, `${row.delta >= 0 ? "+" : ""}${row.delta}`])));
+    tableView(["Question type", before, after, "Change (points)"], rows.map(row => [row.label, `${row.before}%`, `${row.after}%`, signed(row.delta)])));
 }
 
 const roundedTop = (x, top, width, base, r = 4) => {
@@ -331,18 +332,19 @@ function columnAxes(chart, buckets, { width, height, pad, top, y, cx, format, sh
   chart.append(axes);
   responsivePlot(chart, width, size => {
     axes.replaceChildren();
-    const font = Math.min(16, Math.max(10, 12 * width / size));
+    const font = Math.min(16, 12 * width / size);
     axes.setAttribute("font-size", font);
     const integerScale = !share && Number.isInteger(top);
-    const ticks = integerScale ? Math.min(top, 4) : 4;
+    // Even, whole steps: 0, 2, 4 … 10, not 0, 3, 5, 8, 10.
+    const ticks = integerScale ? [String(top).startsWith("5") ? 5 : 4, 5, 2, 1].find(count => top % count === 0) : 4;
     for (let i = 0; i <= ticks; i += 1) {
-      const value = integerScale ? Math.round(top * i / ticks) : top * i / ticks;
+      const value = top * i / ticks;
       axes.append(svg("line", { x1: pad.left, x2: width - pad.right, y1: y(value), y2: y(value), stroke: i ? "var(--chart-grid)" : "var(--chart-axis)" }),
-        svg("text", { x: pad.left - 6, y: y(value) + 4, "text-anchor": "end", text: format(value) }));
+        svg("text", { x: pad.left - 6, y: y(value) + font * 0.35, "text-anchor": "end", text: format(value) }));
     }
-    const count = Math.min(buckets.length, Math.max(2, Math.floor((size - pad.left) / 70)));
-    for (let i = 0; i < count; i += 1) {
-      const index = count === 1 ? 0 : Math.round((buckets.length - 1) * i / (count - 1));
+    // Label weeks at an even distance, counting back from the latest.
+    const step = Math.max(1, Math.ceil(buckets.length * 70 / (size - pad.left)));
+    for (let index = buckets.length - 1; index >= 0; index -= step) {
       const x = Math.min(cx(index), width - 2.1 * font);
       axes.append(svg("text", { x, y: height - 7, "text-anchor": "middle", text: buckets[index].label }));
     }
@@ -376,7 +378,7 @@ export function columns(buckets, { format = String, valueLabel = "Value", lineLa
     const hit = svg("rect", { x: cx(index) - band / 2, y: pad.top, width: band, height: height - pad.top - pad.bottom, fill: "transparent", class: "mark", tabindex: "0",
       "aria-label": `${bucket.label}: ${format(bucket.value)}` });
     const show = () => tip.show(bucket.label, [{ colour: "var(--seq-400)", value: format(bucket.value), label: valueLabel },
-      ...(bucket.line !== undefined && lineLabel ? [{ colour: "var(--ink-2)", value: format(Math.round(bucket.line)), label: lineLabel }] : [])],
+      ...(bucket.line !== undefined && lineLabel ? [{ colour: "currentColor", value: format(Math.round(bucket.line)), label: lineLabel }] : [])],
       (cx(index) / width) * 100, (y(Math.max(bucket.value, bucket.line ?? 0)) / height) * 100);
     hit.addEventListener("pointerenter", show);
     hit.addEventListener("focus", show);
@@ -406,8 +408,8 @@ export function stackedColumns(buckets, skills, { mode = "count", unit = "attemp
     root.append(h("p", { class: "chart-empty", text: "Nothing in this range yet." }));
     return root;
   }
-  const height = Math.round(width * 0.52);
-  const pad = { left: 38, right: 8, top: 12, bottom: 30 };
+  const height = Math.round(width * 0.5);
+  const pad = { left: 40, right: 8, top: 12, bottom: 30 };
   const top = mode === "share" ? 1 : niceMax(Math.max(...totals));
   const band = (width - pad.left - pad.right) / buckets.length;
   const barWidth = Math.min(24, band * 0.62);

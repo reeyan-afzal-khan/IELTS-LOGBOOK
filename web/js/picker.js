@@ -1,5 +1,7 @@
 // Shared library and filter controls. The native modal provides focus containment,
 // Escape and focus restoration. The choices use the app's colours on every platform.
+// They open beside their control and leave the page as it is: not dimmed, not moved, its
+// scroll bar in place. On phones the same choices rise from the bottom edge.
 import { h, icon } from "./util.js";
 
 export function picker(label, options, current, onPick, { books = false, started = new Set() } = {}) {
@@ -39,12 +41,27 @@ export function picker(label, options, current, onPick, { books = false, started
       }, numbered ? Number(id.replace("test-", "")) : [books ? icon(id === "all" ? "practice" : "study") : null, name, selected ? icon("check") : null]);
       (numbered ? grid : list).append(button);
     }
-    dialog.append(heading, list);
+    dialog.append(heading);
+    if (list.childElementCount) dialog.append(list);
     if (grid.childElementCount) dialog.append(h("h3", { text: tests ? "Test number" : "Cambridge IELTS" }), grid);
-    dialog.addEventListener("click", event => {
+    const outside = ({ target, clientX: x, clientY: y }) => {
       const rect = dialog.getBoundingClientRect();
-      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) close();
+      return !dialog.contains(target) || (target === dialog && (x < rect.left || x > rect.right || y < rect.top || y > rect.bottom));
+    };
+    dialog.addEventListener("click", event => {
+      if (!dialog.open || !outside(event)) return;
+      close();
+      // One click is enough to go from this control to the next.
+      const next = document.elementsFromPoint(event.clientX, event.clientY).map(el => el.closest(".picker")).find(Boolean);
+      if (!next || next === trigger) return;
+      next.focus();
+      next.click();
     });
+    // The page holds still under open choices. Hiding its scroll bar instead would shift everything sideways.
+    const hold = event => {
+      const zooming = event.ctrlKey || event.touches?.length > 1;
+      if (!zooming && (outside(event.touches?.[0] ?? event) || dialog.scrollHeight <= dialog.clientHeight)) event.preventDefault();
+    };
     dialog.addEventListener("keydown", event => {
       const buttons = [...dialog.querySelectorAll("button[value]")];
       const i = buttons.indexOf(document.activeElement);
@@ -55,34 +72,56 @@ export function picker(label, options, current, onPick, { books = false, started
       event.preventDefault();
       buttons[Math.max(0, Math.min(next, buttons.length - 1))].focus();
     });
-    // Short lists open next to their filter. On phones the same options form a bottom sheet.
+    let offset;
     function position() {
-      if (books || tests) return;
       dialog.removeAttribute("style");
+      dialog.classList.remove("opens-up");
+      offset = null;
       if (window.innerWidth <= 600) return;
-      const rect = trigger.getBoundingClientRect();
-      const below = innerHeight - rect.bottom - 20;
-      const above = rect.top - 20;
-      const flip = below < dialog.offsetHeight && above > below;
+      const html = document.documentElement, rect = trigger.getBoundingClientRect();
+      const below = html.clientHeight - rect.bottom - 20, above = rect.top - 20;
       if (Math.max(above, below) < 140) return;
-      dialog.style.maxHeight = `${flip ? above : below}px`;
-      dialog.style.margin = "0";
-      dialog.style.left = `${Math.max(12, Math.min(rect.left, innerWidth - dialog.offsetWidth - 12))}px`;
-      dialog.style.top = `${flip ? rect.top - dialog.offsetHeight - 8 : rect.bottom + 8}px`;
+      const flip = below < dialog.offsetHeight && above > below;
+      // Line up with the control's left edge, or with its right edge where the page's column ends.
+      const column = (trigger.closest(".page > *") ?? html).getBoundingClientRect();
+      const right = rect.left + dialog.offsetWidth > column.right;
+      dialog.classList.toggle("opens-up", flip);
+      Object.assign(dialog.style, { margin: "0", minWidth: `${rect.width}px`, maxHeight: `${flip ? above : below}px`,
+        transformOrigin: `${right ? "right" : "left"} ${flip ? "bottom" : "top"}` });
+      const left = Math.max(column.left, Math.min(right ? rect.right - dialog.offsetWidth : rect.left, column.right - dialog.offsetWidth));
+      offset = { x: left - rect.left, y: flip ? -dialog.offsetHeight - 8 : rect.height + 8 };
+      follow();
     }
+    // Should the page still scroll, for example by its scroll bar, the choices stay with their control.
+    function follow() {
+      if (!offset) return;
+      const rect = trigger.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return close();
+      dialog.style.left = `${rect.left + offset.x}px`;
+      dialog.style.top = `${rect.top + offset.y}px`;
+    }
+    const opened = new AbortController();
+    const watch = (type, run, options) => window.addEventListener(type, run, { ...options, signal: opened.signal });
     dialog.addEventListener("close", () => {
       trigger.setAttribute("aria-expanded", "false");
-      window.removeEventListener("resize", position);
-      window.removeEventListener("hashchange", close);
-      dialog.remove();
+      opened.abort();
+      dialog.inert = true;
+      // Leave after the closing fade, or at once where there is none.
+      Promise.allSettled(dialog.getAnimations().map(fade => fade.finished)).then(() => dialog.remove());
     });
     trigger.setAttribute("aria-expanded", "true");
+    // Never two at once: one that is still fading out makes way.
+    document.querySelector(".choices")?.remove();
     document.body.append(dialog);
     dialog.showModal();
     position();
     dialog.querySelector("[autofocus]")?.scrollIntoView({ block: "nearest" });
-    window.addEventListener("resize", position);
-    window.addEventListener("hashchange", close);
+    watch("resize", position);
+    watch("scroll", follow, { passive: true });
+    watch("hashchange", close);
+    // Browsers let only the window hold back scrolling beside the choices.
+    watch("wheel", hold, { passive: false });
+    watch("touchmove", hold, { passive: false });
   });
   return trigger;
 }

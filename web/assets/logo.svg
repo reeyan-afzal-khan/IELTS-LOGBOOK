@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 40 40" role="img" aria-labelledby="title">
-  <title id="title">IELTS Logbook</title>
-  <rect width="40" height="40" rx="11" fill="#066b57"/>
-  <path d="M7 10Q14 10 19 14V31Q14 27 7 27Z" fill="#fff"/>
-  <path d="M33 10Q26 10 21 14V31Q26 27 33 27Z" fill="#c8f2bd"/>
-  <path d="M26 11l4-1v10l-2-1-2 2Z" fill="#ffb95d"/>
-</svg>

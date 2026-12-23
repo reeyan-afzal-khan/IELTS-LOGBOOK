@@ -29,6 +29,12 @@ async function check(width, height) {
     await page.goto(start);
     await at(".start-picker").waitFor();
     await press(".start-picker");
+    // A list opens beside its button and leaves the page's scroll bar alone, so nothing shifts.
+    assert.notEqual(await page.evaluate(() => getComputedStyle(document.documentElement).overflowY), "hidden");
+    if (width > 600) {
+      const button = await at(".start-picker").boundingBox(), list = await at(".choices").boundingBox();
+      assert.ok(Math.abs(list.y - button.y - button.height) < 12 || Math.abs(list.y + list.height - button.y) < 12, "list beside its button");
+    }
     assert.equal(await at(".choice-grid button").count(), 21);
     assert.ok(await at(".book-choices").evaluate(d => d.scrollWidth <= d.clientWidth));
     await page.keyboard.press("Escape");

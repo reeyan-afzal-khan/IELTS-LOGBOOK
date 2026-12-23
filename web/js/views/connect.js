@@ -4,7 +4,7 @@ import { canAddFolder, canPickFolder, connectFolder, librarySource, loadIndex, r
 
 /** A bookmark to the old folder picker can now open the published library directly. */
 function siteLibrary(index) {
-  return h("section", { class: "card connect" },
+  return h("section", { class: "connect tinted" }, icon("practice"),
     h("h1", { text: "Your IELTS library" }),
     h("p", { text: "Open a test for its transcript, answer keys and practice questions." }),
     h("div", { class: "btn-row" },
@@ -60,8 +60,7 @@ export async function renderConnect(onConnected) {
     }
   });
 
-  return h("section", { class: "card connect" },
-    h("p", { class: "eyebrow", text: "Your library" }),
+  return h("section", { class: "connect tinted" }, icon("practice"),
     h("h1", { text: "Open your IELTS library" }),
     h("p", { text: hasTests
       ? "You can add Writing samples and more practice tests from a library on this computer."

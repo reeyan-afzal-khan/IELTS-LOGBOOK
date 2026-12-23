@@ -1,7 +1,8 @@
 // Study material: Writing samples to practise. Task 1 reports (a chart, table, map or process, with a
 // model answer) and Task 2 essay questions (with a candidate's sample answer). Write your own answer
-// against the clock, then compare it with the sample. Drafts stay in this browser.
-import { h, icon, words, clock, readJson, writeJson, toast, localDay } from "../util.js";
+// against the clock, then compare it with the sample. Drafts stay in this browser. The list is for picking
+// a question and never shows an answer: a report's card is its figure, an essay's card its title.
+import { h, icon, blank, words, clock, readJson, writeJson, toast, localDay } from "../util.js";
 import { loadSamples, libraryUrl, saveAttempt, saveWarning } from "../api.js";
 import { picker } from "../picker.js";
 import { enlargeFigure } from "../exam/paper.js";
@@ -10,13 +11,13 @@ const STORE = "ielts.writing-samples.v1";
 const TASKS = {
   "task-1": {
     key: "task1", number: 1, noun: "Report", plural: "reports", minutes: 20, minWords: 150, answerName: "Model answer",
-    title: "Task 1 · Reports", blurb: "Charts, tables, maps and processes, each with a model answer",
+    title: "Task 1 · Reports", blurb: "Charts, tables, maps and processes",
     instructions: ["Summarise the information by selecting and reporting the main features, and make comparisons where relevant."],
     types: ["Line graph", "Bar chart", "Pie chart", "Table", "Map", "Process or diagram", "Mixed"],
   },
   "task-2": {
     key: "task2", number: 2, noun: "Essay", plural: "essays", minutes: 40, minWords: 250, answerName: "Sample answer",
-    title: "Task 2 · Essays", blurb: "Opinion, discussion and direct questions, each with a candidate's essay",
+    title: "Task 2 · Essays", blurb: "Opinion, discussion and direct questions",
     instructions: ["Give reasons for your answer and include any relevant examples from your own knowledge or experience."],
     types: ["Agree or disagree", "Compare or choose", "Advantages and disadvantages", "Direct question"],
   },
@@ -97,7 +98,6 @@ function typesOf(task, sample) {
 }
 const typeLabel = (task, sample) => task.number === 2 ? sample.type : sample.kinds.join(" and ");
 const sampleTitle = (task, sample) => task.number === 2 ? sample.title : sample.kinds.join(" and ");
-const answerWords = sample => sample.answer.reduce((sum, paragraph) => sum + words(paragraph), 0);
 
 function statusBadge(status) {
   if (status === "new") return null;
@@ -105,9 +105,8 @@ function statusBadge(status) {
 }
 
 function missing() {
-  return h("div", { class: "study" },
-    h("div", { class: "page-head" }, h("div", {}, h("p", { class: "eyebrow", text: "Study material" }), h("h1", { text: "Writing samples" }))),
-    h("div", { class: "card" }, h("p", { class: "empty-note", text: "This copy of the library has no Writing samples. Rebuild it with python tools/build_library.py." })));
+  return blank("study", h("h1", { text: "Writing samples" }),
+    "This copy of the library has no Writing samples. Rebuild it with python tools/build_library.py.");
 }
 
 // --- The list ---------------------------------------------------------------------------------
@@ -117,16 +116,12 @@ function sampleCard(taskId, task, sample) {
   const href = `#/study/${taskId}/${sample.id}`;
   return h("a", { class: `sample-card ${task.number === 1 ? "has-figure" : ""}`, href, "data-status": status },
     task.number === 1 ? h("span", { class: "sample-thumb" },
-      h("img", { src: libraryUrl(sample.figure.src), alt: "", loading: "lazy", width: sample.figure.w, height: sample.figure.h })) : null,
+      h("img", { src: libraryUrl(sample.figure.src), alt: sample.prompt, loading: "lazy", width: sample.figure.w, height: sample.figure.h })) : null,
     h("span", { class: "sample-body" },
       h("span", { class: "sample-meta" }, h("b", { text: `${task.noun} ${sample.id}` }),
         typesOf(task, sample).filter(type => type !== "Mixed").map(type => h("span", { class: "badge badge-muted", text: type })),
         statusBadge(status)),
-      task.number === 2 ? h("strong", { class: "sample-title", text: sample.title }) : null,
-      h("span", { class: "sample-prompt", text: sample.prompt }),
-      h("span", { class: "sample-foot" },
-        h("span", { text: `${task.answerName} · ${answerWords(sample)} words` }),
-        sample.band ? h("span", { class: "badge", text: `Band ${sample.band}` }) : null)));
+      task.number === 2 ? h("strong", { class: "sample-title", text: sample.title }) : null));
 }
 
 export async function renderStudy(params) {
@@ -146,34 +141,30 @@ export async function renderStudy(params) {
     return { total: list.length, done, draft };
   };
 
-  const tabs = h("div", { class: "study-tabs", role: "group", "aria-label": "Writing task" });
+  const tabs = h("div", { class: "tabs", role: "group", "aria-label": "Writing task" });
   const typeControl = picker("Question type", [["all", "All types"]], "all", value => { state.type = value; draw(); });
-  const search = h("input", { type: "search", placeholder: "Search questions and answers", "aria-label": "Search samples", value: state.q });
+  const search = h("input", { type: "search", placeholder: "Search questions", "aria-label": "Search questions", value: state.q });
   const statusSelect = picker("Status", [["all", "Any status"], ["new", "Not started"], ["draft", "In progress"], ["done", "Done"]],
     state.status, value => { state.status = value; draw(); });
   state.status = statusSelect.value;
   const random = h("button", { class: "btn btn-secondary", type: "button" }, icon("replay"), "Random task");
   const grid = h("div", { class: "sample-grid" });
+  const blurb = h("p");
   const total = h("span", { role: "status" });
   const reset = h("button", { class: "btn btn-small btn-quiet", type: "button", text: "Clear filters" });
   let visible = [];
 
   for (const taskId of Object.keys(TASKS)) {
     const task = TASKS[taskId];
-    const { total: count, done, draft } = counts(taskId);
     tabs.append(h("button", { type: "button", value: taskId, class: "study-tab",
-      onclick: () => { state.task = taskId; state.type = "all"; draw(); } },
-      h("span", { class: "study-tab-icon" }, icon(task.number === 1 ? "dashboard" : "writing")),
-      h("span", {}, h("strong", { text: task.title }), h("small", { text: task.blurb })),
-      h("span", { class: "study-tab-count" }, h("b", { text: String(count) }),
-        h("small", { text: done || draft ? `${done} done${draft ? ` · ${draft} in progress` : ""}` : task.plural }))));
+      onclick: () => { state.task = taskId; state.type = "all"; draw(); } }, task.title, h("small", { text: String(counts(taskId).total) })));
   }
 
   const matches = (task, sample) => {
     if (state.type !== "all" && !typesOf(task, sample).includes(state.type)) return false;
     if (state.status !== "all" && statusOf(practice[`${state.task}/${sample.id}`]) !== state.status) return false;
     if (!state.q.trim()) return true;
-    const haystack = [sample.title, sample.prompt, ...sample.answer].join(" ").toLowerCase();
+    const haystack = [sample.title, sample.prompt].join(" ").toLowerCase();
     return state.q.toLowerCase().split(/\s+/).filter(Boolean).every(term => haystack.includes(term));
   };
 
@@ -190,8 +181,10 @@ export async function renderStudy(params) {
     visible = list.filter(sample => matches(task, sample));
     grid.classList.toggle("text-only", task.number === 2);
     grid.replaceChildren(...visible.map(sample => sampleCard(state.task, task, sample)));
-    if (!visible.length) grid.append(h("p", { class: "card empty-note", text: "No samples match. Try another type or clear the search." }));
-    total.textContent = `Showing ${visible.length} of ${list.length} ${task.plural}`;
+    if (!visible.length) grid.append(h("p", { class: "empty-note", text: "No questions match. Try another type or clear the search." }));
+    const { done, draft } = counts(state.task);
+    blurb.textContent = `${task.blurb}. Write your answer against the clock.`;
+    total.textContent = [`Showing ${visible.length} of ${list.length} ${task.plural}`, done ? `${done} done` : "", draft ? `${draft} in progress` : ""].filter(Boolean).join(" · ");
     const query = new URLSearchParams(Object.entries(state).filter(([key, value]) => value && value !== "all" && !(key === "task" && value === "task-1"))).toString();
     reset.hidden = state.type === "all" && state.status === "all" && !state.q;
     const hash = `#/study${query ? `?${query}` : ""}`;
@@ -214,11 +207,9 @@ export async function renderStudy(params) {
 
   return h("div", { class: "study" },
     h("div", { class: "page-head" },
-      h("div", {}, h("h1", { text: "Writing samples" }),
-        h("p", { text: "Write a timed response, then compare it with a sample answer." })),
+      h("div", {}, h("h1", { text: "Writing samples" }), blurb),
       random),
-    tabs,
-    h("div", { class: "study-toolbar" }, h("label", { class: "search-box" }, icon("search"), search), typeControl, statusSelect),
+    h("div", { class: "tab-bar" }, tabs, h("div", { class: "filters" }, h("label", { class: "search-box" }, icon("search"), search), typeControl, statusSelect)),
     h("div", { class: "practice-count" }, total, reset),
     grid);
 }
@@ -364,7 +355,7 @@ export async function renderSample(taskId, id) {
   const list = task ? data[task.key] : [];
   const at = list.findIndex(sample => String(sample.id) === String(id));
   const back = h("nav", { class: "crumbs" }, h("a", { href: `#/study${taskId === "task-2" ? "?task=task-2" : ""}` }, icon("arrow-left"), "Writing samples"));
-  if (at < 0) return h("div", { class: "study" }, back, h("div", { class: "card" }, h("p", { class: "empty-note", text: "That sample isn't in this library." })));
+  if (at < 0) return h("div", {}, back, blank("search", h("h1", { text: "Sample not found" }), "That sample isn't in this library."));
   const sample = list[at];
   const key = `${taskId}/${sample.id}`;
   const entry = practiceOf(key);
@@ -503,7 +494,7 @@ export async function renderSample(taskId, id) {
     compare: compare.node,
   };
   const tabs = (names, onPick, label) => {
-    const list = h("div", { class: "pane-tabs", role: "tablist", "aria-label": label });
+    const list = h("div", { class: "tabs", role: "tablist", "aria-label": label });
     for (const [value, text] of names) {
       list.append(h("button", { type: "button", role: "tab", value, text, onclick: () => onPick(value),
         onkeydown: event => {
@@ -551,9 +542,9 @@ export async function renderSample(taskId, id) {
       h("div", { class: "btn-row" }, link(list[at - 1], "Previous", "left"), link(list[at + 1], "Next", "right", true))),
     h("div", { class: "sample-workspace" },
       h("section", { class: "pane task-pane", "aria-label": "The task" },
-        h("header", { class: "pane-head" }, taskTabs, h("span", { class: "badge badge-muted", text: typeLabel(task, sample) })),
+        h("header", { class: "tab-bar" }, taskTabs, h("span", { class: "badge badge-muted", text: typeLabel(task, sample) })),
         ...Object.values(taskViews)),
       h("section", { class: "pane work-pane", "aria-label": "Your work" },
-        h("header", { class: "pane-head" }, workTabs),
+        h("header", { class: "tab-bar" }, workTabs),
         ...Object.values(panels))));
 }

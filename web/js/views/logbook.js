@@ -1,5 +1,5 @@
 // The logbook: every attempt and logged session, plus a notebook of mistakes.
-import { h, icon, bandText, minutes, formatDate, formatTime, localDay, download, toast, confirmDialog, SKILLS, SKILL_NAMES } from "../util.js";
+import { h, icon, section, sectionRow, blank, bandText, minutes, formatDate, formatTime, localDay, download, toast, confirmDialog, SKILLS, SKILL_NAMES } from "../util.js";
 import { listAttempts, saveAttempt, deleteAttempt, loadIndex, saveWarning, TRASH_NOTE, BROWSER_PROGRESS } from "../api.js";
 import { attemptBand, ERROR_TAGS } from "../marking.js";
 import { picker } from "../picker.js";
@@ -73,29 +73,17 @@ function journalDialog(entry, onSaved) {
   title.focus();
 }
 
-function entryCard(attempt, refresh) {
+/** One line of the logbook. Its link covers the whole row, apart from the delete button. */
+function entryRow(attempt, refresh) {
   const isTest = attempt.kind === "test";
   const band = attemptBand(attempt);
-  const meta = [formatDate(attempt.finishedAt ?? attempt.date)];
-  if (isTest) {
-    meta.push(formatTime(attempt.finishedAt));
-    meta.push(attempt.mode === "practice" ? "Practice mode" : "Exam conditions");
-    if (attempt.durationSec) meta.push(minutes(attempt.durationSec));
-    if (attempt.mock) meta.push("Full mock test");
-  } else if (attempt.minutes) {
-    meta.push(`${attempt.minutes} min`);
-  }
-  const actions = h("footer", { class: "entry-actions" });
-  if (isTest) {
-    const unmarked = band === null && (attempt.skill === "writing" || attempt.skill === "speaking");
-    actions.append(h("a", { class: `btn btn-small ${unmarked ? "btn-primary" : "btn-secondary"}`, href: `#/review/${encodeURIComponent(attempt.id)}` },
-      icon(unmarked ? "edit" : "right"), unmarked ? "Mark it" : "Review"));
-  } else {
-    const edit = h("button", { class: "btn btn-secondary btn-small", type: "button" }, icon("edit"), "Edit");
-    edit.addEventListener("click", () => journalDialog(attempt, refresh));
-    actions.append(edit);
-  }
-  const remove = h("button", { class: "btn btn-quiet btn-small", type: "button", "aria-label": "Delete this entry", title: "Delete" }, icon("trash"));
+  const when = attempt.finishedAt ?? attempt.date;
+  const length = isTest ? attempt.durationSec : attempt.minutes * 60;
+  const unmarked = isTest && band === null && (attempt.skill === "writing" || attempt.skill === "speaking");
+  const open = isTest ? h("a", { class: unmarked ? "btn btn-small btn-primary" : "entry-open", href: `#/review/${encodeURIComponent(attempt.id)}` },
+    unmarked ? icon("edit") : null, unmarked ? "Mark it" : "Review", unmarked ? null : icon("right"))
+    : h("button", { class: "entry-open", type: "button", onclick: () => journalDialog(attempt, refresh) }, "Edit", icon("right"));
+  const remove = h("button", { class: "entry-remove", type: "button", "aria-label": "Delete this entry", title: "Delete" }, icon("trash"));
   remove.addEventListener("click", async () => {
     const ok = await confirmDialog({ title: "Delete this entry?", body: TRASH_NOTE, confirm: "Delete", danger: true });
     if (!ok) return;
@@ -103,21 +91,21 @@ function entryCard(attempt, refresh) {
     toast("Entry deleted.");
     refresh();
   });
-  actions.append(remove);
   const notes = [attempt.reflection, attempt.nextStep ? `Next: ${attempt.nextStep}` : ""].filter(Boolean).join(" · ");
-  const kind = isTest ? (attempt.mock ? "Mock test" : "Test") : "Logged session";
+  const kind = !isTest ? "Logged session" : attempt.mock ? "Mock test" : attempt.mode === "practice" ? "Practice mode" : "Exam conditions";
   const scoreNote = isTest && attempt.score?.raw !== null && attempt.score?.raw !== undefined ? `${attempt.score.raw}/${attempt.score.max} correct`
     : band !== null ? "band" : isTest ? "not marked" : "";
   return h("li", { class: "entry", style: { "--skill": attempt.skill ? `var(--series-${attempt.skill})` : "var(--brand)" } },
-    h("div", { class: "entry-top" },
-      h("span", { class: "entry-icon" }, icon(attempt.skill ?? "logbook")),
-      h("div", {},
-        h("span", { class: "entry-kind", text: `${SKILL_NAMES[attempt.skill] ?? "Practice"} · ${kind}` }),
-        h("p", { class: "entry-title", text: isTest ? `${attempt.bookTitle} · ${attempt.testTitle}` : attempt.title || "Logged session" })),
-      band !== null || isTest ? h("div", { class: "entry-score" }, h("b", { text: bandText(band) }), h("span", { text: scoreNote })) : null),
-    h("div", { class: "entry-meta" }, meta.map(item => h("span", { text: item }))),
-    notes ? h("p", { class: "entry-notes", text: notes.length > 220 ? `${notes.slice(0, 220)}…` : notes }) : null,
-    actions);
+    h("span", { class: "entry-icon" }, icon(attempt.skill ?? "logbook")),
+    h("div", { class: "entry-name" },
+      h("p", { class: "entry-title", text: isTest ? `${attempt.bookTitle} · ${attempt.testTitle}` : attempt.title || "Logged session" }),
+      h("span", { text: `${SKILL_NAMES[attempt.skill] ?? "Practice"} · ${kind}` })),
+    h("div", { class: "entry-about" },
+      h("p", { class: "entry-date" }, h("b", { text: formatDate(when, true) }), isTest ? ` ${formatTime(when)}` : null),
+      h("div", { class: "entry-details" }, length ? h("p", { text: minutes(length) }) : null,
+        notes ? h("p", { class: "entry-notes", text: notes.length > 220 ? `${notes.slice(0, 220)}…` : notes }) : null)),
+    band !== null || isTest ? h("div", { class: "entry-score" }, h("b", { text: bandText(band) }), h("span", { text: scoreNote })) : null,
+    h("div", { class: "entry-actions" }, open, remove));
 }
 
 function mistakesView(attempts, index) {
@@ -148,13 +136,14 @@ function mistakesView(attempts, index) {
     more.hidden = rows.length <= limit;
     count.textContent = `${more.hidden ? "" : limit + " of "}${rows.length} wrong answer${rows.length === 1 ? "" : "s"}`;
     body.replaceChildren(...rows.slice(0, limit).map(({ attempt, question }) => {
+      const reasons = (question.tags ?? []).map(tag => ERROR_TAGS.find(([id]) => id === tag)?.[1] ?? tag).join(", ");
       const row = h("tr", { class: "clickable", tabindex: "0" },
         h("td", { text: formatDate(attempt.finishedAt, true) }),
         h("td", { text: `${attempt.bookTitle?.replace("Cambridge IELTS ", "C")} ${attempt.testTitle} · ${SKILL_NAMES[attempt.skill]} Q${question.n}` }),
         h("td", { class: question.value ? "yours-bad" : "empty", text: question.value || "no answer" }),
         h("td", { text: question.key }),
         h("td", { text: index.questionTypes[question.type] ?? question.type }),
-        h("td", { text: (question.tags ?? []).map(tag => ERROR_TAGS.find(([id]) => id === tag)?.[1] ?? tag).join(", ") || "–" }));
+        h("td", { class: reasons ? null : "empty", text: reasons || "–" }));
       const open = () => { location.hash = `#/review/${encodeURIComponent(attempt.id)}`; };
       row.addEventListener("click", open);
       row.addEventListener("keydown", event => { if (event.key === "Enter") open(); });
@@ -162,13 +151,12 @@ function mistakesView(attempts, index) {
     }));
   };
   draw();
-  return h("section", { class: "card" },
-    h("div", { class: "card-head" }, h("h2", { text: "Mistakes notebook" }), count),
-    h("p", { class: "tile-note", style: { margin: "-6px 0 12px" }, text: "Every wrong answer from your Listening and Reading tests. Open one to see it in context and tag why it happened." }),
-    h("div", { class: "filters" }, skillSelect, typeSelect, tagSelect),
-    wrong.length ? h("div", { class: "table-wrap" }, h("table", { class: "data answer-table" },
-      h("thead", {}, h("tr", {}, ["Date", "Question", "Your answer", "Correct answer", "Type", "Reason"].map(text => h("th", { text })))), body))
-      : h("p", { class: "empty-note", text: "No mistakes recorded yet." }), more);
+  if (!wrong.length) return { filters: [], sections: [blank("check", h("h2", { text: "No mistakes recorded yet" }),
+    "Every wrong answer from your Listening and Reading tests will be collected here.")] };
+  return { filters: [skillSelect, typeSelect, tagSelect], sections: [retryCard(attempts, index), sectionRow([
+    section("Your wrong answers", "From your Listening and Reading tests. Open one to see it in context and tag why it happened.", count,
+      h("div", { class: "table-wrap" }, h("table", { class: "data answer-table mistake-table" },
+        h("thead", {}, h("tr", {}, ["Date", "Question", "Your answer", "Correct answer", "Type", "Reason"].map(text => h("th", { text })))), body)), more)])] };
 }
 
 function summary(attempts) {
@@ -187,35 +175,35 @@ function summary(attempts) {
 export async function renderLogbook() {
   const [attempts, index] = await Promise.all([listAttempts(), loadIndex()]);
   const container = h("div", { class: "logbook" });
-  const stats = h("div");
   const state = { view: "sessions", skill: "all", kind: "all" };
   const refresh = async () => {
     const fresh = await listAttempts({ refresh: true });
     attempts.splice(0, attempts.length, ...fresh);
     draw();
   };
-  const viewChips = h("div", { class: "chips", role: "group", "aria-label": "View" });
-  const body = h("div");
+  const views = h("div", { class: "tabs", role: "group", "aria-label": "View" });
+  const body = h("div", { class: "sections" });
   for (const [value, label] of [["sessions", "Sessions"], ["mistakes", "Mistakes notebook"]]) {
     const button = h("button", { type: "button", text: label, "aria-pressed": String(state.view === value) });
     button.addEventListener("click", () => {
       state.view = value;
-      viewChips.querySelectorAll("button").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+      views.querySelectorAll("button").forEach(item => item.setAttribute("aria-pressed", String(item === button)));
       draw();
     });
-    viewChips.append(button);
+    views.append(button);
   }
   const skillSelect = picker("Skill", [["all", "All skills"], ...SKILLS.map(skill => [skill, SKILL_NAMES[skill]])], "all", value => { state.skill = value; draw(); });
   const kindSelect = picker("Entry type", [["all", "All entries"], ["test", "Tests only"], ["journal", "Logged sessions only"]], "all", value => { state.kind = value; draw(); });
-  const sessionFilters = h("div", { class: "filters" }, skillSelect, kindSelect);
+  const filters = h("div", { class: "filters" });
 
   function draw() {
-    stats.replaceChildren(summary(attempts));
-    sessionFilters.hidden = !attempts.length || state.view === "mistakes";
     if (state.view === "mistakes") {
-      body.replaceChildren(...[retryCard(attempts, index), mistakesView(attempts, index)].filter(Boolean));
+      const view = mistakesView(attempts, index);
+      filters.replaceChildren(...view.filters);
+      body.replaceChildren(...view.sections.filter(Boolean));
       return;
     }
+    filters.replaceChildren(...attempts.length ? [skillSelect, kindSelect] : []);
     const rows = attempts.filter(attempt => (state.skill === "all" || attempt.skill === state.skill) && (state.kind === "all" || attempt.kind === state.kind));
     const groups = new Map();
     for (const attempt of rows) {
@@ -224,14 +212,13 @@ export async function renderLogbook() {
       if (!groups.has(month)) groups.set(month, []);
       groups.get(month).push(attempt);
     }
-    body.replaceChildren(
-      rows.length ? h("div", {}, [...groups].map(([month, list]) => h("section", { class: "month" },
-        h("div", { class: "month-head" }, h("h2", { text: month }), h("span", { text: `${list.length} entr${list.length === 1 ? "y" : "ies"}` })),
-        h("ul", { class: "entry-list" }, list.map(attempt => entryCard(attempt, refresh))))))
-        : attempts.length ? h("div", { class: "card" }, h("p", { class: "empty-note", text: "Nothing matches these filters." }))
-          : h("section", { class: "card logbook-empty" }, icon("logbook"), h("h2", { text: "No practice sessions yet" }),
-            h("p", { text: "Your results will appear here after your first test. You can also log a session you completed elsewhere." }),
-            h("a", { class: "btn btn-secondary", href: "#/practice" }, "Browse practice tests", icon("arrow-right"))));
+    body.replaceChildren(...attempts.length ? [summary(attempts), ...rows.length ? [...groups].map(([month, list]) => sectionRow([
+      section(month, null, h("span", { class: "tile-note", text: `${list.length} entr${list.length === 1 ? "y" : "ies"}` }),
+        h("ul", { class: "entries" }, list.map(attempt => entryRow(attempt, refresh))))]))
+      : [h("p", { class: "empty-note", text: "Nothing matches these filters." })]]
+      : [blank("logbook", h("h2", { text: "No practice sessions yet" }),
+        "Your results will appear here after your first test. You can also log a session you completed elsewhere.",
+        h("a", { class: "btn btn-secondary", href: "#/practice" }, "Browse practice tests", icon("arrow-right")))]);
   }
   draw();
 
@@ -246,8 +233,7 @@ export async function renderLogbook() {
       h("div", {}, h("h1", { text: "Logbook" }),
         h("p", { text: BROWSER_PROGRESS ? "Your results and practice sessions in this browser." : "Your results and practice sessions on this computer." })),
       h("div", { class: "btn-row" }, log, csv, json)),
-    stats,
-    h("div", { class: "logbook-toolbar" }, viewChips, sessionFilters),
+    h("div", { class: "tab-bar logbook-toolbar" }, views, filters),
     body);
   return container;
 }

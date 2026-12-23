@@ -1,5 +1,5 @@
 // Reviewing a finished attempt: marks, mistakes, reflections and self-assessment.
-import { h, icon, bandText, minutes, clock, formatDate, formatTime, percent, words, debounce, toast, confirmDialog, SKILL_NAMES, TRACK_NAMES } from "../util.js";
+import { h, icon, bandText, minutes, clock, formatDate, formatTime, percent, words, debounce, toast, confirmDialog, SKILLS, SKILL_NAMES, TRACK_NAMES, section, sectionRow, fold, blank } from "../util.js";
 import { listAttempts, getAttempt, saveAttempt, deleteAttempt, loadTest, loadIndex, recordingSource, saveWarning, TRASH_NOTE } from "../api.js";
 import { ERROR_TAGS, WRITING_CRITERIA, SPEAKING_CRITERIA, BAND_GUIDE, criteriaBand, writingBand, attemptBand, overallBand, questionsOf } from "../marking.js";
 import { accuracyBars } from "../charts.js";
@@ -47,11 +47,10 @@ function reflectionCard(attempt, persist) {
   }, 900);
   reflection.addEventListener("input", save);
   nextStep.addEventListener("input", save);
-  return h("section", { class: "card" },
-    h("div", { class: "card-head" }, h("h2", { text: "Reflection" }), h("p", { text: "Saved automatically to your logbook" })),
-    h("div", { class: "grid grid-2" },
+  return sectionRow([section("Reflection", "Saved automatically to your logbook", null,
+    h("div", { class: "split" },
       h("label", { class: "field" }, "What happened in this test?", reflection),
-      h("label", { class: "field" }, "What will you practise next?", nextStep)));
+      h("label", { class: "field" }, "What will you practise next?", nextStep)))]);
 }
 
 function header(attempt, extra) {
@@ -152,7 +151,7 @@ function answersTable(attempt, index, persist, test) {
         tags.append(chosen, open, options);
       }
       return h("tr", {},
-        h("td", { class: "num" }, h("b", { text: q.n }), q.flagged ? h("span", { class: "x-flag-mark", title: "Flagged for review" }, " ", icon("flag")) : null),
+        h("td", { class: "q-no" }, h("b", { text: q.n }), q.flagged ? h("span", { class: "x-flag-mark", title: "Flagged for review" }, " ", icon("flag")) : null),
         h("td", { class: q.value ? (q.keyed && !q.correct ? "yours-bad" : "") : "empty", text: q.value || "no answer" }),
         h("td", {}, q.key || "–", question && question.key === q.key ? answerExplanation(question.explanation) : null),
         h("td", { class: "mark" }, mark),
@@ -162,39 +161,30 @@ function answersTable(attempt, index, persist, test) {
     if (!rows.length) body.append(h("tr", {}, h("td", { colspan: "6", class: "empty", text: "Nothing to show." })));
   }
   draw();
-  return h("section", { class: "card" },
-    h("div", { class: "card-head", style: { flexWrap: "wrap" } }, h("h2", { text: "Answers" }), chips),
-    h("p", { class: "tile-note", style: { margin: "-4px 0 10px" }, text: "Tag why each wrong answer happened. The dashboard adds these up so you can see your patterns." }),
-    h("div", { class: "table-wrap" }, h("table", { class: "data answer-table" },
+  return sectionRow([section("Answers", "Tag why each wrong answer happened. The dashboard adds these up so you can see your patterns.", chips,
+    h("div", { class: "table-wrap" }, h("table", { class: "data answer-table review-table" },
       h("thead", {}, h("tr", {}, ["#", "Your answer", "Correct answer", "", "Question type", "Why it went wrong"].map(text => h("th", { text })))),
-      body)));
+      body)))]);
 }
 
 function listenAgain(test, attempt) {
   const data = test.listening;
   const marks = Object.fromEntries(attempt.questions.map(q => [q.n, { key: q.key, correct: q.keyed ? q.correct : undefined }]));
   const script = transcriptParts(data);
-  const container = h("section", { class: "card" },
-    h("div", { class: "card-head" }, h("h2", { text: script.length ? "Listen again with the transcript" : "Listen again" }),
-      h("p", { text: script.length ? "Play each part and follow the script to find what you missed" : "Play each part to find what you missed. This test has no transcript." })));
-  for (const part of data.parts) {
+  const parts = data.parts.map(part => {
     const wrong = attempt.questions.filter(q => q.section === part.number && q.keyed && !q.correct).map(q => q.n);
-    const details = h("details", { class: "book", style: { marginBottom: "10px" } },
-      h("summary", { style: { gridTemplateColumns: "1fr auto" } },
-        h("span", {}, h("b", { text: `Part ${part.number}` }), h("span", { class: "book-meta", text: `Questions ${part.first}–${part.last}${wrong.length ? ` · wrong: ${wrong.join(", ")}` : " · all correct"}` })),
-        part.audio ? h("span", { class: "badge", text: clock(part.audio.duration ?? 0) }) : h("span", { class: "badge badge-warn", text: "No audio" })));
-    const inner = h("div", { style: { padding: "0 18px 18px" } });
     const player = partPlayer(part.audio);
-    if (player) inner.append(player);
-    if (part.html) inner.append(h("p", { class: "paper-label", text: "Your answers on the question paper" }), markedPaper(part.html, part, attempt));
     const spoken = script.find(item => item.number === part.number);
-    if (spoken) inner.append(h("p", { class: "paper-label", text: spoken.source === "machine"
-      ? "Transcript" : "Transcript. Each number marks the words that answer that question." }),
-      transcriptText(spoken, marks, player, part.audio?.start));
-    details.append(inner);
-    container.append(details);
-  }
-  return container;
+    return fold(`Part ${part.number}`, `Questions ${part.first}–${part.last}${wrong.length ? ` · wrong: ${wrong.join(", ")}` : " · all correct"}`,
+      part.audio ? h("span", { class: "badge", text: clock(part.audio.duration ?? 0) }) : h("span", { class: "badge badge-warn", text: "No audio" }),
+      player,
+      part.html ? [h("p", { class: "paper-label", text: "Your answers on the question paper" }), markedPaper(part.html, part, attempt)] : null,
+      spoken ? [h("p", { class: "paper-label", text: spoken.source === "machine"
+        ? "Transcript" : "Transcript. Each number marks the words that answer that question." }),
+        transcriptText(spoken, marks, player, part.audio?.start)] : null);
+  });
+  return sectionRow([section(script.length ? "Listen again with the transcript" : "Listen again",
+    script.length ? "Play each part and follow the script to find what you missed" : "Play each part to find what you missed. This test has no transcript.", null, parts)]);
 }
 
 /** A question paper with this attempt's answers in place, marked right or wrong. */
@@ -223,34 +213,31 @@ async function objectiveReview(attempt) {
   const score = attempt.score ?? {};
   const answeredCount = attempt.questions.filter(q => q.value).length;
   const used = attempt.durationSec ?? 0;
-  const view = h("div", {}, ...header(attempt, actions(attempt)),
-    h("div", { class: "score-strip" },
+  const retry = retryCard(attempts, index, attempt.id);
+  const change = progress ? h("p", { class: "type-change" }, h("b", { text: index.questionTypes[progress.type] ?? progress.type }),
+    ` — You got ${progress.now} of ${progress.total} right (${percent(progress.now / progress.total)}) on this paper. You got ${progress.before} of ${progress.previousTotal} (${percent(progress.before / progress.previousTotal)}) on the previous paper with this question type. `,
+    h("a", { href: "#/", text: "See your next practice suggestion" })) : null;
+  return h("div", {}, ...header(attempt, actions(attempt)), h("div", { class: "sections" },
+    h("div", { class: "score-strip tinted" },
       scoreTile("Band", bandText(score.band), score.partialKey ? `Scaled from ${score.max} keyed questions` : `${SKILL_NAMES[attempt.skill]} conversion table`),
       scoreTile("Correct", score.raw !== null && score.raw !== undefined ? `${score.raw} / ${score.max}` : "–", `${answeredCount} of ${attempt.questions.length} answered`),
       scoreTile("Accuracy", score.max ? percent(score.raw / score.max) : "–", `${attempt.questions.filter(q => q.flagged).length} flagged for review`),
       scoreTile("Time used", minutes(used), attempt.timeLimitSec ? `of ${minutes(attempt.timeLimitSec)}` : "")),
-    retryCard(attempts, index, attempt.id),
-    progress ? h("div", { class: "notice", style: { marginBottom: "18px" } }, icon("target"),
-      h("p", {}, h("b", { text: index.questionTypes[progress.type] ?? progress.type }),
-        ` — You got ${progress.now} of ${progress.total} right (${percent(progress.now / progress.total)}) on this paper. You got ${progress.before} of ${progress.previousTotal} (${percent(progress.before / progress.previousTotal)}) on the previous paper with this question type. `,
-        h("a", { href: "#/", text: "See your next practice suggestion" }))) : null,
-    score.partialKey ? h("div", { class: "notice notice-warn", style: { marginBottom: "18px" } }, icon("alert"),
+    score.partialKey ? h("div", { class: "notice notice-warn" }, icon("alert"),
       h("p", { text: `This copy's answer key covers ${score.max} of ${score.total} questions, so the band is estimated from those. Unkeyed answers show "No key".` })) : null,
-    h("div", { class: "grid grid-2", style: { marginBottom: "18px" } },
-      h("section", { class: "card" }, h("div", { class: "card-head" }, h("h2", { text: `By ${sectionLabel.toLowerCase()}` })),
-        accuracyBars(Object.entries(sections).map(([number, value]) => ({ label: `${sectionLabel} ${number}`, ...value })), { weakBelow: 0.6 })),
-      h("section", { class: "card" }, h("div", { class: "card-head" }, h("h2", { text: "By question type" })),
-        accuracyBars(Object.entries(types).map(([type, value]) => ({ label: index.questionTypes[type] ?? type, ...value })).sort((a, b) => a.correct / a.total - b.correct / b.total), { weakBelow: 0.6 }))),
+    retry ? sectionRow([retry]) : null,
+    sectionRow([
+      section(`By ${sectionLabel.toLowerCase()}`, null, null, h("div", { class: "part-bars", style: attempt.skill === "reading" ? { "--parts": 3, "--narrow": 3, "--aside": 1 } : { "--parts": 4, "--aside": 2 } },
+        accuracyBars(Object.entries(sections).map(([number, value]) => ({ label: `${sectionLabel} ${number}`, ...value })), { weakBelow: 0.6 }))),
+      section("By question type", null, null, change,
+        accuracyBars(Object.entries(types).map(([type, value]) => ({ label: index.questionTypes[type] ?? type, ...value })).sort((a, b) => a.correct / a.total - b.correct / b.total), { weakBelow: 0.6 }))], "is-aside"),
     answersTable(attempt, index, persist, test),
     reflectionCard(attempt, persist),
     attempt.skill === "listening" ? listenAgain(test, attempt) : null,
-    attempt.skill === "reading" ? h("section", { class: "card" },
-      h("div", { class: "card-head" }, h("h2", { text: "Passages" }), h("p", { text: "Find where each answer came from" })),
-      test.reading.passages.map(passage => h("details", { class: "book", style: { marginBottom: "10px" } },
-        h("summary", { style: { gridTemplateColumns: "1fr" } }, h("b", { text: passage.title === `Reading Passage ${passage.number}` ? `Passage ${passage.number}` : `Passage ${passage.number}: ${passage.title}` })),
-        h("div", { style: { padding: "0 18px 18px" } },
-          h("div", { class: "review-split" }, markedPaper(passage.textHtml, passage, attempt), markedPaper(passage.questionsHtml, passage, attempt)))))) : null);
-  return view;
+    attempt.skill === "reading" ? sectionRow([section("Passages", "Find where each answer came from", null,
+      test.reading.passages.map(passage => fold(
+        passage.title === `Reading Passage ${passage.number}` ? `Passage ${passage.number}` : `Passage ${passage.number}: ${passage.title}`, null, null,
+        h("div", { class: "review-split" }, markedPaper(passage.textHtml, passage, attempt), markedPaper(passage.questionsHtml, passage, attempt)))))]) : null));
 }
 
 // --- Writing ------------------------------------------------------------------------------------------
@@ -281,14 +268,13 @@ async function writingReview(attempt) {
   };
   refresh();
   const saveMarks = () => persist("Marks saved.");
-  const cards = tasks.map(task => {
+  const marking = tasks.map(task => {
     const prompt = test.writing?.tasks.find(item => item.number === task.number);
     const stats = textStats(task.text);
     const taskBand = h("b", { text: bandText(task.band) });
-    return h("section", { class: "card" },
-      h("div", { class: "card-head" }, h("h2", { text: `Task ${task.number}` }),
-        h("p", {}, `${stats.total} words`, task.minWords && stats.total < task.minWords ? h("span", { class: "badge badge-bad", style: { marginLeft: "8px" }, text: `${task.minWords - stats.total} under the minimum` }) : null)),
-      h("div", { class: "grid grid-2" },
+    return sectionRow([section(`Task ${task.number}`, null,
+      h("p", {}, `${stats.total} words`, task.minWords && stats.total < task.minWords ? h("span", { class: "badge badge-bad", style: { marginLeft: "8px" }, text: `${task.minWords - stats.total} under the minimum` }) : null),
+      h("div", { class: "split" },
         h("div", {},
           h("div", { class: "essay", text: task.text || "No answer written." }),
           h("p", { class: "tile-note", text: `${stats.paragraphs} paragraphs · ${stats.sentences} sentences · ${stats.average.toFixed(1)} words per sentence · ${percent(stats.variety)} different words` }),
@@ -301,20 +287,20 @@ async function writingReview(attempt) {
             refresh();
             taskBand.textContent = bandText(task.band);
             saveMarks();
-          }))));
+          }))))]);
   });
-  return h("div", {}, ...header(attempt, actions(attempt)),
-    h("div", { class: "score-strip" },
+  return h("div", {}, ...header(attempt, actions(attempt)), h("div", { class: "sections" },
+    h("div", { class: "score-strip tinted" },
       h("div", { class: "tile" }, h("span", { class: "tile-label", text: "Writing band" }), overall, markingNote),
       scoreTile("Task 1 length", `${tasks.find(t => t.number === 1)?.words ?? 0} words`, "At least 150"),
       scoreTile("Task 2 length", `${tasks.find(t => t.number === 2)?.words ?? 0} words`, "At least 250"),
       scoreTile("Time used", minutes(attempt.durationSec), `of ${minutes(attempt.timeLimitSec)}`)),
-    h("div", { class: "notice", style: { marginBottom: "18px" } }, icon("info"),
+    h("div", { class: "notice" }, icon("info"),
       h("p", { text: samples.length
         ? "Read each answer critically and compare it with the example answer for the task. Then choose a band for each criterion. Hover over a band to see what it means."
         : "Read each answer critically, then choose a band for each criterion. Hover over a band to see what it means." })),
-    ...cards,
-    reflectionCard(attempt, persist));
+    marking,
+    reflectionCard(attempt, persist)));
 }
 
 // --- Speaking -----------------------------------------------------------------------------------------
@@ -327,7 +313,7 @@ function recordingPlayer(item) {
     if (source) player.src = source;
     else note.textContent = "This recording isn't saved in this browser.";
   });
-  return h("div", {}, player, note);
+  return h("div", {}, h("h3", {}, `Part ${item.part}`, h("small", { text: clock(item.seconds) })), player, note);
 }
 
 async function speakingReview(attempt) {
@@ -345,8 +331,8 @@ async function speakingReview(attempt) {
   };
   refresh();
   const saveMarks = () => persist("Marks saved.");
-  return h("div", {}, ...header(attempt, actions(attempt)),
-    h("div", { class: "score-strip" },
+  return h("div", {}, ...header(attempt, actions(attempt)), h("div", { class: "sections" },
+    h("div", { class: "score-strip tinted" },
       h("div", { class: "tile" }, h("span", { class: "tile-label", text: "Speaking band" }), overall, markingNote),
       scoreTile("Recordings", String(speaking.recordings.length), "One per part"),
       scoreTile("Time", minutes(attempt.durationSec), "Real test: 11–14 minutes"),
@@ -354,20 +340,16 @@ async function speakingReview(attempt) {
         const part = speaking.recordings.find(item => item.part === 2);
         return part ? clock(part.seconds) : "–";
       })(), "Aim for the full two minutes")),
-    h("div", { class: "grid grid-2" },
-      h("section", { class: "card" }, h("div", { class: "card-head" }, h("h2", { text: "Your recordings" })),
-        speaking.recordings.length ? speaking.recordings.map(item => h("div", { style: { marginBottom: "12px" } },
-          h("b", { text: `Part ${item.part}` }), h("span", { class: "tile-note", text: ` · ${clock(item.seconds)}` }),
-          recordingPlayer(item)))
-          : h("p", { class: "empty-note", text: "No recordings were saved for this attempt." }),
-        speaking.notes ? h("div", {}, h("h3", { text: "Your Part 2 notes" }), h("div", { class: "essay", text: speaking.notes })) : null),
-      h("section", { class: "card" }, h("div", { class: "card-head" }, h("h2", { text: "Mark yourself" })),
-        criteriaForm(SPEAKING_CRITERIA, speaking.scores, () => {
-          refresh();
-          saveMarks();
-        }))),
+    sectionRow([section("Your recordings", speaking.recordings.length ? null : "No recordings were saved for this attempt.", null,
+      speaking.recordings.length ? h("div", { class: "recordings" }, speaking.recordings.map(recordingPlayer)) : null,
+      speaking.notes ? h("div", { class: "speak-notes" }, h("h3", { text: "Your Part 2 notes" }), h("div", { class: "essay", text: speaking.notes })) : null)]),
+    sectionRow([section("Mark yourself", `${speaking.recordings.length ? "Listen back, then choose" : "Choose"} a band for each criterion`, null,
+      criteriaForm(SPEAKING_CRITERIA, speaking.scores, () => {
+        refresh();
+        saveMarks();
+      }))]),
     reflectionCard(attempt, persist),
-    test.speaking ? speakingQuestions(test.speaking) : null);
+    test.speaking ? speakingQuestions(test.speaking) : null));
 }
 
 /** The test's questions: Part 1 and 3 topics, and the Part 2 card. */
@@ -376,8 +358,7 @@ function speakingQuestions(data) {
   const topics = list => (list ?? []).map(topic => h("div", { class: "speak-topic" },
     h("h4", { text: topic.topic }), h("ul", {}, topic.questions.map(question => h("li", { text: question })))));
   const card = parts.find(part => part.number === 2)?.card;
-  return h("section", { class: "card" }, h("div", { class: "card-head" }, h("h2", { text: "The questions" })),
-    data.note ? h("p", { class: "tile-note", text: data.note }) : null,
+  return sectionRow([section("The questions", data.note, null,
     h("div", { class: "speak-parts" },
       h("div", {}, h("h3", { text: "Part 1" }), topics(parts.find(part => part.number === 1)?.topics)),
       card ? h("div", {}, h("h3", { text: "Part 2" }), h("div", { class: "speak-card" },
@@ -385,13 +366,14 @@ function speakingQuestions(data) {
         card.points?.length ? h("p", { text: "You should say:" }) : null,
         card.points?.length ? h("ul", {}, card.points.map(point => h("li", { text: point }))) : null,
         card.explain ? h("p", { text: card.explain }) : null)) : null,
-      h("div", {}, h("h3", { text: "Part 3" }), topics(parts.find(part => part.number === 3)?.topics))));
+      h("div", {}, h("h3", { text: "Part 3" }), topics(parts.find(part => part.number === 3)?.topics))))]);
 }
 
 export async function renderReview(id) {
   const attempt = await getAttempt(id);
   if (!attempt) {
-    return h("div", { class: "card" }, h("h1", { text: "Attempt not found" }), h("p", {}, "It may have been deleted. ", h("a", { href: "#/logbook", text: "Back to the logbook" })));
+    return blank("search", h("h1", { text: "Attempt not found" }), "It may have been deleted.",
+      h("a", { class: "btn btn-secondary", href: "#/logbook" }, icon("arrow-left"), "Back to the logbook"));
   }
   if (attempt.kind === "journal") {
     location.hash = "#/logbook";
@@ -405,7 +387,8 @@ export async function renderReview(id) {
 export async function renderMockSummary(mockId) {
   const attempts = (await listAttempts({ refresh: true })).filter(attempt => attempt.mock?.id === mockId)
     .sort((a, b) => (a.mock.step ?? 0) - (b.mock.step ?? 0));
-  if (!attempts.length) return h("div", { class: "card" }, h("h1", { text: "Mock test not found" }));
+  if (!attempts.length) return blank("search", h("h1", { text: "Mock test not found" }), "Its results may have been deleted.",
+    h("a", { class: "btn btn-secondary", href: "#/logbook" }, icon("arrow-left"), "Back to the logbook"));
   const bands = Object.fromEntries(attempts.map(attempt => [attempt.skill, attemptBand(attempt)]));
   const overall = overallBand(bands);
   const first = attempts[0];
@@ -413,14 +396,11 @@ export async function renderMockSummary(mockId) {
     h("div", { class: "page-head" }, h("div", {}, h("p", { class: "eyebrow", text: "Full mock test" }),
       h("h1", { text: `${first.bookTitle} · ${first.testTitle}` }),
       h("p", { text: overall !== null ? "All four modules are scored." : "Mark your Writing and Speaking to complete the overall band." }))),
-    h("div", { class: "score-strip" }, ["listening", "reading", "writing", "speaking"].map(skill => {
+    h("div", { class: "score-strip is-mock tinted" }, scoreTile("Overall band", bandText(overall), "The average of the four skills, rounded to the nearest half band."), SKILLS.map(skill => {
       const attempt = attempts.find(item => item.skill === skill);
-      return h("a", { class: "tile", href: attempt ? `#/review/${encodeURIComponent(attempt.id)}` : `#/exam/${first.book}/${first.test}/${skill}`, style: { textDecoration: "none", color: "inherit" } },
+      return h("a", { class: "tile", href: attempt ? `#/review/${encodeURIComponent(attempt.id)}` : `#/exam/${first.book}/${first.test}/${skill}` },
         h("span", { class: "tile-label" }, h("span", { class: `skill-dot ${skill}` }), SKILL_NAMES[skill]),
         h("span", { class: "tile-value", text: bandText(bands[skill] ?? null) }),
         h("span", { class: "tile-note", text: attempt ? (bands[skill] === null ? "Open to mark it" : "Open the review") : "Not taken yet" }));
-    })),
-    h("section", { class: "card" }, h("div", { class: "card-head" }, h("h2", { text: "Overall band" })),
-      h("p", { class: "tile-value", style: { fontSize: "48px", margin: 0 }, text: bandText(overall) }),
-      h("p", { class: "tile-note", text: "IELTS averages the four skill bands and rounds to the nearest half band." })));
+    })));
 }

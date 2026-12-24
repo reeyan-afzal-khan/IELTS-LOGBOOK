@@ -252,6 +252,7 @@ export class Exam {
   }
 
   renderSoundCheck() {
+    this.audio.prepare(0);
     const play = h("button", { class: "x-btn x-btn-secondary", type: "button" }, icon("play"), "Play sound");
     play.addEventListener("click", () => soundCheck(this.volume));
     const next = h("button", { class: "x-btn", type: "button", text: "Continue" });
@@ -344,6 +345,7 @@ export class Exam {
   /** Listening under test conditions: the recording starts when the test taker clicks Play. */
   playOverlay(resuming, interrupted = false) {
     this.awaitingPlay = true;
+    if (!interrupted) this.audio.prepare(this.state.audioPosition);
     const error = h("p", { class: "x-play-error", role: "alert", hidden: !interrupted,
       text: "Playback stopped. Check your recording and press Play to continue." });
     const play = h("button", { class: "x-btn x-btn-play", type: "button" }, icon("play"), "Play");

@@ -65,16 +65,21 @@ export class ListeningAudio {
     this.handlers.onPart?.(this.parts[index].number, index);
   }
 
-  /** Start or resume at the saved position across all four parts. */
-  async play(seconds = this.position()) {
-    clearTimeout(this.nextTimer);
-    this.finished = false;
+  /** Load the recording at a position across all four parts, so that it starts as soon as it is played. */
+  prepare(seconds) {
     const position = Math.min(this.total, Math.max(0, seconds));
     const index = this.partAt(position);
     if (this.element.error) this.element.removeAttribute("src");
     if (index !== this.index || !this.element.src) this.load(index);
     const offset = this.merged ? position : position - this.partStart(index);
     if (this.element.currentTime !== offset) this.element.currentTime = offset;
+  }
+
+  /** Start or resume at the saved position. */
+  async play(seconds = this.position()) {
+    clearTimeout(this.nextTimer);
+    this.finished = false;
+    this.prepare(seconds);
     await this.element.play();
   }
 

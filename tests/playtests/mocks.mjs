@@ -212,9 +212,9 @@ try {
   assert.equal(new Set(attempts.map(a => [a.book, a.test, a.skill].join("/"))).size, attempts.length);
   // Leave enough time for the first save to complete. A stale server response
   // used to detach the still-visible form from its stored scores.
-  const original = skill => attempts.find(a => a.book === "originals" && a.test === "test-2" && a.skill === skill);
+  // The server lists the newest attempts first.
   for (const skill of ["writing", "speaking"]) {
-    const id = original(skill).id;
+    const { id } = attempts.find(a => a.skill === skill);
     await page.goto(url + "#/review/" + id);
     const pickers = page.locator(".band-picker");
     const mark = i => pickers.nth(i).getByText("7", { exact: true }).click();
@@ -227,10 +227,10 @@ try {
     await page.reload();
     assert.equal(await tile.textContent(), "7.0");
   }
-  // Introduce one weak question type on the most recent paper for a focused review.
-  const weak = original("reading");
-  const type = weak.questions.find(q => weak.questions.filter(x => x.type === q.type).length >= 5).type;
-  const missed = weak.questions.filter(q => q.type === type);
+  // Introduce one weak question type for a focused review, on the most recent paper with five of these questions.
+  const trueFalse = attempt => attempt.questions.filter(q => q.type === "true-false-not-given");
+  const weak = attempts.find(a => a.skill === "reading" && trueFalse(a).length >= 5);
+  const missed = trueFalse(weak);
   for (const q of missed) { q.value = ""; q.correct = false; }
   weak.score.raw -= missed.length;
   weak.score.band = await page.evaluate(async score => (await import("/js/marking.js")).bandFor("reading", "academic", score.raw, score.max), weak.score);

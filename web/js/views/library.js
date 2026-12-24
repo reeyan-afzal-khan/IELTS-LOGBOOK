@@ -71,7 +71,7 @@ function moduleRow(item, mod) {
   return h("a", { class: `module-row${kind}`, href, style, "aria-label": `${label} ${name}, ${item.book.title}, ${item.test.title}` }, ...content);
 }
 
-function testRow(item, skills) {
+function buildRow(item, skills) {
   const { book, test, href, start, ready } = item;
   const resumeHref = ready && item.resumeHref;
   const title = `${book.title}, ${test.title}`;
@@ -85,12 +85,20 @@ function testRow(item, skills) {
   return h("article", { class: `test-line${active ? " is-active" : ""}`, "aria-label": title },
     h("header", {},
       h("a", { class: "test-title", href, "aria-label": `${title}, details and study material` }, test.title, icon("right")),
-      item.topic ? h("small", { class: "test-topic", text: item.topic }) : null,
       state ? h("span", { class: `badge ${tone}`, text: state }) : null),
     h("div", { class: "module-list" }, shown.map(mod => moduleRow(item, mod))),
     h("footer", {},
       h("a", { class: `btn btn-small ${resumeHref ? "btn-primary" : "btn-quiet"}`, href: resumeHref || (ready && start) || href,
         "aria-label": `${action}, ${title}` }, icon("play"), action)));
+}
+
+/** A test's row, made once for each choice of skills. Filters and searches rearrange the same rows. */
+function testRow(item, skills) {
+  item.rows ??= {};
+  const row = item.rows[skills] ??= buildRow(item, skills);
+  row.querySelector(".test-topic")?.remove();
+  if (item.topic) row.querySelector(".test-title").after(h("small", { class: "test-topic", text: item.topic }));
+  return row;
 }
 
 function bookSection(book, tests, skills) {
@@ -194,8 +202,9 @@ export async function renderLibrary(params) {
     if (!count) list.append(h("p", { class: "empty-note", text: term
       ? "No matching topics. Try a shorter search or choose All skills."
       : "No tests match these filters. Try another book or clear the filters." }));
-    const hash = `#/practice${query ? `?${query}` : ""}`;
-    if (location.hash !== hash) window.history.replaceState(null, "", hash);
+    // The list stays up while the next page loads, whose address is not its to change.
+    const [page] = location.hash.split("?"), hash = `#/practice${query ? `?${query}` : ""}`;
+    if (page === "#/practice" && location.hash !== hash) window.history.replaceState(null, "", hash);
   }
   draw();
 

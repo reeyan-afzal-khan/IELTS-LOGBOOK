@@ -70,7 +70,7 @@ async function check(width, height) {
     const search = at('[aria-label="Search Originals topics"]');
     await search.fill("canal boat");
     assert.ok(await at(".test-topic").count() >= 1);
-    assert.match(await at(".test-topic").first().innerText(), /canal boat/i);
+    assert.match(await at(".test-topic").first().textContent(), /canal boat/i);
     await search.fill("pie chart");
     assert.deepEqual(await at(".test-title").allTextContents(), ["Test 18", "Test 39", "Test 49"]);
     await search.fill("");

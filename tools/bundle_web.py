@@ -11,6 +11,8 @@ also runs it):
 The modules use named imports and `export function | async function | class | const`
 declarations only, and import each other without cycles. Anything else stops the bundler with an
 error instead of producing a bundle that behaves differently from the modules.
+
+The bundle leaves out the modules' comments and indentation, which make up an eighth of the download.
 """
 
 import argparse
@@ -61,6 +63,22 @@ def parse(path):
     return imports, code, exported
 
 
+def compact(code):
+    """The code without its comment lines and indentation."""
+    # Spaces count in text that runs over several lines, so leave a module that may have some as it is.
+    if any(line.count("`") % 2 for line in code):
+        return code
+    kept, comment = [], False
+    for line in map(str.strip, code):
+        if comment or line.startswith("/*"):
+            comment = "*/" not in line
+            if not comment and not line.endswith("*/"):
+                raise SystemExit(f"Put the code after this comment on a line of its own: {line}")
+        elif line and not line.startswith("//"):
+            kept.append(line)
+    return kept
+
+
 def ordered_modules():
     """Every module reachable from main.js, each after the modules it imports (ES module order)."""
     order, done, active, parsed = [], set(), [], {}
@@ -84,8 +102,8 @@ def ordered_modules():
 
 
 def source_digest():
-    """A checksum of the modules. Git may check them out with Windows line endings, which don't count."""
-    digest = hashlib.sha256()
+    """A checksum of the modules and this script. Git may check them out with Windows line endings, which don't count."""
+    digest = hashlib.sha256(Path(__file__).read_bytes().replace(b"\r\n", b"\n"))
     for path in sorted(WEB.rglob("*.js")):
         if path != BUNDLE:
             digest.update(name_of(path).encode() + b"\0" + path.read_bytes().replace(b"\r\n", b"\n") + b"\0")
@@ -100,7 +118,7 @@ def build():
     parts = [HEADER.format(digest=digest), "(() => {", '"use strict";', "const modules = {};"]
     for path, code, exported in ordered_modules():
         parts += ["", f"// --- {name_of(path)} " + "-" * max(4, 90 - len(name_of(path))),
-                  f'modules["{name_of(path)}"] = (() => {{', *code, f"return {{ {', '.join(exported)} }};", "})();"]
+                  f'modules["{name_of(path)}"] = (() => {{', *compact(code), f"return {{ {', '.join(exported)} }};", "})();"]
     parts += ["})();", ""]
     temporary = BUNDLE.with_suffix(".tmp")
     temporary.write_text("\n".join(parts), encoding="utf-8")

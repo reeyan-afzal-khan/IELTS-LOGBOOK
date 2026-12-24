@@ -183,40 +183,90 @@ test("Pages serves every test, recording, figure and Writing sample without a fo
   assert.equal(requests.length, 1 + 136 * 4 + 1);
 });
 
-test("Pages installs just the app and index, then caches requested papers but never audio", { skip: !output }, async () => {
-  const handlers = {};
+// Run the built site's sw.js against its own files. The caches are Maps, which a later version can take over.
+function offlineCopy(caches = new Map(), version = text => text) {
   const base = "https://example.github.io/IELTS-LOGBOOK/";
-  const saved = new Map();
-  const cache = {
-    async addAll(requests) {
-      assert.ok(requests.some(r => r.url === base + "library/index.js"));
-      assert.ok(requests.every(r => !/library\/(books|samples)\//.test(r.url)));
-    },
-    async match(key) { return saved.get(key); },
-    async put(key, response) { saved.set(key, response); },
+  const handlers = {}, downloads = [];
+  const fetch = async request => {
+    const path = (request.url ?? request).slice(base.length);
+    downloads.push(path);
+    return new Response(readFileSync(join(output, path || "index.html")));
   };
-  const self = { location: base + "sw.js", addEventListener(name, fn) { handlers[name] = fn; }, skipWaiting() {} };
-  let downloads = 0;
-  runInNewContext(readFileSync(join(output, "sw.js"), "utf8"), {
-    self, URL, Request: class { constructor(path) { this.url = new URL(path, base).href; } },
-    caches: { open: async () => cache }, fetch: async () => { downloads++; return new Response("paper"); },
+  const open = async name => {
+    if (!caches.has(name)) caches.set(name, new Map());
+    const saved = caches.get(name);
+    return {
+      addAll: requests => Promise.all(requests.map(async request => saved.set(request.url, await fetch(request)))),
+      match: async key => saved.get(key)?.clone(),
+      put: async (key, response) => { saved.set(key, response); },
+      keys: async () => [...saved.keys()].map(url => ({ url })),
+      delete: async key => saved.delete(key),
+    };
+  };
+  runInNewContext(version(readFileSync(join(output, "sw.js"), "utf8")), {
+    self: { location: base + "sw.js", addEventListener(name, run) { handlers[name] = run; }, skipWaiting() {}, clients: { claim() {} } },
+    caches: { open, keys: async () => [...caches.keys()], delete: async name => caches.delete(name) },
+    Request: class { constructor(path) { this.url = new URL(path, base).href; } },
+    URL, Response, DecompressionStream, crypto, fetch,
   });
-  let installed;
-  handlers.install({ waitUntil(promise) { installed = promise; } });
-  assert.ok(installed);
-  await installed;
-  function get(path) {
-    let result;
-    handlers.fetch({ request: new Request(base + "library/" + path), respondWith(promise) { result = promise; } });
-    return result;
+  // Resolves once the worker has also finished what it does after answering.
+  async function send(type, event = {}) {
+    const work = [];
+    let answer;
+    handlers[type]({ ...event, waitUntil(promise) { work.push(promise); }, respondWith(promise) { answer = promise; } });
+    const response = await answer;
+    for (const promise of work) await promise;
+    return response;
   }
-  for (const path of ["books/21/test-1/reading.js", "samples/writing.js", "samples/task-1/01.svg"]) {
-    assert.equal(await (await get(path)).text(), "paper");
-    assert.equal(await (await get(path)).text(), "paper");
+  return {
+    downloads, install: () => send("install"), activate: () => send("activate"),
+    get: path => send("fetch", { request: new Request(base + path) }),
+    async saveLibrary() {
+      let more;
+      do await send("message", { data: "save-library", ports: [{ postMessage(reply) { more = reply; } }] }); while (more);
+    },
+    saved: () => new Map([...caches.get("ielts-logbook-library") ?? []].map(([key, response]) => [key.slice(base.length).split("?")[0], response])),
+  };
+}
+
+test("Pages installs just the app and index, then caches requested papers but never audio", { skip: !output }, async () => {
+  const copy = offlineCopy();
+  await copy.install();
+  assert.deepEqual(copy.downloads.splice(0), ["", "css/site.css", "assets/icon.png", "assets/study.svg", "js/app.bundle.js", "library/index.js"]);
+  const papers = ["library/books/21/test-1/reading.js", "library/samples/writing.js", "library/samples/task-1/01.svg"];
+  for (const path of [...papers, ...papers]) {
+    assert.equal(await (await copy.get(path)).text(), readFileSync(join(output, path), "utf8"));
   }
-  assert.equal(downloads, 3);
-  assert.equal(get("books/21/test-1/listening.webm"), undefined);
-  assert.equal(get("books/originals/test-52/examiner.m4a"), undefined);
+  assert.deepEqual(copy.downloads, papers);
+  assert.equal(await copy.get("library/books/21/test-1/listening.webm"), undefined);
+  assert.equal(await copy.get("library/books/originals/test-52/examiner.m4a"), undefined);
+});
+
+test("the library's text is saved in a few downloads, and an update replaces only what changed", { skip: !output }, async () => {
+  const caches = new Map([["ielts-logbook-older", new Map()], ["another-site", new Map()]]);
+  const copy = offlineCopy(caches);
+  await copy.activate();
+  await copy.saveLibrary();
+  const texts = readdirSync(join(output, "library"), { recursive: true }).map(path => `library/${path.replaceAll("\\", "/")}`)
+    .filter(path => /\.(js|svg)$/.test(path) && path !== "library/index.js");
+  assert.equal(texts.length, 136 * 4 + 1 + 54);
+  assert.deepEqual([...copy.saved().keys()].sort(), texts.sort());
+  for (const [path, response] of copy.saved()) assert.equal(await response.clone().text(), readFileSync(join(output, path), "utf8"), path);
+  assert.ok(copy.downloads.length < 40 && copy.downloads.every(path => /^library\/offline\/[\w-]+\.gz$/.test(path)));
+  copy.downloads.length = 0;
+  await copy.saveLibrary();
+  assert.deepEqual(copy.downloads, []);
+
+  // The next version changes one paper, which the site doesn't send yet: show the old one, but don't keep it.
+  const changed = "library/books/21/test-1/reading.js";
+  const next = offlineCopy(caches, text => text.replace(/("books\/21\/test-1\/reading\.js":)"\w{10}"/, '$1"0123456789"'));
+  await next.activate();
+  assert.deepEqual([...caches.keys()].sort(), ["another-site", "ielts-logbook-library"]);
+  assert.equal(next.saved().size, texts.length - 1);
+  await next.saveLibrary();
+  assert.equal(await (await next.get(changed)).text(), readFileSync(join(output, changed), "utf8"));
+  assert.deepEqual(next.downloads, ["library/offline/21.gz", changed]);
+  assert.ok(!next.saved().has(changed));
 });
 
 // A limited static copy can still be supplemented with a local folder.
@@ -384,6 +434,7 @@ test("transcript replay seeks from the part offset on first and subsequent click
     constructor(tag) { super(); this.tag = tag; }
     setAttribute(key, value) { this[key] = value; }
     append(child) { this.children.push(child); }
+    cloneNode() { return Object.assign(new Element(this.tag), this, { children: [...this.children] }); }
     find(tag) { return this.tag === tag ? this : this.children.map(child => child.find(tag)).find(Boolean); }
   }
   const original = globalThis.Node;

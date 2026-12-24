@@ -342,6 +342,15 @@ export function loadSamples() {
   return samplesPromise;
 }
 
+// What a link is about to open can start loading early. If that fails, opening it says why.
+const early = () => MODE === "folder" && !navigator.connection?.saveData;
+export function prepareTest(book, test) {
+  if (early()) loadTest(book, test).catch(() => {});
+}
+export function prepareSamples() {
+  if (early()) loadSamples().catch(() => {});
+}
+
 export async function findTest(book, test) {
   const index = await loadIndex();
   const bookEntry = index.books.find(item => item.id === book);

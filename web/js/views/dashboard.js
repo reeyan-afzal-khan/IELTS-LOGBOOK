@@ -1,7 +1,7 @@
 // Dashboard: where you stand, how you're trending, where marks slip and what to practise next.
 // The time filter scopes scores and activity.
 import { h, icon, bandText, minutes, formatDate, percent, localDay, readJson, writeJson, SKILLS, SKILL_NAMES, section, sectionRow } from "../util.js";
-import { listAttempts, loadIndex, getSettings, canAddFolder } from "../api.js";
+import { listAttempts, loadIndex, getSettings, canAddFolder, prepareTest } from "../api.js";
 import { testInfo } from "./library.js";
 import { bookPicker, picker } from "../picker.js";
 import { retryCard } from "./retry.js";
@@ -484,6 +484,7 @@ function firstPractice(items, index, settings, hasHistory, resume) {
   function chooseTest(item, remember = true) {
     const { test, resumeHref, start, href, ready } = item;
     if (remember) writeJson("ielts.practice-selection", { book: item.book.id, test: test.id });
+    prepareTest(item.book.id, test.id);
     for (const button of tests.children) {
       if (button.setChoice) button.setChoice(test.id);
       else if (button.value) button.setAttribute("aria-pressed", String(button.value === test.id));

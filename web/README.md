@@ -27,7 +27,9 @@ On a phone, tablet or computer, open **Practice tests** to choose a book or **St
 
 Choose **Logbook Originals** for 52 independent practice tests. Search by topic or chart type, select a number or use **Pick an untried test** on the dashboard. Tap a test name to review answers and replay individual turns in the Listening transcript.
 
-The browser caches the app and catalogue, then saves papers and figures as you open them when offline storage is available. Stay online for Listening and examiner recordings and material you haven't opened. Reload once the update has downloaded. Keep your site data to preserve your progress.
+On your first visit the browser saves the app, then the text and drawings of every test and Writing sample in the background: about 3.5 MB, once on each device. After that they open without waiting for the connection, offline too. Saving pauses while a test is open. With a data saver on, or where the browser reports mobile data or a very slow connection, only what you open is saved. Stay online for Listening and examiner recordings.
+
+After an update the browser downloads only what changed. Reload the page when it says the app has been updated. Keep your site data to preserve your progress.
 
 ### From disk
 

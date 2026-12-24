@@ -41,10 +41,12 @@ export function svg(tag, attrs = {}, ...children) {
   return node;
 }
 
+// Long lists hold hundreds of icons, and copying one is quicker than making it.
+const icons = new Map();
 export function icon(name, label) {
-  const node = svg("svg", { class: "icon", "aria-hidden": label ? undefined : "true", role: label ? "img" : undefined, "aria-label": label });
-  node.append(svg("use", { href: `#i-${name}` }));
-  return node;
+  if (label) return svg("svg", { class: "icon", role: "img", "aria-label": label }, svg("use", { href: `#i-${name}` }));
+  if (!icons.has(name)) icons.set(name, svg("svg", { class: "icon", "aria-hidden": "true" }, svg("use", { href: `#i-${name}` })));
+  return icons.get(name).cloneNode(true);
 }
 
 /** A section of a page: its heading, an optional note and control, and its content. */

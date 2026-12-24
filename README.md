@@ -80,7 +80,7 @@ The [library guide](data/README.md) says where each kind of content lives. After
 
 ## Publishing the site
 
-Each push to `main` runs the [Pages workflow](.github/workflows/pages.yml). It builds the app with the indexed papers, Writing samples and their figures and audio, then checks the built library before deployment. Source folders and personal progress stay out of the Pages build. Run `python tools/build_site.py` to preview the same build in `tmp/site`. Set `IELTS_SITE=tmp/site` when running `node --test tests/library.test.mjs` to check that output.
+Each push to `main` runs the [Pages workflow](.github/workflows/pages.yml). It builds the app with the indexed papers, Writing samples and their figures and audio, then checks the built library before deployment. Source folders and personal progress stay out of the Pages build. To keep the site quick, the build joins the style sheets and packs the library's text into a few small downloads, which the browser saves in the background. Run `python tools/build_site.py` to preview the same build in `tmp/site`. Set `IELTS_SITE=tmp/site` when running `node --test tests/library.test.mjs` to check that output.
 
 In the repository's **Settings → Pages**, the source must be **GitHub Actions**. Making the repository private switches the site off on GitHub's free plan; choose the source again after making it public.
 

@@ -111,8 +111,7 @@ function missing() {
 
 // --- The list ---------------------------------------------------------------------------------
 
-function sampleCard(taskId, task, sample) {
-  const status = statusOf(practiceOf(`${taskId}/${sample.id}`));
+function sampleCard(taskId, task, sample, status) {
   const href = `#/study/${taskId}/${sample.id}`;
   return h("a", { class: `sample-card ${task.number === 1 ? "has-figure" : ""}`, href, "data-status": status },
     task.number === 1 ? h("span", { class: "sample-thumb" },
@@ -180,15 +179,16 @@ export async function renderStudy(params) {
     statusSelect.setChoice(state.status);
     visible = list.filter(sample => matches(task, sample));
     grid.classList.toggle("text-only", task.number === 2);
-    grid.replaceChildren(...visible.map(sample => sampleCard(state.task, task, sample)));
+    grid.replaceChildren(...visible.map(sample => sampleCard(state.task, task, sample, statusOf(practice[`${state.task}/${sample.id}`]))));
     if (!visible.length) grid.append(h("p", { class: "empty-note", text: "No questions match. Try another type or clear the search." }));
     const { done, draft } = counts(state.task);
     blurb.textContent = `${task.blurb}. Write your answer against the clock.`;
     total.textContent = [`Showing ${visible.length} of ${list.length} ${task.plural}`, done ? `${done} done` : "", draft ? `${draft} in progress` : ""].filter(Boolean).join(" · ");
     const query = new URLSearchParams(Object.entries(state).filter(([key, value]) => value && value !== "all" && !(key === "task" && value === "task-1"))).toString();
     reset.hidden = state.type === "all" && state.status === "all" && !state.q;
-    const hash = `#/study${query ? `?${query}` : ""}`;
-    if (location.hash !== hash) history.replaceState(null, "", hash);
+    // The list stays up while the next page loads, whose address is not its to change.
+    const [page] = location.hash.split("?"), hash = `#/study${query ? `?${query}` : ""}`;
+    if (page === "#/study" && location.hash !== hash) history.replaceState(null, "", hash);
   }
 
   let typing;

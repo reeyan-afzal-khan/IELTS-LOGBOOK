@@ -1,6 +1,6 @@
 // Routing between the app's views and the full-screen exam.
 import { h, blank, toast } from "./util.js";
-import { loadIndex, loadTest, loadSettings, migrateLegacyEntries, MODE, libraryFolder, libraryReady, reconnectFolder } from "./api.js";
+import { loadIndex, loadTest, loadSettings, migrateLegacyEntries, MODE, libraryFolder, libraryReady, reconnectFolder, prepareTest, prepareSamples } from "./api.js";
 import { Exam } from "./exam/runner.js";
 import { SpeakingSession } from "./exam/speaking.js";
 import { renderDashboard } from "./views/dashboard.js";
@@ -21,6 +21,7 @@ document.querySelector(".skip-link").addEventListener("click", event => {
 });
 let active = null;
 let renderToken = 0;
+let waiting;
 
 const MOCK_ORDER = ["listening", "reading", "writing", "speaking"];
 
@@ -34,6 +35,15 @@ function setNav(area) {
 export function go(hash) {
   if (location.hash === hash) route();
   else location.hash = hash;
+}
+
+const showLoading = () => main.replaceChildren(h("p", { class: "loading", text: "Loading…" }));
+
+/** Leave the page as it is while the next one loads, unless that takes long enough to notice. */
+function waitForPage() {
+  clearTimeout(waiting);
+  waiting = setTimeout(showLoading, 150);
+  return waiting;
 }
 
 async function startExam(book, testId, skill, mock, token) {
@@ -70,13 +80,11 @@ async function startExam(book, testId, skill, mock, token) {
   };
   const steps = MOCK_ORDER.filter(name => test[name]);
   const mockInfo = mock ? { ...mock, step: steps.indexOf(skill) + 1, total: steps.length } : null;
-  if (skill === "speaking") {
-    active = new SpeakingSession({ root: examRoot, test, onExit, onSubmitted, mock: mockInfo });
-    active.mount();
-    return;
-  }
-  active = new Exam({ root: examRoot, test, skill, mode: mock ? "exam" : undefined, mock: mockInfo, onExit, onSubmitted });
+  active = skill === "speaking" ? new SpeakingSession({ root: examRoot, test, onExit, onSubmitted, mock: mockInfo })
+    : new Exam({ root: examRoot, test, skill, mode: mock ? "exam" : undefined, mock: mockInfo, onExit, onSubmitted });
   active.mount();
+  // The page underneath is drawn again afterwards. Until then it would only slow the exam down.
+  showLoading();
 }
 
 /** The "open your library" screen (folder mode), then onConnected once a folder is open. */
@@ -91,6 +99,7 @@ async function showConnect(token, onConnected, area = "") {
 async function route() {
   for (const player of main.querySelectorAll("audio.transcript-audio")) player.pause();
   const token = ++renderToken;
+  clearTimeout(waiting);
   const [path] = location.hash.replace(/^#/, "").split("?");
   const parts = path.split("/").filter(Boolean).map(decodeURIComponent);
   const [area = "", ...rest] = parts;
@@ -108,6 +117,7 @@ async function route() {
     if (active && active.test?.book === book && active.test?.id === testId && (active.skill ?? "speaking") === skill
         && Boolean(active.mock) === (area === "mock") && (!active.mock || active.mock.id === mockId)) return;
     setNav("practice");
+    const loading = waitForPage();
     try {
       const mock = area === "mock" ? { id: mockId || `mock-${Date.now().toString(36)}`, continue: true } : null;
       if (mock && !mockId) history.replaceState(null, "", `#${path}/${mock.id}`);
@@ -121,6 +131,8 @@ async function route() {
       console.error(error);
       toast("That test couldn't be opened.", "bad");
       go("#/practice");
+    } finally {
+      clearTimeout(loading);
     }
     return;
   }
@@ -131,7 +143,7 @@ async function route() {
   }
   const navArea = { "": "dashboard", practice: "practice", test: "practice", material: "practice", study: "study", logbook: "logbook", review: "logbook", "mock-summary": "logbook", settings: "settings" }[area] ?? "dashboard";
   setNav(area === "retry" ? "logbook" : navArea);
-  main.replaceChildren(h("p", { class: "loading", text: "Loading…" }));
+  const loading = waitForPage();
   try {
     let view;
     if (area === "" || area === "dashboard") view = await renderDashboard(rest[0] === "practice");
@@ -166,7 +178,23 @@ async function route() {
       : error.status === 404 || MODE === "disk"
         ? "The practice library is missing from data/library. Run python tools/build_library.py from the project folder, then try again."
         : "Check that IELTS Logbook is running (node tools/serve.mjs), then try again.", retry));
+  } finally {
+    clearTimeout(loading);
   }
+}
+
+// Load what a link opens while it is pointed at, touched or focused, so its page is ready sooner. A short
+// wait leaves out the links that a pointer or a scrolling finger only passes over.
+function setupEarlyLoading() {
+  let resting;
+  const rest = event => {
+    clearTimeout(resting);
+    const [, area, book, test] = event.target.closest?.('a[href^="#/"]')?.getAttribute("href").split("?")[0].split("/") ?? [];
+    if (area === "study") resting = setTimeout(prepareSamples, 60);
+    else if (test && ["test", "material", "exam", "mock"].includes(area)) resting = setTimeout(prepareTest, 60, book, test);
+  };
+  for (const type of ["pointerover", "focusin"]) document.addEventListener(type, rest);
+  document.addEventListener("pointerout", () => clearTimeout(resting));
 }
 
 // The colour theme switch in the sidebar: Auto follows the system; Light and Dark stick.
@@ -201,10 +229,31 @@ function keepOfflineCopy() {
   navigator.serviceWorker.addEventListener("controllerchange", () => {
     if (updating && examRoot.hidden) toast("IELTS Logbook has been updated. Reload the page to use the new version.");
   });
-  navigator.serviceWorker.register("./sw.js").catch(error => console.warn("The offline copy of the app couldn't be set up.", error));
+  navigator.serviceWorker.register("./sw.js").then(saveLibrary)
+    .catch(error => console.warn("The offline copy of the app couldn't be set up.", error));
+}
+
+// Then save the library's text too, so papers open without waiting for the connection: about 3.5 MB in
+// all, once, and later only what an update changed. The offline copy fetches it one download at a time,
+// and not while the page is hidden, a test is open or the connection is mobile, slow or saving data.
+async function saveLibrary(registration) {
+  const { saveData, type, effectiveType } = navigator.connection ?? {};
+  if (saveData || type === "cellular" || /2g/.test(effectiveType)) return;
+  const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+  const saveNext = () => new Promise(resolve => {
+    const { port1, port2 } = new MessageChannel();
+    port1.onmessage = event => resolve(event.data);
+    registration.active?.postMessage("save-library", [port2]);
+  });
+  await navigator.serviceWorker.ready;
+  await wait(3000);
+  do {
+    while (document.hidden || !examRoot.hidden) await wait(1000);
+  } while (await saveNext());
 }
 
 setupThemeSwitch();
+setupEarlyLoading();
 window.addEventListener("hashchange", route);
 (async () => {
   await loadSettings();

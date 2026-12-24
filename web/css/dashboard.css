@@ -149,11 +149,11 @@
 .dash-later p { color: var(--muted); }
 
 @media (prefers-reduced-motion: no-preference) {
-  .dash-body > :not(.dash-cards), .dash-cards > * { animation: dash-rise .5s var(--ease) backwards; }
-  :is(.dash-body, .dash-cards) > :nth-child(2) { animation-delay: .05s; }
-  :is(.dash-body, .dash-cards) > :nth-child(3) { animation-delay: .1s; }
-  :is(.dash-body, .dash-cards) > :nth-child(n+4) { animation-delay: .15s; }
-  .dash-body :is(.fill, .axis span), .goal-meter span { animation: dash-grow .8s var(--ease) backwards; }
+  .dash-body > :not(.dash-cards), .dash-cards > * { animation: dash-rise .3s var(--ease) backwards; }
+  :is(.dash-body, .dash-cards) > :nth-child(2) { animation-delay: .03s; }
+  :is(.dash-body, .dash-cards) > :nth-child(3) { animation-delay: .06s; }
+  :is(.dash-body, .dash-cards) > :nth-child(n+4) { animation-delay: .09s; }
+  .dash-body :is(.fill, .axis span), .goal-meter span { animation: dash-grow .5s var(--ease) backwards; }
 }
 @keyframes dash-rise { from { opacity: 0; transform: translateY(12px); } }
 @keyframes dash-grow { from { width: 0; } }

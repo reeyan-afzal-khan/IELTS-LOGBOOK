@@ -50,8 +50,16 @@
 .practice-more { flex-wrap: wrap; align-items: center; margin-top: var(--space); }
 .practice-more p { flex: 1 1 300px; }
 
-/* Each test is a single row with aligned skill links. */
-.test-line { display: grid; grid-template-columns: minmax(150px, 17%) minmax(0, 1fr) 128px; align-items: center; gap: 14px; padding: 9px 0; border-top: 1px solid var(--rule); }
+/* Each test is a single row with aligned skill links. The browser lays a row out once it is about to come
+   into view, and until then goes by --row, its usual height: laying out all of them made the page slow to open.
+   That also clips a row at its edges, so it is a little wider on both sides than the line above it, which
+   leaves room for the last button and focus rings. */
+.test-line {
+  --edge: 16px; --row: 46px; content-visibility: auto; contain-intrinsic-height: auto calc(var(--row) + var(--topic, 0px));
+  display: grid; grid-template-columns: minmax(150px, 17%) minmax(0, 1fr) 128px; align-items: center; gap: 14px; margin-inline: calc(var(--edge) * -1); padding: 10px var(--edge) 9px;
+  background: linear-gradient(var(--rule), var(--rule)) top / calc(100% - 2 * var(--edge)) 1px no-repeat;
+}
+.test-line:has(.test-topic) { --topic: 24px; }
 .test-line > header { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: center; }
 .test-title { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; font-size: 15px; font-weight: 700; color: var(--ink); text-decoration: none; }
 .test-title .icon { width: 15px; height: 15px; color: var(--muted); transition: transform .2s var(--ease); }
@@ -76,20 +84,21 @@ a.module-row:hover, a.module-row:focus-visible { color: var(--ink); background: 
 .module-row.is-off { opacity: .6; }
 .test-line footer { justify-self: end; }
 .test-line footer .btn { min-height: 42px; gap: 7px; }
-.test-line footer .btn-quiet { margin-right: -12px; color: var(--brand-ink); border-radius: 14px; }
+.test-line footer .btn-quiet { margin-right: -12px; color: var(--brand-ink); border-radius: 14px; outline-offset: 1px; }
 .test-line footer .btn-quiet:hover { background: var(--brand-soft); }
 .test-line footer .icon { width: 15px; height: 15px; }
 @container page (max-width: 890px) {
-  .test-line { grid-template-columns: 104px minmax(0, 1fr) auto; gap: 6px; }
+  .test-line { grid-template-columns: 104px minmax(0, 1fr) auto; gap: 6px; --row: 52px; }
   .module-row { gap: 7px; padding: 4px; }
   .module-name { font-size: 13px; }
 }
 @container page (max-width: 740px) {
-  .test-line { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding: 12px 0 14px; }
+  .test-line { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding-block: 13px 14px; --row: 96px; }
   .test-line footer { grid-area: 1 / 2; }
   .module-list { grid-column: 1 / -1; }
 }
 @container page (max-width: 510px) {
+  .test-line { --edge: 12px; --row: 120px; }
   .module-row { flex-direction: column; gap: 5px; text-align: center; padding: 6px 0; }
   .module-name { font-size: 12px; }
   .module-list { gap: 2px; }

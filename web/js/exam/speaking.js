@@ -196,9 +196,15 @@ export class SpeakingSession {
       (window.speechSynthesis && window.SpeechSynthesisUtterance));
   }
 
+  /** The paper's recording of the examiner, which starts loading with the first call. */
+  examinerAudio() {
+    if (!this.player || this.player.error) this.player = new Audio(libraryUrl(this.data.examiner.src));
+    return this.player;
+  }
+
   // Each paper has one recording. Only play a clip for an exact script match.
   playClip([start, end]) {
-    const audio = this.player ??= new Audio(libraryUrl(this.data.examiner.src));
+    const audio = this.examinerAudio();
     return new Promise((resolve, reject) => {
       const finish = error => {
         if (this.stopClip !== stop) return;
@@ -314,6 +320,7 @@ export class SpeakingSession {
   }
 
   renderChecks() {
+    if (this.data.examiner && !this.chosenVoice) this.examinerAudio();
     const meter = h("div", { class: "x-meter", "aria-hidden": "true" }, h("span"));
     const status = h("span", { class: "x-pre-note", text: "Not checked yet." });
     const mic = h("button", { class: "x-btn x-btn-secondary", type: "button" }, icon("speaking"), "Check microphone");

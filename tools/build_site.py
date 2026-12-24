@@ -11,8 +11,13 @@ beginning there. GitHub Pages can.
 
 Publish the indexed tests, Writing samples and their media. Never copy data/ as a whole:
 it may also contain source files and personal progress.
+
+GitHub answers slowly at times, however small the file, so the site is built to ask for little. The
+style sheets become one file, and the library's text is also packed into a few downloads that sw.js
+saves in the browser, so that papers open from there.
 """
 
+import gzip
 import hashlib
 import json
 import re
@@ -29,6 +34,8 @@ SITE = ROOT / "tmp" / "site"
 RECORDINGS = {".webm", ".mp3", ".ogg", ".m4a"}
 MEDIA = RECORDINGS | {".webp", ".svg", ".jpg", ".jpeg"}
 SKILLS = ("listening", "reading", "writing", "speaking")
+PACK_TESTS = 8  # at most, in one download for the offline copy
+STYLES = re.compile(r'(?: *<link rel="stylesheet" href="\./css/[\w-]+\.css">\n)+')
 
 
 def published(folder):
@@ -55,6 +62,33 @@ def copy_app():
     for path in published(SITE):
         if Path(path).suffix.lower() in RECORDINGS | {".webp", ".jpg", ".jpeg", ".pdf", ".sqlite"}:
             raise SystemExit(f"Unexpected media or database in web/: {path}")
+    speed_up_page()
+
+
+def speed_up_page():
+    """Load the style sheets as one file, and the catalogue alongside the app instead of after it."""
+    page = SITE / "index.html"
+    html = page.read_text(encoding="utf-8")
+    found = STYLES.findall(html)
+    if len(found) != 1:
+        raise SystemExit("web/index.html should list its style sheets together, one link to a line.")
+    sheets = [SITE / path for path in re.findall(r"css/[\w-]+\.css", found[0])]
+    styles = re.sub(r"/\*.*?\*/", "", "\n".join(sheet.read_text(encoding="utf-8") for sheet in sheets), flags=re.S)
+    for sheet in sheets:
+        sheet.unlink()
+    write(SITE / "css" / "site.css", "\n".join(line.strip() for line in styles.splitlines() if line.strip()) + "\n")
+    write(page, html.replace(found[0], '  <link rel="stylesheet" href="./css/site.css">\n'
+                             '  <link rel="preload" href="./library/index.js" as="fetch" crossorigin>\n'))
+
+
+def write(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8", newline="\n")
+
+
+def write_data(path, prefix, data):
+    """Write a library script without the spacing that makes the generated one readable."""
+    write(SITE / "library" / path, f"{prefix}{json.dumps(data, ensure_ascii=False, separators=(',', ':'))};\n")
 
 
 def read_data(path):
@@ -66,11 +100,8 @@ def read_data(path):
 
 def copy_paper(path):
     """Copy one data script and just the figures and audio it references."""
-    source = LIBRARY / path
-    destination = SITE / "library" / path
-    destination.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(source, destination)
-    refs = set(re.findall(r"\b(?:books|samples)/[\w/-]+\.(?!js\b)\w+", source.read_text(encoding="utf-8")))
+    write_data(path, *read_data(path))
+    refs = set(re.findall(r"\b(?:books|samples)/[\w/-]+\.(?!js\b)\w+", (LIBRARY / path).read_text(encoding="utf-8")))
     for ref in refs:
         media = LIBRARY / ref
         if (not ref.startswith(f"{Path(path).parent.as_posix()}/") or media.suffix.lower() not in MEDIA
@@ -100,21 +131,48 @@ def copy_library():
     if index.get("samples", {}).get("writing") != counts:
         raise SystemExit("Writing sample counts do not match the library index. Run python tools/build_library.py.")
     copy_paper("samples/writing.js")
-    payload = json.dumps(index, ensure_ascii=False, separators=(",", ":"))
-    (SITE / "library" / "index.js").write_text(f"{prefix}{payload};\n", encoding="utf-8", newline="\n")
+    write_data("index.js", prefix, index)
     return index
 
 
-def stamp():
-    """Name this version in the offline copy (sw.js) and list the published papers there."""
+def pack_library(index):
+    """
+    The library's text once more, in a few compressed downloads that sw.js saves in the browser: the
+    Writing samples with their redrawn figures, then the tests, newest book first. Returns what's in each.
+    """
+    library = SITE / "library"
+    packs = {"samples": [path.relative_to(library).as_posix() for path in sorted((library / "samples").rglob("*"))
+                         if path.suffix in {".js", ".svg"}]}
+    for book in sorted(index["books"], key=lambda book: int(book["id"]) if book["id"].isdigit() else 0, reverse=True):
+        tests = book["tests"]
+        for start in range(0, len(tests), PACK_TESTS):
+            name = book["id"] if len(tests) <= PACK_TESTS else f"{book['id']}-{start // PACK_TESTS + 1}"
+            packs[name] = [f"{test['folder']}/{skill}.js" for test in tests[start:start + PACK_TESTS] for skill in SKILLS if skill in test]
+    (library / "offline").mkdir()
+    for name, paths in packs.items():
+        texts = {path: (library / path).read_bytes().decode("utf-8") for path in paths}
+        data = json.dumps(texts, ensure_ascii=False, separators=(",", ":")).encode()
+        (library / "offline" / f"{name}.gz").write_bytes(gzip.compress(data, 9, mtime=0))
+    return {f"offline/{name}.gz": paths for name, paths in packs.items()}
+
+
+def stamp(packs):
+    """Name this version in the offline copy (sw.js) and list the published papers and figures there."""
     digest = hashlib.sha256()
     for path in published(SITE):
         digest.update(path.encode() + b"\0" + (SITE / path).read_bytes() + b"\0")
     build = digest.hexdigest()[:12]
-    papers = [f"./{path}" for path in published(SITE / "library") if Path(path).suffix.lower() not in RECORDINGS]
+    library = SITE / "library"
+    listed = {"index.js", *packs, *(path for paths in packs.values() for path in paths)}
+    figures = [path.relative_to(library).as_posix() for path in sorted(library.rglob("*"))
+               if path.is_file() and path.suffix.lower() not in RECORDINGS]
+    # sw.js checks each file against its hash before saving it (hashOf there).
+    papers = {pack: {path: hashlib.sha256((library / path).read_bytes()).hexdigest()[:10] for path in paths}
+              for pack, paths in {**packs, "": [path for path in figures if path not in listed]}.items()}
+    papers = json.dumps(papers, separators=(",", ":"))
     worker = SITE / "sw.js"
     text = worker.read_text(encoding="utf-8")
-    for old, new in (('const BUILD = "dev";', f'const BUILD = "{build}";'), ("const LIBRARY = [];", f"const LIBRARY = {json.dumps(papers)};")):
+    for old, new in (('const BUILD = "dev";', f'const BUILD = "{build}";'), ("const LIBRARY = {};", f"const LIBRARY = {papers};")):
         if text.count(old) != 1:
             raise SystemExit(f"web/sw.js should say {old} exactly once.")
         text = text.replace(old, new)
@@ -126,7 +184,7 @@ def main():
     clear()
     copy_app()
     index = copy_library()
-    build = stamp()
+    build = stamp(pack_library(index))
     files = published(SITE)
     size = sum((SITE / path).stat().st_size for path in files) / 1e6
     tests = sum(len(book["tests"]) for book in index["books"])

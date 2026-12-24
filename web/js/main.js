@@ -1,5 +1,5 @@
 // Routing between the app's views and the full-screen exam.
-import { h, blank, toast } from "./util.js";
+import { h, blank, toast, drawSkillPictures } from "./util.js";
 import { loadIndex, loadTest, loadSettings, migrateLegacyEntries, MODE, libraryFolder, libraryReady, reconnectFolder, prepareTest, prepareSamples } from "./api.js";
 import { Exam } from "./exam/runner.js";
 import { SpeakingSession } from "./exam/speaking.js";
@@ -146,7 +146,7 @@ async function route() {
   const loading = waitForPage();
   try {
     let view;
-    if (area === "" || area === "dashboard") view = await renderDashboard(rest[0] === "practice");
+    if (area === "" || area === "dashboard") view = await renderDashboard();
     else if (area === "practice") view = await renderLibrary(new URLSearchParams(location.hash.split("?")[1] ?? ""));
     else if (area === "test") view = await renderTest(rest[0], rest[1]);
     else if (area === "material") view = await renderMaterial(rest[0], rest[1], rest[2]);
@@ -206,6 +206,7 @@ function setupThemeSwitch() {
     const dark = choice === "dark" || (choice === "auto" && system.matches);
     document.documentElement.dataset.theme = dark ? "dark" : "light";
     document.querySelector('meta[name="theme-color"]').content = dark ? "#101627" : "#fef9f4";
+    drawSkillPictures();
     buttons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.themeChoice === choice)));
   };
   try { choice = localStorage.getItem("ielts.theme") || "light"; } catch { /* storage blocked */ }

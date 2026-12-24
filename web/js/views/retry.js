@@ -1,4 +1,4 @@
-import { h, icon, formatDate, SKILL_NAMES, blank } from "../util.js";
+import { h, icon, pageHead, formatDate, SKILL_NAMES, blank } from "../util.js";
 import { listAttempts, loadIndex, loadTest, saveAttempt, saveWarning, librarySource } from "../api.js";
 import { renderPaper } from "../exam/paper.js";
 import { answered } from "../exam/controls.js";
@@ -45,8 +45,7 @@ function retryResults(batch, result, index) {
         answerExplanation(q.explanation)),
       h("small", { text: note }));
   });
-  return h("div", {}, h("p", { class: "eyebrow", text: "Review results" }),
-    h("h2", { text: `${correct} of ${due.length} previous ${due.length === 1 ? "mistake" : "mistakes"} corrected` }),
+  return h("div", {}, h("h2", { text: `${correct} of ${due.length} previous ${due.length === 1 ? "mistake" : "mistakes"} corrected` }),
     h("ul", { class: "retry-results" }, rows));
 }
 
@@ -54,7 +53,7 @@ export async function renderRetry(id, first) {
   const [attempts, index] = await Promise.all([listAttempts({ refresh: true }), loadIndex()]);
   const queue = reviewQueue(attempts, index, { id });
   const pending = queue.ready[0];
-  const back = h("a", { href: "#/", class: "dash-link" }, icon("arrow-left"), "Dashboard");
+  const back = h("a", { href: "#/", class: "text-link" }, icon("arrow-left"), "Dashboard");
   const home = h("a", { class: "btn btn-secondary", href: "#/" }, icon("arrow-left"), "Dashboard");
   if (!pending) return h("div", { class: "sections" }, blank("check", h("h1", { text: "Nothing due on this paper" }),
     "Only the latest attempt on each paper in your current library counts.", home), retryCard(attempts, index));
@@ -115,12 +114,10 @@ export async function renderRetry(id, first) {
   const work = h("div", { class: `retry-work${reading ? " reading" : ""}` },
     reading ? paperPane("Reading passage", renderPaper(section.textHtml, section, state, hooks)) : null,
     paperPane(sectionLabel, paper));
-  const toolbar = h("div", { class: "retry-bar" }, jump, meter, save);
+  const toolbar = h("div", { class: "retry-bar" }, jump, h("p", { text: `${instructions} Your original band stays the same.` }), meter, save);
   const view = h("div", { class: "retry-view" },
     h("nav", { class: "crumbs" }, back, h("span", { text: "/" }), "Mistake review"),
-    h("div", { class: "page-head" }, h("div", {},
-      h("p", { class: "eyebrow", text: `${test.bookTitle} · ${test.title}` }), h("h1", { text: title }),
-      h("p", { text: `${instructions} Your original band stays the same.` }))),
+    pageHead(title, `${test.bookTitle} · ${test.title}`),
     player || (!reading ? h("p", { class: "notice notice-warn", text: "This recording is unavailable. Reopen your library to play it." }) : null),
     toolbar, warning, resultBox, work,
     h("p", { class: "tile-note", text: "Correct answers come back after 1, 3 and 7 days. A fourth correct review completes the question. Misses return tomorrow." }));

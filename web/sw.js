@@ -17,7 +17,7 @@ const LIBRARY = {};
 const PUBLISHED = BUILD !== "dev";
 const APP = `ielts-logbook-${BUILD}`;
 const PAPERS = "ielts-logbook-library";
-const FILES = ["./", "./css/site.css", "./assets/icon.png", "./assets/study.svg", "./js/app.bundle.js", "./library/index.js"];
+const FILES = ["./", "./css/site.css", "./assets/icon.png", "./js/app.bundle.js", "./library/index.js"];
 
 const page = new URL("./", self.location).href;
 const app = new Set(FILES.map(path => new URL(path, page).href));

@@ -3,6 +3,7 @@
 // app; the questions and the Part 2 card come from the library.
 import { h, icon, clock, toast } from "../util.js";
 import { getSettings, saveSettings, saveAttempt, saveWarning, uploadRecording, libraryUrl } from "../api.js";
+import { applyDisplay, candidateLabel, SIZES, CONTRASTS } from "./controls.js";
 
 export const EXAMINER_CHECK = "Hello. This is how the examiner will sound in this test. Can you hear me clearly?";
 
@@ -11,8 +12,6 @@ const PARTS = {
   2: "Long turn. One minute to prepare, then talk for up to two minutes.",
   3: "Discussion. About 4 to 5 minutes.",
 };
-const SIZES = [["standard", "Regular"], ["large", "Large"], ["xlarge", "Extra large"]];
-const CONTRASTS = [["standard", "Black on white"], ["dark", "White on black"], ["yellow", "Yellow on black"]];
 
 // Part 1 always opens with questions about the candidate. One of these sets is used per test.
 const OPENERS = [
@@ -125,7 +124,7 @@ export class SpeakingSession {
   mount() {
     this.root.replaceChildren();
     this.root.hidden = false;
-    this.applyDisplaySettings();
+    applyDisplay(this.root, this.settings);
     document.body.classList.add("exam-open");
     this.keyHandler = event => {
       if (event.key === "Escape") this.root.querySelector(".x-options")?.remove();
@@ -140,12 +139,6 @@ export class SpeakingSession {
       window.speechSynthesis.addEventListener?.("voiceschanged", this.voicesHandler);
     }
     this.renderDetails();
-  }
-
-  applyDisplaySettings() {
-    this.root.dataset.size = this.settings.examTextSize ?? "standard";
-    if (this.settings.examContrast && this.settings.examContrast !== "standard") this.root.dataset.contrast = this.settings.examContrast;
-    else delete this.root.dataset.contrast;
   }
 
   destroy() {
@@ -274,9 +267,8 @@ export class SpeakingSession {
   // --- Before the test ---------------------------------------------------------------------------
 
   header({ intro = false } = {}) {
-    const settings = this.settings;
     const bar = h("header", { class: "x-header" }, h("span", { class: "x-logo", "aria-label": "IELTS" }, "IELTS"),
-      h("div", { class: "x-id" }, h("b", { text: settings.candidateNumber ? `Test taker ID ${settings.candidateNumber}` : settings.candidateName || "Test taker ID" })));
+      h("div", { class: "x-id" }, h("b", { text: candidateLabel(this.settings, "Test taker ID") })));
     if (intro) return bar;
     this.clockLabel = h("span", { text: clock(this.elapsed) });
     const captions = h("button", { class: "x-tool", type: "button", "aria-label": "Captions", title: "Show the examiner's words", "aria-pressed": String(this.captions) }, icon("captions"));
@@ -656,7 +648,7 @@ export class SpeakingSession {
         body.replaceChildren(back(), h("h2", { text: view === "contrast" ? "Contrast" : "Text size" }), ...choices(list, this.settings[key] ?? "standard", value => {
           this.settings = { ...this.settings, [key]: value };
           saveSettings({ [key]: value });
-          this.applyDisplaySettings();
+          applyDisplay(this.root, this.settings);
           render(view);
         }));
       }

@@ -1,148 +1,314 @@
-/* Practice library and test details */
-.practice .page-head { align-items: center; }
-.practice .crumbs { flex-wrap: wrap; }
-.practice-summary { display: flex; align-items: center; gap: 12px 28px; flex-wrap: wrap; }
-.practice-summary > span { display: grid; font-size: 13px; color: var(--muted); line-height: 1.25; }
-.practice-summary b { font-size: 22px; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -.3px; }
+/* Practice tests: the way into a test, the library book by book, and a test's study material. */
 
-/* The skills and filters stay in reach while the list scrolls. */
-.practice-toolbar { position: sticky; top: 0; z-index: 6; margin-top: -8px; padding-top: 10px; background: var(--void); }
-.practice-toolbar .tabs button { display: inline-flex; align-items: center; gap: 8px; }
-.practice-toolbar .tabs .icon { width: 18px; height: 18px; }
-.tab-bar:has(+ .practice-count) { margin-bottom: 6px; }
-.practice-count { display: flex; align-items: center; justify-content: space-between; gap: 9px; color: var(--muted); font-size: 13px; min-height: 44px; margin: 0 0 18px; }
-.practice-count [role="status"] { scroll-margin-top: 80px; }
-.practice-count .btn { margin-right: -12px; color: var(--brand-ink); }
-.practice-count .search-box { flex: 0 1 320px; margin-left: auto; }
-.practice-count .search-box[hidden] { display: none; }
-@container page (max-width: 1000px) { .practice-count [role="status"] { scroll-margin-top: 126px; } }
-@container page (max-width: 610px) {
-  .practice-toolbar .tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; width: 100%; }
-  .practice-toolbar .tabs button { flex-direction: column; gap: 4px; padding: 6px 0 9px; font-size: 12px; }
-  .practice-toolbar .filters { display: grid; grid-template-columns: 1fr .9fr 1.12fr; gap: 6px; }
-  .practice-toolbar .picker { font-size: 13px; gap: 3px; padding-inline: 9px; }
-  .practice-toolbar .picker > span { white-space: normal; }
-  .practice-toolbar .picker .icon:first-child { display: none; }
-  .practice-toolbar .picker .icon { width: 14px; height: 14px; }
-  .practice-count { flex-wrap: wrap; margin: 12px 0 10px; }
-  .practice-count .search-box { flex: 1 1 100%; order: -1; }
-  .practice-count .search-box input { font-size: 16px; }
-  .practice-summary { gap: 10px 22px; }
-  .practice-summary > span { display: flex; align-items: baseline; gap: 6px; }
-  .practice-summary b { font-size: 15px; }
+/* --- Starting a test: on the dashboard and on the test's own page ---------------------------------- */
+.start-mock { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: clamp(28px, 5cqw, 76px); padding: 0 clamp(26px, 3.4cqw, 46px); }
+.start-choice { align-self: center; padding: 32px 0; }
+.start-tests { display: flex; gap: 3px; width: fit-content; max-width: 100%; padding: 4px; border-radius: 13px; background: var(--hero-chip); }
+.start-tests > :is(button, a) {
+  display: flex; align-items: center; justify-content: center; min-width: 78px; min-height: 40px; padding: 6px 12px; border: 0; border-radius: 10px; background: none; color: var(--ink-2);
+  font: 600 14px var(--font); cursor: pointer; white-space: nowrap; text-decoration: none; transition: background .15s, color .15s;
 }
-@media (max-height: 515px) { .practice-toolbar { position: static; } }
+.start-tests > :is(button, a):hover { color: var(--ink); background: var(--hero-chip); }
+.start-tests > :is([aria-pressed="true"], [aria-current="page"]) { background: var(--accent); color: var(--on-accent); }
+.start-tests > .picker { justify-content: flex-start; color: var(--ink); background: var(--surface); }
+.start-tests .picker .icon { color: inherit; }
+.start-choice .btn-row { gap: 10px 20px; margin-top: 22px; }
+.start-cta { min-height: 50px; gap: 14px; padding: 0 22px; border-radius: 13px; color: var(--on-brand); background: var(--brand); font-size: 15px; }
+.start-cta:hover { background: var(--brand-2); color: var(--on-brand); }
+.start-about { display: grid; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+.start-details { display: inline-flex; gap: 4px; align-items: center; font-weight: 650; font-size: 14px; color: var(--brand-ink); text-decoration: none; }
+.start-details .icon { width: 15px; height: 15px; }
 
-/* A book */
-.book + .book, .practice-more { padding-top: var(--space); border-top: 1px solid var(--rule); }
-.book-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 16px; align-items: center; margin-bottom: 14px; }
-.book-head h2 { margin: 0 0 1px; font-size: clamp(18px, 1.5cqw, 21px); letter-spacing: -.025em; }
-.book-head small { color: var(--muted); font-size: 13px; }
-.practice-cover {
-  display: grid; place-items: center; width: 40px; height: 50px; padding: 0 0 7px 3px; font-size: 19px; font-weight: 800; color: var(--cover-ink);
-  border-radius: 3px 7px 7px 3px; background: linear-gradient(165deg, var(--cover-top) 73%, var(--cover-bottom) 74%); box-shadow: inset 4px 0 0 var(--hero-track);
+/* What is in the test: a column for each paper, under a line that fills as you answer */
+.start-inside { margin-top: 28px; }
+.start-inside > header { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 14px; margin-bottom: 16px; }
+.start-inside h2 { margin: 0; font-size: 20px; }
+.start-inside > header p { margin: 0; font-size: 14px; color: var(--muted); }
+.start-inside > header .text-link { margin-left: auto; }
+.start-papers { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(20px, 2.6cqw, 38px); }
+.start-paper {
+  position: relative; display: flex; flex-direction: column; min-width: 0; padding-top: 19px;
+  background: linear-gradient(90deg, var(--skill) calc(100% * var(--done)), color-mix(in srgb, var(--skill) 26%, var(--void)) 0) top / 100% 3px no-repeat;
 }
-.practice-progress { display: grid; gap: 7px; justify-items: end; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
-.practice-track { width: 160px; height: 7px; border-radius: 7px; background: var(--track); }
-.practice-track span { display: block; height: 100%; background: var(--seq-400); border-radius: inherit; }
-.practice-note { display: flex; gap: 9px; align-items: flex-start; margin: 0 0 14px; font-size: 13px; color: var(--ink-2); }
-.practice-note .icon { width: 16px; height: 16px; margin-top: 2px; color: var(--info); }
-.practice-more { flex-wrap: wrap; align-items: center; margin-top: var(--space); }
+.start-paper header { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 12px; margin-bottom: 12px; }
+.start-paper header .icon { grid-row: span 2; width: 28px; height: 28px; stroke-width: 1.6; color: color-mix(in srgb, var(--skill) 90%, var(--ink)); }
+.start-paper h3 { margin: 0; font-size: 18px; line-height: 1.25; }
+.start-paper header small { font-size: 13px; color: var(--muted); }
+.start-paper ul { flex: 1; margin: 0; padding: 0; list-style: none; font-size: 14px; color: var(--ink-2); }
+.start-paper li { display: flex; justify-content: space-between; gap: 14px; padding: 6px 0; border-top: 1px solid var(--rule); }
+.start-paper li span:last-child { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
+.start-paper footer { display: flex; align-items: center; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; min-height: 42px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--ink-2); }
+.start-paper a { display: inline-flex; align-items: center; gap: 7px; font-size: 14px; font-weight: 650; text-decoration: none; }
+.start-paper a::after { content: ""; position: absolute; inset: 0; }
+.start-paper a .icon { width: 16px; height: 16px; transition: transform .2s var(--ease); }
+.start-paper:hover a .icon { transform: translateX(4px); }
+
+/* A test's own page: its name in the panel, and the book it comes from standing at the far end */
+.test-page .start-mock { grid-template-columns: minmax(0, 1fr) auto; }
+.test-page h1 { margin: 0 0 14px; font: 700 clamp(28px, 2.9cqw, 40px)/1.2 var(--display); letter-spacing: -.03em; text-wrap: balance; }
+.test-page .start-mock > .cover { margin-top: 28px; border-radius: 4px 8px 0 0; }
+.test-page > .notice { margin-top: 22px; }
+.test-page > .short-lists { margin-top: 30px; }
+
+@container page (max-width: 1000px) {
+  .start-mock { gap: 26px; padding-inline: 26px; }
+  .start-tests > :is(button, a) { min-width: 0; }
+  .start-papers { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 34px; }
+}
+@container page (max-width: 670px) { .start-inside > header p { order: 1; flex-basis: 100%; text-wrap: pretty; } }
+@container page (max-width: 560px) {
+  .start-mock, .test-page .start-mock { grid-template-columns: minmax(0, 1fr); gap: 0; padding-inline: 20px; }
+  .start-choice { padding: 22px 0 0; }
+  .start-tests { width: 100%; }
+  .start-tests > :is(button, a) { flex: 1 1 auto; padding-inline: 6px; }
+  .start-choice .btn-row { gap: 10px 14px; margin-top: 16px; }
+  .start-cta { gap: 10px; padding-inline: 16px; }
+  .test-page .start-choice { padding-bottom: 22px; }
+  .test-page .start-about { flex: 1 1 110px; }
+  .test-page h1 { font-size: clamp(22px, 7.2cqw, 28px); }
+  .test-page .start-mock > .cover { display: none; }
+  /* What is in each paper is a tap away in the test's details. */
+  .start-papers { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .start-paper { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; padding: 15px 0 13px; }
+  .start-paper ul { display: none; }
+  .start-paper header { margin: 0; }
+  .start-paper footer { flex-direction: column; align-items: flex-end; justify-content: center; gap: 2px; min-height: 0; border: 0; text-align: right; }
+}
+
+/* --- A book: its cover, and the spine it shows among the others ------------------------------------- */
+.cover {
+  --u: calc(var(--cover, 156px) / 156); position: relative; display: block; flex: none; width: var(--cover, 156px); height: calc(204 * var(--u)); overflow: clip;
+  border-radius: 4px 8px 8px 4px; color: #fff; text-align: left; background: linear-gradient(150deg, #e2384c, #cb2039 85%);
+}
+.cover::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(70 6 26 / .3) calc(12 * var(--u)), rgb(255 255 255 / .4) 0 calc(12 * var(--u) + 1px), transparent 0); }
+.cover svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cover > :not(svg) { position: absolute; left: calc(28 * var(--u)); }
+.cover b { top: calc(24 * var(--u)); font: 800 calc(27 * var(--u))/1 var(--display); letter-spacing: -.02em; }
+.cover small { top: calc(55 * var(--u)); font-size: calc(12 * var(--u)); font-weight: 600; letter-spacing: .03em; }
+.cover strong { bottom: calc(16 * var(--u)); font: 700 calc(54 * var(--u))/1 var(--display); letter-spacing: -.05em; }
+.cover i { margin-left: 5px; font: 600 max(11px, 13 * var(--u)) var(--font); letter-spacing: 0; }
+
+:is(.shelf button, .book) { --cloth: var(--spine); }
+:is(.shelf button, .book):nth-child(3n + 2) { --cloth: var(--spine-2); }
+:is(.shelf button, .book):nth-child(3n) { --cloth: var(--spine-3); }
+.shelf button, .book > .spine { color: var(--spine-ink); background: linear-gradient(90deg, rgb(255 255 255 / .2), transparent 24% 72%, rgb(0 0 0 / .2)), var(--cloth); }
+.spine { position: absolute; inset: 0; display: grid; justify-items: center; align-content: start; padding-top: 25px; }
+.spine::before, .spine::after { content: ""; position: absolute; inset: 14px 0 auto; height: 3px; border-block: 1px solid color-mix(in srgb, var(--foil) 75%, transparent); }
+.spine::after { inset: auto 0 16px; }
+.spine-tests { position: absolute; bottom: 29px; display: grid; gap: 4px; }
+.spine-tests i { width: 5px; height: 5px; border-radius: 50%; background: color-mix(in srgb, currentColor 28%, transparent); }
+.spine-tests .is-started { background: var(--foil); }
+
+/* The shelf holds one volume for each book, the chosen one facing out. */
+.shelf {
+  --closed: 28px; --open: 156px; --cover: var(--open); --fade-left: 0px; --fade-right: 0px;
+  position: relative; display: flex; align-items: flex-end; gap: 3px; min-width: 0; height: 100%; padding: 30px 4px 0; overflow: auto hidden; scrollbar-width: none;
+  mask-image: linear-gradient(90deg, transparent, #000 var(--fade-left), #000 calc(100% - var(--fade-right)), transparent);
+}
+.shelf button {
+  position: relative; flex: 1 1 var(--closed); min-width: 20px; max-width: 32px; height: 184px; padding: 0; border: 0; border-radius: 4px 4px 0 0; cursor: pointer;
+  overflow: clip; font: 700 clamp(12.5px, 1.1cqw, 14px)/1 var(--font); font-variant-numeric: tabular-nums;
+  transition: flex-basis .4s var(--ease), max-width .4s var(--ease), height .3s var(--ease);
+}
+.shelf button.is-original { --cloth: var(--cover-bottom); --foil: #232953; color: #232953; }
+.is-original .spine { padding: 0; align-content: center; }
+.is-original .spine > span { writing-mode: vertical-rl; rotate: 180deg; font-size: 12px; white-space: nowrap; }
+.shelf button:hover { height: 194px; }
+.shelf button[aria-checked="true"] { flex: 0 0 var(--open); max-width: var(--open); height: 204px; border-radius: 4px 8px 0 0; cursor: default; }
+.shelf .spine { transition: opacity .2s .15s; }
+.shelf .cover { position: absolute; inset: 0 auto 0 0; height: auto; border-radius: 0; opacity: 0; visibility: hidden; transition: opacity .25s, visibility .25s; }
+[aria-checked="true"] > .cover { opacity: 1; visibility: visible; }
+[aria-checked="true"] > .spine { opacity: 0; transition-delay: 0s; }
+
+/* Too narrow for every book: the shelf scrolls. */
+@container page (max-width: 1115px) {
+  .shelf { --closed: 27px; }
+  .shelf button { flex-grow: 0; flex-shrink: 0; font-size: 14px; }
+}
+@container page (max-width: 560px) {
+  .shelf { --closed: 26px; --open: 88px; height: auto; margin: 22px -20px 0; padding: 0 20px; }
+  .shelf button { height: 92px; }
+  .shelf button:hover { height: 98px; }
+  .shelf button[aria-checked="true"] { height: 112px; }
+  .shelf .cover { --u: .6px; }
+  .shelf .cover small { display: none; }
+  .shelf .spine { padding-top: 17px; font-size: 13px; }
+  .shelf .spine::before { top: 8px; }
+  .shelf .spine::after { bottom: 9px; }
+  .shelf .spine-tests { bottom: 18px; gap: 3px; }
+  .shelf .spine-tests i { width: 4px; height: 4px; }
+  .shelf .is-original .spine { padding: 0; }
+  .shelf .is-original .spine > span { font-size: 11.5px; }
+  .shelf .is-original .spine > span > span { display: none; }
+}
+
+/* --- The panel with the shelf: the open book's name and the way in, and the shelf up to the panel's edge ------ */
+.shelf-panel { --side: clamp(26px, 3.4cqw, 46px); grid-template-columns: clamp(270px, 27cqw, 372px) minmax(0, 1fr); gap: clamp(20px, 3.4cqw, 48px); padding-inline: var(--side); }
+.shelf-panel h2 { margin: 0; font: 700 clamp(28px, 2.9cqw, 40px)/1.2 var(--display); letter-spacing: -.03em; color: var(--ink); }
+.shelf-panel .shelf { min-height: 234px; margin-right: calc(-1 * var(--side)); padding-right: var(--side); }
+.shelf-panel .shelf button:not([aria-checked="true"]) { max-width: 40px; }
+
+/* On the dashboard it has the tests of the open book, and starts the one you choose. */
+.dashboard > .shelf-panel { grid-template-columns: clamp(330px, 27cqw, 372px) minmax(0, 1fr); }
+.start-kind { margin: 0; font-size: 14px; font-weight: 650; color: var(--brand-ink); }
+.start-kind + h2 { margin-bottom: 15px; }
+
+/* --- Practice tests: the open book below the shelf --------------------------------------------------- */
+.shelf-facts { display: grid; gap: 1px; margin: 9px 0 13px; font-size: 14.5px; color: var(--ink-2); }
+.book-about { display: flex; align-items: center; justify-content: space-between; gap: 10px 32px; margin-top: 20px; font-size: 14px; color: var(--ink-2); }
+.book-about p { flex: 0 1 100ch; margin: 0; text-wrap: pretty; }
+.book-about .search-box { flex: 0 0 320px; margin-left: auto; }
+.book-about .search-box[hidden], .book-about p:empty { display: none; }
+.practice-books { margin-top: 26px; }
+.book-about:not([hidden]) + .practice-books { margin-top: 18px; }
+.practice-more { flex-wrap: wrap; align-items: center; margin-top: var(--space); padding-top: var(--space); border-top: 1px solid var(--rule); }
 .practice-more p { flex: 1 1 300px; }
-
-/* Each test is a single row with aligned skill links. The browser lays a row out once it is about to come
-   into view, and until then goes by --row, its usual height: laying out all of them made the page slow to open.
-   That also clips a row at its edges, so it is a little wider on both sides than the line above it, which
-   leaves room for the last button and focus rings. */
-.test-line {
-  --edge: 16px; --row: 46px; content-visibility: auto; contain-intrinsic-height: auto calc(var(--row) + var(--topic, 0px));
-  display: grid; grid-template-columns: minmax(150px, 17%) minmax(0, 1fr) 128px; align-items: center; gap: 14px; margin-inline: calc(var(--edge) * -1); padding: 10px var(--edge) 9px;
-  background: linear-gradient(var(--rule), var(--rule)) top / calc(100% - 2 * var(--edge)) 1px no-repeat;
+@container page (max-width: 1000px) {
+  .practice > .shelf-panel { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .practice > .shelf-panel .start-choice { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 18px; padding: 22px 0 0; }
+  .shelf-facts { display: block; margin: 0; }
+  .shelf-facts span + span::before { content: " · "; }
+  .shelf-facts + .start-details { margin-left: auto; }
+  .practice > .shelf-panel .shelf { height: auto; min-height: 226px; margin-left: calc(-1 * var(--side)); padding: 22px var(--side) 0; }
 }
-.test-line:has(.test-topic) { --topic: 24px; }
-.test-line > header { display: flex; flex-wrap: wrap; gap: 0 8px; align-items: center; }
-.test-title { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; font-size: 15px; font-weight: 700; color: var(--ink); text-decoration: none; }
-.test-title .icon { width: 15px; height: 15px; color: var(--muted); transition: transform .2s var(--ease); }
+@container page (max-width: 760px) {
+  .practice > .shelf-panel .start-choice { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  .shelf-facts { order: 1; grid-column: 1 / -1; }
+}
+@container page (max-width: 670px) {
+  .book-about { flex-wrap: wrap; margin-top: 16px; }
+  .book-about .search-box { flex: 1 1 100%; }
+  .book-about .search-box input { font-size: 16px; }
+}
+@container page (max-width: 560px) {
+  /* The title and how far you are, with the button beside both. */
+  .practice > .page-head:has(> .btn) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 14px; }
+  .practice > .page-head > .btn { grid-area: 1 / 2 / span 2; }
+  .practice > .page-head > .btn span span { display: none; }
+  .shelf-panel { --side: 20px; }
+  .shelf-panel h2 { font-size: clamp(21px, 6.7cqw, 28px); }
+  .start-kind { font-size: 13px; }
+  .start-kind + h2 { margin-bottom: 12px; }
+  .dashboard > .shelf-panel { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .shelf-panel .start-choice, .practice > .shelf-panel .start-choice { padding-top: 18px; }
+  .shelf-panel .shelf, .practice > .shelf-panel .shelf { min-height: 112px; margin-top: 18px; margin-left: calc(-1 * var(--side)); padding: 0 var(--side); }
+}
+
+/* All books at once stand side by side, each with a line for every test. A single skill needs more room for the question
+   types of its papers, and less where there are none. The browser lays a book out once it is about to come into view, and
+   until then goes by the height of its lines: laying out all of them made the page slow to open. That also clips a book
+   at its edges, so each is a little wider on every side, which leaves room for focus rings. */
+.practice-books { --line: 42px; --columns: 3; }
+.practice-books:is([data-skill="listening"], [data-skill="reading"]) { --columns: 2; }
+.practice-books:is([data-skill="writing"], [data-skill="speaking"]) { --columns: 4; }
+@media (pointer: coarse) { .practice-books { --line: 46px; } }
+.books { --edge: 4px; display: grid; grid-template-columns: repeat(var(--columns), minmax(0, 1fr)); gap: calc(34px - 2 * var(--edge)) clamp(28px, 3.2cqw, 46px); }
+.book {
+  container: book / inline-size; position: relative; display: grid; grid-template: auto 1fr / 40px minmax(0, 1fr); column-gap: 18px; margin-inline: calc(-1 * var(--edge)); padding: var(--edge);
+  content-visibility: auto; contain-intrinsic-height: auto calc(var(--tests) * var(--line) + 41px);
+}
+.book > .spine { position: relative; inset: auto; grid-row: span 2; border-radius: 3px 5px 5px 3px; font: 700 14px/1 var(--font); font-variant-numeric: tabular-nums; }
+.book > header { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding-bottom: 8px; line-height: 25px; }
+.book h2 { margin: 0; font-size: 17px; line-height: inherit; letter-spacing: -.015em; }
+.book h2 a { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); text-decoration: none; }
+.book h2 a:hover { color: var(--brand-ink); }
+.book h2 a::after { content: ""; position: absolute; inset: var(--edge) auto var(--edge) var(--edge); width: 40px; }
+.book h2 .icon { width: 15px; height: 15px; color: var(--muted); }
+.book small { font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+.test-list { margin: 0; padding: 0; list-style: none; }
+.test-line { display: flex; align-items: center; gap: 12px; height: var(--line); border-top: 1px solid var(--rule); }
+.test-title { flex: none; display: inline-flex; align-items: center; min-height: calc(var(--line) - 4px); font-size: 15px; font-weight: 650; white-space: nowrap; color: var(--ink); text-decoration: none; }
+.test-title::after { content: ""; width: .4em; height: .4em; margin: 0 .3em 0 .42em; border: solid var(--muted); border-width: 1.4px 1.4px 0 0; rotate: 45deg; transition: translate .2s var(--ease); }
 .test-title:hover { color: var(--brand-ink); }
-.test-title:hover .icon { color: inherit; transform: translateX(3px); }
-.test-topic { display: block; font-size: 13px; color: var(--muted); line-height: 1.35; text-wrap: pretty; }
-.test-line header .test-topic { flex-basis: 100%; margin-bottom: 5px; overflow-wrap: anywhere; }
-.module-list { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; }
-.module-row {
-  display: flex; align-items: center; gap: 11px; min-height: 46px; padding: 5px 8px;
-  color: var(--ink); text-decoration: none; border-radius: 14px; transition: background .15s;
+.test-title:hover::after { border-color: currentColor; translate: 3px; }
+.test-topic { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 13px; white-space: nowrap; color: var(--muted); }
+.module-list { display: flex; margin-left: auto; }
+.module-row { display: flex; align-items: center; justify-content: center; gap: 9px; min-width: 40px; min-height: calc(var(--line) - 2px); font-size: 14px; font-weight: 600; color: var(--ink); text-decoration: none; }
+/* The ring around a paper fills as you answer, and then holds your best band. */
+.ring {
+  --rest: color-mix(in srgb, var(--skill) 11%, var(--void));
+  position: relative; display: grid; place-items: center; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--rest) var(--pic) center / 17px no-repeat;
+  color: color-mix(in srgb, var(--skill) 90%, var(--ink)); font: 700 12.5px/1 var(--font); letter-spacing: -.02em; font-variant-numeric: tabular-nums; transition: background-color .15s;
 }
-a.module-row:hover, a.module-row:focus-visible { color: var(--ink); background: color-mix(in srgb, var(--skill) 9%, var(--void)); }
-.module-icon {
-  display: grid; flex: none; place-items: center; width: 34px; height: 34px; border-radius: 11px;
-  color: color-mix(in srgb, var(--skill) 90%, var(--ink)); background: color-mix(in srgb, var(--skill) 12%, var(--void));
+.ring .icon { width: 17px; height: 17px; }
+.ring i { position: absolute; inset: -3px -3px auto auto; width: 14px; border-radius: 50%; font: 800 10px/14px var(--font); text-align: center; color: var(--void); background: var(--warn); }
+a.module-row:hover { color: var(--brand-ink); }
+a.module-row:hover .ring { --rest: color-mix(in srgb, var(--skill) 24%, var(--void)); }
+.is-saved .ring { background: var(--pic) center / 17px no-repeat, radial-gradient(closest-side, var(--void) 86%, transparent 88%), conic-gradient(var(--skill) calc(var(--share) * 1turn), color-mix(in srgb, var(--skill) 24%, var(--void)) 0); }
+.is-done .ring { color: var(--ink); background: radial-gradient(closest-side, var(--void) 86%, transparent 88%), var(--skill); }
+.module-row.is-off { opacity: .45; }
+.test-mock { flex: none; display: inline-flex; align-items: center; justify-content: flex-end; min-width: 76px; min-height: calc(var(--line) - 4px); font-size: 13px; font-weight: 600; white-space: nowrap; color: var(--muted); text-decoration: none; }
+.test-line:hover .test-mock, .test-mock:is(:hover, .is-paused) { color: var(--brand-ink); }
+/* Where a line has no room for these words, a play button stands for them. */
+@container book (max-width: 390px) {
+  .test-line { gap: 0; }
+  .test-topic { margin-inline: 8px; }
+  .test-mock { justify-content: center; min-width: 32px; margin-right: -6px; }
+  .test-mock::before { content: ""; border: solid transparent; border-width: 5px 0 5px 8px; border-left-color: currentColor; }
+  .test-mock span { display: none; }
 }
-.module-icon .icon { width: 18px; height: 18px; }
-.module-name { display: grid; gap: 2px; font-size: 14px; font-weight: 550; line-height: 1.25; }
-.module-name small { font-size: 12px; font-weight: 600; color: var(--warn); }
-.module-row.is-done .module-state { color: var(--good); }
-.module-row.is-off { opacity: .6; }
-.test-line footer { justify-self: end; }
-.test-line footer .btn { min-height: 42px; gap: 7px; }
-.test-line footer .btn-quiet { margin-right: -12px; color: var(--brand-ink); border-radius: 14px; outline-offset: 1px; }
-.test-line footer .btn-quiet:hover { background: var(--brand-soft); }
-.test-line footer .icon { width: 15px; height: 15px; }
-@container page (max-width: 890px) {
-  .test-line { grid-template-columns: 104px minmax(0, 1fr) auto; gap: 6px; --row: 52px; }
-  .module-row { gap: 7px; padding: 4px; }
-  .module-name { font-size: 13px; }
-}
-@container page (max-width: 740px) {
-  .test-line { grid-template-columns: minmax(0, 1fr) auto; gap: 8px; padding-block: 13px 14px; --row: 96px; }
-  .test-line footer { grid-area: 1 / 2; }
-  .module-list { grid-column: 1 / -1; }
-}
-@container page (max-width: 510px) {
-  .test-line { --edge: 12px; --row: 120px; }
-  .module-row { flex-direction: column; gap: 5px; text-align: center; padding: 6px 0; }
-  .module-name { font-size: 12px; }
-  .module-list { gap: 2px; }
-  .module-row:only-child { flex-direction: row; gap: 10px; text-align: left; }
-  .practice-track { width: 100px; }
-  .practice-progress { font-size: 12px; }
-}
-@container page (max-width: 380px) {
-  .book-head { grid-template-columns: auto minmax(0, 1fr); }
-  .practice-progress { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; }
-  .practice-track { flex: 1; }
-  .practice-toolbar .tabs button { font-size: 11px; }
-  .practice-summary { gap: 8px 12px; }
-  .module-name { font-size: 11px; }
+@container book (max-width: 320px) { .book small span { display: none; } }
+@container page (max-width: 1130px) { .practice-books:is([data-skill="writing"], [data-skill="speaking"]) { --columns: 3; } }
+@container page (max-width: 1050px) { .practice-books, .practice-books:is([data-skill="writing"], [data-skill="speaking"]) { --columns: 2; } }
+@container page (max-width: 900px) { .practice-books:is([data-skill="listening"], [data-skill="reading"]) { --columns: 1; } }
+@container page (max-width: 610px) {
+  .practice-books, .practice-books[data-skill] { --columns: 1; }
+  .books { --edge: 3px; gap: 22px; }
 }
 
-/* A test's modules and study material. */
-.mock-banner { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; padding: clamp(20px, 2.4cqw, 34px) clamp(20px, 2.6cqw, 38px); }
-.mock-banner > div:first-child { flex: 1 1 350px; }
-.mock-banner h2 { margin-bottom: 5px; font-size: clamp(20px, 1.8cqw, 25px); letter-spacing: -.03em; }
-.mock-banner p { max-width: 70ch; margin: 0; color: var(--ink-2); font-size: 14px; }
-.practice-modules { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space) var(--gutter); }
-.practice-module { display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
-.practice-module h2 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 18px; letter-spacing: -.02em; }
-.practice-module h2 .icon { width: 36px; height: 36px; padding: 8px; border-radius: 11px; color: color-mix(in srgb, var(--skill) 90%, var(--ink)); background: color-mix(in srgb, var(--skill) 12%, var(--void)); }
-.practice-module p { margin: 0; color: var(--ink-2); }
-.practice-module-actions { margin-top: auto; display: grid; gap: 4px; }
-.practice-module-actions span { font-size: 13px; color: var(--muted); }
-.practice-module-actions a { margin-top: 8px; }
-.practice-resource {
-  display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 14px; padding: 13px 0; border-top: 1px solid var(--rule);
-  color: var(--ink); text-decoration: none; font-weight: 600; font-size: 14px; transition: color .15s;
+/* The open book: a column for each test, its cover being on the shelf above. Four stand in a row, two, or one, but never
+   three with the last on its own. */
+.book-tests { display: grid; grid-template-columns: repeat(auto-fit, minmax(var(--least, 20%), 1fr)); gap: 30px clamp(20px, 2.6cqw, 38px); }
+@container page (max-width: 870px) { .book-tests { --least: 40%; } }
+.book-test { display: grid; grid-row: span 5; grid-template-rows: subgrid; align-content: start; gap: 0; }
+.book-test > header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 6px; }
+/* A test on its own has its papers side by side. */
+@container page (min-width: 671px) {
+  .book-test:only-child { grid-template: auto auto / repeat(auto-fit, minmax(200px, 1fr)); column-gap: clamp(20px, 2.6cqw, 38px); }
+  .book-test:only-child > header { grid-column: 1 / -1; }
 }
-.section-head + .practice-resource { border-top: 0; padding-top: 0; }
-.practice-resource:hover { color: var(--brand-ink); }
-.practice-resource small { display: block; font-size: 13px; font-weight: 400; color: var(--muted); }
-.practice-resource span:nth-last-child(2) { text-align: right; }
-.practice-resource .icon:first-child { color: color-mix(in srgb, var(--skill) 90%, var(--ink)); }
-.practice-resource .icon:last-child { width: 17px; height: 17px; color: var(--muted); }
-@container page (max-width: 850px) { .practice-modules { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@container page (max-width: 430px) {
-  .practice-modules { grid-template-columns: minmax(0, 1fr); }
-  .practice-module + .practice-module { padding-top: var(--space); border-top: 1px solid var(--rule); }
-  .practice-resource { gap: 10px; }
+.book-test h3 { margin: 0; font-size: inherit; }
+.book-test .test-title { font: 700 18px var(--display); letter-spacing: -.015em; }
+.book-paper { padding: 8px 0 12px; border-top: 1px solid var(--rule); }
+.book-paper .module-row { justify-content: flex-start; gap: 10px; }
+.paper-name { display: grid; line-height: 1.3; }
+.paper-name small { font-size: 13px; font-weight: 400; color: var(--muted); }
+.paper-go { display: inline-flex; align-items: center; gap: 6px; margin-left: auto; font-size: 14px; color: var(--brand-ink); }
+.paper-go .icon { width: 15px; height: 15px; transition: transform .2s var(--ease); }
+a.module-row:hover .paper-go .icon { transform: translateX(3px); }
+.book-paper ul { margin: 2px 0 0; padding: 0 0 0 44px; list-style: none; font-size: 13px; line-height: 1.7; color: var(--ink-2); }
+@container page (870px < width <= 1110px) { .book-paper ul { padding-left: 0; } }
+.book-paper li { display: flex; justify-content: space-between; gap: 12px; }
+.book-paper li span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; }
+@container page (max-width: 560px) {
+  .book-tests { --least: 100%; gap: 24px; }
+  /* What is in each paper is a tap away in the test's details. */
+  .book-paper { padding: 5px 0; }
+  .book-paper ul { display: none; }
+}
+
+/* Originals has 52 tests: two columns of lines, laid out as they come into view. */
+.test-list.is-long { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 460px), 1fr)); column-gap: clamp(28px, 3.2cqw, 46px); }
+.is-long .test-line { margin-inline: -4px; padding-inline: 4px; border: 0; background: linear-gradient(var(--rule), var(--rule)) top / calc(100% - 8px) 1px no-repeat; content-visibility: auto; contain-intrinsic-height: var(--line); }
+.is-long .test-title { min-width: 68px; }
+@container page (max-width: 560px) {
+  .is-long .test-line { display: grid; grid-template-columns: auto 1fr auto; gap: 0 4px; height: auto; padding-block: 6px 4px; contain-intrinsic-height: calc(var(--line) + 30px); }
+  .is-long .test-topic { order: 1; grid-column: 1 / -1; padding-bottom: 5px; }
+}
+/* Among all the books they stand beside their cover, which stays put. */
+.book-page { display: grid; grid-template: auto 1fr / auto minmax(0, 1fr); align-items: start; gap: 0 clamp(26px, 3.4cqw, 48px); }
+.books:not(:empty) + .book-page { margin-top: 40px; padding-top: 34px; border-top: 1px solid var(--rule); }
+.book-page > .cover { grid-row: span 2; }
+.book-page > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 16px; margin-bottom: 14px; }
+.book-page h2 { margin: 0; font-size: 22px; line-height: 1.2; letter-spacing: -.02em; }
+.book-page h2 a { color: inherit; text-decoration: none; }
+.book-page h2 a:hover { color: var(--brand-ink); }
+.book-page header small { font-size: 14px; color: var(--muted); }
+@container page (min-width: 671px) { .book-page > .cover { position: sticky; top: 20px; } }
+@container page (max-width: 670px) {
+  .book-page { grid-template-columns: minmax(0, 1fr); }
+  .book-page > .cover { display: none; }
 }
 
 /* --- A test's study material: transcript, answer keys, example answers --------------------- */

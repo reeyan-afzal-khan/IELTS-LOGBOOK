@@ -232,7 +232,7 @@ function offlineCopy(caches = new Map(), version = text => text) {
 test("Pages installs just the app and index, then caches requested papers but never audio", { skip: !output }, async () => {
   const copy = offlineCopy();
   await copy.install();
-  assert.deepEqual(copy.downloads.splice(0), ["", "css/site.css", "assets/icon.png", "assets/study.svg", "js/app.bundle.js", "library/index.js"]);
+  assert.deepEqual(copy.downloads.splice(0), ["", "css/site.css", "assets/icon.png", "js/app.bundle.js", "library/index.js"]);
   const papers = ["library/books/21/test-1/reading.js", "library/samples/writing.js", "library/samples/task-1/01.svg"];
   for (const path of [...papers, ...papers]) {
     assert.equal(await (await copy.get(path)).text(), readFileSync(join(output, path), "utf8"));

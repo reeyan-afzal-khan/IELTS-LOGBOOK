@@ -53,15 +53,18 @@ function reflectionCard(attempt, persist) {
       h("label", { class: "field" }, "What will you practise next?", nextStep)))]);
 }
 
-function header(attempt, extra) {
-  const name = attempt.kind === "journal" ? "Logged session" : SKILL_NAMES[attempt.skill];
+/** The way back, then the test with what there is to know about it on one line. A paper of a mock also leads to the mock's results. */
+function heading({ bookTitle = "", testTitle = "" }, facts, extra, mock) {
   return [
-    h("nav", { class: "crumbs" }, h("a", { href: "#/logbook" }, icon("arrow-left"), "Logbook"), h("span", { text: "/" }), h("span", { text: name })),
-    h("div", { class: "page-head" },
-      h("div", {}, h("p", { class: "eyebrow", text: `${SKILL_NAMES[attempt.skill] ?? ""} review` }),
-        h("h1", { text: `${attempt.bookTitle ?? ""} · ${attempt.testTitle ?? ""}` }),
-        h("p", { text: `${formatDate(attempt.finishedAt)} at ${formatTime(attempt.finishedAt)} · ${attempt.mode === "practice" ? "Practice mode" : "Exam conditions"} · ${TRACK_NAMES[attempt.track] ?? ""}${attempt.timeUp ? " · Time ran out" : ""}` })),
-      extra)];
+    h("nav", { class: "crumbs" }, h("a", { href: "#/logbook" }, icon("arrow-left"), "Logbook"),
+      mock ? [h("span", { text: "/" }), h("a", { href: `#/mock-summary/${encodeURIComponent(mock.id)}`, text: "Full mock test" })] : null),
+    h("header", { class: "page-head" },
+      h("div", { class: "page-title" }, h("h1", { text: `${bookTitle} · ${testTitle}` }), h("span", { class: "page-facts", text: facts.filter(Boolean).join(" · ") })), extra)];
+}
+
+function header(attempt, extra) {
+  return heading(attempt, [SKILL_NAMES[attempt.skill], `${formatDate(attempt.finishedAt)} at ${formatTime(attempt.finishedAt)}`,
+    attempt.mode === "practice" ? "Practice mode" : "Exam conditions", attempt.track === "academic" ? "" : TRACK_NAMES[attempt.track], attempt.timeUp && "Time ran out"], extra, attempt.mock);
 }
 
 function actions(attempt) {
@@ -384,23 +387,48 @@ export async function renderReview(id) {
   return objectiveReview(attempt);
 }
 
+/** How the overall band comes about, and how little may be missing for the next one. */
+function overallNote(bands, overall) {
+  if (overall === null) return "The average of the four skills, rounded to the nearest half band.";
+  const sum = SKILLS.reduce((total, skill) => total + bands[skill], 0);
+  // An average a quarter of a band short is rounded up.
+  const next = overall + 0.5, missing = 4 * (next - 0.25) - sum;
+  return `Your average is ${(sum / 4).toFixed(2)}. ${next > 9 ? "" : missing <= 0.5 ? `Half a band more in any paper makes it ${bandText(next)}.` : `${missing} more across the papers makes it ${bandText(next)}.`}`.trim();
+}
+
 export async function renderMockSummary(mockId) {
-  const attempts = (await listAttempts({ refresh: true })).filter(attempt => attempt.mock?.id === mockId)
-    .sort((a, b) => (a.mock.step ?? 0) - (b.mock.step ?? 0));
+  const [all, index] = await Promise.all([listAttempts({ refresh: true }), loadIndex()]);
+  const attempts = all.filter(attempt => attempt.mock?.id === mockId).sort((a, b) => SKILLS.indexOf(a.skill) - SKILLS.indexOf(b.skill));
   if (!attempts.length) return blank("search", h("h1", { text: "Mock test not found" }), "Its results may have been deleted.",
     h("a", { class: "btn btn-secondary", href: "#/logbook" }, icon("arrow-left"), "Back to the logbook"));
   const bands = Object.fromEntries(attempts.map(attempt => [attempt.skill, attemptBand(attempt)]));
   const overall = overallBand(bands);
   const first = attempts[0];
-  return h("div", {},
-    h("div", { class: "page-head" }, h("div", {}, h("p", { class: "eyebrow", text: "Full mock test" }),
-      h("h1", { text: `${first.bookTitle} · ${first.testTitle}` }),
-      h("p", { text: overall !== null ? "All four modules are scored." : "Mark your Writing and Speaking to complete the overall band." }))),
-    h("div", { class: "score-strip is-mock tinted" }, scoreTile("Overall band", bandText(overall), "The average of the four skills, rounded to the nearest half band."), SKILLS.map(skill => {
+  const time = attempts.reduce((sum, attempt) => sum + (attempt.durationSec ?? 0), 0);
+  const finished = attempts.map(attempt => attempt.finishedAt).sort();
+  const days = [...new Set([formatDate(finished[0]), formatDate(finished.at(-1))])].join(" to ");
+  const marked = attempts.flatMap(attempt => attempt.questions ?? []).filter(question => question.keyed);
+  const types = {};
+  for (const question of marked) {
+    const type = types[question.type] ??= { label: index.questionTypes[question.type] ?? question.type, correct: 0, total: 0 };
+    type.total += 1;
+    if (question.correct) type.correct += 1;
+  }
+  const facts = attempt => [
+    attempt.score?.max ? `${attempt.score.raw} of ${attempt.score.max} correct` : attempt.writing ? `${(attempt.writing.tasks ?? []).reduce((sum, task) => sum + (task.words ?? words(task.text ?? "")), 0)} words` : "",
+    attempt.durationSec ? minutes(attempt.durationSec) : "", formatDate(attempt.finishedAt, true)].filter(Boolean).join(" · ");
+  return h("div", {}, ...heading(first, ["Full mock test", days, time ? minutes(time) : "", overall === null && attempts.length === SKILLS.length && "Mark your Writing and Speaking to complete the overall band"],
+    h("a", { class: "btn btn-secondary", href: `#/test/${first.book}/${first.test}` }, "Test page")), h("div", { class: "sections" },
+    h("div", { class: "score-strip is-mock tinted" }, scoreTile("Overall band", bandText(overall), overallNote(bands, overall)), SKILLS.map(skill => {
       const attempt = attempts.find(item => item.skill === skill);
       return h("a", { class: "tile", href: attempt ? `#/review/${encodeURIComponent(attempt.id)}` : `#/exam/${first.book}/${first.test}/${skill}` },
-        h("span", { class: "tile-label" }, h("span", { class: `skill-dot ${skill}` }), SKILL_NAMES[skill]),
+        h("span", { class: "tile-label", style: { "--skill": `var(--series-${skill})` } }, icon(skill), SKILL_NAMES[skill]),
         h("span", { class: "tile-value", text: bandText(bands[skill] ?? null) }),
         h("span", { class: "tile-note", text: attempt ? (bands[skill] === null ? "Open to mark it" : "Open the review") : "Not taken yet" }));
-    })));
+    })),
+    sectionRow([
+      section("Paper by paper", null, null, h("ul", { class: "short-list" }, attempts.map(attempt => h("li", { style: { "--skill": `var(--series-${attempt.skill})` } }, icon(attempt.skill),
+        h("a", { href: `#/review/${encodeURIComponent(attempt.id)}`, text: SKILL_NAMES[attempt.skill] }), h("small", { text: facts(attempt) }))))),
+      marked.length ? section("Listening and Reading by question type", null, null,
+        accuracyBars(Object.values(types).sort((a, b) => a.correct / a.total - b.correct / b.total), { weakBelow: 0.6 })) : null], "is-aside")));
 }

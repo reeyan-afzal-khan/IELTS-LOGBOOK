@@ -6,15 +6,13 @@
 import { h, icon, clock, words, SKILL_NAMES, readJson, writeJson, toast, download } from "../util.js";
 import { getSettings, saveSettings, saveAttempt, saveWarning } from "../api.js";
 import { questionsOf, markAnswers, bandFor, isKeyed } from "../marking.js";
-import { answered } from "./controls.js";
+import { answered, applyDisplay, candidateLabel, SIZES, CONTRASTS } from "./controls.js";
 import { renderPaper, annotate } from "./paper.js";
 import { ListeningAudio, soundCheck } from "./audio.js";
 
 const STATE_PREFIX = "ielts.exam.v2";
 // The test clock warns when 10 and 5 minutes are left (Reading and Writing).
 const WARNINGS = [10 * 60, 5 * 60];
-const SIZES = [["standard", "Regular"], ["large", "Large"], ["xlarge", "Extra large"]];
-const CONTRASTS = [["standard", "Black on white"], ["dark", "White on black"], ["yellow", "Yellow on black"]];
 
 // A mock must neither consume a standalone practice draft nor inherit its untimed mode.
 function draftKey(book, test, skill, mock) {
@@ -128,7 +126,7 @@ export class Exam {
     this.root.replaceChildren();
     this.root.hidden = false;
     document.body.classList.add("exam-open");
-    this.applyDisplaySettings();
+    applyDisplay(this.root, this.settings);
     this.keyHandler = event => this.onKey(event);
     document.addEventListener("keydown", this.keyHandler);
     this.unloadHandler = event => {
@@ -144,12 +142,6 @@ export class Exam {
     window.addEventListener("beforeunload", this.unloadHandler);
     if (this.skill === "listening") this.setupAudio();
     this.renderDetails();
-  }
-
-  applyDisplaySettings() {
-    this.root.dataset.size = this.settings.examTextSize ?? "standard";
-    if (this.settings.examContrast && this.settings.examContrast !== "standard") this.root.dataset.contrast = this.settings.examContrast;
-    else delete this.root.dataset.contrast;
   }
 
   destroy() {
@@ -451,9 +443,7 @@ export class Exam {
   // --- Layout ------------------------------------------------------------------------------------
 
   header({ intro = false } = {}) {
-    const settings = this.settings;
-    const id = h("div", { class: "x-id" },
-      h("b", { text: settings.candidateNumber ? `Test taker ID ${settings.candidateNumber}` : settings.candidateName || `Academic ${SKILL_NAMES[this.skill]}` }));
+    const id = h("div", { class: "x-id" }, h("b", { text: candidateLabel(this.settings, `Academic ${SKILL_NAMES[this.skill]}`) }));
     if (this.skill === "listening" && !intro) {
       this.audioStatus = h("span", { class: "x-audio-status", hidden: true }, icon("volume"), "Audio is playing");
       id.append(this.audioStatus);
@@ -1061,14 +1051,14 @@ export class Exam {
         body.replaceChildren(back(), h("h2", { text: "Contrast" }), ...choices(CONTRASTS, this.settings.examContrast ?? "standard", value => {
           this.settings = { ...this.settings, examContrast: value };
           saveSettings({ examContrast: value });
-          this.applyDisplaySettings();
+          applyDisplay(this.root, this.settings);
           render("contrast");
         }));
       } else if (view === "size") {
         body.replaceChildren(back(), h("h2", { text: "Text size" }), ...choices(SIZES, this.settings.examTextSize ?? "standard", value => {
           this.settings = { ...this.settings, examTextSize: value };
           saveSettings({ examTextSize: value });
-          this.applyDisplaySettings();
+          applyDisplay(this.root, this.settings);
           render("size");
         }));
       } else if (view === "help") {

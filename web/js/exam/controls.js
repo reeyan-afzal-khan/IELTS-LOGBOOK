@@ -1,4 +1,20 @@
-// Parts shared by the answer controls on the question papers.
+// Parts shared by the exam screens and the answer controls on the question papers.
+
+/** The text sizes and colours that Options offers in a test, and Settings outside it. */
+export const SIZES = [["standard", "Regular"], ["large", "Large"], ["xlarge", "Extra large"]];
+export const CONTRASTS = [["standard", "Black on white"], ["dark", "White on black"], ["yellow", "Yellow on black"]];
+
+/** Show an exam screen in the text size and colours of the settings. */
+export function applyDisplay(root, settings) {
+  root.dataset.size = settings.examTextSize ?? "standard";
+  if (settings.examContrast && settings.examContrast !== "standard") root.dataset.contrast = settings.examContrast;
+  else delete root.dataset.contrast;
+}
+
+/** What the top of the screen calls you: your candidate number, or else your name. */
+export function candidateLabel(settings, fallback) {
+  return settings.candidateNumber ? `Test taker ID ${settings.candidateNumber}` : settings.candidateName || fallback;
+}
 
 /** Adapt only complete paper directions. Instructions such as word limits,
  * option ranges and permission to reuse a letter must survive intact. */

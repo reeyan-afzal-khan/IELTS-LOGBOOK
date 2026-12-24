@@ -237,10 +237,13 @@ try {
   await page.request.put(url + "api/attempts/" + weak.id, { data: weak });
   await page.goto(url);
   await page.reload();
+  // The bookshelf stays on top of your progress. On a book's spine, a dot is lit for each test you have started.
+  await page.waitForSelector(".shelf-panel + .tab-bar");
+  assert.equal(await page.locator(".shelf .is-started").count(), ids.filter(([book]) => book !== "originals").length);
   // Compare the same suggestion in Analysis, even if the overall average meets the target.
   await page.getByRole("button", { name: "Analysis", exact: true }).click();
   await page.locator(".dash-cards").getByRole("button", { name: "Reading", exact: true }).first().click();
-  await page.locator(".practice-focus .dash-link").click();
+  await page.locator(".practice-focus .text-link").click();
   await page.waitForSelector(".answer-table");
   assert.equal(await page.locator(".answer-table tbody tr").count(), missed.length);
   await page.locator(".retry-banner .btn-primary").click();
@@ -263,6 +266,26 @@ try {
   await page.reload();
   await page.waitForSelector(".retry-work");
   assert.equal(await page.locator(".retry-jump button").count(), missed.length - 5);
+  // In the logbook, a skill beside its time shows only its papers. In the notebook, a type you miss shows only its mistakes.
+  const heard = attempts.find(a => a.skill === "listening");
+  Object.assign(heard, { durationSec: 1900 });
+  Object.assign(heard.questions.find(q => q.type !== "true-false-not-given"), { value: "", correct: false });
+  await page.request.put(url + "api/attempts/" + heard.id, { data: heard });
+  await page.request.put(url + "api/attempts/" + weak.id, { data: { ...savedReview, durationSec: 3300 } });
+  await page.goto(url + "#/logbook");
+  await page.reload();
+  const entries = page.locator(".entries > li"), skill = page.locator('.log-time [value="reading"]');
+  for (const [count, pressed] of [[ids.length, "true"], [attempts.length, "false"]]) {
+    await skill.click();
+    assert.equal(await entries.count(), count);
+    assert.equal(await skill.getAttribute("aria-pressed"), pressed);
+  }
+  await page.getByRole("button", { name: "Mistakes notebook", exact: true }).click();
+  const mistakes = page.locator(".mistake-table tbody tr"), type = page.locator(".tally button", { hasText: "True / False / Not Given" });
+  for (const count of [missed.length, missed.length + 1]) {
+    await type.click();
+    assert.equal(await mistakes.count(), count);
+  }
   assert.deepEqual(errors, []);
   writeFileSync(output + "/coverage.json", JSON.stringify({ results, samples, clips, browser: browser.version() }, null, 2));
   console.log({ tests: ids.length, submissions: attempts.length, samples, output });

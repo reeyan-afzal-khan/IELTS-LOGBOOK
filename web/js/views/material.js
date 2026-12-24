@@ -1,6 +1,6 @@
 // A test's study material as text: the transcript, answer keys, and model or sample Writing answers.
 // The test page links to each on its own screen; the review screens show them beside your attempt.
-import { h, icon, section, sectionRow, blank, words, clock, toast } from "../util.js";
+import { h, icon, pageHead, section, sectionRow, blank, words, clock, toast } from "../util.js";
 import { loadIndex, loadTest, libraryUrl } from "../api.js";
 import { renderPaper } from "../exam/paper.js";
 
@@ -212,12 +212,11 @@ export async function renderMaterial(bookId, testId, kind) {
   const name = `${book?.title ?? ""} · ${test.title}`;
   return h("div", { class: "material" },
     h("nav", { class: "crumbs" }, h("a", { href: `#/test/${bookId}/${testId}` }, icon("arrow-left"), name)),
-    h("div", { class: "page-head" }, h("div", {}, h("h1", { text: item?.title ?? "Study material" }),
-      kind === "listening-transcript" && item ? h("p", { text: transcriptParts(test.listening).some(part => part.source === "machine")
-        ? "Follow the recording using the time links below."
+    pageHead(item?.title ?? "Study material", kind !== "listening-transcript" || !item ? null
+      : transcriptParts(test.listening).some(part => part.source === "machine") ? "Follow the recording using the time links below."
         : transcriptParts(test.listening).some(part => part.lines.some(line => Number.isFinite(line.start)))
           ? "Tap a time to replay that line. The numbers mark where to listen for each answer."
-          : "Each number marks the words that answer that question. Point to it for the answer." }) : null)),
+          : "Each number marks the words that answer that question. Point to it for the answer."),
     all.length > 1 ? h("div", { class: "tab-bar" }, h("nav", { class: "tabs", "aria-label": "Study material" }, all.map(entry =>
       h("a", { href: `#/material/${bookId}/${testId}/${entry.kind}`, "aria-current": entry === item ? "page" : undefined }, entry.title)))) : null,
     h("div", { class: "sections" }, item ? item.view()

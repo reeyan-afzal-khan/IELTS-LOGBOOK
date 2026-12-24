@@ -1,34 +1,33 @@
-// Shared library and filter controls. The native modal provides focus containment,
+// The dropdowns: a test's number, a time range. The native modal provides focus containment,
 // Escape and focus restoration. The choices use the app's colours on every platform.
 // They open beside their control and leave the page as it is: not dimmed, not moved, its
 // scroll bar in place. On phones the same choices rise from the bottom edge.
 import { h, icon } from "./util.js";
 
-export function picker(label, options, current, onPick, { books = false, started = new Set() } = {}) {
+export function picker(label, options, current, onPick, { started = new Set() } = {}) {
   const caption = h("span");
   const trigger = h("button", { type: "button", class: "picker", "aria-haspopup": "dialog",
-    "aria-expanded": "false", dataset: { picker: label } }, books ? icon("practice") : null, caption, icon("right"));
+    "aria-expanded": "false", dataset: { picker: label } }, caption, icon("right"));
 
-  trigger.setChoice = (value, choices = options) => {
-    options = choices;
-    const [id, name, short] = options.find(([key]) => key === value) ?? options[0];
+  trigger.setChoice = value => {
+    const [id, name] = options.find(([key]) => key === value) ?? options[0];
     trigger.value = id;
-    caption.textContent = short ?? name;
+    caption.textContent = name;
     trigger.setAttribute("aria-label", `${label}, ${name}`);
   };
   trigger.setChoice(current);
 
   trigger.addEventListener("click", () => {
     const tests = label === "Test" && options.length > 9;
-    const title = books ? "Choose a book" : tests ? "Choose a test" : label;
-    const dialog = h("dialog", { class: books || tests ? "choices book-choices" : "choices list-choices", "aria-label": title });
+    const title = tests ? "Choose a test" : label;
+    const dialog = h("dialog", { class: tests ? "choices test-choices" : "choices list-choices", "aria-label": title });
     const close = () => dialog.close();
     const heading = h("header", {}, h("h2", { text: title }),
       h("button", { type: "button", "aria-label": "Close", onclick: close }, icon("x")));
     const list = h("div", { class: "choice-list" });
     const grid = h("div", { class: "choice-grid" });
     for (const [id, name] of options) {
-      const numbered = (books && /^\d+$/.test(id)) || (tests && /^test-\d+$/.test(id));
+      const numbered = tests && /^test-\d+$/.test(id);
       const selected = id === trigger.value;
       const button = h("button", {
         type: "button", class: started.has(id) ? "has-progress" : undefined, value: id,
@@ -38,12 +37,12 @@ export function picker(label, options, current, onPick, { books = false, started
           trigger.setChoice(id);
           onPick(id);
         },
-      }, numbered ? Number(id.replace("test-", "")) : [books ? icon(id === "all" ? "practice" : "study") : null, name, selected ? icon("check") : null]);
+      }, numbered ? Number(id.replace("test-", "")) : [name, selected ? icon("check") : null]);
       (numbered ? grid : list).append(button);
     }
     dialog.append(heading);
     if (list.childElementCount) dialog.append(list);
-    if (grid.childElementCount) dialog.append(h("h3", { text: tests ? "Test number" : "Cambridge IELTS" }), grid);
+    if (grid.childElementCount) dialog.append(h("h3", { text: "Test number" }), grid);
     const outside = ({ target, clientX: x, clientY: y }) => {
       const rect = dialog.getBoundingClientRect();
       return !dialog.contains(target) || (target === dialog && (x < rect.left || x > rect.right || y < rect.top || y > rect.bottom));
@@ -124,13 +123,4 @@ export function picker(label, options, current, onPick, { books = false, started
     watch("touchmove", hold, { passive: false });
   });
   return trigger;
-}
-
-export function bookPicker(books, current, onPick, { filter = false, started } = {}) {
-  const options = books.map(book => {
-    const short = book.id === "originals" ? "Originals" : `Book ${Number(book.id)}`;
-    return [book.id, book.title, filter ? short : book.title];
-  });
-  if (filter) options.unshift(["all", "All books"]);
-  return picker("Book", options, current, onPick, { books: true, started });
 }

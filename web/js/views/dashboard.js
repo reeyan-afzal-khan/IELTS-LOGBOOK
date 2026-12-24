@@ -1,13 +1,13 @@
-// Dashboard: where you stand, how you're trending, where marks slip and what to practise next.
-// The time filter scopes scores and activity.
-import { h, icon, bandText, minutes, formatDate, percent, localDay, readJson, writeJson, SKILLS, SKILL_NAMES, section, sectionRow } from "../util.js";
+// Dashboard: the bookshelf to start a test from, and below it where you stand, how you're trending, where marks slip
+// and what to practise next. The time range applies to scores and activity.
+import { h, icon, bandText, minutes, formatDate, percent, localDay, SKILLS, SKILL_NAMES, section, sectionRow } from "../util.js";
 import { listAttempts, loadIndex, getSettings, canAddFolder, prepareTest } from "../api.js";
-import { testInfo } from "./library.js";
-import { bookPicker, picker } from "../picker.js";
+import { testItems, testToOffer, pendingPractice, inShelfOrder, bookShelf, rememberTest, paperColumn, mockActions } from "./library.js";
+import { picker } from "../picker.js";
 import { retryCard } from "./retry.js";
 import { practiceFocus, choosePaper, selfAssessmentFocus } from "../coach.js";
 import { writingProgress } from "./study.js";
-import { analyse, attemptBand, ERROR_TAGS, WRITING_CRITERIA, SPEAKING_CRITERIA } from "../marking.js";
+import { analyse, attemptBand, marksFor, ERROR_TAGS, WRITING_CRITERIA, SPEAKING_CRITERIA } from "../marking.js";
 import { bandTrend, sparkline, accuracyBars, countBars, divergingBars, columns, stackedColumns, activityHeatmap, tableView } from "../charts.js";
 
 export const TYPE_TIPS = {
@@ -88,29 +88,29 @@ function skillIcon(skill) {
   return h("span", { class: "dash-symbol", style: { "--skill": `var(--series-${skill})` } }, icon(skill));
 }
 
-function dashboardHead(settings, action = null) {
+function dashboardHead(settings) {
   const name = settings.candidateName?.trim().split(/\s+/)[0];
-  const date = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(new Date());
+  const date = new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long" }).format(new Date());
+  const target = bandText(Number(settings.targetBand) || 7);
   return h("header", { class: "dash-head" },
-    h("div", {}, h("h1", { text: name ? `Welcome back, ${name}` : "Dashboard" }),
-      h("div", { class: "dash-date" }, icon("calendar"), date)),
-    h("div", { class: "btn-row" },
-      h("a", { class: "dash-target", href: "#/settings", title: "Change your target band",
-        "aria-label": `Target band ${bandText(Number(settings.targetBand) || 7)}, change in settings` },
-        icon("target"), h("span", { text: "Target band" }), h("strong", { text: bandText(Number(settings.targetBand) || 7) })),
-      action));
+    h("h1", { text: name ? `Welcome back, ${name}` : "Dashboard" }),
+    h("span", { class: "dash-date" }, icon("calendar"), date),
+    h("a", { class: "dash-target", href: "#/settings", title: "Change your target band", "aria-label": `Target band ${target}, change in settings` },
+      icon("target"), "Target band", h("strong", { text: target })));
 }
 
 function skillTile(skill, stats) {
   const list = stats.series[skill];
   const best = list.length ? Math.max(...list.map(point => point.band)) : null;
   const delta = list.length > 1 ? list.at(-1).band - list.at(-2).band : null;
-  return h("a", { class: "skill-tile", href: `#/practice?skill=${skill}` },
-    h("header", {}, skillIcon(skill), SKILL_NAMES[skill]),
+  return h("a", { class: "skill-tile", href: `#/practice?skill=${skill}`, style: { "--skill": `var(--series-${skill})` } },
+    h("header", {}, icon(skill), SKILL_NAMES[skill]),
     h("div", { class: "dash-score", title: "Average of up to three recent scores" }, bandText(stats.current[skill]),
       delta ? h("span", { class: delta > 0 ? "delta-up" : "delta-down", title: "Change from the previous attempt",
         text: `${delta > 0 ? "+" : "−"}${Math.abs(delta).toFixed(1)}` }) : null),
-    list.length ? sparkline(list.slice(-12).map(point => point.band), skill) : null,
+    // Until there is a trend to draw, nine marks filled up to your band.
+    list.length > 1 ? sparkline(list.slice(-12).map(point => point.band), skill)
+      : h("span", { class: "marks", "aria-hidden": "true", style: { "--of": 9, "--need": best ?? 0 } }),
     h("span", { class: "dash-meta" }, list.length ? `${list.length} scored · Best ${bandText(best)}` : ["Practise", icon("arrow-right")]));
 }
 
@@ -165,20 +165,19 @@ function focusDetail(focus, index, items) {
     h("h3", { text: index.questionTypes[type] ?? type }),
     h("p", { text: `You got ${right} of ${latest.length} right on your last ${SKILL_NAMES[skill]} paper with this question type.${before}` }),
     h("p", { text: typeTip(skill, type) }),
-    review ? h("a", { class: "dash-link", href: `#/review/${encodeURIComponent(reviewId)}?type=${encodeURIComponent(type)}` },
+    review ? h("a", { class: "text-link", href: `#/review/${encodeURIComponent(reviewId)}?type=${encodeURIComponent(type)}` },
       `Review ${latestMisses} missed ${latestMisses === 1 ? "answer" : "answers"}`, icon("arrow-right")) : null,
     h("details", {}, h("summary", { text: "Why this suggestion?" }),
       h("p", { text: `An experimental model trained on simulated results ranks question types using up to eight recent papers. You missed ${focus.misses} of ${focus.total} questions of this type. Only the latest try on each paper counts. Your band is scored separately.` })));
 }
 
-function practiceBlock(stats, items, index, settings, resume) {
+function practiceBlock(stats, items, index, settings) {
   const target = Number(settings.targetBand) || 7;
   const link = (item, label, detail) => h("a", { class: "dash-next", href: item.href ?? `#/exam/${item.book.id}/${item.test.id}/${item.skill}` },
     skillIcon(item.skill), h("span", {}, h("strong", { text: label }),
       h("small", { text: `${item.book.title} · ${item.test.title}` }), detail ? h("small", { text: detail }) : null), icon("arrow-right"));
   const hints = () => h("ul", { class: "reco-list" }, recommendations(stats, index, settings).slice(0, 2).map(([, title, text]) =>
     h("li", {}, h("b", { text: title }), h("p", { text }))));
-  if (resume) return block("Continue practice", "", link(resume, `${resume.mock ? "Mock · " : ""}${SKILL_NAMES[resume.skill]}`), hints());
   // An old unmarked exercise should not displace every future suggestion.
   const pending = stats.tests.slice(0, 2).find(a => ["writing", "speaking"].includes(a.skill) && attemptBand(a) === null &&
     stats.tests.find(t => t.skill === a.skill) === a && items.some(item => item.mine.includes(a)));
@@ -329,7 +328,7 @@ function writingBlock(index) {
       icon("right"));
   };
   const last = progress.last;
-  return section("Writing practice", "Single tasks from Study material", h("a", { class: "dash-link", href: "#/study" }, "Open", icon("arrow-right")),
+  return section("Writing practice", "Single tasks from Study material", h("a", { class: "text-link", href: "#/study" }, "Open", icon("arrow-right")),
     h("a", { class: "dash-next", href: last ? `#/study/${last.taskId}/${last.id}` : "#/study" }, skillIcon("writing"),
       h("span", {}, h("strong", { text: last ? "Continue your draft" : "Practise one task" }),
         h("small", { text: last ? `${last.taskId === "task-1" ? "Task 1 report" : "Task 2 essay"} ${last.id}` : "Write against the clock, then compare with a sample" })),
@@ -337,11 +336,11 @@ function writingBlock(index) {
     h("div", { class: "writing-rows" }, row("task-1", "Task 1 reports", totals.task1), row("task-2", "Task 2 essays", totals.task2)));
 }
 
-function overview(stats, items, index, settings, resume) {
+function overview(stats, items, index, settings, review) {
   const target = Number(settings.targetBand) || 7;
   const scored = SKILLS.filter(skill => stats.current[skill] !== null);
   const estimate = stats.overall ?? (scored.length ? Math.round((scored.reduce((sum, skill) => sum + stats.current[skill], 0) / scored.length) * 2) / 2 : null);
-  const hero = h("section", { class: "dash-hero tinted", "aria-label": "Band estimates" },
+  const hero = h("section", { class: "dash-hero", "aria-label": "Band estimates" },
     h("div", { class: "hero-band" },
       h("h2", { text: stats.overall !== null ? "Overall estimate" : "Skill average" }),
       h("div", { class: "figure" }, bandText(estimate), h("small", { text: "/ 9" })),
@@ -356,14 +355,16 @@ function overview(stats, items, index, settings, resume) {
     kpi("check", String(stats.tests.length), "Modules completed"),
     kpi("clock", minutes(stats.seconds), "Practice time"),
     kpi("fire", `${stats.streak} day${stats.streak === 1 ? "" : "s"}`, "Current streak"),
-    kpi("target", questionCount.toLocaleString("en-GB"), stats.unansweredRate !== null ? `Questions marked ·\u00a0${percent(stats.unansweredRate)}\u00a0blank` : "Questions marked"));
+    kpi("target", questionCount.toLocaleString("en-GB"), stats.unansweredRate !== null ? `Questions · ${percent(stats.unansweredRate)} blank` : "Questions marked"));
 
-  const reco = practiceBlock(stats, items, index, settings, resume);
-  const recent = section("Recent activity", null, h("a", { class: "dash-link", href: "#/logbook" }, "Open logbook", icon("arrow-right")), recentTable(stats));
-  const writing = writingBlock(index);
-  return [hero, kpis,
+  const reco = practiceBlock(stats, items, index, settings);
+  const recent = section("Recent activity", null, h("a", { class: "text-link", href: "#/logbook" }, "Open logbook", icon("arrow-right")), recentTable(stats));
+  // Two columns of about the same length: the fewer results there are to list, the more subjects to try.
+  const stack = (...parts) => h("div", { class: "section-stack" }, parts);
+  const subjects = subjectsBlock(items, Math.max(4, 9 - stats.attempts.length));
+  return [hero, h("div", { class: "dash-strip" }, kpis, review),
     sectionRow([block("Band progress", "Each point shows a single attempt", bandTrend(stats.series, { target, width: 640 })), reco], "is-led"),
-    writing ? sectionRow([recent, writing], "is-led") : sectionRow([recent]),
+    sectionRow([stack(recent, subjects), stack(writingBlock(index), targetBlock(settings, stats))], "is-led"),
     h("p", { class: "dash-caption", text: "Band estimates use up to three recent scores per skill. Writing and Speaking scores come from your self-assessment." })];
 }
 
@@ -456,62 +457,86 @@ function activity(stats) {
     block("Recent activity", "", recentTable(stats))], "is-calendar")];
 }
 
-function pendingPractice(items) {
-  const drafts = [];
-  for (const { book, test, resume, resumeHref, available } of items) {
-    if (resumeHref) drafts.push({ book, test, skill: resume.skill, href: resumeHref, mock: true, date: resume.mockDate });
-    for (const mod of available) {
-      if (mod.saved) drafts.push({ book, test, skill: mod.skill, href: mod.href, date: mod.savedDate });
-    }
-  }
-  return drafts.sort((a, b) => (b.date ?? "").localeCompare(a.date ?? ""))[0];
+/** What the target takes in each paper: 40 marks for Listening and Reading, nine bands for the other two. */
+function targetBlock(settings, stats) {
+  const target = Number(settings.targetBand) || 7;
+  return section(`What band ${bandText(target)} takes`, null, h("a", { class: "text-link", href: "#/settings", text: "Change target" }),
+    h("ul", { class: "short-list start-target" }, SKILLS.map(skill => {
+      const marked = skill === "listening" || skill === "reading";
+      const need = marked ? marksFor(skill, target) : target;
+      const now = stats.current[skill];
+      return h("li", { style: { "--skill": `var(--series-${skill})` } },
+        h("span", {}, SKILL_NAMES[skill], now === null ? null : h("small", { text: `now ${bandText(now)}` })),
+        h("span", { class: "marks", style: { "--of": marked ? 40 : 9, "--need": need } }),
+        h("b", { text: marked ? `${need} of 40` : `Band ${bandText(target)}` }));
+    })));
 }
 
-// Before the first result, give the candidate a direct route to the paper and each skill.
-function firstPractice(items, index, settings, hasHistory, resume) {
-  const books = [...new Set(items.map(item => item.book))];
-  const last = readJson("ielts.practice-selection", null);
-  const first = items.find(item => item.test === resume?.test)
-    ?? items.find(item => item.book.id === last?.book && item.test.id === last.test)
-    ?? items.find(item => item.ready) ?? items[0];
+/** Subjects from Originals that haven't been tried, Reading and Listening by turns: other ones each day. */
+function subjectsBlock(items, most = 4) {
+  const fresh = items.filter(item => item.test.topics && !item.mine.length);
+  if (fresh.length < 4) return null;
+  const count = Math.min(most, fresh.length);
+  const day = Math.floor(Date.now() / DAY - new Date().getTimezoneOffset() / 1440);
+  const picks = Array.from({ length: count }, (_, i) => {
+    const skill = i % 2 ? "listening" : "reading", item = fresh[(day * count + i) % fresh.length];
+    const subjects = item.test.topics[skill] ?? [];
+    // The last Listening part is a lecture, the closest to a Reading subject.
+    return { item, skill, subject: skill === "listening" ? subjects.at(-1) : subjects[day % subjects.length] };
+  }).filter(pick => pick.subject);
+  return section("Topics to try today", null, h("a", { class: "text-link", href: "#/practice?book=originals", text: "All Originals" }),
+    h("ul", { class: "short-list" }, picks.map(({ item, skill, subject }) => h("li", { style: { "--skill": `var(--series-${skill})` } },
+      icon(skill), h("a", { href: `#/exam/${item.book.id}/${item.test.id}/${skill}` }, subject), h("small", { text: item.test.title })))));
+}
+
+/** Everything there is to practise, and how much of it is done. */
+function libraryBlock(items, index) {
+  const progress = writingProgress(), samples = index.samples?.writing;
+  const tests = own => items.filter(item => (item.book.id === "originals") === own);
+  const rows = [["Cambridge IELTS", tests(false), "#/practice?book=all"], ["Logbook Originals", tests(true), "#/practice?book=originals"]]
+    .map(([name, list, href]) => [name, list.filter(item => item.mine.length).length, list.length, "tests", href]);
+  if (samples) rows.push(["Task 1 reports", progress["task-1"].done, samples.task1, "tasks", "#/study"],
+    ["Task 2 essays", progress["task-2"].done, samples.task2, "tasks", "#/study?task=task-2"]);
+  return section("Your library", null, h("a", { class: "text-link", href: "#/practice?book=all", text: "All tests" }),
+    h("ul", { class: "short-list" }, rows.filter(([, , total]) => total).map(([name, done, total, unit, href]) => h("li", {},
+      h("a", { href, text: name }), done ? h("span", { class: "writing-track" }, h("span", { style: { width: `${done / total * 100}%` } })) : null,
+      h("b", { text: done ? `${done} of ${total}` : `${total} ${unit}` }))),
+      !samples && canAddFolder() ? h("li", {}, h("a", { href: "#/connect", text: "Open your library folder" })) : null));
+}
+
+/** The bookshelf, the tests of the open book, and the way into the one you choose. onChoose hears of each choice. */
+function startPanel(items, resume, onChoose) {
+  const books = inShelfOrder(items);
+  const first = testToOffer(items, resume);
+  const kind = h("p", { class: "start-kind" }), title = h("h2");
   const tests = h("div", { class: "start-tests", role: "group", "aria-label": "Test" });
   const actions = h("div", { class: "btn-row" });
-  const modules = h("div", { class: "start-modules" });
-  const selection = h("span", { class: "start-label", role: "status" });
-  const bookControl = bookPicker(books, first.book.id, chooseBook);
-  bookControl.classList.add("start-picker");
+  const shelf = bookShelf(books, items, first.book.id, id => chooseBook(id));
 
   function chooseTest(item, remember = true) {
-    const { test, resumeHref, start, href, ready } = item;
-    if (remember) writeJson("ielts.practice-selection", { book: item.book.id, test: test.id });
+    const { test, resumeHref, start, href, ready, available } = item;
+    if (remember) rememberTest(item);
     prepareTest(item.book.id, test.id);
     for (const button of tests.children) {
       if (button.setChoice) button.setChoice(test.id);
       else if (button.value) button.setAttribute("aria-pressed", String(button.value === test.id));
     }
-    selection.textContent = `${item.book.title.replace(/^Cambridge IELTS /, "Book ")} · ${test.title}`;
-    const mock = resumeHref || (ready && start);
-    actions.replaceChildren(
-      h("a", { class: "btn start-cta", href: mock || href }, resumeHref ? "Resume mock" : mock ? "Start mock test" : "View test details", icon("arrow-right")),
-      ...(mock ? [h("a", { href, class: "start-details" }, "Test details", icon("right"))] : []));
-    const check = Number(settings.listeningCheckMinutes) || 2;
-    const times = {
-      listening: test.listening?.duration ? minutes(test.listening.duration + check * 60) : "Audio",
-      reading: "60 min", writing: "60 min", speaking: "11–14 min",
-    };
-    modules.replaceChildren(...item.available.map(mod => {
-      const { skill, info, saved } = mod;
-      const count = info.questions ? `${info.questions} questions` : skill === "writing" ? "2 tasks" : "3 parts";
-      return h("a", { href: mod.notes.length ? href : mod.href },
-        h("header", {}, skillIcon(skill), saved ? h("b", { text: "Resume" }) : null, icon("arrow-right")),
-        h("strong", { text: SKILL_NAMES[skill] }),
-        h("small", {}, mod.notes[0] ?? [count, h("span", {}, icon("clock"), times[skill])]));
-    }));
+    // A paper you left unfinished in this test comes before a new mock.
+    const left = pendingPractice([item]);
+    const details = h("a", { href, class: "start-details" }, "Test details", icon("right"));
+    kind.textContent = left ? "Pick up where you left off" : "Full mock test";
+    actions.replaceChildren(...left && !left.mock
+      ? [h("a", { class: "btn start-cta", href: left.href }, `Resume ${SKILL_NAMES[left.skill]}`, icon("arrow-right")),
+        h("div", { class: "start-about" }, h("span", { text: available.find(mod => mod.skill === left.skill).progress }), details)]
+      : resumeHref || (ready && start) ? mockActions(item, details)
+        : [h("a", { class: "btn start-cta", href }, "View test details", icon("arrow-right"))]);
+    onChoose?.(item);
   }
   function chooseBook(id, selected) {
     const choices = items.filter(item => item.book.id === id);
+    title.textContent = choices[0].book.title;
     if (choices.length > 4) {
-      const started = new Set(choices.filter(i => i.mine.length || i.resume || i.modules.some(m => m.saved)).map(i => i.test.id));
+      const started = new Set(choices.filter(i => i.started).map(i => i.test.id));
       const control = picker("Test", choices.map(i => [i.test.id, i.test.title]), selected?.test.id,
         value => chooseTest(choices.find(i => i.test.id === value)), { started });
       const fresh = choices.filter(i => !started.has(i.test.id));
@@ -523,34 +548,37 @@ function firstPractice(items, index, settings, hasHistory, resume) {
     } else tests.replaceChildren(...choices.map(item => h("button", {
       type: "button", value: item.test.id, text: item.test.title, onclick: () => chooseTest(item),
     })));
-    chooseTest(selected ?? choices[0], !selected);
+    chooseTest(selected ?? testToOffer(choices, pendingPractice(choices)), !selected);
   }
   chooseBook(first.book.id, first);
-  const link = (href, title, symbol) => h("a", { href, class: "dash-link" }, symbol ? icon(symbol) : null, title, icon("arrow-right"));
-  return h("div", { class: "dashboard" },
-    dashboardHead(settings, hasHistory ? link("#/", "View progress") : null),
-    h("section", { class: "start-mock signature" },
-      h("div", {},
-        h("h2", {}, "IELTS Academic", h("span", { text: "Full mock test" })),
-        bookControl, tests, actions),
-      h("img", { alt: "", src: "./assets/study.svg", width: 460, height: 300 })),
-    h("div", { class: "start-heading" }, h("h2", {}, "Practise by skill", selection), link("#/practice", items.length > 2 ? `All ${items.length} tests` : "All tests")),
-    modules,
-    h("div", { class: "start-foot" },
-      books.some(book => book.id === "originals") ? link("#/practice?book=originals", "Logbook Originals", "study") : null,
-      resume ? link("#/practice?status=active", "Unfinished tests", "clock") : link("#/logbook", "Open logbook", "logbook"),
-      index.samples?.writing ? link("#/study", "Writing samples", "writing")
-        : canAddFolder() ? link("#/connect", "Open your library folder") : null));
+  return h("section", { class: "start-mock signature shelf-panel", "aria-label": "Bookshelf" },
+    h("div", { class: "start-choice" }, kind, title, tests, actions), shelf);
 }
 
-export async function renderDashboard(practice = false) {
+/** Before the first result: what is in the test you choose on the shelf, what your target takes and what there is to practise. */
+function firstSteps(items, index, settings, resume) {
+  const papers = h("div", { class: "start-papers" });
+  const selection = h("span", { role: "status" });
+  const panel = startPanel(items, resume, item => {
+    selection.replaceChildren(`Inside ${item.test.title}`, h("span", { class: "visually-hidden", text: `, ${item.book.title}` }));
+    papers.replaceChildren(...item.available.map(mod => paperColumn(item, mod, index)));
+  });
+  const unfinished = items.filter(item => item.unfinished).length;
+  return [panel, h("section", { class: "start-inside" },
+    h("header", {}, h("h2", {}, selection), h("p", { text: "Take the papers in this order as a mock, or one at a time." }),
+      h("a", { class: "text-link", href: unfinished > 1 ? "#/practice?status=active" : "#/practice?book=all" },
+        unfinished > 1 ? `${unfinished} unfinished tests` : "All tests", icon("arrow-right"))),
+    papers),
+  h("div", { class: "short-lists" }, targetBlock(settings, analyse([])), subjectsBlock(items), libraryBlock(items, index))];
+}
+
+export async function renderDashboard() {
   const [all, index] = await Promise.all([listAttempts(), loadIndex()]);
   const settings = getSettings();
-  // Keep the newest Cambridge book as the initial practice suggestion.
-  const items = [...index.books].sort((a, b) => (Number(b.id) || 0) - (Number(a.id) || 0))
-    .flatMap(book => book.tests.map(test => testInfo(book, test, all)));
+  const items = testItems(index, all);
   const resume = pendingPractice(items);
-  if (items.length && (practice || !all.length)) return firstPractice(items, index, settings, Boolean(all.length), resume);
+  const page = (...parts) => h("div", { class: "dashboard" }, dashboardHead(settings), ...parts);
+  if (items.length && !all.length) return page(...firstSteps(items, index, settings, resume));
   let range = "all";
   try { range = sessionStorage.getItem(RANGE_KEY) || "all"; } catch { /* storage blocked */ }
   if (!RANGES.some(([value]) => value === range)) range = "all";
@@ -571,16 +599,9 @@ export async function renderDashboard(practice = false) {
       body.replaceChildren(block("No practice in this period", "Choose a longer time range or start a new test."));
       return;
     }
-    const rows = tab === "Overview" ? overview(stats, items, index, settings, resume)
-      : tab === "Analysis" ? analysis(stats, index, settings, range, items) : activity(stats);
-    if (tab === "Overview") {
-      const review = retryCard(all, index);
-      if (review) rows.splice(2, 0, review);
-    }
-    body.replaceChildren(...rows);
+    body.replaceChildren(...tab === "Overview" ? overview(stats, items, index, settings, retryCard(all, index))
+      : tab === "Analysis" ? analysis(stats, index, settings, range, items) : activity(stats));
   }
   draw();
-  return h("div", { class: "dashboard" }, dashboardHead(settings,
-    h("a", { class: "btn btn-primary", href: "#/dashboard/practice" }, "Start practice", icon("arrow-right"))),
-    h("div", { class: "tab-bar" }, menu, selector), body);
+  return page(items.length ? startPanel(items, resume) : null, h("div", { class: "tab-bar" }, menu, selector), body);
 }

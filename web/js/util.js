@@ -49,6 +49,24 @@ export function icon(name, label) {
   return icons.get(name).cloneNode(true);
 }
 
+/**
+ * The skills' icons as pictures in the theme's colours, for the rows of a long list (--pic-<skill> in the
+ * style sheets). A copy of the drawing in every row takes the browser about twice as long.
+ */
+export function drawSkillPictures() {
+  const probes = SKILLS.map(skill => document.body.appendChild(h("i", { style: { color: `color-mix(in srgb, var(--series-${skill}) 90%, var(--ink))` } })));
+  const colours = probes.map(probe => getComputedStyle(probe).color);
+  probes.forEach(probe => probe.remove());
+  SKILLS.forEach((skill, i) => document.documentElement.style.setProperty(`--pic-${skill}`, `url("data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="${colours[i]}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${document.getElementById(`i-${skill}`).innerHTML}</svg>`)}")`));
+}
+
+/** The top of a page: its title with a note on the same line, then what you can do there. */
+export function pageHead(title, note, ...controls) {
+  return h("header", { class: "page-head" },
+    h("div", { class: "page-title" }, h("h1", { text: title }), note ? h("p", { text: note }) : null), ...controls);
+}
+
 /** A section of a page: its heading, an optional note and control, and its content. */
 export function section(title, note, control, ...body) {
   return h("section", { class: "section" },
@@ -70,6 +88,34 @@ export function fold(title, note, badge, ...body) {
 /** A page, or part of one, with nothing to show yet: what that means and what to do about it. */
 export function blank(symbol, heading, text, ...body) {
   return h("section", { class: "blank" }, icon(symbol), heading, text ? h("p", { text }) : null, ...body);
+}
+
+/** One choice from a few: arrow keys move between them, and only the chosen one, or else the first, is a tab stop. */
+export function radioGroup(name, options, current, onChange, className = "chips") {
+  const group = h("div", { class: className, role: "radiogroup", "aria-label": name });
+  const mark = value => {
+    const buttons = [...group.children], chosen = buttons.find(item => item.value === value);
+    for (const item of buttons) {
+      item.tabIndex = item === (chosen ?? buttons[0]) ? 0 : -1;
+      item.setAttribute("aria-checked", String(item === chosen));
+    }
+  };
+  for (const [value, label, symbol] of options) {
+    group.append(h("button", { type: "button", role: "radio", value, onclick: () => { mark(value); onChange(value); } },
+      symbol ? icon(symbol) : null, label));
+  }
+  group.addEventListener("keydown", event => {
+    const move = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -1, ArrowDown: 1 }[event.key];
+    if (!move) return;
+    event.preventDefault();
+    const buttons = [...group.children];
+    const next = buttons[(buttons.indexOf(event.target) + move + buttons.length) % buttons.length];
+    next.focus();
+    next.click();
+  });
+  mark(current);
+  group.mark = mark;
+  return group;
 }
 
 export const SKILLS = ["listening", "reading", "writing", "speaking"];

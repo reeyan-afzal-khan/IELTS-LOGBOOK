@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { analyse, attemptBand, bandFor, criteriaBand, overallBand, writingBand } from "../web/js/marking.js";
+import { analyse, attemptBand, bandFor, criteriaBand, marksFor, overallBand, writingBand } from "../web/js/marking.js";
 import { choosePaper, focusProgress, practiceFocus, selfAssessmentFocus } from "../web/js/coach.js";
 import { features, predict, practiceHistory } from "../web/js/practice-history.js";
 import { WEIGHTS } from "../web/js/practice-weights.js";
@@ -15,6 +15,11 @@ test("all nine Academic bands and both quarter-band rounding boundaries", () => 
       assert.equal(bandFor(skill, "academic", n - 1, 40), 4.5 + i / 2);
     });
     for (const n of [39, 40, 41, 42]) assert.equal(bandFor(skill, "academic", n, n), 9);
+    // The dashboard shows how many marks a target takes: enough for the band, with none to spare.
+    for (let band = 4; band <= 9; band += 0.5) {
+      const need = marksFor(skill, band);
+      assert.ok(bandFor(skill, "academic", need, 40) >= band && bandFor(skill, "academic", need - 1, 40) < band, `${skill} ${band}: ${need}`);
+    }
   }
   const scores = { listening: 7, reading: 7, speaking: 7 };
   assert.equal(overallBand(scores), null);

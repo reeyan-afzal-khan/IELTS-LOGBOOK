@@ -1,110 +1,79 @@
-/* The dashboard and the test picker share the same header and skill colours. */
-.dash-head, .start-heading, .start-foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-.dash-head { margin: 0 0 22px; }
-.dash-date, .dash-link, .dash-target, .start-mock h2, .dash-meta { display: inline-flex; align-items: center; gap: 8px; }
-.dash-date { margin-top: 5px; font-size: 14px; color: var(--muted); }
-.dash-date .icon, .dash-link .icon, .dash-meta .icon { width: 16px; height: 16px; }
-.dash-link, .dash-target { font-size: 14px; font-weight: 600; text-decoration: none; }
-.dash-link:hover { color: var(--brand-ink); text-decoration: underline; text-underline-offset: 4px; }
-.dash-target { color: var(--ink-2); padding: 9px 14px; min-height: 44px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--card-shadow); }
+/* The dashboard: its header and your progress. The panel with the bookshelf, the papers of a test and the look of a
+   book are in practice.css, as the pages of the practice tests have them too. */
+.dash-head { display: flex; align-items: center; flex-wrap: wrap; gap: 0 26px; margin: 0 0 20px; }
+.dash-head h1 { margin-right: auto; }
+.dash-date, .dash-target, .dash-meta { display: inline-flex; align-items: center; gap: 8px; }
+.dash-date { font-size: 14px; color: var(--muted); }
+.dash-date .icon, .dash-meta .icon { width: 16px; height: 16px; }
+.dash-target { font-size: 14px; font-weight: 600; text-decoration: none; }
+.dash-target { min-height: 44px; color: var(--ink-2); }
 .dash-target strong { color: var(--ink); font-size: 16px; }
-.dash-target:hover { border-color: var(--brand); color: var(--ink); }
+.dash-target:hover { color: var(--brand-ink); }
 .dash-target .icon { color: var(--brand); }
-.dash-head .btn { min-height: 42px; font-size: 14px; }
 .dash-symbol { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border-radius: 11px;
   background: color-mix(in srgb, var(--skill) 12%, var(--surface)); color: color-mix(in srgb, var(--skill) 90%, var(--ink)); }
 
-/* Choose a paper. */
-.start-mock { padding: clamp(26px, 3cqw, 38px) clamp(26px, 4cqw, 52px); }
-.start-mock > div { width: 57%; }
-.start-mock > img {
-  width: 44%; height: 100%; position: absolute; right: 3%; top: 0; object-fit: contain; z-index: -1;
-  background: radial-gradient(closest-side, var(--hero-glow), transparent);
-}
-.start-mock h2 { color: var(--brand-ink); font-size: 12px; font-weight: 650; text-transform: uppercase; letter-spacing: .11em; margin: 0; }
-.start-mock h2 span::before { content: ""; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--cover-bottom); vertical-align: middle; margin: 0 10px 2px 4px; }
-.start-picker {
-  display: flex; width: fit-content; margin: 5px 0 18px; padding: 0; gap: 14px; border: 0;
-  font: 680 clamp(26px, 3.3cqw, 38px)/1.25 var(--font); letter-spacing: -.035em; color: var(--ink); background: none;
-}
-.start-picker .icon:first-child { display: none; }
-.start-picker .icon:last-child { width: 31px; height: 31px; padding: 5px; color: var(--brand-ink); border-radius: 50%; background: var(--hero-chip); }
-.start-picker:hover .icon:last-child { background: var(--surface); }
-.start-tests { display: flex; gap: 8px; max-width: 390px; }
-.start-tests button {
-  flex: 0 1 84px; background: var(--hero-chip); border: 1px solid var(--hero-chip-line); border-radius: 9px; color: var(--ink-2);
-  min-height: 44px; padding: 7px 5px; font: 600 14px var(--font); cursor: pointer; white-space: nowrap;
-}
-.start-tests button:hover { color: var(--ink); background: var(--surface); }
-.start-tests .picker, .start-tests .picker + button { flex: 0 1 auto; padding-inline: 12px; }
-.start-tests .picker { color: var(--ink); background: var(--surface); }
-.start-tests .picker .icon { color: inherit; }
-.start-tests .picker + button { white-space: normal; }
-.start-tests button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
-.start-mock .btn-row { gap: 8px 24px; margin-top: 24px; }
-.start-cta { min-height: 46px; color: var(--on-brand); background: var(--brand); gap: 15px; padding: 0 20px; font-size: 14px; }
-.start-cta:hover { background: var(--brand-2); color: var(--on-brand); }
-.start-details { display: inline-flex; gap: 5px; align-items: center; min-height: 44px; font-weight: 600; font-size: 14px; color: var(--brand-ink); text-decoration: none; }
-.start-details .icon { width: 16px; height: 16px; }
-.start-heading { margin: 25px 0 14px; }
-.start-heading h2 { margin: 0; letter-spacing: -.55px; font-size: 21px; }
-.start-label { font-size: 14px; letter-spacing: normal; font-weight: 400; margin-left: 14px; color: var(--muted); }
-.start-modules, .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.start-modules { --pad: clamp(12px, 1.7cqw, 24px); gap: clamp(4px, 1cqw, 14px); margin-inline: calc(var(--pad) * -1); }
-.start-modules a { display: flex; flex-direction: column; min-width: 0; padding: var(--pad); border-radius: 20px; color: var(--ink); text-decoration: none; transition: background .2s; }
-.start-modules a:hover { color: var(--ink); background: var(--wash); }
-.start-modules header, .skill-tile header { display: flex; align-items: center; gap: 8px; }
-.start-modules .dash-symbol { width: 44px; height: 44px; border-radius: 13px; margin-right: auto; }
-.start-modules .dash-symbol .icon { width: 24px; height: 24px; }
-.start-modules header > .icon { width: 18px; color: var(--muted); transform: rotate(-45deg); transition: transform .2s var(--ease), color .2s; }
-.start-modules a:hover header > .icon { color: var(--brand-ink); transform: none; }
-.start-modules header b { color: var(--good); font-size: 12px; }
-.start-modules strong { margin: 14px 0 8px; font-size: 18px; letter-spacing: -.25px; }
-.start-modules small { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 5px; color: var(--muted); font-size: 13px; }
-.start-modules small span { display: inline-flex; align-items: center; gap: 5px; }
-.start-modules small .icon { width: 15px; height: 15px; }
-.start-foot { justify-content: flex-start; gap: 12px 26px; margin-top: 14px; }
-.start-foot a { min-height: 44px; }
-.start-foot .icon:last-child { display: none; }
+.dashboard > .short-lists { margin-top: 30px; }
 
-/* Progress overview, analysis and activity */
+@container (max-width: 670px) {
+  .dash-head { display: grid; grid-template: "title target" auto "date target" auto / minmax(0, 1fr) auto; gap: 0 14px; margin-bottom: 16px; }
+  .dash-head h1 { grid-area: title; }
+  .dash-date { grid-area: date; font-size: 13px; }
+  .dash-target { grid-area: target; font-size: 13px; }
+}
+@container (max-width: 560px) { .dash-date .icon { display: none; } }
+
+/* --- Your progress: overview, analysis and activity ------------------------------------------------ */
+.dash-body { --space: clamp(22px, 2vw, 30px); }
+.dashboard > .tab-bar { margin-bottom: 22px; }
+.dashboard > .shelf-panel + .tab-bar { margin-top: 14px; }
 @container page (min-width: 851px) {
   .section-row.is-led { grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr); }
   .section-row.is-calendar { grid-template-columns: auto minmax(0, 1fr); }
 }
-.dash-hero {
-  display: grid; grid-template-columns: 1.35fr repeat(4, minmax(0, 1fr));
-  gap: clamp(8px, 1.3cqw, 18px); padding: clamp(16px, 1.9cqw, 26px) 0 clamp(16px, 1.9cqw, 26px) clamp(20px, 2.4cqw, 34px);
-}
-.hero-band { display: flex; flex-direction: column; justify-content: center; gap: 11px; padding-right: clamp(10px, 2cqw, 28px); }
-.hero-band h2 { font-size: 15px; color: var(--ink-2); margin: 0; font-weight: 600; }
-.hero-band .figure { font-size: clamp(46px, 4.6cqw, 62px); line-height: 1; font-weight: 700; letter-spacing: -.035em; }
-.hero-band small { margin-left: 9px; font-size: 17px; color: var(--ink-2); font-weight: 500; letter-spacing: 0; }
+/* Your bands stand open on the page: the panel with the bookshelf above them is the only one. The skills have room
+   around them for the soft colour under the pointer, and what they show still lines up with the page's edges. */
+.dash-hero { --pad: clamp(10px, 1.1cqw, 16px); display: grid; grid-template-columns: 1.3fr repeat(4, minmax(0, 1fr)); gap: 0 clamp(8px, 1.4cqw, 20px); margin-right: calc(-1 * var(--pad)); }
+.hero-band { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding-right: clamp(10px, 2cqw, 28px); }
+.hero-band h2 { margin: 0; font: 650 14px/1.5 var(--font); letter-spacing: 0; color: var(--brand-ink); }
+.hero-band .figure { font: 700 clamp(48px, 4.8cqw, 66px)/1 var(--display); letter-spacing: -.045em; }
+.hero-band small { margin-left: 9px; font: 500 17px var(--font); color: var(--ink-2); letter-spacing: 0; }
 .hero-band p { font-size: 14px; color: var(--ink-2); margin: 0; }
-.goal-meter { position: relative; height: 7px; background: var(--hero-track); border-radius: 10px; }
+.goal-meter { position: relative; height: 7px; background: var(--track); border-radius: 10px; }
 .goal-meter span { display: block; height: 100%; border-radius: 10px; background: var(--brand); }
-.goal-meter i { position: absolute; width: 3px; top: -3px; bottom: -3px; margin-left: -1.5px; background: var(--ink); box-shadow: 0 0 0 2px var(--surface); border-radius: 2px; }
+.goal-meter i { position: absolute; width: 3px; top: -3px; bottom: -3px; margin-left: -1.5px; background: var(--ink); box-shadow: 0 0 0 2px var(--void); border-radius: 2px; }
 .skill-tile {
-  display: flex; flex-direction: column; gap: 9px; min-width: 0; padding: clamp(10px, 1.2cqw, 16px); border-radius: 20px;
+  display: flex; flex-direction: column; gap: 8px; min-width: 0; padding: var(--pad); border-radius: 16px;
   color: var(--ink); text-decoration: none; transition: background .2s;
 }
-.skill-tile:hover { color: var(--ink); background: color-mix(in srgb, var(--surface) 72%, transparent); }
-.skill-tile header { font-weight: 600; font-size: 15px; }
+.skill-tile:hover { color: var(--ink); background: color-mix(in srgb, var(--skill) 8%, var(--void)); }
+.skill-tile header { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; }
+.skill-tile header .icon { width: 22px; height: 22px; color: color-mix(in srgb, var(--skill) 90%, var(--ink)); }
 .skill-tile .spark { display: block; width: 100%; height: 34px; }
-.dash-score { display: flex; gap: 9px; align-items: center; font-size: 32px; font-weight: 700; line-height: 1.15; letter-spacing: -.6px; }
-.dash-score span { font-size: 12px; letter-spacing: 0; font-weight: 600; padding: 3px 7px; border-radius: 20px; }
-.delta-up { color: var(--good); background: var(--good-soft); }
-.delta-down { color: var(--bad); background: var(--bad-soft); }
-.dash-hero .dash-score span { background: color-mix(in srgb, var(--surface) 78%, transparent); }
+.skill-tile .marks { height: 10px; margin: 12px 0; }
+.dash-score { display: flex; gap: 9px; align-items: center; font: 700 34px/1.1 var(--display); letter-spacing: -.03em; }
+.dash-score span { font: 600 12px/1.5 var(--font); letter-spacing: 0; padding: 2px 7px; border-radius: 20px; background: color-mix(in srgb, currentColor 10%, var(--void)); }
+.delta-up { color: var(--good); }
+.delta-down { color: var(--bad); }
 .dash-meta { margin-top: auto; font-size: 13px; color: var(--ink-2); }
 
-.kpis { gap: 20px clamp(16px, 3cqw, 44px); }
-.kpi { display: grid; grid-template-columns: auto 1fr; gap: 3px 13px; align-content: start; }
+/* The figures behind the estimate, with the mistakes to retry beside them. A rule parts the two when they share a
+   line; when the mistakes start a line of their own, it falls outside the strip and is cut off. */
+.dash-strip {
+  --pad: clamp(14px, 1.7cqw, 24px);
+  display: flex; flex-wrap: wrap; align-items: center; gap: 22px calc(2 * var(--pad)); clip-path: inset(-9px -9px -9px 0);
+}
+.kpis { flex: 1 1 640px; display: flex; justify-content: space-between; gap: 18px 22px; }
+.kpi { display: grid; grid-template-columns: auto 1fr; gap: 2px 11px; align-content: start; }
 .kpi-icon { grid-row: span 2; display: flex; margin-top: 2px; color: var(--info); }
-.kpi-value { font-size: 21px; font-weight: 700; letter-spacing: -.35px; line-height: 1.15; }
+.kpi-value { font: 700 21px/1.15 var(--display); letter-spacing: -.02em; white-space: nowrap; }
 .kpi-label { font-size: 13px; color: var(--muted); }
-.dash-body .retry-banner { padding-top: clamp(16px, 1.8cqw, 24px); border-top: 1px solid var(--rule); }
+.dash-strip .retry-banner { flex: 9 1 auto; flex-wrap: nowrap; margin-left: calc(-1px - var(--pad)); padding-left: var(--pad); border-left: 1px solid var(--rule); }
+.dash-strip .retry-intro { flex: 1 1 auto; width: 200px; }
+.dash-strip .retry-symbol { flex: none; }
+@container (850px < width <= 1250px) { .dash-strip .retry-symbol { display: none; } }
 .dash-body tr.clickable td:is(:first-child, .skill-name) { white-space: nowrap; }
+.dash-body table.data td { padding-block: 10px; }
 
 .dash-next { display: flex; align-items: center; gap: 12px; font-size: 15px; color: var(--ink); text-decoration: none; padding: 14px 16px; border-radius: 18px; background: var(--brand-soft); transition: background .2s; }
 .dash-next:hover { color: var(--brand-ink); }
@@ -159,66 +128,21 @@
 @keyframes dash-grow { from { width: 0; } }
 
 @container (max-width: 850px) {
-  .dash-hero { grid-template-columns: repeat(4, minmax(0, 1fr)); padding: 20px 8px 8px; }
-  .dash-hero::before { background: linear-gradient(var(--cover-top) 12%, var(--void) 94%); }
-  .hero-band { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 6px 22px; padding: 0 14px 6px; }
+  .dash-hero { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-left: calc(-1 * var(--pad)); }
+  .dash-strip .retry-banner { padding-top: 20px; border-top: 1px solid var(--rule); }
+  .hero-band { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 6px 22px; padding: 0 var(--pad) 6px; }
   .hero-band .figure { grid-area: 1 / 1 / 4 / 2; }
-  .start-mock > div { width: 55%; }
-  .start-mock > img { width: 41%; right: 2%; }
-  .start-tests button { flex: 1; }
-  .start-modules small { flex-direction: column; align-items: flex-start; }
   .kpi { gap: 4px 8px; }
   .kpi-value { font-size: 18px; }
 }
 @container (max-width: 670px) {
-  .dash-head { margin: 0 0 18px; gap: 12px; }
-  .dash-head h1 { font-size: 25px; }
-  .dash-head .btn { font-size: 13px; min-height: 37px; }
-  .dash-date { font-size: 13px; }
-  .dash-target { font-size: 13px; padding: 5px 10px; }
-  .start-mock { padding: 22px; }
-  .start-mock > div { width: 100%; }
-  .start-mock > img { width: calc(100% - 408px); right: 8px; }
-  .start-mock h2 { font-size: 11px; }
-  .start-picker { max-width: 77%; font-size: clamp(19px, 5cqw, 26px); gap: 8px; margin: 1px 0 15px; }
-  .start-picker .icon:last-child { width: 25px; height: 25px; padding: 3px; }
-  .start-tests { max-width: 360px; }
-  .start-mock .btn-row { column-gap: 16px; margin-top: 16px; }
-  .start-cta { padding: 0 14px; font-size: 14px; gap: 8px; }
-  .start-heading { margin: 22px 0 12px; gap: 6px; }
-  .start-heading h2 { font-size: 18px; }
-  .start-label { display: block; margin: 2px 0 0; font-size: 13px; letter-spacing: normal; }
-  .start-modules, .dash-hero, .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .start-modules .dash-symbol { height: 36px; width: 36px; }
-  .start-modules .dash-symbol .icon { height: 20px; width: 20px; }
-  .start-modules strong { margin: 10px 0 3px; font-size: 16px; }
-  .start-modules header b + .icon { display: none; }
+  .dash-hero, .kpis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .skill-tile { gap: 6px; }
-}
-@container (max-width: 575px) { .start-mock > img { width: 30%; height: 48%; right: 0; } }
-@container (max-width: 500px) {
-  .start-mock { padding: 19px; }
-  .start-mock > img { width: 30%; height: 86px; right: 1%; top: 4px; }
-  .start-mock h2 { gap: 3px; letter-spacing: .07em; font-size: 10px; }
-  .start-mock h2 span::before { margin-right: 6px; }
-  .start-label { font-size: 12px; }
-  .start-tests button { font-size: 13px; }
-  .start-foot { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
-  .start-details { font-size: 13px; }
-  .dash-head h1 { font-size: 22px; }
-  .dash-target span { display: none; }
-  .dashboard .tabs { width: 100%; justify-content: space-between; }
-  .start-foot .dash-link { font-size: 13px; }
+  .dash-strip .retry-banner { flex-wrap: wrap; }
+  .dash-strip .retry-intro { flex-basis: 250px; width: auto; }
 }
 @container (max-width: 332px) {
-  .start-mock > img { display: none; }
-  .start-picker { max-width: 100%; }
-  .start-tests { gap: 4px; }
-  .start-mock .btn-row { gap: 8px; }
-  .start-cta { padding-inline: 9px; font-size: 13px; }
-  .start-details .icon { display: none; }
-  .start-heading .dash-link { font-size: 12px; gap: 4px; }
-  .skill-tile header, .start-tests button, .start-modules small { font-size: 12px; }
+  .skill-tile header { font-size: 12px; }
   .dash-symbol { width: 30px; height: 30px; }
   .kpi-icon { display: none; }
   .kpi { grid-template-columns: 1fr; }

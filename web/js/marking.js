@@ -234,6 +234,11 @@ export function bandFor(skill, track, raw, max) {
   return table.find(([minimum]) => scaled >= minimum)?.[1] ?? 0;
 }
 
+/** The fewest marks out of 40 that earn a band in Listening or Academic Reading. */
+export function marksFor(skill, band) {
+  return (skill === "listening" ? TABLES.listening : TABLES.academicReading).findLast(([, value]) => value >= band)?.[0] ?? 40;
+}
+
 export const roundBand = value => Math.round(value * 2) / 2;
 
 export function overallBand(bands) {
